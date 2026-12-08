@@ -92,7 +92,8 @@ rrn ALL=(root) NOPASSWD: /usr/sbin/cryptsetup, /usr/sbin/losetup, /bin/mount, \
 You need each key holder's `rrn1…` address. Holders read it from their own
 app under Settings → Your address. Three of five is the usual shape, for the
 same reasons as station key recovery: no single holder or pair can act alone,
-and losing one or two does not sink you.
+and losing one or two does not sink you. Every holder must be present, with
+their phone, for the whole command.
 
 ```sh
 station backup --out ~/before-encrypt.rrnbak        # keep this somewhere safe
@@ -104,13 +105,35 @@ station encrypt-in-place \
 ```
 
 The command provisions the container, moves the wallet and ledger inside,
-splits the volume key three-of-five, and prints **one QR code per holder**. The
-volume is left unlocked so you can `station run` straight away.
+splits the volume key three-of-five, prints **one QR code per holder** and the
+volume key's address, and waits. Nothing has switched yet: the station is
+still on the plaintext profile.
 
 Have each holder scan their QR **in person**, in the app under Settings →
 **Shards you hold**. Their phone stores it as an ordinary recovery shard. It
 reads as "a shard for `rrn1…`", naming the volume key's address rather than
 the station's. That is expected.
+
+When every holder confirms the shard is stored, type the last 6 characters of
+the volume key's address. Only then does the station switch to the encrypted
+profile and erase the plaintext files. From that moment the holders' shards
+are the only way to unlock it, so do not type the characters early. The volume
+is left unlocked so you can `station run` straight away.
+
+If a holder is missing or a scan fails, press **Ctrl-D** instead. The station
+stays on the plaintext profile with its wallet and ledger unchanged, the
+half-built container is removed, and the QR codes already shown become
+useless. (If a shell or process still holds the volume open, the container
+stays; `station status` then prints the teardown.) Rerun the command when
+everyone is there.
+
+> **Warning.** Ctrl-D is the only clean way out. If the command stops before
+> you confirm (Ctrl-C, a crash, a power loss), the plaintext station is still
+> intact, but the half-built container stays beside it. `station status`,
+> `station run`, and a rerun of `encrypt-in-place` then refuse until you run the
+> teardown that `station status` prints. While the prompt is still waiting,
+> `station status` in another terminal prints that same teardown: do not follow
+> it then. Answer the prompt or press Ctrl-D.
 
 The holder set is deliberately **not** written to the configuration file. A
 seized card must not carry a list of whom to pressure. The authoritative record
@@ -215,6 +238,12 @@ listen addresses, timers, and radio settings. Keep a copy of `config.toml`
 alongside your backups, or expect to re-enter that configuration when you
 restore onto fresh hardware. The keys are documented in the
 [configuration reference](../reference/configuration.md).
+
+Write archives to separate removable or off-node media. `station backup`
+refuses an `--out` path on the boot directory's filesystem or the root
+filesystem, but it does not detect another partition of the same card or disk
+(for example the FAT `/boot/firmware` partition), or a btrfs subvolume, which
+has a device number of its own.
 
 Recovering an encrypted station onto new hardware is a manual sequence:
 `station restore <archive>` to get the ledger and wallet back, then
