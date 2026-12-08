@@ -106,6 +106,7 @@ receipt. See [The courier desk](courier-desk.md) for the full table.
 | A holder's phone shows a shorter code than the console's 16 characters | The holder's app is older than version 1.1, which predates the current fingerprint. | The holder must not respond until they install version 1.1 or later; see [Encrypted at rest](encrypted-at-rest.md). |
 | A holder's phone says it is not holding a piece for this | They scanned a shard for a different key, or never scanned one. | `station vmk status` shows the real holder set. Re-issue with `station vmk refresh`. |
 | `encrypt-in-place` refuses to run | The station is already encrypted. | A rotation is a fresh migration; see [Encrypted at rest](encrypted-at-rest.md). |
+| `station status`, `station run`, or `encrypt-in-place` refuses, naming a half-built container | An earlier migration stopped before its key shares were confirmed. The plaintext station is intact. | If `encrypt-in-place` is still waiting in another terminal, answer it there or press Ctrl-D. Otherwise run the teardown that `station status` prints, then migrate again with every holder present. |
 | The station starts in the encrypted profile on macOS | It will not: the profile refuses rather than serving plaintext. | Linux only. |
 | A restored station lost its listen address and timers | The archive does not include the boot directory's `config.toml`. | Keep a copy with your backups. |
 
