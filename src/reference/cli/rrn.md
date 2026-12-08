@@ -1291,7 +1291,7 @@ Commands:
   charter-init           Publish the community's genesis Charter. With no `--founder-key`, the station wallet is the sole founder (the one-command solo bootstrap); pass a founder key file per founder for a multi-founder genesis
   charter-begin          Open a distributed founding ceremony: declare the founders **by address** so a founder who holds their key on a phone can sign later, on-device, without ever handing over the secret. The Charter publishes automatically once `ceil(founders × 0.75)` have signed
   charter-status         Show the founding ceremony's progress: who has signed, the threshold, and the Charter body (`body_hex`) a station founder signs with `charter-sign`
-  charter-sign           Sign a shared Charter body with this station's wallet, printing the `(pubkey, signature)` a station founder hands back to the coordinator
+  charter-sign           Sign a shared Charter body with this station's wallet, printing the charter and its hash, then the `(pubkey, signature)` a station founder hands back to the coordinator. Only a genesis charter that names this station as a founder is signed
   charter-add-signature  Add a founder's collected signature to the pending Charter (a station founder's `charter-sign` output), publishing it if the threshold is met
   charter                Show the community's current (effective) Charter
   list                   List proposals with their phase and vote so far
@@ -1459,7 +1459,7 @@ Options:
 #### `rrn governance charter-sign`
 
 ```text
-Sign a shared Charter body with this station's wallet, printing the `(pubkey, signature)` a station founder hands back to the coordinator
+Sign a shared Charter body with this station's wallet, printing the charter and its hash, then the `(pubkey, signature)` a station founder hands back to the coordinator. Only a genesis charter that names this station as a founder is signed
 
 Usage: rrn governance charter-sign [OPTIONS] --body <BODY_HEX>
 
@@ -1469,6 +1469,9 @@ Options:
 
       --socket <SOCKET>
           Path to the station's Unix socket
+
+      --expect-hash <EXPECT_HASH>
+          Sign only if the charter hashes to this (hex), as the coordinator announced it
 
       --format <FORMAT>
           Output format
