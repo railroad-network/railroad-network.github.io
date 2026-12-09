@@ -284,6 +284,12 @@ its own history got, and signing before it finds out would look to the
 station like a forked identity, which costs your whole standing. The app does
 the same on its first sync after a restore.
 
+The laptop wallet notices some restores itself, such as a directory copied to
+another folder or machine, but it can miss others, so run the sync after every
+restore. If it says the station has no record of your key and the restored copy
+has nothing left to deliver, run `rrn wallet sync --start-new-chain`. Details
+are in [Use a computer](using-a-computer.md#back-up-the-whole-directory).
+
 > **Rehearse this once**, on a laptop, while your phone still works. A backup
 > you have never restored is a hope, not a plan.
 
@@ -310,8 +316,11 @@ the same on its first sync after a restore.
 Back up the **whole wallet directory** (`~/.railroad/wallet` by default), not
 just the key file. The outbox and its position live beside the key, and a
 backup of the key alone loses the chain. Full-disk encryption on the laptop
-is your responsibility. After restoring from a backup, reach the station once
-and run `rrn wallet sync` before you sign again.
+is your responsibility. After any restore, reach the station and run
+`rrn wallet sync` before you sign again, and run it again if the wallet asks.
+The wallet does not catch every restore, so the sync is your step, not
+the wallet's. Certificates do not carry over a restore: return them and
+request new ones.
 
 The command-line wallet can *rebuild* from a circle (`rrn wallet recover`)
 but cannot yet *set one up*; you split your key from the phone app. That

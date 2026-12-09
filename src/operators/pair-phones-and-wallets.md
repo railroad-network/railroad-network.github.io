@@ -89,8 +89,16 @@ Two things the member must understand:
 - **Full-disk encryption is their responsibility.** The wallet encrypts its
   key file, but the decrypted key is in memory while a command runs.
 
-After restoring from a backup they must reach the station once and sync before
-signing again, so their chain cannot fork.
+After any restore they must reach the station and run `rrn wallet sync` before
+signing again, so their chain cannot fork. The wallet catches a copied or moved
+home, but it can miss files copied over an existing home, a snapshot rolled back
+in place, and a re-created home at the same path, so do not rely on it. A
+certificate does not survive a restore: the member returns it and requests a
+new one. If `sync` reports that the station has no record of the key and the
+home has nothing left to deliver, the member runs
+`rrn wallet sync --start-new-chain`. Upgrade the station before the wallets,
+because a restored wallet re-anchors only on an answer that names the writer,
+which an older station does not give.
 
 ## After pairing
 
