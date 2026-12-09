@@ -72,10 +72,15 @@ the code comparison is for a phone. Read the address to them; do not email it.
 On the member's laptop:
 
 ```sh
-export RRN_WALLET_PASSPHRASE='something the member chooses'   # never on a command line
+# The wallet asks for its passphrase when it needs it (hidden, never in shell
+# history); choose at least 8 characters.
 rrn wallet init  --station rrn1<your-station-address>          # prints their new rrn1… address
 rrn wallet pair  --url 192.168.4.1:7500                        # shows a 10-character code
 ```
+
+A script can read the passphrase without echo first, with
+`read -rs RRN_WALLET_PASSPHRASE` (bash or zsh) and then `export RRN_WALLET_PASSPHRASE`.
+Never type it into a command line or a file.
 
 Confirm the pair exactly as for a phone: compare the code the wallet prints
 with what `station pair-mobile` lists, then run
@@ -89,8 +94,16 @@ Two things the member must understand:
 - **Full-disk encryption is their responsibility.** The wallet encrypts its
   key file, but the decrypted key is in memory while a command runs.
 
-After restoring from a backup they must reach the station once and sync before
-signing again, so their chain cannot fork.
+After any restore they must reach the station and run `rrn wallet sync` before
+signing again, so their chain cannot fork. The wallet catches a copied or moved
+home, but it can miss files copied over an existing home, a snapshot rolled back
+in place, and a re-created home at the same path, so do not rely on it. A
+certificate does not survive a restore: the member returns it and requests a
+new one. If `sync` reports that the station has no record of the key and the
+home has nothing left to deliver, the member runs
+`rrn wallet sync --start-new-chain`. Upgrade the station before the wallets,
+because a restored wallet re-anchors only on an answer that names the writer,
+which an older station does not give.
 
 ## After pairing
 

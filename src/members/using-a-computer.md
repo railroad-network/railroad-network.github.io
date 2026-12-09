@@ -45,11 +45,22 @@ Linux and macOS are supported.
 
 The wallet takes its passphrase from the environment or from a hidden prompt.
 It never accepts it on the command line, where it would land in your shell
-history.
+history. It refuses a passphrase shorter than 8 characters.
+
+By default, leave the passphrase unset and the wallet asks for it when it needs
+it, with the typing hidden. To supply it from a script, read it without echo
+first, then export it as a separate step:
 
 ```sh
-export RRN_WALLET_PASSPHRASE='a passphrase you choose'   # or leave unset and be prompted
-export RRN_WALLET_HOME=~/.railroad/wallet                 # the default; set it to keep the wallet elsewhere
+read -rs RRN_WALLET_PASSPHRASE   # bash or zsh; type it, then press Enter
+export RRN_WALLET_PASSPHRASE
+```
+
+Never type the passphrase into a command line or a file. The other setting is
+where the wallet lives:
+
+```sh
+export RRN_WALLET_HOME=~/.railroad/wallet   # the default; set it to keep the wallet elsewhere
 ```
 
 The wallet home directory holds your encrypted key file (`member.rrnwallet`),
@@ -221,6 +232,29 @@ rrn wallet init --station rrn1<the-station-address> --restore member.rrnwallet
 rrn wallet sync                       # required before the wallet will sign anything
 ```
 
+**After any restore, sync before signing.** This holds however you restore.
+The wallet tries to notice a restore by itself: a directory copied or moved to
+another folder or machine is caught, and it refuses to sign until you sync. It
+cannot catch every restore. Backup files copied over the existing directory, a
+snapshot rolled back in place, and on some filesystems a directory deleted and
+re-created at the same path can all go unnoticed. Restoring into a new, empty
+directory makes detection more likely but does not replace the sync. If the
+station has seen newer records from your key than the restored copy holds, the
+wallet finds itself behind, stops, and re-anchors at the next `sync`, so a
+restore can take two.
+
+Restore only once everything the old copy signed has reached the station.
+Records still being carried on paper, radio or SMS are invisible to the station
+and to the wallet. Certificates do not carry over a restore, because the backup
+may not know what was spent against them. Return them with
+`rrn wallet cert return` and request new ones.
+
+If `sync` says the station has no record of your key and the restored copy has
+nothing left to deliver, and nothing signed elsewhere with the key is still
+being carried, run `rrn wallet sync --start-new-chain`. The same applies to a
+key that has only ever been used on a phone. The chain then continues above the
+positions this copy already used.
+
 A wallet exported from the phone app restores the same way; see
 [Back up and recover your keys](keep-your-keys-safe.md#restoring-from-an-export).
 
@@ -249,8 +283,9 @@ so they cannot confirm a laptop ceremony. See
 into the waiting command. When enough are in, the key is rebuilt on your
 machine. Nothing touches the station.
 
-The recovered wallet is treated as restored: it refuses to sign until one
-`rrn wallet sync` re-anchors it. The full member-side story is in
+The recovered wallet is treated as restored: it refuses to sign until
+`rrn wallet sync` re-anchors it. If you recover over an existing wallet
+directory, the old one is renamed aside rather than deleted. The full member-side story is in
 [Back up and recover your keys](keep-your-keys-safe.md).
 
 ## What the command-line wallet does not do yet

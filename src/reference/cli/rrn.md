@@ -3123,6 +3123,9 @@ Options:
           
           [default: text]
 
+      --start-new-chain
+          Start this key's outbox chain when the writer has no outbox record for it: a key that has only signed on a phone (which signs online, without an outbox), never signed, or signed only records this home abandoned before delivery. Only for a wallet in `unknown` with nothing left to deliver, and only against the writer. The chain continues above any position this home already used
+
       --color <COLOR>
           Colorize text output. Off unless asked for
 
