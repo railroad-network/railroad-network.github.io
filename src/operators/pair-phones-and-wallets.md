@@ -72,10 +72,15 @@ the code comparison is for a phone. Read the address to them; do not email it.
 On the member's laptop:
 
 ```sh
-export RRN_WALLET_PASSPHRASE='something the member chooses'   # never on a command line
+# The wallet asks for its passphrase when it needs it (hidden, never in shell
+# history); choose at least 8 characters.
 rrn wallet init  --station rrn1<your-station-address>          # prints their new rrn1… address
 rrn wallet pair  --url 192.168.4.1:7500                        # shows a 10-character code
 ```
+
+A script can read the passphrase without echo first, with
+`read -rs RRN_WALLET_PASSPHRASE` (bash or zsh) and then `export RRN_WALLET_PASSPHRASE`.
+Never type it into a command line or a file.
 
 Confirm the pair exactly as for a phone: compare the code the wallet prints
 with what `station pair-mobile` lists, then run

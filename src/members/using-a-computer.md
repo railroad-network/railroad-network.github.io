@@ -45,11 +45,22 @@ Linux and macOS are supported.
 
 The wallet takes its passphrase from the environment or from a hidden prompt.
 It never accepts it on the command line, where it would land in your shell
-history.
+history. It refuses a passphrase shorter than 8 characters.
+
+By default, leave the passphrase unset and the wallet asks for it when it needs
+it, with the typing hidden. To supply it from a script, read it without echo
+first, then export it as a separate step:
 
 ```sh
-export RRN_WALLET_PASSPHRASE='a passphrase you choose'   # or leave unset and be prompted
-export RRN_WALLET_HOME=~/.railroad/wallet                 # the default; set it to keep the wallet elsewhere
+read -rs RRN_WALLET_PASSPHRASE   # bash or zsh; type it, then press Enter
+export RRN_WALLET_PASSPHRASE
+```
+
+Never type the passphrase into a command line or a file. The other setting is
+where the wallet lives:
+
+```sh
+export RRN_WALLET_HOME=~/.railroad/wallet   # the default; set it to keep the wallet elsewhere
 ```
 
 The wallet home directory holds your encrypted key file (`member.rrnwallet`),
