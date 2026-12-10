@@ -2950,6 +2950,7 @@ Commands:
   abandon       Stop carrying a pending record that can never succeed
   show          Show local outbox rows and their dispositions
   transactions  Your transactions, read live from the station over the channel
+  backup        Back up this wallet home into a new, empty folder
   help          Print this message or the help of the given subcommand(s)
 
 Options:
@@ -3652,6 +3653,45 @@ Options:
 Your transactions, read live from the station over the channel
 
 Usage: rrn wallet transactions [OPTIONS]
+
+Options:
+      --socket <SOCKET>
+          Path to the station's Unix socket
+
+      --format <FORMAT>
+          Output format
+
+          Possible values:
+          - text: Terse, human/grep-friendly lines
+          - json: One-line JSON for piping
+          
+          [default: text]
+
+      --color <COLOR>
+          Colorize text output. Off unless asked for
+
+          Possible values:
+          - never:  No escape codes, ever
+          - always: Colorize, whatever stdout is attached to
+          
+          [default: never]
+
+  -h, --help
+          Print help (see a summary with '-h')
+```
+
+#### `rrn wallet backup`
+
+```text
+Back up this wallet home into a new, empty folder.
+
+The copy is marked restored: a wallet restored from it signs nothing until `rrn wallet sync` reaches the writer. To restore, copy the folder to the wallet home's path, or pass it with `--home`. No passphrase.
+
+Usage: rrn wallet backup [OPTIONS] <OUT>
+
+Arguments:
+  <OUT>
+          The folder to write; it must be empty or not exist yet, and lie outside the wallet home
 
 Options:
       --socket <SOCKET>
