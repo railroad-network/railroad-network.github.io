@@ -89,15 +89,18 @@ then runs `rrn wallet sync` to pull their nonce, balance, and receipts.
 
 Two things the member must understand:
 
-- **Back up the whole wallet directory** (`~/.railroad/wallet` by default),
-  not just the key file. The outbox and its cursors live beside the key.
+- **Back up with `rrn wallet backup <folder>`**, not just the key file. The
+  outbox and its cursors live beside the key. Restoring means copying that
+  folder to the wallet home's path (`~/.railroad/wallet` by default) or
+  pointing `--home` at it. Keep the wallet's guard folder out of backups
+  ([details](../members/using-a-computer.md#back-up-the-wallet)).
 - **Full-disk encryption is their responsibility.** The wallet encrypts its
   key file, but the decrypted key is in memory while a command runs.
 
 After any restore they must reach the station and run `rrn wallet sync` before
-signing again, so their chain cannot fork. The wallet catches a copied or moved
-home, but it can miss files copied over an existing home, a snapshot rolled back
-in place, and a re-created home at the same path, so do not rely on it. A
+signing again, so their chain cannot fork. A guard kept outside the wallet home
+catches a restored, copied, moved or rolled-back home, but not a whole-machine
+snapshot rolled back with the guard in it, so do not rely on it. A
 certificate does not survive a restore: the member returns it and requests a
 new one. If `sync` reports that the station has no record of the key and the
 home has nothing left to deliver, the member runs

@@ -217,31 +217,50 @@ day or a trip; return the remainder when you are back.
 > Your standing drops to nothing and a jury case opens. This is the one fraud
 > the system cannot prevent offline, only price.
 
-## Back up the whole directory
+## Back up the wallet
 
-Back up the **entire wallet home directory**, not just the key file. The
-outbox and its position live beside the key, and a backup of the key alone
-loses the chain. Full-disk encryption on the laptop is your responsibility: the
-key file is encrypted under your passphrase, but the decrypted key is in memory
-while a command runs.
-
-To restore on a new machine:
+Back up with `rrn wallet backup`, into a new or empty folder outside the
+wallet home. It needs no passphrase.
 
 ```sh
-rrn wallet init --station rrn1<the-station-address> --restore member.rrnwallet
+rrn wallet backup /Volumes/usb/rrn-wallet-backup
+```
+
+The backup holds the key file and a consistent copy of the outbox database.
+A backup of the key file alone loses the chain, because the outbox and its
+position live beside the key. Full-disk encryption on the laptop is your
+responsibility: the key file is encrypted under your passphrase, but the
+decrypted key is in memory while a command runs.
+
+The backup is already marked restored, so a wallet restored from it signs
+nothing until `rrn wallet sync` reaches the station. To restore, copy the
+backup folder to the wallet home's path (`~/.railroad/wallet` by default), or
+point `--home` at it, then sync:
+
+```sh
+cp -R /Volumes/usb/rrn-wallet-backup ~/.railroad/wallet   # the wallet home must not exist yet
 rrn wallet sync                       # required before the wallet will sign anything
 ```
 
 **After any restore, sync before signing.** This holds however you restore.
-The wallet tries to notice a restore by itself: a directory copied or moved to
-another folder or machine is caught, and it refuses to sign until you sync. It
-cannot catch every restore. Backup files copied over the existing directory, a
-snapshot rolled back in place, and on some filesystems a directory deleted and
-re-created at the same path can all go unnoticed. Restoring into a new, empty
-directory makes detection more likely but does not replace the sync. If the
-station has seen newer records from your key than the restored copy holds, the
-wallet finds itself behind, stops, and re-anchors at the next `sync`, so a
-restore can take two.
+The wallet also notices a restore by itself. For each key it records the
+latest outbox position on this machine in a small *guard* folder outside the
+wallet home (`~/.local/state/rrn/wallet-guard` on Linux,
+`~/Library/Application Support/rrn/wallet-guard` on macOS). A home restored,
+copied, moved or rolled back no longer matches that record, and the wallet
+refuses to sign until you sync. If the station has seen newer records from
+your key than the restored copy holds, the wallet finds itself behind, stops,
+and re-anchors at the next `sync`, so a restore can take two.
+
+**Keep the guard folder out of your backups.** A guard restored together with
+the home cannot catch that restore. On macOS the wallet excludes it from Time
+Machine for you. It also puts a `CACHEDIR.TAG` file in the folder, which borg,
+restic and GNU `tar` skip only when run with `--exclude-caches`. Turn that
+option on, or exclude the folder by name in any other backup tool
+(`$XDG_STATE_HOME/rrn/wallet-guard` when `XDG_STATE_HOME` is set on Linux).
+Losing the guard costs you one `sync`. A whole-machine snapshot rolled back
+with the guard in it still goes unnoticed, which is one reason the sync is
+your step and not only the wallet's.
 
 Restore only once everything the old copy signed has reached the station.
 Records still being carried on paper, radio or SMS are invisible to the station
@@ -292,7 +311,7 @@ directory, the old one is renamed aside rather than deleted. The full member-sid
 
 - **No recovery circle of its own.** The wallet can *rebuild* a key from a
   circle that was set up on a phone, but it cannot yet split its own key and
-  hand out shards. Until it can, keep the directory backup current; that is
+  hand out shards. Until it can, keep a current `rrn wallet backup`; that is
   this wallet's only self-made safety net. The decision record that scoped the
   wallet lists this as follow-on work.
 - **No marketplace, and no proposal authoring.** The member verbs are pay,
