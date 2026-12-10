@@ -284,11 +284,10 @@ its own history got, and signing before it finds out would look to the
 station like a forked identity, which costs your whole standing. The app does
 the same on its first sync after a restore.
 
-The laptop wallet notices some restores itself, such as a directory copied to
-another folder or machine, but it can miss others, so run the sync after every
-restore. If it says the station has no record of your key and the restored copy
+The laptop wallet notices most restores itself, but not a whole-machine
+snapshot rolled back with its guard, so run the sync after every restore. If it says the station has no record of your key and the restored copy
 has nothing left to deliver, run `rrn wallet sync --start-new-chain`. Details
-are in [Use a computer](using-a-computer.md#back-up-the-whole-directory).
+are in [Use a computer](using-a-computer.md#back-up-the-wallet).
 
 > **Rehearse this once**, on a laptop, while your phone still works. A backup
 > you have never restored is a hope, not a plan.
@@ -313,13 +312,14 @@ are in [Use a computer](using-a-computer.md#back-up-the-whole-directory).
 
 ## If you use the command-line wallet
 
-Back up the **whole wallet directory** (`~/.railroad/wallet` by default), not
-just the key file. The outbox and its position live beside the key, and a
-backup of the key alone loses the chain. Full-disk encryption on the laptop
-is your responsibility. After any restore, reach the station and run
-`rrn wallet sync` before you sign again, and run it again if the wallet asks.
-The wallet does not catch every restore, so the sync is your step, not
-the wallet's. Certificates do not carry over a restore: return them and
+Back up with `rrn wallet backup <folder>`, not by copying the key file. The
+outbox and its position live beside the key, and a backup of the key alone
+loses the chain. Keep the wallet's guard folder out of your backups (see
+[Use a computer](using-a-computer.md#back-up-the-wallet)). Full-disk
+encryption on the laptop is your responsibility. After any restore, reach the
+station and run `rrn wallet sync` before you sign again, and run it again if
+the wallet asks. The wallet does not catch every restore, so the sync is your
+step, not the wallet's. Certificates do not carry over a restore: return them and
 request new ones.
 
 The command-line wallet can *rebuild* from a circle (`rrn wallet recover`)
