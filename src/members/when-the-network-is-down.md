@@ -63,8 +63,9 @@ certificates and writes a **spend voucher** the receiver can verify without
 the station; the operator can also print a certificate as a wallet card.
 
 The trade is that reserved headroom is idle headroom. A 10-Common certificate
-is 10 Commons you cannot spend online until it expires or you return it. So the
-habit is: reserve before a market day, a storm warning, or a trip up the
+is 10 Commons you cannot spend online until you return what you did not use.
+Left unreturned, it stays reserved past its expiry, through the delivery grace
+(14 days by default) and the clock-skew tolerance. So the habit is: reserve before a market day, a storm warning, or a trip up the
 valley; return what you did not use when you are back.
 
 Defaults a community can change (see [Configuration](../reference/configuration.md)):
