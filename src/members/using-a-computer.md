@@ -265,8 +265,13 @@ your step and not only the wallet's.
 Restore only once everything the old copy signed has reached the station.
 Records still being carried on paper, radio or SMS are invisible to the station
 and to the wallet. Certificates do not carry over a restore, because the backup
-may not know what was spent against them. Return them with
-`rrn wallet cert return` and request new ones.
+may not know what was spent against them. The restored wallet refuses to spend
+against them, and returning one gives back nothing. A return from a wallet
+that does not know the spends declares the whole cap spent. Returned or not,
+the certificate keeps its cap reserved, and counts toward your certificate
+limit (four by default), until its expiry plus the delivery grace (14 days by
+default) and the clock-skew tolerance. A new certificate needs headroom and a
+certificate slot that are still free.
 
 If `sync` says the station has no record of your key and the restored copy has
 nothing left to deliver, and nothing signed elsewhere with the key is still
