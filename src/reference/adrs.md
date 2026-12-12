@@ -55,6 +55,7 @@ code follows it regardless.
 | [0037](https://github.com/railroad-network/station/blob/main/docs/adr/0037-localization-codes-on-the-wire-readers-translate.md) | Localization: the wire carries codes, readers translate | Accepted |
 | [0038](https://github.com/railroad-network/station/blob/main/docs/adr/0038-enrollment-and-standing-accrual.md) | Enrollment: who may go into debt and whose activity earns standing | Accepted |
 | [0039](https://github.com/railroad-network/station/blob/main/docs/adr/0039-cosign-threshold-clamps-at-every-electorate-size.md) | The co-sign threshold clamps to the electorate at every size | Accepted |
+| [0040](https://github.com/railroad-network/station/blob/main/docs/adr/0040-certificate-backed-spends-cannot-be-voided-by-their-signer.md) | A certificate-backed spend cannot be voided by its signer | Accepted |
 
 > **Generated page.** Built from `docs/adr/` in the `station` repo by
 > `scripts/gen-reference.sh`.
