@@ -101,9 +101,15 @@ After any restore they must reach the station and run `rrn wallet sync` before
 signing again, so their chain cannot fork. A guard kept outside the wallet home
 catches a restored, copied, moved or rolled-back home, but not a whole-machine
 snapshot rolled back with the guard in it, so do not rely on it. A
-certificate does not survive a restore: the member returns it and requests a
-new one. If `sync` reports that the station has no record of the key and the
-home has nothing left to deliver, the member runs
+certificate does not survive a restore. The restored wallet will not spend
+against it, and returning it frees nothing, because the return declares the
+whole cap spent. The cap stays reserved, and the certificate counts toward
+`cert_max_outstanding`, until its expiry plus the delivery grace and the
+clock-skew tolerance
+([ADR-0040](https://github.com/railroad-network/station/blob/main/docs/adr/0040-certificate-backed-spends-cannot-be-voided-by-their-signer.md)).
+A member who needs a new certificate sooner needs headroom and a certificate
+slot that are still free. If `sync` reports that the station has no record of
+the key and the home has nothing left to deliver, the member runs
 `rrn wallet sync --start-new-chain`. Upgrade the station before the wallets,
 because a restored wallet re-anchors only on an answer that names the writer,
 which an older station does not give.

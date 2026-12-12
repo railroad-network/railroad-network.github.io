@@ -201,7 +201,7 @@ rrn wallet cert list                # what you hold, with caps and expiries
 rrn wallet pay rrn1<receiver> 6.00 --cert <cert-id-or-prefix> --carrier slow \
     --voucher-out ~/to-carry/       # also writes rrnspend: lines the receiver can verify offline
 rrn wallet cert return <cert-id>    # give back what you did not use (a chained record, carried like any other)
-rrn wallet cert import --in card.txt   # load a certificate from an rrncert: line, for instance a printed card
+rrn wallet cert import --in card.txt   # load a certificate from an rrncert: line; its spend history is unknown, so return it, do not spend it
 ```
 
 The receiver checks a voucher offline with
@@ -209,7 +209,9 @@ The receiver checks a voucher offline with
 or confirms straight from it with `rrn wallet confirm --from voucher.txt`.
 
 Reserved headroom is idle headroom: a 10-Common certificate is 10 Commons you
-cannot spend online until it expires or you return it. Reserve before a market
+cannot spend online until you return what you did not use. If you never return
+it, the headroom stays reserved past its expiry, through the delivery grace
+(14 days by default) and the clock-skew tolerance. Reserve before a market
 day or a trip; return the remainder when you are back.
 
 > **Never spend one certificate twice.** The station will refuse the second
@@ -265,8 +267,13 @@ your step and not only the wallet's.
 Restore only once everything the old copy signed has reached the station.
 Records still being carried on paper, radio or SMS are invisible to the station
 and to the wallet. Certificates do not carry over a restore, because the backup
-may not know what was spent against them. Return them with
-`rrn wallet cert return` and request new ones.
+may not know what was spent against them. The restored wallet refuses to spend
+against them, and returning one gives back nothing. A return from a wallet
+that does not know the spends declares the whole cap spent. Returned or not,
+the certificate keeps its cap reserved, and counts toward your certificate
+limit (four by default), until its expiry plus the delivery grace (14 days by
+default) and the clock-skew tolerance. A new certificate needs headroom and a
+certificate slot that are still free.
 
 If `sync` says the station has no record of your key and the restored copy has
 nothing left to deliver, and nothing signed elsewhere with the key is still
