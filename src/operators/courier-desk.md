@@ -100,7 +100,7 @@ The commonest reasons, and what to tell the courier to tell the member:
 | `nonce-gap` | An earlier record from this member has not arrived yet. Records from one device form a chain and land in order. | Wait. The earlier one is on its way, or was lost and needs re-sending. Re-ingest this sheet afterwards. |
 | `debt-floor` | The payment would have taken the payer below the debt floor, and no headroom certificate backed it. | The payer needs a certificate before going offline next time. See below. |
 | `bad-signature` | The bytes do not match the signature: a scan error, a corrupted line, or tampering. | Re-scan. If it persists, the sheet is not what the member printed. |
-| `cert-expired`, `cert-overspent`, `cert-unknown`, `cert-wrong-member` | A certificate-backed spend failed one of its checks. | The receiver should have caught most of these when they accepted the payment. An overspend is recorded as equivocation, which costs the payer their whole standing. |
+| `cert-expired`, `cert-overspent`, `cert-returned`, `cert-unknown`, `cert-wrong-member` | A certificate-backed spend failed one of its checks. On a spend, `cert-returned` means the payer had already returned the certificate, and this spend takes the total past what the return declared. | The receiver should have caught most of these when they accepted the payment. A spend past the certificate's cap, or past what its return declared, is recorded as equivocation, which costs the payer their whole standing. |
 | `read-replica` | You are at a replica, not the community's writer. | Carry the sheet to the writer station. A replica admits nothing. |
 
 ## Receipts go back

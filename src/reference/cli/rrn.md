@@ -2385,7 +2385,7 @@ Usage: rrn cert [OPTIONS] <COMMAND>
 
 Commands:
   request  Reserve a headroom certificate for your own wallet, ahead of going offline. Its cap is held against your debt-floor headroom until it expires or you return it
-  list     List outstanding certificates (defaults to your own)
+  list     List certificates still reserving headroom, returned or not (defaults to your own)
   help     Print this message or the help of the given subcommand(s)
 
 Options:
@@ -2454,7 +2454,7 @@ Options:
 #### `rrn cert list`
 
 ```text
-List outstanding certificates (defaults to your own)
+List certificates still reserving headroom, returned or not (defaults to your own)
 
 Usage: rrn cert list [OPTIONS] [ADDRESS]
 
@@ -3418,7 +3418,7 @@ Commands:
   request  Request a headroom certificate (online round-trip)
   import   Import a certificate from an `rrncert:` line or raw envelope file
   list     List certificates the wallet holds
-  return   Return an outstanding certificate early (chained record)
+  return   Return an outstanding certificate early (chained record). The return declares what this wallet spent against it, or the whole cap when the spend history is unknown. A later spend past the declaration is recorded as equivocation, so this wallet refuses to spend against it again
   help     Print this message or the help of the given subcommand(s)
 
 Options:

@@ -319,8 +319,11 @@ loses the chain. Keep the wallet's guard folder out of your backups (see
 encryption on the laptop is your responsibility. After any restore, reach the
 station and run `rrn wallet sync` before you sign again, and run it again if
 the wallet asks. The wallet does not catch every restore, so the sync is your
-step, not the wallet's. Certificates do not carry over a restore: return them and
-request new ones.
+step, not the wallet's. Certificates do not carry over a restore. The restored
+wallet will not spend against them, and returning one does not free its
+headroom. The cap stays reserved until the certificate's expiry plus the
+delivery grace and the clock-skew tolerance (see
+[Use a computer](using-a-computer.md#back-up-the-wallet)).
 
 The command-line wallet can *rebuild* from a circle (`rrn wallet recover`)
 but cannot yet *set one up*; you split your key from the phone app. That

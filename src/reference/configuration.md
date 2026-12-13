@@ -122,7 +122,7 @@ and [ADR-0021](https://github.com/railroad-network/station/blob/main/docs/adr/00
 | `cert_validity_seconds` | `604800` (7 days) | How long a newly issued certificate stays valid. Must be greater than 0. |
 | `cert_max_cap_centi` | `1000` (10 Commons) | The most one certificate may reserve. Must be greater than 0 and **less than 5,000** (the Tier 3 floor of 50 Commons): certificates are for everyday trade, not exceptional transfers. A cap larger than the debt floor's magnitude only warns, since a member at zero balance could never fill it. |
 | `cert_delivery_grace_seconds` | `1209600` (14 days) | How long after a certificate expires a spend against it may still *arrive* and be admitted, to allow for slow carriers. Must be 0 or more. |
-| `cert_max_outstanding` | `4` | How many live certificates one member may hold at once. Must be at least 1. |
+| `cert_max_outstanding` | `4` | How many certificates still reserving headroom one member may hold at once, returned or not. A certificate stops counting once it is spent to its cap, once a return frees what was left, or after its expiry plus the delivery grace and the clock-skew tolerance. Must be at least 1. |
 
 ## `[timers]`
 
