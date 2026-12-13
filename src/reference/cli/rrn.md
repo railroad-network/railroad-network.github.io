@@ -2985,6 +2985,7 @@ Commands:
   dispute       Contest a confirmed payment
   vouch         Vouch for another member (online only — needs the station reachable)
   cert          Headroom certificates (ADR-0021): request, import, list, return
+  equivocation  Equivocation cases, online only (ADR-0025): list them, show one, rule as a seated juror, or re-seat a lapsed one
   export        Export pending outbox entries as QR sheets or a raw bundle (offline path)
   submit        Submit pending entries online: bundle → channel → apply receipts
   receipts      Delivery receipts
@@ -3461,6 +3462,46 @@ Commands:
   list     List certificates the wallet holds
   return   Return an outstanding certificate early (chained record). The return declares what this wallet spent against it, or the whole cap when the spend history is unknown. A later spend past the declaration is recorded as equivocation, so this wallet refuses to spend against it again
   help     Print this message or the help of the given subcommand(s)
+
+Options:
+      --socket <SOCKET>
+          Path to the station's Unix socket
+
+      --format <FORMAT>
+          Output format
+
+          Possible values:
+          - text: Terse, human/grep-friendly lines
+          - json: One-line JSON for piping
+          
+          [default: text]
+
+      --color <COLOR>
+          Colorize text output. Off unless asked for
+
+          Possible values:
+          - never:  No escape codes, ever
+          - always: Colorize, whatever stdout is attached to
+          
+          [default: never]
+
+  -h, --help
+          Print help (see a summary with '-h')
+```
+
+#### `rrn wallet equivocation`
+
+```text
+Equivocation cases, online only (ADR-0025): list them, show one, rule as a seated juror, or re-seat a lapsed one
+
+Usage: rrn wallet equivocation [OPTIONS] <COMMAND>
+
+Commands:
+  list    List every equivocation case, terminal ones included
+  show    Show one case: its evidence records, current round, and seated jury
+  rule    Cast this wallet's ballot in the case's current round (it must hold a live seat)
+  reseat  Re-seat a lapsed case in its next round (this wallet must be an established member other than the subject)
+  help    Print this message or the help of the given subcommand(s)
 
 Options:
       --socket <SOCKET>

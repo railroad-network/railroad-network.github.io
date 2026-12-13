@@ -120,6 +120,7 @@ sign a record the station reads as a forked identity.
 | Vote on a proposal | `rrn wallet vote <proposal-id> yes` (or `no`, `abstain`) |
 | Contest a confirmed payment | `rrn wallet dispute <tx-id> --reason "…"` |
 | Vouch for someone | `rrn wallet vouch rrn1<address> --statement "…" --stake <amount>` |
+| Rule on an equivocation case you are seated on | `rrn wallet equivocation rule <case> confirm` (or `overturn`) |
 | Your transactions, live from the station | `rrn wallet transactions` |
 | Your local outbox and what happened to each record | `rrn wallet show` (add `--all` for history) |
 
@@ -139,8 +140,8 @@ rrn wallet submit
 
 which bundles everything pending, sends it over the channel, and applies the
 station's receipts in one go. `transactions` and `sync` read live, so they
-need the station reachable. Vouching is **online only**: it is one of the few
-things you cannot queue up offline.
+need the station reachable. Vouching and equivocation rulings are **online
+only**. You cannot queue them up offline.
 
 Amounts are written in Commons (`3`, `3.5`, `3.50`). The debt floor, settlement
 windows, and tiers work exactly as they do for a phone; see
@@ -314,6 +315,27 @@ The recovered wallet is treated as restored: it refuses to sign until
 directory, the old one is renamed aside rather than deleted. The full member-side story is in
 [Back up and recover your keys](keep-your-keys-safe.md).
 
+## Rule on an equivocation case
+
+When two conflicting records signed by one member reach the station, the
+station opens an equivocation case and seats three jurors. Two matching
+ballots decide it. If you are seated, you rule from this wallet:
+
+```sh
+rrn wallet equivocation list                     # every case and where it stands
+rrn wallet equivocation show <case>              # the evidence, the round, who holds a seat
+rrn wallet equivocation rule <case> overturn     # or confirm
+rrn wallet equivocation reseat <case>            # open the next round of a lapsed case
+```
+
+`confirm` means the evidence stands and so does the penalty. `overturn` lifts
+the penalty. The station refuses a ballot from a wallet that holds no seat in
+the current round and tells you so. If the round's window closes with no
+majority, the case lapses and the penalty stays. Then any established member
+other than the accused can open the next round with `reseat`. These commands
+need the station reachable. [Disputes](../organizers/disputes.md#equivocation-cases)
+explains the case itself.
+
 ## What the command-line wallet does not do yet
 
 - **No recovery circle of its own.** The wallet can *rebuild* a key from a
@@ -322,11 +344,13 @@ directory, the old one is renamed aside rather than deleted. The full member-sid
   this wallet's only self-made safety net. The decision record that scoped the
   wallet lists this as follow-on work.
 - **No marketplace, and no proposal authoring.** The member verbs are pay,
-  confirm, vote, dispute, and vouch. Listings, inquiries, contracts, and
+  confirm, vote, dispute, vouch, and the equivocation-case commands. Listings, inquiries, contracts, and
   authoring or co-signing proposals are in the app, or in the operator's
   console commands for the station's own wallet.
-- **No jury duty.** If you are drawn as a juror, there is no wallet command to
-  rule with yet.
+- **No jury duty on a contested payment.** If you are drawn as a juror on a
+  disputed payment, there is no wallet command to rule with yet. Equivocation
+  cases are the exception (see
+  [Rule on an equivocation case](#rule-on-an-equivocation-case)).
 - **One device per key**, as above.
 
 The wallet is specified by
