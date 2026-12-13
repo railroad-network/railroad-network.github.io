@@ -1992,16 +1992,17 @@ Disputes: contest a confirmed payment, respond, rule as a juror, resolve (ADR-00
 Usage: rrn dispute [OPTIONS] <COMMAND>
 
 Commands:
-  list      List the disputes currently frozen, with their live jury tally
-  show      Show one dispute in full: grievance, responses, and the seated jury
-  raise     Contest a confirmed transaction, freezing its settlement (station-signed)
-  respond   File the station wallet's side of a live dispute (station-signed)
-  rule      Cast the station wallet's juror verdict (must hold a live seat)
-  resolve   Enact terminal outcomes and lapse expired disputes. With no `tx_id`, sweeps them all; with one, resolves just that dispute
-  escalate  Escalate to the electorate because the jury cannot seat a panel (station-signed; the wallet must be a party). ADR-0014 §5
-  appeal    Appeal a jury ruling to the electorate (station-signed; the wallet must be a party), suspending the ruling's enactment. ADR-0014 §5
-  vote      Cast the station wallet's ballot in an open escalation (must be an eligible, non-party established member)
-  help      Print this message or the help of the given subcommand(s)
+  list          List the disputes currently frozen, with their live jury tally
+  show          Show one dispute in full: grievance, responses, and the seated jury
+  raise         Contest a confirmed transaction, freezing its settlement (station-signed)
+  respond       File the station wallet's side of a live dispute (station-signed)
+  rule          Cast the station wallet's juror verdict (must hold a live seat)
+  resolve       Enact terminal outcomes and lapse expired disputes. With no `tx_id`, sweeps them all; with one, resolves just that dispute
+  escalate      Escalate to the electorate because the jury cannot seat a panel (station-signed; the wallet must be a party). ADR-0014 §5
+  appeal        Appeal a jury ruling to the electorate (station-signed; the wallet must be a party), suspending the ruling's enactment. ADR-0014 §5
+  vote          Cast the station wallet's ballot in an open escalation (must be an eligible, non-party established member)
+  equivocation  Equivocation cases: list them, show one, rule as a seated juror, or re-seat a lapsed one (ADR-0025)
+  help          Print this message or the help of the given subcommand(s)
 
 Options:
       --socket <SOCKET>
@@ -2349,6 +2350,46 @@ Arguments:
 
   <RULING>
           `uphold` (void the transfer) or `reject` (let it settle)
+
+Options:
+      --socket <SOCKET>
+          Path to the station's Unix socket
+
+      --format <FORMAT>
+          Output format
+
+          Possible values:
+          - text: Terse, human/grep-friendly lines
+          - json: One-line JSON for piping
+          
+          [default: text]
+
+      --color <COLOR>
+          Colorize text output. Off unless asked for
+
+          Possible values:
+          - never:  No escape codes, ever
+          - always: Colorize, whatever stdout is attached to
+          
+          [default: never]
+
+  -h, --help
+          Print help (see a summary with '-h')
+```
+
+#### `rrn dispute equivocation`
+
+```text
+Equivocation cases: list them, show one, rule as a seated juror, or re-seat a lapsed one (ADR-0025)
+
+Usage: rrn dispute equivocation [OPTIONS] <COMMAND>
+
+Commands:
+  list    List every equivocation case, terminal ones included
+  show    Show one case: its evidence records, current round, and seated jury
+  rule    Cast the station wallet's ballot in the case's current round (must hold a live seat)
+  reseat  Re-seat a lapsed case in its next round, signed by the station wallet (must be an established member other than the subject)
+  help    Print this message or the help of the given subcommand(s)
 
 Options:
       --socket <SOCKET>
