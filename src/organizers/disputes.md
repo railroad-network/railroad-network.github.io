@@ -56,8 +56,16 @@ One kind of case is opened by the station rather than a member: **provable
 equivocation**, when two conflicting records signed by the same member reach
 the station, for instance a headroom certificate spent twice offline. The
 member's standing drops to nothing immediately, and a jury case opens with the
-evidence attached. These cases default to lapsing if the jury does not act,
-like every other.
+evidence attached.
+
+The jury either **confirms** the evidence or **overturns** it, which lifts the
+penalty. The common honest case for an overturn is a member who restored an
+old backup and signed again from it. If the window closes without a ruling,
+the case **lapses and the penalty stands**. Any established member other than
+the accused can then **re-seat** it, which draws a new panel for a new round.
+
+Jurors and re-seaters use `rrn dispute equivocation` on a computer. The app
+does not show these cases yet.
 
 ## What organizers should do
 
