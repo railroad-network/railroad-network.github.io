@@ -64,8 +64,12 @@ old backup and signed again from it. If the window closes without a ruling,
 the case **lapses and the penalty stands**. Any established member other than
 the accused can then **re-seat** it, which draws a new panel for a new round.
 
-Jurors and re-seaters use `rrn dispute equivocation` on a computer. The app
-does not show these cases yet.
+A juror rules, and a member re-seats a lapsed case, from their own wallet on a
+computer with `rrn wallet equivocation`. Each signs with their own key. The
+operator's `rrn dispute equivocation` casts only the station wallet's ballot,
+so a ruling still needs at least one juror who rules from their own wallet. The
+app does not show these cases yet, so a juror who has only a phone cannot rule.
+See [Rule on an equivocation case](../members/using-a-computer.md#rule-on-an-equivocation-case).
 
 ## What organizers should do
 
