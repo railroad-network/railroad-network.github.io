@@ -30,16 +30,64 @@ confirms a payment, rules on a dispute, votes, or co-signs. Station code from
 before 15 October 2026 cannot send that copy. With an older station, members
 see "This couldn’t be checked" and cannot do those things from the phone.
 
-To update, take a [backup](backups-and-key-recovery.md#backups) first. Then
-rebuild in your `station` checkout:
+**Check the certificates before you update older code.** Station code from
+before the certificate change of 10 December 2026 frees the headroom that
+certificates hold too early. It releases a returned certificate's whole cap
+at once. It also stops counting an unconfirmed payment made against a
+certificate after that payment passes its own expiry. The updated station
+holds that headroom again when it replays the log, so a member who already
+spent it can end up past the debt floor. To see the date of the code you
+built, run this in your `station` checkout before you pull:
 
 ```sh
-git pull
-cargo build --release -p rrn-station -p rrn-cli
+git log -1 --format=%cs
 ```
 
-Stop the daemon, copy the two new programs over the old ones, and start it
-again. Update a writer and its replicas together.
+If the date is 2026-12-10 or earlier, treat the station as older code. If its
+ledger holds a returned certificate or an unconfirmed payment made against a
+certificate, wait. Update only after each of those certificates has passed its expiry, plus the
+delivery grace (`cert_delivery_grace_seconds` in
+[`[credit]`](../reference/configuration.md#credit), 14 days by default), plus
+the clock-skew tolerance. If you cannot wait, start the community on a fresh
+log instead. The "Upgrade precondition" in
+[ADR-0040](https://github.com/railroad-network/station/blob/main/docs/adr/0040-certificate-backed-spends-cannot-be-voided-by-their-signer.md)
+gives the details.
+
+To update the station:
+
+1. Take a [backup](backups-and-key-recovery.md#backups).
+2. Rebuild in your `station` checkout:
+
+   ```sh
+   git pull
+   cargo build --release -p rrn-station -p rrn-cli
+   ```
+
+3. Stop the daemon, copy the two new programs over the old ones, and start it
+   again. Update a writer and its replicas together.
+4. Take a fresh backup. Station code from before 7 December 2026 made
+   unsigned archives, and lost-passphrase recovery refuses them.
+
+Paired phones reconnect by themselves. Members do not pair them again.
+
+**Update laptop wallets after the station.** Have each member who uses
+`rrn wallet` rebuild it the way they
+[installed it](../members/using-a-computer.md#install), once the station is
+updated. An older wallet rejects a whole receipt when the station answers
+with a refusal reason the wallet does not know, such as `tx-closed`. Update
+the station first, because a restored or moved wallet re-anchors only on an
+answer that names the writer, and an older station does not give one.
+
+The first time the updated `rrn wallet` opens a wallet home that has already
+signed, it treats the home as restored. The member reaches the station and
+runs `rrn wallet sync` before signing again, even a member who sends only on
+paper. Any certificate the wallet held can then only be returned.
+[After a restore](pair-phones-and-wallets.md#a-computer-instead-of-a-phone)
+covers what `sync` can report. After a member returns a certificate with the
+updated wallet, they must not go back to an older `rrn wallet`. An older
+wallet does not know the certificate was returned and lets them spend against
+it. The station records a spend past what the return declared as equivocation
+against them.
 
 ## 2. Initialize
 
