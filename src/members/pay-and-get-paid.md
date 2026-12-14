@@ -19,6 +19,22 @@ cancel before settlement.
 You can also **request** a payment: you sign a request, the payer confirms it.
 The debt-floor check then runs against the payer at confirmation time.
 
+## What you see before you confirm
+
+The app does not take the station's word for what you are confirming. It
+fetches the proposal's signed copy from the station, checks the signature on
+your phone, and shows the amount, who it is from, and what it is for from that
+copy. Confirming signs that proposal and nothing else.
+
+A payment request reads as a request. The screen says "This is a request for
+you to pay", the confirm button reads **Pay** followed by the amount, and the
+other button reads **Decline**.
+
+If the app cannot check the proposal, it shows "This couldn’t be checked" and
+no button to confirm. The warning asks you to have your operator update the
+station, because a station that is too old cannot send the signed copy. You
+can still reject the proposal, which signs nothing.
+
 ## The settlement window
 
 | Payment size | Tier | Window |

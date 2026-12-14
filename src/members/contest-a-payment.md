@@ -54,11 +54,17 @@ Both run on bounded windows and lapse the same way.
 ## If you are drawn as a juror
 
 You may be drawn for a dispute you have nothing to do with. The app tells
-you, shows you the payment, the reason, and any response, and asks for your
-verdict before the window closes. Rule on what you can see. There is no
-obligation to investigate, and no penalty for how you rule, but a panel that
-does not reach a majority in time lets the dispute lapse, so do not sit on
-it.
+you, shows you the reason and any response, and asks for your verdict before
+the window closes. A card headed "What this dispute is about" shows the
+amount, the payer, the payee, and what the payment was for. Your phone reads
+those from the payment's signed copy and checks it before it lets you rule. If
+the check fails, the app shows "This couldn’t be checked" in place of the card
+and no verdict buttons. Ask your operator to update the station. A ballot on
+an appeal or escalation works the same way.
+
+Rule on what you can see. There is no obligation to investigate, and no
+penalty for how you rule, but a panel that does not reach a majority in time
+lets the dispute lapse, so do not sit on it.
 
 ## Good habits
 

@@ -31,6 +31,15 @@ each component and states plainly what is *not* mitigated:
 
 Some limitations worth knowing as a user:
 
+- **The phone checks what it signs, except for three dispute actions.**
+  Before you confirm a payment, rule as a juror, cast a ballot on an appeal or
+  escalation, vote, or co-sign, the phone fetches the record's signed copy
+  from the station and checks it, and the screen shows what that copy says. A
+  founder signs the charter exactly as their screen shows it. Raising a
+  dispute, responding to one, and opening an appeal or escalation still sign
+  over a payment as the station describes it, so for those three you trust
+  your station's operator. See the
+  [mobile audit, 2026-10](https://github.com/railroad-network/mobile/blob/main/docs/security/audit-2026-10.md).
 - **A compromised phone or station OS is out of scope.** The software
   defends the wire and the disk; it cannot defend against a machine that is
   already someone else's.

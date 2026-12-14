@@ -23,6 +23,24 @@ This produces two programs in `target/release/`:
 Put both on your `PATH`, for example with
 `sudo cp target/release/{station,rrn} /usr/local/bin/`.
 
+### Update the station
+
+The phone app checks a record's signed copy from the station before a member
+confirms a payment, rules on a dispute, votes, or co-signs. Station code from
+before 15 October 2026 cannot send that copy. With an older station, members
+see "This couldn’t be checked" and cannot do those things from the phone.
+
+To update, take a [backup](backups-and-key-recovery.md#backups) first. Then
+rebuild in your `station` checkout:
+
+```sh
+git pull
+cargo build --release -p rrn-station -p rrn-cli
+```
+
+Stop the daemon, copy the two new programs over the old ones, and start it
+again. Update a writer and its replicas together.
+
 ## 2. Initialize
 
 ```sh

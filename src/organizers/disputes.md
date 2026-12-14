@@ -24,6 +24,11 @@ and not one somebody picked.
 Jurors are notified in the app. Each casts a verdict: uphold the dispute (the
 payment is voided) or reject it (the payment stands). **Majority rules.**
 
+Before a juror can rule in the app, the phone fetches the disputed payment's
+signed copy, checks it, and shows its amount, payer, payee, and what it was
+for. A member voting on an appeal or escalation sees the same checked details.
+If the phone cannot check the payment, it offers no way to rule or vote.
+
 ## Every path fails open
 
 There is a bounded window for the jury to rule. If it closes without a

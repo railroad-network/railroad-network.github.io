@@ -48,6 +48,19 @@ See [Pair phones and wallets](pair-phones-and-wallets.md).
 | The member force-stopped the app "to fix it" | Force-stop disables all background wakes until the app is opened. | Open the app. Tell them not to. |
 | Nothing appears even in the foreground | Not a background problem at all. | Pairing and Wi-Fi, above. |
 
+## Signing on the phone
+
+Before a member confirms a payment, rules as a juror, casts a ballot on an
+appeal or escalation, votes, or co-signs, the app fetches the record's signed
+copy from the station and checks it on the phone. It signs nothing it could
+not check.
+
+| Symptom | Likely cause | Fix |
+| --- | --- | --- |
+| The phone shows "This couldn’t be checked" and no button to confirm, rule, vote, or co-sign | The station is too old to send signed copies. Station code from before 15 October 2026 cannot. | [Update the station](run-a-station.md#update-the-station). The member reopens the screen afterwards. |
+| | The phone lost the station while checking. | Reconnect, then reopen the screen. |
+| | It persists on an updated station that the phone reaches. The station did not send a signed copy that matches the record it listed. | Report it privately under the [security policy](../project/security.md#reporting-a-vulnerability). |
+
 ## Payments and refusals
 
 | Symptom | Likely cause | Fix |
