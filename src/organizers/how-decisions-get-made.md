@@ -49,6 +49,11 @@ member becomes established, and it never comes back.
 Every step is a signed record. Anyone with the history can recompute the
 result, and a station cannot fake a tally it did not derive.
 
+In the app, a member co-signs or votes only after the phone has checked the
+proposal's signed copy. The title, body, and kind on the screen come from that
+copy. If the phone cannot check it, the app shows "This couldn’t be checked"
+and offers no button to co-sign or vote.
+
 ## Which clock counts
 
 Phones sign proposals and ballots with their own clocks, which may be wrong or

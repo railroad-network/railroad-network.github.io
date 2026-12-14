@@ -1,6 +1,6 @@
 # Status and roadmap
 
-*Last updated 2026-09-22.*
+*Last updated 2026-12-14.*
 
 Railroad Network is built in phases, each meant to be useful on its own.
 
@@ -48,6 +48,11 @@ Railroad Network is built in phases, each meant to be useful on its own.
   the app's Rust core and ship today in the
   [command-line wallet](../members/using-a-computer.md); the phone screens are
   not written.
+- **Three dispute actions in the app trust the station's description.**
+  Raising a dispute, responding to one, and opening an appeal or escalation
+  sign over a payment the phone has not checked. Confirming, ruling, ballots,
+  votes, and co-signs are checked. See
+  [Security and audits](security.md#the-threat-model).
 - **No federation.** Communities cannot see or trade with each other.
 - **No Tier 3 or higher.** Payments of 50 Commons and up are refused.
 - **No SMS gateway.** The codec, sender registry, and relay are built and

@@ -47,8 +47,16 @@ real community should tell.
 sign there. The operator opens the ceremony from the station, declaring the
 community id, principles, rights, and each founder's `rrn1…` address. Each
 founder then opens the app, Community → Governance, sees "Sign the founding
-charter", reads it, and taps **Sign**. The Charter publishes by itself once
-**three quarters of the declared founders** (rounded up) have signed.
+charter", reads it, and taps **Sign the founding charter**. The Charter
+publishes by itself once **three quarters of the declared founders** (rounded
+up) have signed.
+
+The app signs the charter exactly as the founder's screen shows it. Founders
+appear by their full `rrn1…` addresses, so each founder can check every
+address before signing. If the station starts collecting signatures on a
+different charter while a founder is reading, the app says "The charter
+changed while you were reading it" and keeps the sign button off until the
+founder taps **Read the new version**.
 
 Read the Charter aloud before anyone signs. It must say exactly what was
 declared; a founder who finds a typo should refuse and the ceremony is

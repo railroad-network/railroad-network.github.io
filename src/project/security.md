@@ -4,21 +4,26 @@
 
 ## Where things stand
 
-An internal, AI-assisted security review of both the station and the mobile
-app was completed in August 2026. It found **no High-severity issues**, with a
-handful of Medium and Low findings concentrated at the pairing and recovery
-ceremony surfaces and at platform exposure on the phone (clipboard, screen
-capture, keychain accessibility). The full reports, with each finding's
-failure scenario and remediation order, are public:
+Two internal, AI-assisted security reviews of the station and the mobile app
+are complete. The October 2026 review found **five High-severity issues in
+the station**, and all five are fixed. It found **one High-severity issue in
+the mobile app**. Fixes for the rest of its findings are in progress, and each
+report gets a dated update as a fix lands. The August 2026 review found **no
+High-severity issues**, with a handful of Medium and Low findings concentrated
+at the pairing and recovery ceremony surfaces and at platform exposure on the
+phone (clipboard, screen capture, keychain accessibility). The full reports,
+with each finding's failure scenario and remediation order, are public:
 
+- [Station audit, 2026-10](https://github.com/railroad-network/station/blob/main/docs/security/audit-2026-10.md)
+- [Mobile audit, 2026-10](https://github.com/railroad-network/mobile/blob/main/docs/security/audit-2026-10.md)
 - [Station audit, 2026-08](https://github.com/railroad-network/station/blob/main/docs/security/audit-2026-08.md)
 - [Mobile audit, 2026-08](https://github.com/railroad-network/mobile/blob/main/docs/security/audit-2026-08.md)
 - [Phase 2 red-team notes](https://github.com/railroad-network/station/blob/main/docs/security/phase-2-redteam.md)
 
-That review was a **code review performed by an AI model** operated by the
-maintainer. It is not a penetration test and not an attestation by a
-professional security firm. It was meant to raise the floor, not to clear the
-stack for production. An independent professional audit remains warranted
+Both reviews were **code reviews performed by an AI model** operated by the
+maintainer. They are not penetration tests and not attestations by a
+professional security firm. They were meant to raise the floor, not to clear
+the stack for production. An independent professional audit remains warranted
 before any deployment where real people depend on this software, and it has
 not happened yet.
 
@@ -31,6 +36,15 @@ each component and states plainly what is *not* mitigated:
 
 Some limitations worth knowing as a user:
 
+- **The phone checks what it signs, except for three dispute actions.**
+  Before you confirm a payment, rule as a juror, cast a ballot on an appeal or
+  escalation, vote, or co-sign, the phone fetches the record's signed copy
+  from the station and checks it, and the screen shows what that copy says. A
+  founder signs the charter exactly as their screen shows it. Raising a
+  dispute, responding to one, and opening an appeal or escalation still sign
+  over a payment as the station describes it, so for those three you trust
+  your station's operator. See the
+  [mobile audit, 2026-10](https://github.com/railroad-network/mobile/blob/main/docs/security/audit-2026-10.md).
 - **A compromised phone or station OS is out of scope.** The software
   defends the wire and the disk; it cannot defend against a machine that is
   already someone else's.
