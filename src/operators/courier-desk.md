@@ -39,7 +39,8 @@ its author and the station re-checks every signature. A courier can lose,
 delay, or duplicate what they carry. They cannot forge or alter it. A sheet
 holds no key: losing one is a delay, never a loss of funds. Nothing on it is
 encrypted. Whoever holds a bundle or a voucher can read who paid whom, how
-much and the note. A receipt sheet shows no names or amounts, only record
+much and the note. A bundle also shows every other record in it, such as a
+vote or a dispute. A receipt sheet shows no names or amounts, only record
 hashes, outcomes and refusal reasons. This is the whole design of the offline
 path, locked in
 [ADR-0020](https://github.com/railroad-network/station/blob/main/docs/adr/0020-single-writer-log-dtn-submission.md).

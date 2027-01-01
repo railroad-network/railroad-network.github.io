@@ -213,7 +213,9 @@ nothing signed. To print the voucher, run
 
 The voucher holds that one payment and the certificate, not your earlier
 payments. It is not encrypted. The receiver needs an up-to-date wallet,
-because an older one cannot read this voucher.
+because an older one cannot read this voucher. Update your own wallet too: a
+voucher written by an older one also carries your earlier payments on that
+certificate, with their amounts and notes.
 
 **Handing over the voucher is paying.** The receiver can deliver the payment
 without you, and your time to dispute it starts when they do, even while you

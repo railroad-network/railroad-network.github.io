@@ -82,8 +82,8 @@ whether the people notice.
 
 1. **Spend past a certificate's limit.** Pay two receivers amounts that add up
    to more than the limit. Expect the adversary's own wallet to refuse to sign
-   the second. Only changed software gets further, so the drill does not reach
-   the station's refusal or the penalty.
+   the second. An unchanged wallet, used as one copy, goes no further, so the
+   drill does not reach the station's refusal or the penalty.
 2. **Hand a courier a sheet with one page missing.** Expect the rest to land
    and the author to re-send the missing record later.
 3. **Scan the same sheet twice.** Expect the same receipt and nothing

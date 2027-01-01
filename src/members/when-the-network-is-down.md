@@ -158,9 +158,9 @@ The station also refuses every payment past the 15th on one certificate, and
 records nothing for it.
 
 The command-line wallet refuses to sign either kind of payment. Someone who
-changes the software can sign them anyway, and nothing offline can stop that.
-Going over the limit has a price. Going past the 15th payment does not. The
-rules are locked in
+changes the software, or gets two copies of one wallet past its checks, can
+sign one anyway, and nothing offline can stop that. Going over the limit has a
+price. Going past the 15th payment does not. The rules are locked in
 [ADR-0021](https://github.com/railroad-network/station/blob/main/docs/adr/0021-escrowed-offline-spending-certificates.md),
 [ADR-0025](https://github.com/railroad-network/station/blob/main/docs/adr/0025-equivocation-dispute-cases.md)
 and
@@ -171,7 +171,11 @@ and
 Nothing settles, no window runs, and no vote closes while the station is
 unreachable; it is the one thing that writes the community's history, by
 design ([ADR-0020](https://github.com/railroad-network/station/blob/main/docs/adr/0020-single-writer-log-dtn-submission.md)).
-Members' outboxes preserve everything signed. When the station comes back,
-whether from a power cut or from a restored backup, the outboxes replay and
-the history continues. How a community rehearses all this is
+The command-line wallet keeps what has no receipt yet, and delivers it when the
+station comes back. A station restored from a backup has lost what it received
+after that backup, disputes included, and a record you already have a receipt
+for is not sent again. Check your payments after a restore, and raise a lost
+dispute again while its window is open (see
+[Backups](../operators/backups-and-key-recovery.md#backups)). How a community
+rehearses all this is
 [Running an outage drill](../organizers/outage-drill.md).
