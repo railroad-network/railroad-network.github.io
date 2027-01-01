@@ -65,6 +65,8 @@ at all. Flipping it does two things:
   without the passphrase or fingerprint, and on Android it opens even while the
   phone is locked. It is opt-in and stays on the device, and a member who
   declines gets no sync while the app is closed. That is a legitimate choice.
+  If a phone with this on is stolen, it counts when you decide [whether to keep
+  or retire the key](pair-phones-and-wallets.md#when-a-phone-is-lost-or-a-member-leaves).
 - The app immediately shows the system **battery-exemption dialog**. **The
   member should accept it.** On many phones (Motorola, verified first-hand in
   this project) the battery optimiser does not just slow a backgrounded app;

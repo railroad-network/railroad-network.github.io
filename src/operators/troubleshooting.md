@@ -31,6 +31,7 @@ shows a `radio adapter` line.
 | The app says the station "couldn't be verified" | Same as above: the endpoint cannot prove it holds the station key. | Refuse. |
 | `station pair-mobile` lists nothing | The phone has not sent its request yet, or sent it to a different machine. | Have the member tap Join again while you watch. |
 | | The request is more than 5 minutes old and expired, or the device has not finished the handshake yet. | Have the member pair again. Each attempt shows a new code. |
+| A member's phone or laptop was stolen | Someone may hold the key. | `station unpair` at once, then [decide whether to retire the key](pair-phones-and-wallets.md#when-a-phone-is-lost-or-a-member-leaves). |
 | A member lost their phone and cannot get the key back | The old key is still enrolled. | [Unpair it and retire it](pair-phones-and-wallets.md#when-a-phone-is-lost-or-a-member-leaves), then enroll the new one. |
 | The phone says "pairing protocol v1 is retired; update the app" | The app was built before 28 December 2026. | Give the member a current app and install it over the old one. |
 | `station pair-mobile` says "the code does not match the pending request" | A typo, the wrong address, or the code is from an older attempt. | Read the code off the device again and retype it. If it still does not match, treat it like codes that do not match: **do not pair.** |
@@ -81,6 +82,10 @@ link, ask the member for the code and text under it.
 | A payment of 50 Commons or more is refused | Tier 3 is not served. Refused, never shrunk. | Split it into smaller payments over time. |
 | A confirmed payment sits as pending for a day or two | The settlement window. Normal. | Nothing. Tier 1 settles after 24 hours, Tier 2 after 48. |
 | A payment never settles | Someone contested it. | `rrn dispute list`. Every path resolves or lapses on its own, within 21 days. |
+| A vouch has not made anyone established | It is waiting for its giver to be established, or it was given before both had joined. | `rrn wallet vouch` says which; the phone app does not. See [Vouch early](../members/vouching-and-standing.md#vouch-early). |
+| A buyer cannot set up a contract for a regular service | The seller's yes is more than seven days old, or was taken back. | The buyer asks again. |
+| `rrn wallet sync` warns `do not sign` | Another copy of the key signed, or this wallet home was rolled back. | [One wallet signs from one place at a time](../members/using-a-computer.md#one-wallet-signs-from-one-place-at-a-time). |
+| `rrn wallet` stops with `UNIQUE constraint failed` | An older `rrn`, with a copy that fell behind twice. | Update `rrn`, then `rrn wallet sync`. |
 | A vouch is refused with a velocity message | The rate limit on how fast anyone can vouch or gain standing. | Wait. It is not personal. |
 | A carried record is refused `nonce-gap` | An earlier record from that device has not arrived. Records land in order. | Wait for it, or have the member re-send. Re-ingest afterwards. |
 | Refused `bad-signature` | The record does not match its own signature. A scan error shows as a damaged sheet instead. | Have the member update `rrn` and export again. If it repeats, report it. |

@@ -20,7 +20,7 @@ Here is what the app lets you do today, in the order you will meet it:
 7. **Offer and find things** in the marketplace, agree a price, and pay for
    what you agreed. [The marketplace](the-marketplace.md).
 8. **Contest a payment** that went wrong, and respond when someone contests
-   yours. Jurors cannot yet rule on a contested payment, so read the warning
+   yours. The phone app cannot yet show a juror the case, so read the warning
    first. [Contest a payment](contest-a-payment.md).
 9. **Take part in governance**: read the Charter, co-sign and vote on
    proposals. See the organizers' section for how it works: [How decisions get made](../organizers/how-decisions-get-made.md).
@@ -30,6 +30,10 @@ Here is what the app lets you do today, in the order you will meet it:
 > **Do not use this with real value.** This is pilot software. Trade with play
 > stakes until an independent security audit says otherwise. See
 > [Security and audits](../project/security.md).
+
+**If your phone or laptop is stolen,** tell your operator at once, and do not
+rebuild your key until you have read [these
+steps](keep-your-keys-safe.md#if-your-phone-or-laptop-is-lost-or-stolen).
 
 ## Two things that are different here
 

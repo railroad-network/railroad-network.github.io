@@ -172,6 +172,8 @@ paying.
 
 **Vouch.** A signed attestation by one member that another member's key
 belongs to a real, known person. Records a stake that nothing takes today;
-feeds standing and identity anchoring.
+feeds standing and identity anchoring. A vouch from someone without enough
+standing waits and starts by itself; one given before both members had joined
+never counts.
 
 **Writer.** The one station per community that owns and appends to the log.

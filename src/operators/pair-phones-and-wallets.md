@@ -64,21 +64,33 @@ copy of their key.
 
 ## When a phone is lost or a member leaves
 
-Unpairing removes a phone from the station, so it can no longer sync or vouch.
-It leaves the key **enrolled**: the key keeps its vote, and records it signs are
-still taken from paper or radio, on the member's credit. If the phone was
-stolen, unpair it at once, whatever comes next.
+Unpairing removes a phone or laptop from the station, so it can no longer sync,
+vouch, or rule or vote on a dispute. It leaves the key **enrolled**: the key
+keeps its vote, and records it signs are still taken from paper or radio, on the
+member's credit.
 
-Then ask whether anyone else can open that wallet. Do they know the
-passphrase, or was the phone taken unlocked?
+**For a stolen phone or laptop**, or a lost one somebody may have found, unpair
+it first, at once. Then, before anyone recovers anything, ask: **can someone
+else open that wallet?** Treat it as yes if they may know or guess the
+passphrase, if the app or wallet was open when it was taken, or if you are not
+sure. With **Sync while the app is closed** on, a phone also holds a copy of the
+key that needs no passphrase, so a thief able to get past the phone's lock or
+break into it counts as yes.
 
 - **No, and the member can rebuild the key** from their recovery circle or an
   export: they
-  [recover](../members/keep-your-keys-safe.md#if-your-phone-is-lost-or-stolen)
-  and pair again. Nothing else is needed.
+  [recover](../members/keep-your-keys-safe.md#if-your-phone-or-laptop-is-lost-or-stolen)
+  and pair again, keeping their address, balance, and standing. From a laptop,
+  first make sure everything the old one signed has reached the station. A
+  record still on paper or radio that arrives after the new laptop has signed
+  counts as signing twice, which zeroes standing. If that cannot be known,
+  retire the key instead.
 - **Yes, or the key cannot be rebuilt:** end its enrollment, and have the
   member start with a new key. Do not pair a recovered copy of a key someone
   else can open. Pairing is by key, so their copy is accepted again too.
+
+Until the enrollment ends, a thief who has the key can pay down to the debt
+floor in the member's name, and propose, co-sign, and vote.
 
 To end an enrollment, unpair first, then say which of two endings you mean:
 
@@ -90,16 +102,20 @@ station enroll <rrn1-addr> --revoke-fake    # not a real, separate person
 
 | | `--retire-key` | `--revoke-fake` |
 | --- | --- | --- |
-| Use it for | A lost phone that cannot be recovered, someone who left, someone who died | A fake, or a second key for one person |
+| Use it for | A lost phone that cannot be recovered, a stolen one someone else can open, someone who left, someone who died | A fake, or a second key for one person |
 | The ended key | Spends only what it holds, vouches for nobody, and joins no electorate or jury pool drawn afterwards | The same |
 | The people it vouched for | **Keep their place** | Lose it, unless another vouch holds them |
 
 Both show what would change and then ask: the vouches the key gave in the last
 30 days, who would stop being established or be held to the newcomer limit
-again, how many established members remain, whether the founders would hold the
-vote again, and which open proposals the key can still vote on. Read the list
-of vouches. A retirement leaves them all standing, including one a thief made;
-only `--revoke-fake` voids it, and it voids all the others too.
+again, how many of its vouches have not started yet, how many established
+members remain, whether the founders would hold the vote again, and which open
+proposals the key can still vote on. Read the list of vouches. A retirement
+leaves those that count standing, including one a thief made; only
+`--revoke-fake` voids it, and it voids all the others too.
+
+A vouch that has **not started to count** does not start after either ending,
+unless you enroll a retired key again. Have someone else vouch for those people.
 
 `--revoke-fake` is your statement, on the community's history, that the key is
 not a real, separate person. Use it only when that is what you mean.
@@ -112,11 +128,22 @@ not a real, separate person. Use it only when that is what you mean.
 - An emergency in force keeps the voters it started with.
 - While the founders hold the vote, a founder named in the Charter keeps their
   seat. If a founder's phone is stolen, tell the others at once.
-- The key keeps what it holds, and certificates already issued to it are still
-  honored. A thief who has the key can still spend both.
+- The key keeps what it holds, including anything paid to it later, and
+  certificates already issued to it are still honored. A thief who has the key
+  can still spend both.
+- A thief can still confirm payments to it, and contest or answer a dispute
+  over its payments.
 - A recurring contract is not ended. Where the ended key pays, a charge is
   taken only while it holds enough. Where it is paid, the other member keeps
   paying until they end the contract.
+
+**Then tell people.** Members should stop paying the old address. Anyone paying
+it under a recurring contract compares what ending it costs (the notice period
+and any early-termination penalty, both paid to the old key) with what is left
+to pay, and ends it if that is less. If the member held recovery pieces for
+others (a member's key, the station key, the encrypted volume), tell those
+owners to set up their circles again: the member no longer has the piece, and a
+thief who opens the wallet does.
 
 If you revoke a fake while a vote is open, tell your organizers straight away.
 The [operator runbook](https://github.com/railroad-network/station/blob/main/docs/community-setup.md)
@@ -125,7 +152,8 @@ says what to do about the vote. The rule is
 
 A member who starts again with a new key pairs it like anyone else. An
 established member has to vouch for it again, and a founder's new key is not a
-founder's. Whatever the old key held or owed stays on it.
+founder's. Whatever the old key held or owed stays on it. The new key needs its
+own recovery circle.
 
 ## A computer instead of a phone
 
