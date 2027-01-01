@@ -34,7 +34,7 @@ shows a `radio adapter` line.
 | A member lost their phone and cannot get the key back | The old key is still enrolled. | [Unpair it and retire it](pair-phones-and-wallets.md#when-a-phone-is-lost-or-a-member-leaves), then enroll the new one. |
 | The phone says "pairing protocol v1 is retired; update the app" | The app was built before 28 December 2026. | Give the member a current app and install it over the old one. |
 | `station pair-mobile` says "the code does not match the pending request" | A typo, the wrong address, or the code is from an older attempt. | Read the code off the device again and retype it. If it still does not match, treat it like codes that do not match: **do not pair.** |
-| A wallet on a laptop refuses a receipt or a pairing reply | The address pinned at `rrn wallet init` is not this station's. | Compare `rrn whoami` with what the member typed. A wrong pin means a fresh `init`. |
+| A wallet on a laptop refuses a pairing reply, or says a receipt is not from its station | The address the wallet names is not this station's. | Compare `rrn whoami` with `rrn wallet station`. The member changes it with `rrn wallet station rrn1…`, then pairs and syncs. No new wallet is needed. |
 
 See [Pair phones and wallets](pair-phones-and-wallets.md).
 
@@ -83,7 +83,7 @@ link, ask the member for the code and text under it.
 | A payment never settles | Someone contested it. | `rrn dispute list`. Every path resolves or lapses on its own, within 21 days. |
 | A vouch is refused with a velocity message | The rate limit on how fast anyone can vouch or gain standing. | Wait. It is not personal. |
 | A carried record is refused `nonce-gap` | An earlier record from that device has not arrived. Records land in order. | Wait for it, or have the member re-send. Re-ingest afterwards. |
-| Refused `bad-signature` | A scan error, a corrupted line, or tampering. | Re-scan. If it persists the sheet is not what the member printed. |
+| Refused `bad-signature` | The record does not match its own signature. A scan error shows as a damaged sheet instead. | Have the member update `rrn` and export again. If it repeats, report it. |
 | Refused `outbox-fork` | The member's device signed two different records at the same position, usually a restored wallet that did not sync first. | The member's standing is gone by rule, and an equivocation case opens, which a jury can overturn. Prevent it: a restored wallet must `rrn wallet sync` before signing. Then have the member follow [After an `outbox-fork` refusal](../members/using-a-computer.md#after-an-outbox-fork-refusal). |
 | `rrn wallet pair` says the station identifies as a different address | The wallet is pinned to an address that is wrong or old. | Read the right address to them in person. They run `rrn wallet station rrn1…`, then pair and sync. See [If the station address is wrong or changes](../members/using-a-computer.md#if-the-station-address-is-wrong-or-changes). |
 | A wallet says `could not reach the station at …` | The station is down or unreachable, or its IP address or port changed. | Check that the station runs and the member is on its network. If the address moved, they run `rrn wallet pair --url <host:port>`, you confirm the code, and they run `rrn wallet sync`. |

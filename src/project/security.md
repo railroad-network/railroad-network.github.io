@@ -68,10 +68,11 @@ Some limitations worth knowing as a user:
   radio has a location and a phone number has an owner. Communities under
   surveillance pressure should prefer paper for sensitive traffic. See
   [Who can read what is carried](../members/when-the-network-is-down.md#who-can-read-what-is-carried).
-- **A lost or stolen phone acts as its member until the operator unpairs it.**
-  Whoever holds it can pay and, if the member's vouches count, vouch. Vouches
-  made before the unpairing stand unless the operator revokes the whole key as a
-  fake. See
+- **A stolen key acts as its member until its enrollment is ended.** Unpairing
+  the phone stops it syncing and vouching, but records it signs are still taken
+  from paper or radio. Recovering the same key and pairing it again lets the
+  stolen copy back in. Vouches made before the unpairing stand unless the
+  operator revokes the whole key as a fake. See
   [When a phone is lost or a member leaves](../operators/pair-phones-and-wallets.md#when-a-phone-is-lost-or-a-member-leaves).
 - **Offline overspending cannot be prevented.** A seller sees one payment and
   the certificate's limit, not what the payer spent elsewhere. Going over the

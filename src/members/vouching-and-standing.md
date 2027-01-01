@@ -47,8 +47,10 @@ Vouches I've made**, tap the person, and use **Save name** or **Remove name**.
 ## When someone loses their phone or leaves
 
 A lost phone, a departure or a death does not cost anyone else their vote. The
-operator retires that key. It can no longer vouch, vote or join a jury, but the
-vouches it gave stand, so the people it brought in keep their place.
+operator retires that key. It can no longer vouch, and it is left out of votes
+and juries that start afterwards, except a founder's seat while the founders
+hold the vote. The vouches it gave stand, so the people it brought in keep
+their place.
 
 ## Standing
 

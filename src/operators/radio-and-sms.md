@@ -53,7 +53,7 @@ change, not a code change.
 | --- | --- |
 | Reticulum sidecar, supervised by the station | Built. Off by default. |
 | Delivery push and receipt over the radio | Built. Two radios verified over the air on the bench on 2026-09-11, before deliveries were sealed. |
-| Pacing to the radio settings, money first | Built. |
+| Pacing to the radio settings | Built. |
 | Field acceptance at real range | **Pending**: a human sign-off with the checklist in the bring-up guide. |
 
 The full procedure, with board compatibility, flashing, the frequency and power
@@ -147,12 +147,11 @@ transmits on a frequency or power that nobody chose.**
 
 The radio holds about 6 kB that it has not sent yet and drops what does not
 fit, without telling anyone. The station therefore paces what it hands to
-Reticulum, and sends **money before governance before bulk**, so a payment
-never waits behind a marketplace listing. A member's sealed delivery shows no
-record kinds, so it is paced as money. It works the pace out from
-`spreading_factor`, `bandwidth_hz` and `coding_rate`: about 74 frame bytes a
-second at SF8 and 125 kHz, or some 27 seconds for a 2 kB message. These are
-formula values until the field test measures them. Your own
+Reticulum. A sealed delivery shows no record kinds, so every push is queued as
+money, and a payment can wait behind a delivery of votes. The station works
+the pace out from `spreading_factor`, `bandwidth_hz` and `coding_rate`: about
+74 frame bytes a second at SF8 and 125 kHz, or some 27 seconds for a 2 kB
+message. These are formula values until the field test measures them. Your own
 `[lora] raw_bytes_per_sec` replaces the worked-out pace.
 
 By default nothing limits how long the radio is on air. If you have to follow a
@@ -253,7 +252,7 @@ The format is pinned in the
 | A member across the valley, no internet either end | Radio, if both ends have one. Otherwise paper. |
 | Sensitive traffic, surveillance pressure | Paper. No electronic trace. |
 | Cellular signal but no data | Paper today. SMS once the gateway exists. |
-| Volume too large for a sheet | The radio, or fewer records at a time with `--max-entries`. |
+| Volume too large for a sheet | The radio, or a [smaller first batch](courier-desk.md#limits-worth-knowing). |
 
 All of them end at the same front door. Whatever the carrier, the station
 checks every signature, every nonce, and every window as if the member had

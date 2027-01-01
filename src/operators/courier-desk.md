@@ -144,9 +144,9 @@ The commonest reasons, and what to tell the courier to tell the member:
 | --- | --- | --- |
 | `nonce-gap` | An earlier record from this member has not arrived yet. Records from one device form a chain and land in order. | Wait. The earlier one is on its way, or was lost and needs re-sending. Re-ingest this sheet afterwards. |
 | `debt-floor` | The payment would have taken the payer below the debt floor, and no headroom certificate backed it. | The payer needs a certificate before going offline next time. See below. |
-| `bad-signature` | The bytes do not match the signature: a scan error, a corrupted line, or tampering. | Re-scan. If it persists, the sheet is not what the member printed. |
+| `bad-signature` | The record does not match its own signature. A scan error shows as a damaged sheet instead, so scanning again will not help. | Have the member update `rrn` and export again. If it repeats, report it. |
 | `cert-expired`, `cert-overspent`, `cert-returned`, `cert-unknown` | A certificate-backed spend failed one of its checks. On a spend, `cert-returned` means the payer had already returned the certificate, and this spend takes the total past what the return declared. | The receiver checks only the one payment, so they cannot see a total over the cap or a returned certificate. A spend past the certificate's cap, or past what its return declared, is recorded as equivocation, which costs the payer their whole standing. A payment past the 15th on one certificate is refused as `rejected`, and nothing is recorded. |
-| `read-replica` | You are at a replica, not the community's writer. | Carry the sheet to the writer station. A replica admits nothing. |
+| `read-replica` | You are at a replica, not the community's writer. It takes no delivery. | Carry the sheet to the writer. If the writer cannot open it, the member's wallet names the wrong station: see the table above. |
 | `not-enrolled` | The signer is not enrolled here, so they can spend only what they hold. | Have them pair, or, for a member who never pairs, run `station enroll <address>` after the same in-person check. The same record can then be carried again. |
 | `expired` | The record arrived after its expiry. | The member signs a new one. |
 
@@ -225,10 +225,10 @@ into a printable sheet. It is the primitive the other commands use.
 
 ## Limits worth knowing
 
-- A paper payload is at most 64 chunks. In practice that is around a hundred
-  small records per sheet set. A larger delivery can go only by
-  [radio](radio-and-sms.md), so a member on paper exports fewer records at a
-  time with `--max-entries`.
+- A paper payload is at most 64 chunks, which is about 80 payments with short
+  memos. A larger delivery can go only by [radio](radio-and-sms.md). A member on
+  paper can export fewer with `--max-entries`. It takes the oldest waiting
+  records, so the rest wait until the member has applied that sheet's receipt.
 - A payment signed for a slow carrier should carry a long validity window. The
   command-line wallet's `--carrier slow` sets two weeks instead of one day, so
   the record survives the trip.

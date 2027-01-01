@@ -80,7 +80,9 @@ ordinary payments as `nonce-gap`.
 radio or text only in sealed form, and answers with sealed receipts. A sheet
 written by an older `rrn wallet` is not taken, and an updated wallet does not
 apply a receipt that is not sealed. Update the station and the laptop wallets
-together, and have members export again anything still on its way.
+together, and have members export again anything still on its way. The update
+also drops radio pushes that are still waiting for an answer, so send those
+again.
 
 **Enrollment commands changed.** `station enroll --revoke` no longer ends an
 enrollment: use `--retire-key` or `--revoke-fake`

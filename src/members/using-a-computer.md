@@ -550,7 +550,7 @@ look at the list. If you were called, you rule from this wallet:
 ```sh
 rrn wallet equivocation list                     # every case and where it stands
 rrn wallet equivocation show <case>              # the round, your own seat, and the proof
-rrn wallet equivocation rule <case> overturn     # or confirm; shows the proof, then signs
+rrn wallet equivocation rule <case> overturn     # or confirm; signs without asking again
 rrn wallet equivocation reseat <case>            # open the next round of a lapsed case
 ```
 
@@ -560,6 +560,9 @@ before it shows them. The station shows them only to the member accused, the
 members who were to be paid and the jurors of the current round. For spending
 past a certificate's limit, the limit is not among them, so they do not by
 themselves show that it was passed.
+
+**Read the proof with `show` before you run `rule`.** `rule` prints it and signs
+your ruling in the same step, without asking.
 
 `confirm` means the evidence stands and so does the penalty. `overturn` lifts
 the penalty. `rule` signs nothing unless it could show you a checked proof. If

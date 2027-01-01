@@ -152,9 +152,10 @@ opens.
   amounts and notes, but two copies of one wallet can conflict over any record.
 - A juror sees only their own ballot.
 - A juror sees the proof before voting, in the phone app and in `rrn wallet`,
-  which checks each record itself. For spending past a certificate's limit, the
-  limit is not among the records, so they do not by themselves show that it was
-  passed.
+  which checks each record itself. In `rrn wallet`, tell jurors to run `show`
+  first: `rule` signs without asking. For spending past a certificate's limit,
+  the limit is not among the records, so they do not by themselves show that
+  it was passed.
 
 Three members are called, and one more for each who has not voted after three
 days. They are called in the same order, by their ties to the accused. The
