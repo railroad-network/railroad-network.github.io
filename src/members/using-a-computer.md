@@ -524,8 +524,13 @@ If `sync` warns `do not sign`:
 
 `sync` may then list records that could conflict with what another copy signed.
 For each one the other copy signed at the same position, run `rrn wallet abandon
-<hash>`. A payment proposal cannot be abandoned. If you are not sure, ask your
-operator before you send anything.
+<hash>`.
+
+**A payment you signed cannot be abandoned**, and `submit` and `export` send it
+every time, along with anything new. If one is listed, do not run either from
+this copy again unless you know no other copy signed at that position. Use the
+other copy. If you no longer have it, ask your operator before you send
+anything.
 
 An older `rrn` can stop with `UNIQUE constraint failed` when a copy falls behind
 a second time. Update it and run `sync` again.
@@ -593,8 +598,9 @@ your own seat, and which statements are sent at all are the station's word.
 When two conflicting records signed by one member reach the station, the
 station opens an equivocation case and calls three members to judge it, and one
 more for each who has not voted after three days. The first three ballots are
-the jury, and two that match decide. Nothing tells you that you were called, so
-look at the list. If you were called, you rule from this wallet:
+the jury, and two that match decide. `rrn wallet sync` tells you when you are
+called, and `list` shows every case. If you were called, you rule from this
+wallet:
 
 ```sh
 rrn wallet equivocation list                     # every case and where it stands

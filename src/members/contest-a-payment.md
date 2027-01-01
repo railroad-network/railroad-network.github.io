@@ -134,7 +134,8 @@ vote before your two days end.
 - You have **two days** from the ruling to appeal. In the app, use **Appeal to
   the community** on the dispute screen. From the command-line wallet, look at
   the case with `rrn wallet dispute show <tx-id>`, then run `rrn wallet dispute
-  appeal <tx-id>`, which signs without asking.
+  appeal <tx-id>`, which signs without asking. The app may offer the button to
+  both of you, but the station takes an appeal only from the side that lost.
 - The vote runs **five days** from the appeal.
 - **The ruling stands** unless more members vote against it than for it, at
   least three vote against it (two where fewer than five can vote), and those

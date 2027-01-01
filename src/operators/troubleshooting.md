@@ -82,7 +82,7 @@ link, ask the member for the code and text under it.
 | A payment of 50 Commons or more is refused | Tier 3 is not served. Refused, never shrunk. | Split it into smaller payments over time. |
 | A confirmed payment sits as pending for a day or two | The settlement window. Normal. | Nothing. Tier 1 settles after 24 hours, Tier 2 after 48. |
 | A payment never settles | Someone contested it. | `rrn dispute list`. Every path resolves or lapses on its own, within 21 days. |
-| A vouch has not made anyone established | It is waiting for its giver to be established, or it was given before both had joined. | `rrn wallet vouch` says which; the phone app does not. See [Vouch early](../members/vouching-and-standing.md#vouch-early). |
+| A vouch has not made anyone established | Their own standing is not 2.0 yet, the vouch is waiting for its giver, or it was given before both had joined. | `station enroll --list` shows who is established. `rrn wallet vouch` says whether a vouch counts only as it is given. See [Vouch early](../members/vouching-and-standing.md#vouch-early). |
 | A buyer cannot set up a contract for a regular service | The seller's yes is more than seven days old, or was taken back. | The buyer asks again. |
 | `rrn wallet sync` warns `do not sign` | Another copy of the key signed, or this wallet home was rolled back. | [One wallet signs from one place at a time](../members/using-a-computer.md#one-wallet-signs-from-one-place-at-a-time). |
 | `rrn wallet` stops with `UNIQUE constraint failed` | An older `rrn`, with a copy that fell behind twice. | Update `rrn`, then `rrn wallet sync`. |

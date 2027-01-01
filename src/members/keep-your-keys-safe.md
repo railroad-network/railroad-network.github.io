@@ -344,22 +344,24 @@ Do these in order.
    - **Sync while the app is closed** was on, and they may get past your phone's
      lock or break into it.
    - You are not sure.
-3. **If nobody else can open it,** rebuild the same key from your circle or your
-   export, and pair again. You keep your address, balance, and standing. On a
+3. **If nobody else can open it,** rebuild the same key from your circle, your
+   export, or your `rrn wallet backup` folder, and pair again. You keep your address, balance, and standing. On a
    laptop, first make sure everything the old one signed has reached the
    station. A record still on paper or radio that arrives after the new laptop
    has signed counts as signing twice, and your standing drops to nothing. If
    you cannot know, take step 4 instead.
 4. **If someone else can open it, do not rebuild and pair the same key.** Once
    it is paired again, their copy is accepted too. Ask the operator to retire
-   the key. Start a new wallet, pair it, have an established member vouch for
-   you, and set up a new recovery circle. Retiring costs nobody you vouched for
-   their place. What the old key held or owed stays on it.
-5. **Tell people to stop paying your old address.** If someone pays you under a
-   recurring contract, they compare what ending it costs with what is left to
-   pay, and end it if that is less.
+   the key. Start a new wallet and pair it. Have someone who knows you vouch for
+   you again; it counts once they are established. Set up a new recovery circle
+   in the phone app, or make a new `rrn wallet backup` on a laptop. Retiring
+   costs nobody you vouched for their place. What the old key held or owed stays
+   on it.
+5. **If you took step 4, tell people to stop paying your old address.** If
+   someone pays you under a recurring contract, they compare what ending it
+   costs with what is left to pay, and end it if that is less.
 6. **If you held recovery pieces for others,** ask them to set up their circles
-   again. You no longer have the piece.
+   again. You no longer have the piece, and a thief who opens your wallet does.
 
 If you later learn that the stolen wallet was opened, ask the operator to retire
 the key then.
@@ -377,7 +379,9 @@ down to the debt floor, and propose, co-sign, and vote.
 After the key is retired, they still have what it holds, including anything paid
 to it later, and any certificate it already had. They can still vote where a
 vote was already open, and confirm payments made to that address. They can also
-contest or answer a dispute over its payments.
+contest or answer a dispute over its payments. In an emergency already in force,
+they can vote on its emergency proposals. If you are a founder, tell the other
+founders at once: your seat stays while the founders hold the vote.
 
 ## Housekeeping that matters
 

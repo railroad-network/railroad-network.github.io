@@ -4,10 +4,10 @@ A payment can be contested while it is confirmed but not yet settled. This
 page explains what happens next, so organizers can explain it to members and
 then stay out of the way.
 
-> **Most phone members cannot rule on a contested payment yet.** A member with
-> the command-line wallet is told about a case and can rule, appeal and vote.
-> The phone app as published today shows a juror no case: the next version will,
-> and no version is published. A decision takes two rulings. So where the called
+> **Members who use the phone app cannot rule on a contested payment yet.** The
+> app today shows a juror no case. The next version will, and it is not
+> published. A member with the command-line wallet is told about a case and can
+> rule, appeal and vote. A decision takes two rulings. So where the called
 > jurors use the phone app, expect a dispute to end with the payment standing.
 > Tell your members this before they trade.
 
@@ -118,8 +118,8 @@ than the two of them. The winning side cannot. The station also refuses an
 appeal while fewer than two members can vote on it: there is then none to make,
 and the ruling stands unless two become able to vote within the two days.
 
-- The losing side has **two days** from the ruling to appeal, and the vote runs **five
-  days** from the appeal. Both run in full whatever day the ruling came, so a
+- The losing side has **two days** from the ruling to appeal, and the vote runs
+  **five days** from the appeal. Both run in full whatever day the ruling came, so a
   payment can stay frozen for 21 days.
 - **The ruling stands unless** the votes against it outnumber the votes for it,
   there are at least three against (two where fewer than five can vote), and
@@ -191,9 +191,9 @@ have seen the proof.
 A juror rules, and a member re-seats a lapsed case, in the app under
 **Community → Equivocation cases**, or from their own wallet on a computer with
 `rrn wallet equivocation`. Each signs with their own key. The command-line
-wallet tells a called juror at `sync`. The app as published today does not, so
-ask those members to look at the list when a case opens. The operator's `rrn dispute equivocation` casts only the station
-wallet's ballot, and only if that wallet was called. It can be called only
+wallet tells a called juror at `sync`. The phone app today does not, so ask
+those members to look at the list when a case opens. The operator's `rrn dispute
+equivocation` casts only the station wallet's ballot, and only if that wallet was called. It can be called only
 while there are fewer than three established members and the Charter names it a
 founder. After that, a ruling needs two members who rule with their own keys.
 See

@@ -77,8 +77,8 @@ sure. With **Sync while the app is closed** on, a phone also holds a copy of the
 key that needs no passphrase, so a thief able to get past the phone's lock or
 break into it counts as yes.
 
-- **No, and the member can rebuild the key** from their recovery circle or an
-  export: they
+- **No, and the member can rebuild the key** from their recovery circle, an
+  export, or a laptop backup: they
   [recover](../members/keep-your-keys-safe.md#if-your-phone-or-laptop-is-lost-or-stolen)
   and pair again, keeping their address, balance, and standing. From a laptop,
   first make sure everything the old one signed has reached the station. A
@@ -137,7 +137,8 @@ not a real, separate person. Use it only when that is what you mean.
   taken only while it holds enough. Where it is paid, the other member keeps
   paying until they end the contract.
 
-**Then tell people.** Members should stop paying the old address. Anyone paying
+**After ending an enrollment, tell people.** Members should stop paying the old
+address. Anyone paying
 it under a recurring contract compares what ending it costs (the notice period
 and any early-termination penalty, both paid to the old key) with what is left
 to pay, and ends it if that is less. If the member held recovery pieces for
@@ -150,10 +151,10 @@ The [operator runbook](https://github.com/railroad-network/station/blob/main/doc
 says what to do about the vote. The rule is
 [ADR-0049](https://github.com/railroad-network/station/blob/main/docs/adr/0049-a-lost-key-is-retired-not-revoked.md).
 
-A member who starts again with a new key pairs it like anyone else. An
-established member has to vouch for it again, and a founder's new key is not a
-founder's. Whatever the old key held or owed stays on it. The new key needs its
-own recovery circle.
+A member who starts again with a new key pairs it like anyone else. Someone has
+to vouch for it again, and that vouch counts once its giver is established. A
+founder's new key is not a founder's. Whatever the old key held or owed stays on
+it. The new key needs its own recovery circle, or on a laptop its own backup.
 
 ## A computer instead of a phone
 

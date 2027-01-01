@@ -123,10 +123,11 @@ The operator has the marketplace at the station console, under `rrn`: `list`,
 `browse`, `need`, `matches`, `inquire`, `inquiry-reply`, `inquiry-close`,
 `settle-inquiry`, and `contract`. These commands act as the station's own
 wallet. For a regular service that wallet offers, `rrn show-inquiry
-<inquiry-id>` shows the sign-up deadline, and `rrn inquiry-close <inquiry-id>
---outcome declined` takes the yes back. The members' command-line wallet has no marketplace, and the app cannot
-yet post a need. The
-[command reference](../reference/cli/rrn.md#rrn-list) has every option.
+<inquiry-id>` shows the sign-up deadline as `sign_up_by`, in Unix seconds, and
+`rrn inquiry-close <inquiry-id> --outcome declined` takes the yes back. The
+members' command-line wallet has no marketplace, and the app cannot yet post a
+need. The [command reference](../reference/cli/rrn.md#rrn-list) has every
+option.
 
 The data model is locked in
 [ADR-0010](https://github.com/railroad-network/station/blob/main/docs/adr/0010-marketplace-data-model.md).

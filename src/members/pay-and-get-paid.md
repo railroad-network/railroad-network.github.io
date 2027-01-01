@@ -83,9 +83,11 @@ it shows the code to pass on to your operator.
 
 The window is the community's chance to catch a mistake or a lie. During it,
 either party can [contest the payment](contest-a-payment.md), which freezes
-settlement while a jury is called. Do not count on it yet: nothing tells a
-member that they were called, and no app or wallet lets them find the case, so
-for now expect the payment to stand. If nobody contests, the payment settles.
+settlement while a jury is called. Do not count on it yet: the phone app does
+not show a called juror the case. Jurors with the [command-line
+wallet](using-a-computer.md#disputes-from-a-laptop) can rule. Where jurors use
+the phone app, expect the payment to stand. If nobody contests, the payment
+settles.
 
 The window starts when the station receives the confirmation. If you paid with a
 voucher, the seller can deliver your payment while you are offline, and your
