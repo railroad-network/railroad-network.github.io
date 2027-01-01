@@ -57,8 +57,11 @@ Some limitations worth knowing as a user:
 - **Radio and SMS carry signed records, not encrypted ones**, and they leak
   metadata: a radio has a location and a phone number has an owner. Communities
   under surveillance pressure should prefer paper for sensitive traffic.
-- **Offline double-spending cannot be prevented, only priced.** See
-  [When the network is down](../members/when-the-network-is-down.md).
+- **Offline overspending cannot be prevented.** A seller sees one payment and
+  the certificate's limit, not what the payer spent elsewhere. Going over the
+  limit is recorded against the payer. Payments past the 15th on one
+  certificate are refused without a record. See
+  [What a seller can and cannot see](../members/when-the-network-is-down.md#what-a-seller-can-and-cannot-see).
 - **Nothing rate-limits a paired member.** Every input is size-bounded, and the
   station bounds what one caller can hold open, but no surface limits how often
   one identity may call it. At pilot scale the pairing gate is the accepted

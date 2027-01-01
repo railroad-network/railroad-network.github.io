@@ -56,8 +56,8 @@ private:
   station who paid whom, the amount, the note, your reason and the response, who
   the jurors are and how each voted. A read-replica of the station never learns
   that the dispute ended, so it goes on giving all of this out.
-- **A case against a member.** Spending the same money twice, or signing two
-  conflicting records, opens one. Any member can read who is accused, the
+- **A case against a member.** Spending past a certificate's limit, or signing
+  two conflicting records, opens one. Any member can read who is accused, the
   conflicting records in full (usually payments, with amounts and notes), the
   jurors and each ballot.
 - **Your standing.** Others see your band, and your score rounded down to a half
@@ -66,10 +66,12 @@ private:
   vouches you have received. For goods with a stock count they see the units
   left, so a fall shows a sale and, at the listed price, about what it paid. For
   a sold-out listing they see when the last sale settled.
-- **Whatever someone carries for you.** A sheet, voucher or bundle is not
-  encrypted. Whoever carries it can read it, and a member who hands your payment
-  to the station learns whether it was accepted and, if not, why. The reason can
-  be that you are at the debt floor.
+- **Whatever someone carries for you.** A voucher or bundle is not encrypted,
+  so whoever carries it can read it. A receipt shows no names or amounts: only a
+  hash for each record, whether the station accepted it, and why it refused one.
+  Someone who knows a receipt is yours learns those outcomes, and so does a
+  member who hands your payment to the station. A reason for refusal can be that
+  you are at the debt floor.
 
 **Whoever runs the station can read everything:** every balance, payment and
 note. So can anyone who hosts a read-replica of it, and anyone who can open a

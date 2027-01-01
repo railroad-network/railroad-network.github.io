@@ -211,6 +211,10 @@ before it signs, so a folder, or another path it cannot write, fails with
 nothing signed. To print the voucher, run
 `rrn paper render --in voucher.txt --out sheets/`.
 
+The voucher holds that one payment and the certificate, not your earlier
+payments. It is not encrypted. The receiver needs an up-to-date wallet,
+because an older one cannot read this voucher.
+
 **Handing over the voucher is paying.** The receiver can deliver the payment
 without you, and your time to dispute it starts when they do, even while you
 are offline. If you lose this wallet, ask the receiver before you pay again.
@@ -226,6 +230,10 @@ rrn wallet submit
 ```
 
 With no station in reach, export it for a courier instead of the last command.
+
+Both `show` and `confirm` tell the receiver the certificate's limit, and that
+you may have spent from it already. A receiver who accepts no more than the
+limit from one certificate in all can lose no more than that to it.
 
 For a payment against a certificate, `confirm --from` puts the payer's signed
 payment in the receiver's outbox ahead of the confirmation. One delivery then
@@ -250,10 +258,11 @@ it, the headroom stays reserved past its expiry, through the delivery grace
 (14 days by default) and the clock-skew tolerance. Reserve before a market
 day or a trip; return the remainder when you are back.
 
-> **Never spend one certificate twice.** The station will refuse the second
-> spend when both arrive and record the double-spend as provable equivocation.
-> Your standing drops to nothing and a jury case opens. This is the one fraud
-> the system cannot prevent offline, only price.
+> **Never go past a certificate's limit.** Several payments from one
+> certificate are fine while their total stays within it. Your wallet refuses
+> to sign past the limit, or to sign a 16th payment. If a payment over the
+> limit reaches the station anyway, the station refuses it and records provable
+> equivocation: your standing drops to nothing and a jury case opens.
 
 ## When a payment is refused
 
@@ -362,7 +371,7 @@ A wallet exported from the phone app restores the same way; see
 
 **One key, one device.** Do not copy a wallet directory to a second machine
 and sign from both. Two records at the same outbox position are equivocation,
-with the same consequence as a double-spent certificate, and the software
+with the same consequence as an overspent certificate, and the software
 cannot stop a determined member from doing it to themselves.
 
 ## Recover a lost key from your circle

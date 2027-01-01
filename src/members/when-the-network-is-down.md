@@ -59,11 +59,13 @@ arrives.
 A **headroom certificate** fixes that. While you are still connected, you ask
 the station to reserve part of your credit headroom, say 10 Commons. The
 station signs a certificate saying so. Later, offline, you pay against it: the
-receiver checks the certificate is genuine, is yours, has room, and has not
-expired. They can hand over the goods knowing the credit was already set
-aside. The command-line wallet requests, holds, and spends against
-certificates and writes a **spend voucher** the receiver can verify without
-the station; the operator can also print a certificate as a wallet card.
+receiver checks that the certificate is genuine and is yours, that this
+payment fits its limit, and that it has not expired. The station set that
+credit aside, but the receiver cannot tell [how much of it you have
+used](#what-a-seller-can-and-cannot-see). The command-line wallet requests,
+holds, and spends against certificates and writes a **spend voucher** the
+receiver can verify without the station; the operator can also print a
+certificate as a wallet card.
 
 The trade is that reserved headroom is idle headroom. A 10-Common certificate
 is 10 Commons you cannot spend online until you return what you did not use.
@@ -86,7 +88,9 @@ before your earlier payments do, they are not affected.
 ## Handing over a voucher is paying
 
 When you pay against a certificate, your wallet can write a **voucher** for the
-seller. Handing it over is the same as handing over the money.
+seller. Handing it over is the same as handing over the money. A voucher holds
+this one payment and the certificate. It is not encrypted, so whoever receives,
+finds or photographs it can read who paid whom, how much and the note.
 
 - **The seller can finish the payment without you.** A seller who uses the
   command-line wallet sends your signed payment to the station along with their
@@ -130,19 +134,34 @@ The wallet can only protect you from what it remembers. Ask the person you paid
 before you pay again if you have lost or restored your wallet, if you keep a
 second copy of it, or if your first payment still shows as pending.
 
-## The one thing you must not do
+## What a seller can and cannot see
 
-A certificate holder could try to spend the same certificate twice with two
-different people, each of whom can only see the spends the payer chooses to
-show. The cap on the certificate bounds what the community can lose. When both
-records reach the station, the second is refused and the double-spend is
-recorded as **provable equivocation**: your standing drops to nothing, you can
-issue no new certificates, and a jury case opens.
+A seller who gets a voucher sees this payment and the certificate's limit. They
+do not see whom else you paid, or what is left of the certificate. The voucher
+does carry the number of payments you made on that certificate before this one,
+and nothing else about them.
 
-This is the one fraud the system cannot prevent offline, only price. The price
-is your whole standing. The rules are locked in
-[ADR-0021](https://github.com/railroad-network/station/blob/main/docs/adr/0021-escrowed-offline-spending-certificates.md)
-and [ADR-0025](https://github.com/railroad-network/station/blob/main/docs/adr/0025-equivocation-dispute-cases.md).
+> **If you are the seller,** assume the payer may have spent from the
+> certificate already. Never accept more than its limit from one certificate in
+> all, counting everything you have taken against it. Then you can lose no more
+> than the limit to that certificate.
+
+The station never admits more than the limit against one certificate. A payment
+that would go over it is refused and recorded against the payer as **provable
+equivocation**: their standing drops to nothing, they can get no new
+certificates, and a jury case opens.
+
+The station also refuses every payment past the 15th on one certificate, and
+records nothing for it.
+
+The command-line wallet refuses to sign either kind of payment. Someone who
+changes the software can sign them anyway, and nothing offline can stop that.
+Going over the limit has a price. Going past the 15th payment does not. The
+rules are locked in
+[ADR-0021](https://github.com/railroad-network/station/blob/main/docs/adr/0021-escrowed-offline-spending-certificates.md),
+[ADR-0025](https://github.com/railroad-network/station/blob/main/docs/adr/0025-equivocation-dispute-cases.md)
+and
+[ADR-0040](https://github.com/railroad-network/station/blob/main/docs/adr/0040-certificate-backed-spends-cannot-be-voided-by-their-signer.md).
 
 ## What the station does meanwhile
 

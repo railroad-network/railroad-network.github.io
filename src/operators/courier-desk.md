@@ -34,12 +34,14 @@ drives to town, a bicycle. There are three kinds of thing in their pocket.
 - **Cards**, printed once and carried by their owner: a member's address as a
   credential card, or a headroom certificate as a wallet card.
 
-**A courier needs no trust with anyone's money.** Every record is signed by its
-author and the station re-checks every signature. A courier can lose, delay, or
-duplicate what they carry. They cannot forge or alter it. A sheet holds no key:
-losing one is a delay, never a loss of funds. It is not encrypted, so whoever
-holds it can read who paid whom, how much and the note. This is the whole
-design of the offline path, locked in
+**A courier needs no trust with anyone's money.** Every record is signed by
+its author and the station re-checks every signature. A courier can lose,
+delay, or duplicate what they carry. They cannot forge or alter it. A sheet
+holds no key: losing one is a delay, never a loss of funds. Nothing on it is
+encrypted. Whoever holds a bundle or a voucher can read who paid whom, how
+much and the note. A receipt sheet shows no names or amounts, only record
+hashes, outcomes and refusal reasons. This is the whole design of the offline
+path, locked in
 [ADR-0020](https://github.com/railroad-network/station/blob/main/docs/adr/0020-single-writer-log-dtn-submission.md).
 
 ## What you need at the desk
@@ -106,7 +108,7 @@ The commonest reasons, and what to tell the courier to tell the member:
 | `nonce-gap` | An earlier record from this member has not arrived yet. Records from one device form a chain and land in order. | Wait. The earlier one is on its way, or was lost and needs re-sending. Re-ingest this sheet afterwards. |
 | `debt-floor` | The payment would have taken the payer below the debt floor, and no headroom certificate backed it. | The payer needs a certificate before going offline next time. See below. |
 | `bad-signature` | The bytes do not match the signature: a scan error, a corrupted line, or tampering. | Re-scan. If it persists, the sheet is not what the member printed. |
-| `cert-expired`, `cert-overspent`, `cert-returned`, `cert-unknown`, `cert-wrong-member` | A certificate-backed spend failed one of its checks. On a spend, `cert-returned` means the payer had already returned the certificate, and this spend takes the total past what the return declared. | The receiver should have caught most of these when they accepted the payment. A spend past the certificate's cap, or past what its return declared, is recorded as equivocation, which costs the payer their whole standing. |
+| `cert-expired`, `cert-overspent`, `cert-returned`, `cert-unknown`, `cert-wrong-member` | A certificate-backed spend failed one of its checks. On a spend, `cert-returned` means the payer had already returned the certificate, and this spend takes the total past what the return declared. | The receiver checks only the one payment, so they cannot see a total over the cap or a returned certificate. A spend past the certificate's cap, or past what its return declared, is recorded as equivocation, which costs the payer their whole standing. A payment past the 15th on one certificate is refused as `rejected`, and nothing is recorded. |
 | `read-replica` | You are at a replica, not the community's writer. | Carry the sheet to the writer station. A replica admits nothing. |
 | `not-enrolled` | The signer is not enrolled here, so they can spend only what they hold. | Have them pair, or, for a member who never pairs, run `station enroll <address>` after the same in-person check. The same record can then be carried again. |
 | `expired` | The record arrived after its expiry. | The member signs a new one. |

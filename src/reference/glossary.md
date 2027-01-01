@@ -52,8 +52,8 @@ window for emergency-kind proposals to 24 hours, freezes the Charter, pins the
 electorate, and changes nothing else. Self-expiring.
 
 **Equivocation.** Two conflicting records signed by the same member, such as
-a headroom certificate spent twice offline. Provable from the log; costs the
-member their entire standing and opens a jury case.
+a headroom certificate spent past its limit offline. Provable from the log;
+costs the member their entire standing and opens a jury case.
 
 **Established member.** A member whose computed standing is at least 2.0 and
 whose identity is anchored by vouches. The electorate and the jury pool.
@@ -93,7 +93,8 @@ Charter amendment, or an emergency measure. Co-signed, then voted on, then
 tallied from the log.
 
 **Receipt.** The station's signed answer to a delivered record, saying whether
-it was admitted, was already known, or was refused and why.
+it was admitted, was already known, or was refused and why. It shows no names
+or amounts.
 
 **Recovery circle.** The 3 to 7 members who each hold one sealed shard of a
 member's key; any three rebuild it on a new device.
@@ -144,8 +145,9 @@ among member holders and never written to disk; rebuilt at every boot by the
 unlock ceremony.
 
 **Voucher.** What a payer hands the receiver with a certificate payment: the
-signed payment and what the receiver needs to check it offline. Handing it over
-is paying.
+signed payment and the certificate, which is what the receiver needs to check
+it offline. It holds no other payment and is not encrypted. Handing it over is
+paying.
 
 **Vouch.** A signed attestation by one member that another member's key
 belongs to a real, known person. Carries a stake; feeds standing and identity

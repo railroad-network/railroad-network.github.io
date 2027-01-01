@@ -80,9 +80,10 @@ Assign before the day:
 Choose two or three. The software should catch every one; the drill is to see
 whether the people notice.
 
-1. **Spend one certificate twice**, to two different receivers. Expect the
-   second refused as an overspend when both arrive, and the member's standing
-   gone. Use a throwaway identity, or accept the consequence.
+1. **Spend past a certificate's limit.** Pay two receivers amounts that add up
+   to more than the limit. Expect the adversary's own wallet to refuse to sign
+   the second. Only changed software gets further, so the drill does not reach
+   the station's refusal or the penalty.
 2. **Hand a courier a sheet with one page missing.** Expect the rest to land
    and the author to re-send the missing record later.
 3. **Scan the same sheet twice.** Expect the same receipt and nothing
@@ -101,7 +102,7 @@ Afterwards verify with the steward:
   The software test checks exactly this; you check it on paper.
 - **No record was silently lost.** Everything on the log sheet has a receipt
   or a known re-send.
-- **Exactly the planted double-spend was flagged**, and nothing honest was.
+- **The planted overspend was never signed**, and nothing honest was flagged.
 - **No settlement happened before its window elapsed** from *arrival* at the
   station, not from when the record was signed.
 - **The unlock ceremony completed** with the holders you actually had, in the

@@ -26,9 +26,9 @@ Say this to each person before they join.
 - A member cannot read another member's balance or payment history.
 - A disputed payment can be read by any member while the dispute is open, and
   on a read-replica afterwards too: who paid whom, the amount, the note, what
-  each side said, the jurors and their verdicts. So can a case against a member
-  for spending twice or signing conflicting records, with the records that prove
-  it.
+  each side said, the jurors and their verdicts. So can a case against a
+  member for spending past a certificate's limit or signing conflicting
+  records, with the records that prove it.
 - A goods listing's stock count shows when it sells.
 - Standing is visible to others: the band, and the score rounded down to a half
   point.

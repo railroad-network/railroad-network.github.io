@@ -64,11 +64,11 @@ Both use the same bounded windows and fail open the same way.
 
 One kind of case is opened by the station rather than a member: **provable
 equivocation**, when two conflicting records signed by the same member reach
-the station, for instance a headroom certificate spent twice offline. The
-member's standing drops to nothing immediately, and a jury case opens with the
-evidence attached. Any member can read the case: who is accused, the
-conflicting records in full (usually payments, with amounts and notes), the
-jurors and each ballot.
+the station, for instance offline payments that add up to more than their
+headroom certificate's limit. The member's standing drops to nothing
+immediately, and a jury case opens with the evidence attached. Any member can
+read the case: who is accused, the conflicting records in full (usually
+payments, with amounts and notes), the jurors and each ballot.
 
 The jury either **confirms** the evidence or **overturns** it, which lifts the
 penalty. The common honest case for an overturn is a member who restored an
