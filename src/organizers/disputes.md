@@ -12,6 +12,10 @@ window, from the app or the command line. Contesting **freezes settlement** of
 that one payment; nothing else is affected. The disputer writes a short
 reason and may attach a fingerprint of evidence held elsewhere.
 
+If the station is restored from a backup made before the dispute, the dispute
+is lost and the payment can settle, so tell members to [check after a
+restore](../operators/backups-and-key-recovery.md#backups).
+
 The other party may file a response. Neither is required to.
 
 Tell both sides that a dispute is not private. While it is open, and on a

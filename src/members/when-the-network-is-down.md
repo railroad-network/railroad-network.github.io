@@ -35,7 +35,10 @@ Routes a record can take:
   courier carries the sheet to the station's [courier desk](../operators/courier-desk.md).
   Receipts come back the same way.
 - **Radio.** Where the community has set up LoRa radios, a bundle hops over
-  the air with no infrastructure. See [Radio and text message](../operators/radio-and-sms.md).
+  the air with no infrastructure. The link between the two stations is
+  encrypted, so radio listeners cannot read it, but the people running both
+  stations can. That covers nothing a person carries. See
+  [Radio and text message](../operators/radio-and-sms.md#what-each-one-leaks).
 - **Text message.** Designed and tested, but the physical gateway is not
   built. Do not count on it today.
 

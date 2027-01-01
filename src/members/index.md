@@ -71,7 +71,8 @@ private:
   hash for each record, whether the station accepted it, and why it refused one.
   Someone who knows a receipt is yours learns those outcomes, and so does a
   member who hands your payment to the station. A reason for refusal can be that
-  you are at the debt floor.
+  you are at the debt floor. Sent by radio between two stations, a delivery is
+  encrypted on the air, but the people running both stations read it.
 
 **Whoever runs the station can read everything:** every balance, payment and
 note. So can anyone who hosts a read-replica of it, and anyone who can open a

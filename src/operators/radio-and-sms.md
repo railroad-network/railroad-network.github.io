@@ -14,12 +14,25 @@ is locked in
 
 ## What each one leaks
 
-A record is signed, not encrypted. Treat its contents (who paid whom, how much,
-the note) as readable by whoever carries it. A carrier also adds **metadata**:
-a radio has a location and a traffic pattern; a phone number has an owner and a
-carrier that logs who texted whom, and when. A community under surveillance
-pressure should route sensitive traffic on [paper](courier-desk.md), which has
-no electronic trace, and treat radio and SMS as conveniences for reach.
+A record is signed, not encrypted. Treat its contents (who paid whom, how
+much, the note) as readable by whoever carries it: a person with a sheet or a
+USB stick, and the phone network for a text message.
+
+Reticulum is the exception. It encrypts the link between the two stations'
+adapters, so a radio listener or a relay node cannot read a delivery, and
+nothing else hides it on the air. The operators of both stations read what is
+sent, as does a compromised adapter or Reticulum package, and this project has
+not audited the encryption and does not count it as a protection boundary
+([threat
+model](https://github.com/railroad-network/station/blob/main/docs/threat-model.md)).
+
+A carrier also adds **metadata**. A radio listener learns when a station sends
+and how much, can find the transmitter, and sees from its unencrypted
+announcements, named `rrn-station`, what it is. A phone number has an owner
+and a carrier that logs who texted whom, and when. A community under
+surveillance pressure should route sensitive traffic on
+[paper](courier-desk.md), which has no electronic trace, and treat radio and
+SMS as conveniences for reach.
 
 ## LoRa radio
 

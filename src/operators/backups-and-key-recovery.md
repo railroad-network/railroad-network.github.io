@@ -54,6 +54,12 @@ restores everything, pairings included, so members' phones simply resume. The
 ledger resumes from the snapshot: anything transacted after your last backup
 is gone. That is why the routine is weekly.
 
+**A dispute raised after that backup is lost too, and the payment it froze can
+then settle**, about 30 seconds after the station starts if its window has
+passed. Tell members to check after a restore and to raise the dispute again
+while the window is still open, because once the payment has settled only a
+payment back undoes it.
+
 The archive does not hold the key-recovery package, so run
 `station recovery setup` again after a restore. An archive made before
 7 December 2026 is unsigned. It still restores with the passphrase, with a

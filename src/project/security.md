@@ -54,9 +54,12 @@ Some limitations worth knowing as a user:
   are not. See [What others can see](../members/index.md#what-others-can-see).
 - **The operator reads everything.** So can anyone who hosts a read-replica,
   and anyone who can open a backup or copy the database.
-- **Radio and SMS carry signed records, not encrypted ones**, and they leak
-  metadata: a radio has a location and a phone number has an owner. Communities
-  under surveillance pressure should prefer paper for sensitive traffic.
+- **Carried records are signed, not encrypted.** Paper, a courier's drive and
+  SMS show them to whoever handles them. Over Reticulum, link encryption
+  between the two stations keeps radio listeners out, but it is unaudited and
+  not counted as a protection boundary. Radio and SMS also leak metadata: a
+  radio has a location and a phone number has an owner. Communities under
+  surveillance pressure should prefer paper for sensitive traffic.
 - **Offline overspending cannot be prevented.** A seller sees one payment and
   the certificate's limit, not what the payer spent elsewhere. Going over the
   limit is recorded against the payer. Payments past the 15th on one
