@@ -60,15 +60,18 @@ Railroad Network is built in phases, each meant to be useful on its own.
   [command-line wallet](../members/using-a-computer.md); the phone screens are
   not written. The app also cannot make a payment voucher or confirm from one,
   and cannot read a payment note.
-- **Members cannot rule on a contested payment.** Nothing tells a member that
-  they were called to a jury, the app opens a dispute only from your own
-  payments, and the command-line wallet has no command to rule with. The same
-  holds for a vote on an appeal. Expect a dispute to end with the payment
-  standing. Equivocation cases can be ruled on.
+- **The phone app cannot judge a contested payment.** Nothing in it tells a
+  member that they were called to a jury, and it opens a dispute only from your
+  own payments. The same holds for a vote on an appeal. The command-line wallet
+  can do both. Where the called jurors use the phone app, expect a dispute to end
+  with the payment standing. Equivocation cases can be ruled on from either.
 - **The next version of the app is not published.** No version of the app has
   been published yet. The next one shows the cases that need you, lets you
   answer, rule, appeal and vote, and can send one notification that a case needs
   you. The rest of this site describes the app before that change.
+- **The phone app does not show some newer rules.** It does not say whether a
+  vouch counts yet or when a seller's yes to a regular service runs out, and it
+  has no button to take that yes back. The next version, as it stands, does not add these.
 - **Three dispute actions in the app trust the station's description.**
   Raising a dispute, responding to one, and opening an appeal or escalation
   sign over a payment the phone has not checked. Confirming, ruling, ballots,

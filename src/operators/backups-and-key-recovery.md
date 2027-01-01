@@ -142,7 +142,7 @@ out of date or wrong, so run `station recovery setup` again.
 | Passphrase lost, machine fine | `station recovery restore` | Key recovery |
 | Machine dies **and** passphrase lost | `station recovery restore --from-backup <archive>` | Both |
 | A member loses their phone | They rebuild their key on a new device from their recovery circle (**Recover an existing identity** in the app, or `rrn wallet recover` on a laptop), or restore their wallet export | Each member, in-app |
-| A member's phone is stolen | `station unpair <addr>` **first**. The member recovers on a new phone and re-pairs only if nobody else can open the stolen wallet. Otherwise, retire the key (next row). | Nothing to prepare |
+| A member's phone or laptop is stolen | `station unpair <addr>` **first**. The member recovers and re-pairs only if [nobody else can open the stolen wallet](pair-phones-and-wallets.md#when-a-phone-is-lost-or-a-member-leaves). Otherwise, retire the key (next row). | Nothing to prepare |
 | A member cannot get their key back, or someone else can open it | `station unpair <addr>`, then [`station enroll <addr> --retire-key`](pair-phones-and-wallets.md#when-a-phone-is-lost-or-a-member-leaves), and pair the new key | Nothing to prepare |
 
 The first three rows protect the community. The last three protect a member,

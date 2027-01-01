@@ -42,7 +42,11 @@ No version of the app has been published yet. The next one shows the cases that
 need you, such as a contested payment you are called to judge, lets you answer,
 rule, appeal and vote, and can send one notification that a case needs you. The
 rest of this site describes the app before that change, so until your app does
-these things, expect a dispute to end with the payment standing.
+these things, expect a dispute to end with the payment standing wherever the
+called jurors use the app. Jurors with the [command-line
+wallet](using-a-computer.md#disputes-from-a-laptop) can rule today. As it
+stands, the next version still does not show whether a vouch counts yet, or when
+a seller's yes to a regular service runs out.
 
 ## If the app stops syncing in the background
 

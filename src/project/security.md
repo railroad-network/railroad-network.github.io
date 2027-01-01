@@ -43,7 +43,9 @@ Some limitations worth knowing as a user:
   founder signs the charter exactly as their screen shows it. Raising a
   dispute, responding to one, and opening an appeal or escalation still sign
   over a payment as the station describes it, so for those three you trust
-  your station's operator. See the
+  your station's operator. The command-line wallet checks the payment before it
+  rules or votes; its `raise`, `respond`, `appeal` and `escalate` sign over the
+  id you type without checking the payment. See the
   [mobile audit, 2026-10](https://github.com/railroad-network/mobile/blob/main/docs/security/audit-2026-10.md).
 - **A compromised phone or station OS is out of scope.** The software
   defends the wire and the disk; it cannot defend against a machine that is
@@ -71,9 +73,13 @@ Some limitations worth knowing as a user:
 - **A stolen key acts as its member until its enrollment is ended.** Unpairing
   the phone stops it syncing and vouching, but records it signs are still taken
   from paper or radio. Recovering the same key and pairing it again lets the
-  stolen copy back in. Vouches made before the unpairing stand unless the
+  stolen copy back in, so recover it only if nobody else can open the stolen
+  wallet. Otherwise retire it. Vouches that counted before then stand unless the
   operator revokes the whole key as a fake. See
   [When a phone is lost or a member leaves](../operators/pair-phones-and-wallets.md#when-a-phone-is-lost-or-a-member-leaves).
+- **A vouch cannot be taken back.** One given early can start to count weeks
+  later without asking its giver, and the operator's list shows nothing of it
+  until then. See [Vouch early](../members/vouching-and-standing.md#vouch-early).
 - **Offline overspending cannot be prevented.** A seller sees one payment and
   the certificate's limit, not what the payer spent elsewhere. Going over the
   limit is recorded against the payer. Payments past the 15th on one

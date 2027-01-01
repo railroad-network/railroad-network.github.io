@@ -47,9 +47,10 @@ that the first handshake was with the right machine.
 - **Set up social recovery** as soon as there are a few members you trust.
   The app nudges you from the Home screen ("Protect your account"), and export
   your wallet too. See [Back up and recover your keys](keep-your-keys-safe.md).
-- **Get vouched for.** Ask someone who knows you to vouch. Until you have
-  some standing, larger payments and governance are closed to you. See
-  [Vouching and standing](vouching-and-standing.md).
+- **Get vouched for.** Once you have paired, ask someone who knows you to
+  vouch, even if they are new too: their vouch [waits and starts by
+  itself](vouching-and-standing.md#vouch-early). Until you have some standing,
+  larger payments and governance are closed to you.
 - **Read the Charter.** Community → Governance shows the founding document
   everyone signed up to.
 

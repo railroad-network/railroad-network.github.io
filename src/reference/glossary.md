@@ -5,8 +5,9 @@ to the log. Every time-bounded rule (settlement windows, voting windows,
 dispute windows) is anchored on it, never on the time a phone wrote into the
 record, because phones' clocks may be wrong or lying.
 
-**Appeal.** A party's request that the established members overturn a jury's
-ruling. The ruling stands unless enough of them vote against it.
+**Appeal.** A request, by the side a ruling went against, that the established
+members overturn a jury's ruling. The ruling stands unless enough of them vote
+against it.
 
 **Bootstrap grace.** The state of a community with fewer than three
 established members. During grace the electorate and jury pool are the
@@ -125,8 +126,9 @@ member's device and the station, so the plain-HTTP transport needs no TLS
 and the pairing-code comparison is the only trust step.
 
 **Retiring and revoking a key.** The operator's two ways to end an
-enrollment. Retiring is for a lost phone, a departure or a death: the vouches
-the key gave stand. Revoking a fake voids them.
+enrollment. Retiring is for a lost phone, a stolen one someone else can open, a
+departure or a death: the vouches that already count stand. Revoking a fake
+voids them.
 
 **Settlement window.** The delay between a payment being confirmed and the
 balances moving: 24 hours for Tier 1, 48 hours for Tier 2. Doubles as the
@@ -172,6 +174,8 @@ paying.
 
 **Vouch.** A signed attestation by one member that another member's key
 belongs to a real, known person. Records a stake that nothing takes today;
-feeds standing and identity anchoring.
+feeds standing and identity anchoring. A vouch from someone without enough
+standing waits and starts by itself; one given before both members had joined
+never counts.
 
 **Writer.** The one station per community that owns and appends to the log.

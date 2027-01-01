@@ -69,7 +69,8 @@ moves until it is agreed.
 An inquiry keeps the listed price, and whether offers are invited, as they were
 when the buyer opened it. Once something is agreed, it stays agreed, and a
 running contract keeps going, even if the listing changes or closes or either
-side's standing falls.
+side's standing falls. The one exception is a yes to a [regular
+service](#recurring-services), which runs out.
 
 A listing's requirements are checked once, when the inquiry is opened. A
 provider can still agree with a buyer whose standing has fallen since.
@@ -94,7 +95,15 @@ For a service that repeats, such as weekly deliveries or a standing patrol,
 the buyer signs a **contract** from an agreed inquiry instead of a one-off
 payment. The contract records the terms; charges against it are payments
 linked to the contract as they fall due. Either party can end a contract
-early.
+early, with its notice and any early exit fee.
+
+The seller's **yes lasts seven days**. The buyer sets up the contract in that
+time, or asks again. Until the buyer has set it up, the seller can take the yes
+back. So say yes only when you mean to hold the place for a week.
+
+**The phone app shows neither the date nor a button to take a yes back.** A
+buyer who tries after seven days is only told that it did not work; ask the
+seller again. A yes that was taken back shows in the app as declined.
 
 ## Rules of the road
 
@@ -113,9 +122,12 @@ early.
 The operator has the marketplace at the station console, under `rrn`: `list`,
 `browse`, `need`, `matches`, `inquire`, `inquiry-reply`, `inquiry-close`,
 `settle-inquiry`, and `contract`. These commands act as the station's own
-wallet. The members' command-line wallet has no marketplace, and the app cannot
-yet post a need. The
-[command reference](../reference/cli/rrn.md#rrn-list) has every option.
+wallet. For a regular service that wallet offers, `rrn show-inquiry
+<inquiry-id>` shows the sign-up deadline as `sign_up_by`, in Unix seconds, and
+`rrn inquiry-close <inquiry-id> --outcome declined` takes the yes back. The
+members' command-line wallet has no marketplace, and the app cannot yet post a
+need. The [command reference](../reference/cli/rrn.md#rrn-list) has every
+option.
 
 The data model is locked in
 [ADR-0010](https://github.com/railroad-network/station/blob/main/docs/adr/0010-marketplace-data-model.md).

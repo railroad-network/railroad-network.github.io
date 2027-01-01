@@ -131,7 +131,8 @@ Sync pulls your nonce, the position of your outbox as the station knows it,
 your balance, and any delivery receipts waiting for you. Run it whenever you
 are back in range. **It is mandatory after any restore or recovery** (see
 below), because a wallet that does not know how far its own history got would
-sign a record the station reads as a forked identity.
+sign a record the station reads as a forked identity. `sync` also ends with a
+line for each case that asks something of you.
 
 ## Everyday use
 
@@ -142,7 +143,8 @@ sign a record the station reads as a forked identity.
 | Confirm a payment addressed to you | `rrn wallet confirm <tx-id>` (offline: `--from <voucher or note file>`) |
 | Hand one offline payment to its receiver | `rrn wallet note <tx-id> --out note.txt` |
 | Vote on a proposal | `rrn wallet vote <proposal-id> yes` (or `no`, `abstain`) |
-| Contest a confirmed payment | `rrn wallet dispute <tx-id> --reason "…"` |
+| Contest a confirmed payment | `rrn wallet dispute raise <tx-id> "…"`, then `submit` |
+| See the [disputes](#disputes-from-a-laptop) you have a part in | `rrn wallet dispute list` |
 | Vouch for someone | `rrn wallet vouch rrn1<address> --statement "…" --stake <amount>` |
 | Rule on an equivocation case you were called to | `rrn wallet equivocation rule <case> confirm` (or `overturn`) |
 | Your transactions, live from the station | `rrn wallet transactions` |
@@ -504,12 +506,40 @@ positions this copy already used.
 A wallet exported from the phone app restores the same way; see
 [Back up and recover your keys](keep-your-keys-safe.md#restoring-from-an-export).
 
-**One key, one device.** Do not copy a wallet directory to a second machine
-and sign from both. Two records at the same outbox position are equivocation,
-with the same consequence as an overspent certificate, and the software
-cannot stop a determined member from doing it to themselves.
+### One wallet signs from one place at a time
+
+Do not copy a wallet to a second machine and sign from both. Two records at the
+same outbox position are equivocation: your standing drops to nothing and a jury
+case opens. The software cannot stop a determined member from doing it to
+themselves.
+
+If `sync` warns `do not sign`:
+
+1. Stop using every copy but one.
+2. Do what the message says. If this copy is only behind the station, run `sync`
+   again once no other copy is signing, and it catches up.
+3. If it says the station holds a different record, or says not to `submit` or
+   `export`, deliver nothing from this copy. Use the copy whose record the
+   station has.
+
+`sync` may then list records that could conflict with what another copy signed.
+For each one the other copy signed at the same position, run `rrn wallet abandon
+<hash>`.
+
+**A payment you signed cannot be abandoned**, and `submit` and `export` send it
+every time, along with anything new. If one is listed, do not run either from
+this copy again unless you know no other copy signed at that position. Use the
+other copy. If you no longer have it, ask your operator before you send
+anything.
+
+An older `rrn` can stop with `UNIQUE constraint failed` when a copy falls behind
+a second time. Update it and run `sync` again.
 
 ## Recover a lost key from your circle
+
+If the old phone or laptop was stolen, [decide first whether anyone else can
+open it](keep-your-keys-safe.md#if-your-phone-or-laptop-is-lost-or-stolen). If
+they can, do not recover that key.
 
 If you set up a recovery circle on your phone and then lost the phone, you can
 rebuild the key on a laptop. Gather at least three of your holders in person:
@@ -539,13 +569,38 @@ The recovered wallet is treated as restored: it refuses to sign until
 directory, the old one is renamed aside rather than deleted. The full member-side story is in
 [Back up and recover your keys](keep-your-keys-safe.md).
 
+## Disputes from a laptop
+
+The command-line wallet can take every step of a
+[dispute](contest-a-payment.md).
+
+```sh
+rrn wallet dispute list                              # the cases you have a part in
+rrn wallet dispute show <tx-id>                      # the payment and both sides' words
+rrn wallet dispute raise <tx-id> "<what went wrong>" # then `submit`, or a courier
+rrn wallet dispute respond <tx-id> "<your side>"     # the same
+rrn wallet dispute rule <tx-id> cancel               # or stand, if you are a called juror
+rrn wallet dispute appeal <tx-id>                    # if the ruling went against you
+rrn wallet dispute escalate <tx-id>                  # if no jury can be called
+rrn wallet dispute vote <tx-id> cancel               # or stand, in a community vote
+```
+
+`raise` and `respond` can travel by courier. The rest need the station.
+
+`show`, `rule`, and `vote` check the payment and each statement on your computer.
+`rule` and `vote` show the case and then sign **without asking**, so run `show`
+first and read it. They sign nothing if the payment cannot be checked. `appeal`
+and `escalate` do not show the case or check the payment. The dates, the counts,
+your own seat, and which statements are sent at all are the station's word.
+
 ## Rule on an equivocation case
 
 When two conflicting records signed by one member reach the station, the
 station opens an equivocation case and calls three members to judge it, and one
 more for each who has not voted after three days. The first three ballots are
-the jury, and two that match decide. Nothing tells you that you were called, so
-look at the list. If you were called, you rule from this wallet:
+the jury, and two that match decide. `rrn wallet sync` tells you when you are
+called, and `list` shows every case. If you were called, you rule from this
+wallet:
 
 ```sh
 rrn wallet equivocation list                     # every case and where it stands
@@ -588,11 +643,6 @@ explains the case itself.
   confirm, vote, dispute, vouch, and the equivocation-case commands. Listings, inquiries, contracts, and
   authoring or co-signing proposals are in the app, or in the operator's
   console commands for the station's own wallet.
-- **No jury duty on a contested payment.** Nothing tells you that you were
-  called, and there is no wallet command to find the case or to rule. There is
-  also no command to answer a dispute, appeal a ruling, or vote on an appeal.
-  Equivocation cases are the exception (see
-  [Rule on an equivocation case](#rule-on-an-equivocation-case)).
 - **One device per key**, as above.
 
 The wallet is specified by

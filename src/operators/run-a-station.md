@@ -84,6 +84,15 @@ together, and have members export again anything still on its way. The update
 also drops radio pushes that are still waiting for an answer, so send those
 again.
 
+**Vouches that did nothing now count.** A vouch from a member who was not yet
+established now starts to count once they qualify, including vouches already on
+your history. Who is established, and so who votes and who is called, can
+change as soon as you update. Run `station enroll --list` afterwards.
+
+**A seller's yes now runs out.** A yes to a regular service older than seven
+days can no longer be signed up to, including one given before the update. The
+buyer asks again.
+
 **Enrollment commands changed.** `station enroll --revoke` no longer ends an
 enrollment: use `--retire-key` or `--revoke-fake`
 ([which one](pair-phones-and-wallets.md#when-a-phone-is-lost-or-a-member-leaves)).
@@ -116,6 +125,9 @@ directory, and start it. **Never do this on the writer.** An older replica could
 keep a copy of a record signed by someone else in place of the genuine one.
 
 Paired phones reconnect by themselves. Members do not pair them again.
+
+**Dispute commands changed.** `rrn wallet dispute <tx-id> --reason` is now
+`rrn wallet dispute raise <tx-id> "<reason>"`.
 
 **Update laptop wallets after the station.** Have each member who uses
 `rrn wallet` rebuild it the way they

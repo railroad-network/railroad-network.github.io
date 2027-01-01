@@ -65,6 +65,7 @@ code follows it regardless.
 | [0047](https://github.com/railroad-network/station/blob/main/docs/adr/0047-a-delivery-and-its-answer-open-only-to-their-reader.md) | A delivery and its answer open only to their reader | Accepted |
 | [0048](https://github.com/railroad-network/station/blob/main/docs/adr/0048-a-member-can-ask-which-cases-need-them.md) | A member can ask which cases need them | Accepted |
 | [0049](https://github.com/railroad-network/station/blob/main/docs/adr/0049-a-lost-key-is-retired-not-revoked.md) | A lost key is retired, not revoked | Accepted |
+| [0050](https://github.com/railroad-network/station/blob/main/docs/adr/0050-a-vouch-given-early-counts-once-its-giver-is-established.md) | A vouch given early starts to count once its giver is established | Accepted |
 
 > **Generated page.** Built from `docs/adr/` in the `station` repo by
 > `scripts/gen-reference.sh`.

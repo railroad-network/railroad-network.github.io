@@ -203,9 +203,10 @@ of your holders reachable, with their phones. Reconstruction happens
 **entirely on your new device**; the station never sees your key and cannot
 help or hinder.
 
-1. **Tell the operator first** if the old phone was stolen rather than lost.
-   They unpair it so a thief cannot keep syncing under your name. Do this
-   before step 2.
+1. **If the old phone was stolen**, or somebody may have found it, first do the
+   first two steps of [If your phone or laptop is lost or
+   stolen](#if-your-phone-or-laptop-is-lost-or-stolen). You may need a new key
+   instead of this walkthrough.
 2. On the new phone, at the welcome screen, tap **Recover an existing
    identity**, then **From my recovery circle**.
 3. **Type your address**, the `rrn1…` string. Read it off your credential
@@ -330,24 +331,57 @@ replace it. Replacing
 it removes the other identity's recovery setup and background sync, and you pair
 with your station again.
 
-## If your phone is lost or stolen
+## If your phone or laptop is lost or stolen
 
-1. **Tell the operator.** They **unpair** the old phone so it can no longer
-   sync or vouch. The key on it is still encrypted under your passphrase; a
-   thief needs that to use it.
-2. **Can anyone else open it?** Say so if they may know your passphrase, or
-   took the phone while the app was unlocked. Then **do not rebuild the same
-   key**: once it is paired again, their copy is accepted too. Go to the last
-   paragraph below.
-3. **Otherwise, rebuild on a new phone** from your circle or your export, as
-   above, then re-pair. Your identity carries over intact.
-4. **Do not create a fresh wallet** while you can still rebuild this one; you
-   cannot merge them later. A fresh wallet is a new identity starting from zero.
+Do these in order.
 
-If someone else can open your key, or you cannot rebuild it at all, the
-operator retires the old key, which costs nobody you vouched for their place.
-You start again with a new one, and an established member has to vouch for it.
-What the old key held or owed stays on it.
+1. **Tell the operator at once.** They **unpair** it, so it can no longer sync,
+   vouch, or rule or vote on a dispute.
+2. **Decide whether anyone else can open your wallet.** Say yes if any of these
+   is true:
+   - They may know or guess your passphrase.
+   - The app or wallet was open when it was taken.
+   - **Sync while the app is closed** was on, and they may get past your phone's
+     lock or break into it.
+   - You are not sure.
+3. **If nobody else can open it,** rebuild the same key from your circle, your
+   export, or your `rrn wallet backup` folder, and pair again. You keep your address, balance, and standing. On a
+   laptop, first make sure everything the old one signed has reached the
+   station. A record still on paper or radio that arrives after the new laptop
+   has signed counts as signing twice, and your standing drops to nothing. If
+   you cannot know, take step 4 instead.
+4. **If someone else can open it, do not rebuild and pair the same key.** Once
+   it is paired again, their copy is accepted too. Ask the operator to retire
+   the key. Start a new wallet and pair it. Have someone who knows you vouch for
+   you again; it counts once they are established. Set up a new recovery circle
+   in the phone app, or make a new `rrn wallet backup` on a laptop. Retiring
+   costs nobody you vouched for their place. What the old key held or owed stays
+   on it.
+5. **If you took step 4, tell people to stop paying your old address.** If
+   someone pays you under a recurring contract, they compare what ending it
+   costs with what is left to pay, and end it if that is less.
+6. **If you held recovery pieces for others,** ask them to set up their circles
+   again. You no longer have the piece, and a thief who opens your wallet does.
+
+If you later learn that the stolen wallet was opened, ask the operator to retire
+the key then.
+
+Do not create a fresh wallet while you can still safely rebuild this one. A
+fresh wallet is a new identity that starts from zero, and the two cannot be
+merged.
+
+### What a thief with your key can still do
+
+Unpairing does not stop everything. Until the operator retires the key, records
+it signs can still arrive by paper, file, or radio. A thief can pay in your name
+down to the debt floor, and propose, co-sign, and vote.
+
+After the key is retired, they still have what it holds, including anything paid
+to it later, and any certificate it already had. They can still vote where a
+vote was already open, and confirm payments made to that address. They can also
+contest or answer a dispute over its payments. In an emergency already in force,
+they can vote on its emergency proposals. If you are a founder, tell the other
+founders at once: your seat stays while the founders hold the vote.
 
 ## Housekeeping that matters
 
