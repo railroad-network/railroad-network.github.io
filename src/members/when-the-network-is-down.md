@@ -12,7 +12,8 @@ that can happen later.
 > vote, or contest, tells you so, and you try again when connected. Nothing is
 > queued on the phone. It cannot make or accept a payment voucher either. The
 > Rust core behind the app already has the outbox, certificate, and bundle
-> functions; the screens are not written. Until they are, a phone member's
+> functions; the screens are not written. It cannot read a payment note either.
+> Until they are, a phone member's
 > offline options are to wait, or to trade on paper through a member with a
 > laptop. The rest of this page describes the mechanism as it exists, so you
 > know what a receipt or a certificate is when you meet one.
@@ -45,12 +46,25 @@ Routes a record can take:
 You do not have to trust a courier with your money. Every record is signed by
 its author and re-checked by the station. A courier can lose or delay what they
 carry. They cannot forge or alter it. They can read it, so choose one you are
-content to show who paid whom, how much and the note. Sending the same record
+content to show who paid whom, how much and the memo. Sending the same record
 twice is always safe: the station recognises it and never admits a payment
 twice.
 
 > **A receipt is proof. The absence of one is not proof of anything.** Keep
 > re-sending until the receipt comes back.
+
+## Paying a neighbour without a certificate
+
+With the station out of reach, a payer on the command-line wallet can hand the
+receiver a **payment note**, a file or QR code that holds one payment. The
+receiver confirms from it without the station, and does not see the payer's
+other payments.
+
+**A payment note promises nothing.** The receiver is paid only if the payer's payment
+also reaches the station and the payer has the credit for it then. The payment
+stays signed even if the receiver turns the note down, so agree how you will pay
+before you sign. [Using a computer](using-a-computer.md#pay-a-neighbour-offline-with-a-payment-note)
+gives the commands.
 
 ## Before the storm: headroom certificates
 
@@ -93,7 +107,7 @@ before your earlier payments do, they are not affected.
 When you pay against a certificate, your wallet can write a **voucher** for the
 seller. Handing it over is the same as handing over the money. A voucher holds
 this one payment and the certificate. It is not encrypted, so whoever receives,
-finds or photographs it can read who paid whom, how much and the note.
+finds or photographs it can read who paid whom, how much and the memo.
 
 - **The seller can finish the payment without you.** A seller who uses the
   command-line wallet sends your signed payment to the station along with their

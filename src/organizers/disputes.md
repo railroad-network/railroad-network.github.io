@@ -2,99 +2,190 @@
 
 A payment can be contested while it is confirmed but not yet settled. This
 page explains what happens next, so organizers can explain it to members and
-then stay out of the way. The jury is designed to work without anyone
-running it.
+then stay out of the way.
+
+> **Members cannot rule on a contested payment yet.** Nothing tells a member
+> that they were called, and neither the phone app nor `rrn wallet` lets them
+> find the case. At most the station wallet can cast one ruling, and a decision
+> takes two. So for now, expect a dispute to end with the payment standing. Tell
+> your members this before they trade.
 
 ## Raising a dispute
 
 Either party to a confirmed payment can contest it during its settlement
 window, from the app or the command line. Contesting **freezes settlement** of
-that one payment; nothing else is affected. The disputer writes a short
-reason and may attach a fingerprint of evidence held elsewhere.
+that one payment; nothing else is affected. The disputer writes a short reason
+and may attach a fingerprint of evidence held elsewhere. The other party may
+file one response from the app.
 
 If the station is restored from a backup made before the dispute, the dispute
 is lost and the payment can settle, so tell members to [check after a
 restore](../operators/backups-and-key-recovery.md#backups).
 
-The other party may file a response. Neither is required to.
+## Who sees a dispute
 
-Tell both sides that a dispute is not private. While it is open, and on a
-read-replica afterwards too, any member can ask the station for the payment,
-its amount and note, the reason, the response, the jurors and their verdicts.
+| Who | What they see, and when |
+| --- | --- |
+| The two parties | The payment and what each side wrote. |
+| A juror | The same, from the call until the case closes. |
+| A voter in a community vote | The same, while the vote is open. Everyone in the dispute sees the running count. |
+| Any other member | Nothing. The station answers as if there were no such payment. |
+| Whoever runs the station | Every open case whole, including how each juror voted (`rrn dispute show`). |
 
-## The jury
+While the jury is out, a juror sees their own ruling and no count. Once two
+rulings agree, everyone in the dispute sees the count. No member is told a
+juror's name, before or after. In a small community members can guess, and a
+unanimous count then says how each ruled.
 
-The software draws **three jurors** by lot from the established members,
-weighted by standing, excluding the parties. The draw is deterministic from
-the history, so anyone can verify that the panel is the one the rules produce
-and not one somebody picked.
+Once a case closes, nobody can open it in the app or with `rrn dispute`. The
+payment's own screen shows how it came out. The records stay in the station's
+history, and anyone who hosts a read-replica or can open a backup reads them
+all.
 
-Each juror casts a verdict: uphold the dispute (the payment is voided) or
-reject it (the payment stands). **Majority rules.**
+## Who is called
 
-> **Members cannot rule on a contested payment yet.** Nothing notifies a juror.
-> The app opens a dispute only from a member's own payments, and the
-> command-line wallet has no command to rule with. The same is true of a vote
-> on an appeal or escalation. Only the station's own wallet can rule, so expect
-> a dispute to lapse and the payment to settle. Tell your members this.
+Members are called in an order drawn by lot, weighted by standing, in three
+groups. A later group is called only when the earlier ones are used up. The
+parties are in none.
 
-## Every path fails open
+1. **Established members with no tie** to either party.
+2. **Established members with a tie.** A member is tied if they vouched for a
+   party, or if a party vouched for them before they were established and they
+   are not a founder.
+3. **Founders who are not established members.** The station's own identity is
+   never one of them once the community has three established members.
 
-There is a bounded window for the jury to rule. If it closes without a
-majority, the dispute **lapses and the confirmed payment stands**. Nobody can
-stall a payment forever by contesting it, and nobody can block a ruling by
-refusing to serve. The default outcome is always the status quo.
+While the community has fewer than three established members, its founders
+count as established here: they are called in the first two groups, they vote
+on appeals, and they can re-seat a case. Every new community starts this way.
 
-## What an upheld dispute does
+## When the jury starts and ends
 
-- The pending transfer is voided. Balances do not move.
-- The member who **confirmed** the payment takes a hit to their standing. This
-  is the point of the settlement window and the reason confirming is a
-  serious act: it is where the "we both say this trade happened" claim gets
-  tested.
+- **Nobody is called until the other side has answered,** or two days have
+  passed.
+- **Three members are called.** For each one who has not ruled after three
+  days, one more is called. A late juror can still rule.
+- **The first three rulings are the jury,** and two that agree decide.
+- **After 14 days with no two rulings that agree,** the case lapses and the
+  payment stands. There is no community vote in its place.
 
-## Escalation and appeal
+## What a ruling does
 
-Two paths lead from the jury to the whole electorate, both optional:
+A juror chooses to cancel the payment or to let it stand. A cancelled payment
+moves no balances.
 
-- **Escalation**, when a panel cannot be seated (too few eligible members, for
-  instance). A party asks the electorate to decide directly.
-- **Appeal**, when a party disagrees with the jury's ruling. It suspends
-  enactment of the ruling while the electorate votes.
+**Only a false confirmation costs standing.** A cancelled payment counts
+against the member who accepted the payment or the payment request, unless that
+member raised the dispute. It never counts against the other side. At most one
+such penalty a week counts between the same two members in the same roles.
 
-Both use the same bounded windows and fail open the same way.
+Tell members the limits of that rule:
+
+- A seller who cheats through a payment request loses the money and no
+  standing.
+- A member who accepted something false and disputes it before the other side
+  does loses no standing either.
+- Several members together, or one person with several identities, can each
+  cost a member one penalty a week.
+- Raising a dispute in bad faith costs nothing.
+
+## Appeals
+
+Either party can appeal a ruling to all established members other than the two
+of them.
+
+- They have **two days** from the ruling to appeal, and the vote runs **five
+  days** from the appeal. Both run in full whatever day the ruling came, so a
+  payment can stay frozen for 21 days.
+- **The ruling stands unless** the votes against it outnumber the votes for it,
+  there are at least three against (two where fewer than five can vote), and
+  those against are at least 30 % of those who can vote. A tie or an empty vote
+  changes nothing.
+
+Where fewer than two members can be called, either party may ask the
+established members at once. Cancelling the payment then needs the same three
+things, so it rarely happens. A dispute can go to the community only once. A
+vote opened while only one member can vote can never cancel the payment, and it
+uses up that chance.
+
+**Appeals can be opened but not usefully voted on yet.** A party can appeal from
+the dispute screen in the app, or with `rrn dispute appeal` for the station
+wallet. Nothing lets the other members find the vote. Expect the jury's ruling
+to stand.
+
+## What the rules cannot stop
+
+- **The operator can shop for a jury.** Whoever can read the whole log, the
+  operator or a replica host, can try wordings of a dispute and see which jury
+  each would call. Members cannot. **Do not host a replica with a member who
+  trades.**
+- **Vouching can move people down the order** if it is done early.
+- **Parties are not told who was called,** but in a small community they can
+  guess, and can lean on whoever they guess.
+- **A small group can overturn a ruling** if the others stay away: two of four
+  voters, or three of ten.
+- **A party who lost can delay the result** by appealing.
 
 ## Equivocation cases
 
 One kind of case is opened by the station rather than a member: **provable
 equivocation**, when two conflicting records signed by the same member reach
 the station, for instance offline payments that add up to more than their
-headroom certificate's limit. The member's standing drops to nothing
-immediately, and a jury case opens with the evidence attached. Any member can
-read the case: who is accused, the conflicting records in full (usually
-payments, with amounts and notes), the jurors and each ballot.
+headroom certificate's limit, or two copies of one wallet signing different
+records. The member's standing drops to nothing immediately, and a jury case
+opens.
 
-The jury either **confirms** the evidence or **overturns** it, which lifts the
-penalty. The common honest case for an overturn is a member who restored an
-old backup and signed again from it. If the window closes without a ruling,
-the case **lapses and the penalty stands**. Any established member other than
-the accused can then **re-seat** it, which draws a new panel for a new round.
+**The case is public among members. The proof is not.**
+
+- Every member can see who is accused, on what ground, and where the case
+  stands.
+- Only the accused, the members who were to be paid, and the jurors of the
+  current round can read the signed records that prove it. For a decided case
+  that is the round that decided it. The records are usually payments, with
+  amounts and notes, but two copies of one wallet can conflict over any record.
+- A juror sees only their own ballot.
+- The phone app shows a juror the proof. `rrn wallet` does not: it prints only
+  the hash of the record, so a juror who uses it votes without seeing the
+  proof.
+
+Three members are called, and one more for each who has not voted after three
+days. They are called in the same order, by their ties to the accused. The
+accused and the members who were to be paid are never called. There is no
+response to wait for. The first three ballots are the jury,
+and two that match decide it. The jury either **confirms** the evidence or
+**overturns** it, which lifts the penalty. The common honest case for an
+overturn is a member who restored an old backup and signed again from it. If
+the 14-day window closes without a majority, the case **lapses and the penalty
+stands**. Any established member other than the accused can then **re-seat**
+it, which calls a new jury for a new round, even though that member may not
+have seen the proof.
 
 A juror rules, and a member re-seats a lapsed case, in the app under
 **Community → Equivocation cases**, or from their own wallet on a computer with
-`rrn wallet equivocation`. Each signs with their own key. The operator's
-`rrn dispute equivocation` casts only the station wallet's ballot, so a ruling
-still needs at least one juror who rules with their own key. See
+`rrn wallet equivocation`. Each signs with their own key. Nothing tells a
+juror that they were called, so ask members to look at the list when a case
+opens. The operator's `rrn dispute equivocation` casts only the station
+wallet's ballot, and only if that wallet was called. It can be called only
+while there are fewer than three established members and the Charter names it a
+founder. After that, a ruling needs two members who rule with their own keys.
+See
 [Rule on an equivocation case](../members/using-a-computer.md#rule-on-an-equivocation-case).
 
 ## What organizers should do
 
 - **Explain the window.** Most bad outcomes are a member who noticed a problem
   after settlement, when it was final.
-- **Do not lobby jurors.** The whole design is that the panel is random and
-  the reasoning is theirs.
-- **Read the rulings.** Precedent is how a community learns what its own rules
-  mean.
+- **Help the two people settle it.** While jurors cannot rule, an agreed
+  payment back is the remedy that works.
+- **Do not lobby jurors.** Who sits is drawn by lot, and the reasoning is
+  theirs.
 
-The authoritative rules are [ADR-0014](https://github.com/railroad-network/station/blob/main/docs/adr/0014-phase-1-dispute-resolution.md)
-and [ADR-0025](https://github.com/railroad-network/station/blob/main/docs/adr/0025-equivocation-dispute-cases.md).
+The authoritative rules are
+[ADR-0014](https://github.com/railroad-network/station/blob/main/docs/adr/0014-phase-1-dispute-resolution.md),
+[ADR-0025](https://github.com/railroad-network/station/blob/main/docs/adr/0025-equivocation-dispute-cases.md),
+[ADR-0043](https://github.com/railroad-network/station/blob/main/docs/adr/0043-a-jury-nobody-chooses-and-that-can-finish.md),
+[ADR-0044](https://github.com/railroad-network/station/blob/main/docs/adr/0044-a-case-is-seen-by-the-people-in-it.md),
+[ADR-0045](https://github.com/railroad-network/station/blob/main/docs/adr/0045-an-appeal-needs-votes-against-the-jury.md),
+and
+[ADR-0046](https://github.com/railroad-network/station/blob/main/docs/adr/0046-only-a-false-confirmation-costs-standing.md).
+Where ADR-0014 differs from a later one, the later one applies.

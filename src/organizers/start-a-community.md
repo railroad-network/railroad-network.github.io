@@ -24,15 +24,16 @@ Fewer, and one absence stalls everything. More, and the ceremony drags.
 Say this to each person before they join.
 
 - A member cannot read another member's balance or payment history.
-- A disputed payment can be read by any member while the dispute is open, and
-  on a read-replica afterwards too: who paid whom, the amount, the note, what
-  each side said, the jurors and their verdicts. So can a case against a
-  member for spending past a certificate's limit or signing conflicting
-  records, with the records that prove it.
+- A disputed payment is seen only by the people in it: the two parties, the
+  jurors, and the voters while a community vote is open.
+- A case against a member for spending past a certificate's limit or signing
+  conflicting records is listed for every member: who is accused, on what
+  ground and where it stands. Only the people in it can read the proof.
 - A goods listing's stock count shows when it sells.
 - Standing is visible to others: the band, and the score rounded down to a half
   point.
-- **Whoever runs the station can read everything.** So can anyone who hosts a
+- **Whoever runs the station can read everything,** including how each juror
+  voted. So can anyone who hosts a
   read-replica of it, and anyone who can open a backup or copy its database.
   Choose those people with care, and name them to your members.
 

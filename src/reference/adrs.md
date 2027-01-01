@@ -58,6 +58,11 @@ code follows it regardless.
 | [0040](https://github.com/railroad-network/station/blob/main/docs/adr/0040-certificate-backed-spends-cannot-be-voided-by-their-signer.md) | A certificate-backed spend cannot be voided by its signer | Accepted |
 | [0041](https://github.com/railroad-network/station/blob/main/docs/adr/0041-a-certificate-backed-spend-takes-no-number.md) | A certificate-backed spend takes no number in its sender's sequence | Accepted |
 | [0042](https://github.com/railroad-network/station/blob/main/docs/adr/0042-a-receiver-delivers-the-certificate-backed-spend-it-confirms.md) | A receiver delivers the certificate-backed spend it confirms | Accepted |
+| [0043](https://github.com/railroad-network/station/blob/main/docs/adr/0043-a-jury-nobody-chooses-and-that-can-finish.md) | A jury nobody can choose, and that can finish | Accepted |
+| [0044](https://github.com/railroad-network/station/blob/main/docs/adr/0044-a-case-is-seen-by-the-people-in-it.md) | A case is seen by the people in it | Accepted |
+| [0045](https://github.com/railroad-network/station/blob/main/docs/adr/0045-an-appeal-needs-votes-against-the-jury.md) | An appeal needs real votes against the jury, and gets its full time | Accepted |
+| [0046](https://github.com/railroad-network/station/blob/main/docs/adr/0046-only-a-false-confirmation-costs-standing.md) | Only a false confirmation costs standing | Accepted |
+| [0047](https://github.com/railroad-network/station/blob/main/docs/adr/0047-a-delivery-and-its-answer-open-only-to-their-reader.md) | A delivery and its answer open only to their reader | Accepted |
 
 > **Generated page.** Built from `docs/adr/` in the `station` repo by
 > `scripts/gen-reference.sh`.

@@ -1987,19 +1987,21 @@ Options:
 ### `rrn dispute`
 
 ```text
-Disputes: contest a confirmed payment, respond, rule as a juror, resolve (ADR-0014)
+Disputes: contest a confirmed payment, respond, rule as a juror, resolve (ADR-0014).
+
+The operator sees every case whole, including how each juror has voted. Members see only the disputes they have a part in, and no other juror's vote (ADR-0044).
 
 Usage: rrn dispute [OPTIONS] <COMMAND>
 
 Commands:
   list          List the disputes currently frozen, with their live jury tally
-  show          Show one dispute in full: grievance, responses, and the seated jury
+  show          Show one dispute in full: grievance, responses, and the jury with each juror's vote
   raise         Contest a confirmed transaction, freezing its settlement (station-signed)
   respond       File the station wallet's side of a live dispute (station-signed)
-  rule          Cast the station wallet's juror verdict (must hold a live seat)
+  rule          Cast the station wallet's juror verdict (the wallet must have been called)
   resolve       Enact terminal outcomes and lapse expired disputes. With no `tx_id`, sweeps them all; with one, resolves just that dispute
-  escalate      Escalate to the electorate because the jury cannot seat a panel (station-signed; the wallet must be a party). ADR-0014 §5
-  appeal        Appeal a jury ruling to the electorate (station-signed; the wallet must be a party), suspending the ruling's enactment. ADR-0014 §5
+  escalate      Escalate to the electorate because the jury cannot seat a panel (station-signed; the wallet must be a party)
+  appeal        Appeal a jury ruling to the electorate (station-signed; the wallet must be a party)
   vote          Cast the station wallet's ballot in an open escalation (must be an eligible, non-party established member)
   equivocation  Equivocation cases: list them, show one, rule as a seated juror, or re-seat a lapsed one (ADR-0025)
   help          Print this message or the help of the given subcommand(s)
@@ -2066,7 +2068,7 @@ Options:
 #### `rrn dispute show`
 
 ```text
-Show one dispute in full: grievance, responses, and the seated jury
+Show one dispute in full: grievance, responses, and the jury with each juror's vote
 
 Usage: rrn dispute show [OPTIONS] <TX_ID>
 
@@ -2189,7 +2191,7 @@ Options:
 #### `rrn dispute rule`
 
 ```text
-Cast the station wallet's juror verdict (must hold a live seat)
+Cast the station wallet's juror verdict (the wallet must have been called)
 
 Usage: rrn dispute rule [OPTIONS] <TX_ID> <RULING>
 
@@ -2266,7 +2268,9 @@ Options:
 #### `rrn dispute escalate`
 
 ```text
-Escalate to the electorate because the jury cannot seat a panel (station-signed; the wallet must be a party). ADR-0014 §5
+Escalate to the electorate because the jury cannot seat a panel (station-signed; the wallet must be a party).
+
+The payment is cancelled only if the votes to uphold meet the count that overturns a ruling (ADR-0045).
 
 Usage: rrn dispute escalate [OPTIONS] <TX_ID>
 
@@ -2303,7 +2307,9 @@ Options:
 #### `rrn dispute appeal`
 
 ```text
-Appeal a jury ruling to the electorate (station-signed; the wallet must be a party), suspending the ruling's enactment. ADR-0014 §5
+Appeal a jury ruling to the electorate (station-signed; the wallet must be a party).
+
+Open for two days after the ruling, which is held meanwhile. The ruling stands unless the votes against it outnumber those for it, number at least three (two where fewer than five can vote) and are at least 30% of those who can vote (ADR-0045).
 
 Usage: rrn dispute appeal [OPTIONS] <TX_ID>
 
@@ -2380,14 +2386,16 @@ Options:
 #### `rrn dispute equivocation`
 
 ```text
-Equivocation cases: list them, show one, rule as a seated juror, or re-seat a lapsed one (ADR-0025)
+Equivocation cases: list them, show one, rule as a seated juror, or re-seat a lapsed one (ADR-0025).
+
+The operator sees every juror's ballot. A member sees only their own.
 
 Usage: rrn dispute equivocation [OPTIONS] <COMMAND>
 
 Commands:
   list    List every equivocation case, terminal ones included
-  show    Show one case: its evidence records, current round, and seated jury
-  rule    Cast the station wallet's ballot in the case's current round (must hold a live seat)
+  show    Show one case: its evidence records, current round, and jury
+  rule    Cast the station wallet's ballot in the case's current round (the wallet must have been called)
   reseat  Re-seat a lapsed case in its next round, signed by the station wallet (must be an established member other than the subject)
   help    Print this message or the help of the given subcommand(s)
 
@@ -2609,7 +2617,7 @@ Options:
           [default: never]
 
       --receiver <RECEIVER>
-          Your own `rrn1…` address, as the receiver of a spend voucher
+          Your own `rrn1…` address, as the receiver of a spend voucher or a payment note
 
   -h, --help
           Print help (see a summary with '-h')
@@ -2979,15 +2987,18 @@ Commands:
   pair          Pair with the station over the sealed channel; prints the confirmation code the operator types to confirm
   sync          Re-anchor and sync: nonce, outbox head, balance, and delivery receipts
   status        Show local wallet state — never unlocks the key
+  station       Show the station this wallet belongs to, or change it
   pay           Sign a payment: chained into the outbox, pending until submitted/carried
+  note          Write the payment note of a pending ordinary payment, for its receiver to confirm without the station
+  voucher       Write again the voucher of a pending certificate payment, as `pay --voucher-out` does. Local only: no passphrase, no station
   confirm       Confirm a proposed payment addressed to you
   vote          Cast a governance ballot
   dispute       Contest a confirmed payment
   vouch         Vouch for another member (online only — needs the station reachable)
   cert          Headroom certificates (ADR-0021): request, import, list, return
   equivocation  Equivocation cases, online only (ADR-0025): list them, show one, rule as a seated juror, or re-seat a lapsed one
-  export        Export pending outbox entries as QR sheets or a raw bundle (offline path)
-  submit        Submit pending entries online: bundle → channel → apply receipts
+  export        Export pending outbox entries as QR sheets or a raw bundle (offline path). A payment you carry for its payer is left out once a `submit` is told `outbox-fork`
+  submit        Submit pending entries online: bundle → channel → apply receipts. A payment you carry for its payer is left out once a `submit` is told `outbox-fork`
   receipts      Delivery receipts
   abandon       Stop carrying a pending record that can never succeed
   show          Show local outbox rows and their dispositions
@@ -3215,6 +3226,45 @@ Options:
           Print help (see a summary with '-h')
 ```
 
+#### `rrn wallet station`
+
+```text
+Show the station this wallet belongs to, or change it.
+
+Change it when the address given to `init` was wrong, or your community moved to a new station. It asks before changing anything. The outbox is kept and what waits in it goes to the new station. The pairing is forgotten: run `pair` and then `sync` before signing. `export` works at once.
+
+Usage: rrn wallet station [OPTIONS] [ADDRESS]
+
+Arguments:
+  [ADDRESS]
+          The new station's `rrn1…` address (learned from the operator, in person). Without it, the current one is shown
+
+Options:
+      --socket <SOCKET>
+          Path to the station's Unix socket
+
+      --format <FORMAT>
+          Output format
+
+          Possible values:
+          - text: Terse, human/grep-friendly lines
+          - json: One-line JSON for piping
+          
+          [default: text]
+
+      --color <COLOR>
+          Colorize text output. Off unless asked for
+
+          Possible values:
+          - never:  No escape codes, ever
+          - always: Colorize, whatever stdout is attached to
+          
+          [default: never]
+
+  -h, --help
+          Print help (see a summary with '-h')
+```
+
 #### `rrn wallet pay`
 
 ```text
@@ -3272,7 +3322,89 @@ Options:
           [default: fast]
 
       --voucher-out <VOUCHER_OUT>
-          Also write `rrnspend:` voucher lines for offline verification. Handing the voucher over is paying: the receiver can deliver the payment, and your time to dispute it starts then, even while you are offline. The voucher is not encrypted: whoever reads it sees this payment, with its amount and note
+          Also write `rrnspend:` voucher lines for offline verification. Handing the voucher over is paying: the receiver can deliver the payment, and your time to dispute it starts then, even while you are offline. The voucher is not encrypted: whoever reads it sees this payment, with its amount and memo. Needs `--cert`; for a payment without one, see `note`
+
+  -h, --help
+          Print help (see a summary with '-h')
+```
+
+#### `rrn wallet note`
+
+```text
+Write the payment note of a pending ordinary payment, for its receiver to confirm without the station.
+
+The note holds that payment and no other. No certificate backs it: the receiver is paid only if the payment also reaches the station (`submit`, or `export` and a courier) and you have the credit. It stays signed whether or not they take the note. The note is not encrypted: whoever reads it sees this payment, with its amount and memo, and can deliver it. Local only: no passphrase, no station.
+
+Usage: rrn wallet note [OPTIONS] --out <OUT> <TX_ID>
+
+Arguments:
+  <TX_ID>
+          The hex transaction id `pay` printed
+
+Options:
+      --out <OUT>
+          The file to write
+
+      --socket <SOCKET>
+          Path to the station's Unix socket
+
+      --format <FORMAT>
+          Output format
+
+          Possible values:
+          - text: Terse, human/grep-friendly lines
+          - json: One-line JSON for piping
+          
+          [default: text]
+
+      --color <COLOR>
+          Colorize text output. Off unless asked for
+
+          Possible values:
+          - never:  No escape codes, ever
+          - always: Colorize, whatever stdout is attached to
+          
+          [default: never]
+
+  -h, --help
+          Print help (see a summary with '-h')
+```
+
+#### `rrn wallet voucher`
+
+```text
+Write again the voucher of a pending certificate payment, as `pay --voucher-out` does. Local only: no passphrase, no station
+
+Usage: rrn wallet voucher [OPTIONS] --out <OUT> <TX_ID>
+
+Arguments:
+  <TX_ID>
+          The hex transaction id `pay` printed
+
+Options:
+      --out <OUT>
+          The file to write
+
+      --socket <SOCKET>
+          Path to the station's Unix socket
+
+      --format <FORMAT>
+          Output format
+
+          Possible values:
+          - text: Terse, human/grep-friendly lines
+          - json: One-line JSON for piping
+          
+          [default: text]
+
+      --color <COLOR>
+          Colorize text output. Off unless asked for
+
+          Possible values:
+          - never:  No escape codes, ever
+          - always: Colorize, whatever stdout is attached to
+          
+          [default: never]
 
   -h, --help
           Print help (see a summary with '-h')
@@ -3283,7 +3415,7 @@ Options:
 ```text
 Confirm a proposed payment addressed to you.
 
-The wallet signs only a proposal it has checked: fetched from the station by id (online), or read from a carried `rrnspend:` voucher or exported bundle (`--from`). It shows who pays whom first; a payment *request* — you pay — needs `--accept-debit`.
+The wallet signs only a proposal it has checked: fetched from the station by id (online), or read from a carried voucher or payment note (`--from`). It shows who pays whom first; a payment *request* — you pay — needs `--accept-debit`. A payment note needs `--unbacked`.
 
 For a certificate-backed payment read with `--from`, the payer's signed proposal joins your outbox ahead of your confirmation, so it reaches the station even if the payer never delivers it. Confirming again carries again what you abandoned or the station refused.
 
@@ -3291,17 +3423,14 @@ Usage: rrn wallet confirm [OPTIONS] [TX_ID]
 
 Arguments:
   [TX_ID]
-          The hex transaction id (required with a bundle; optional with a voucher, where it must match the voucher's proposal)
+          The hex transaction id. Optional with `--from` when the file carries one payment; if given, it must match
 
 Options:
       --from <FROM>
-          Read the proposal from a carried voucher (`rrnspend:` / `rrnp:` lines) or bundle (`rrnp:` lines or a raw `payload.bundle`) instead of the station
+          Read the proposal from a carried voucher (`rrnspend:` / `rrnp:` lines) or payment note (`rrnnote:` / `rrnp:` lines) instead of the station
 
       --socket <SOCKET>
           Path to the station's Unix socket
-
-      --accept-debit
-          Sign even though the proposal debits you (a payment request)
 
       --format <FORMAT>
           Output format
@@ -3311,6 +3440,12 @@ Options:
           - json: One-line JSON for piping
           
           [default: text]
+
+      --unbacked
+          Sign a payment read from a payment note. No certificate backs it: you are paid only if the payer delivers it and has the credit
+
+      --accept-debit
+          Sign even though the proposal debits you (a payment request)
 
       --color <COLOR>
           Colorize text output. Off unless asked for
@@ -3496,14 +3631,16 @@ Options:
 #### `rrn wallet equivocation`
 
 ```text
-Equivocation cases, online only (ADR-0025): list them, show one, rule as a seated juror, or re-seat a lapsed one
+Equivocation cases, online only (ADR-0025): list them, show one, rule as a seated juror, or re-seat a lapsed one.
+
+Of a case's jury you see only your own seat (ADR-0044).
 
 Usage: rrn wallet equivocation [OPTIONS] <COMMAND>
 
 Commands:
   list    List every equivocation case, terminal ones included
-  show    Show one case: its evidence records, current round, and seated jury
-  rule    Cast this wallet's ballot in the case's current round (it must hold a live seat)
+  show    Show one case: its evidence records, current round, and jury
+  rule    Cast this wallet's ballot in the case's current round (it must have been called)
   reseat  Re-seat a lapsed case in its next round (this wallet must be an established member other than the subject)
   help    Print this message or the help of the given subcommand(s)
 
@@ -3536,7 +3673,7 @@ Options:
 #### `rrn wallet export`
 
 ```text
-Export pending outbox entries as QR sheets or a raw bundle (offline path).
+Export pending outbox entries as QR sheets or a raw bundle (offline path). A payment you carry for its payer is left out once a `submit` is told `outbox-fork`.
 
 The encoding is a positional argument (`qr` or `bundle`): the global `--format json|text` already owns `--format`, so this cannot reuse it.
 
@@ -3585,7 +3722,7 @@ Options:
 #### `rrn wallet submit`
 
 ```text
-Submit pending entries online: bundle → channel → apply receipts
+Submit pending entries online: bundle → channel → apply receipts. A payment you carry for its payer is left out once a `submit` is told `outbox-fork`
 
 Usage: rrn wallet submit [OPTIONS]
 

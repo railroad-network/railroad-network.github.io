@@ -83,6 +83,28 @@ rrn wallet init --station rrn1<the-station-address>
 This prints your own new `rrn1…` address. Write it down; you will read it to
 people who want to pay you or vouch for you.
 
+### If the station address is wrong or changes
+
+`rrn wallet station` shows the address your wallet is pinned to, and whether a
+pairing, a certificate, or a receipt has proved it. If you typed the wrong
+address at `init`, or your community moved to a new station, change it. You do
+not need a new wallet.
+
+```sh
+rrn wallet station                          # show it
+rrn wallet station rrn1<the-new-address>    # change it; it asks you to type yes
+```
+
+Get the new address from your operator **in person**, as the first time.
+Whoever holds the key for that address answers as your station, and its receipts
+mark your waiting records as delivered.
+
+- Your outbox is kept, and `rrn wallet export` works at once.
+- The pairing is forgotten. Run `pair`, then `sync`, before you sign.
+- The command lists the payments the old station may have admitted. Ask the
+  receiver before you pay one of them again.
+- Certificates that the old station issued cannot be spent at the new one.
+
 ## Pair, then sync
 
 Pairing is the same short ceremony a phone goes through, over the same sealed
@@ -116,17 +138,21 @@ sign a record the station reads as a forked identity.
 | --- | --- |
 | See your address, pairing, and how many records are pending | `rrn wallet status` (never unlocks the key) |
 | Pay someone | `rrn wallet pay rrn1<receiver> 3.50 --memo "eggs"` |
-| Confirm a payment addressed to you | `rrn wallet confirm <tx-id>` (offline: add `--from <voucher-or-bundle file>`) |
+| Confirm a payment addressed to you | `rrn wallet confirm <tx-id>` (offline: `--from <voucher or note file>`) |
+| Hand one offline payment to its receiver | `rrn wallet note <tx-id> --out note.txt` |
 | Vote on a proposal | `rrn wallet vote <proposal-id> yes` (or `no`, `abstain`) |
 | Contest a confirmed payment | `rrn wallet dispute <tx-id> --reason "…"` |
 | Vouch for someone | `rrn wallet vouch rrn1<address> --statement "…" --stake <amount>` |
-| Rule on an equivocation case you are seated on | `rrn wallet equivocation rule <case> confirm` (or `overturn`) |
+| Rule on an equivocation case you were called to | `rrn wallet equivocation rule <case> confirm` (or `overturn`) |
 | Your transactions, live from the station | `rrn wallet transactions` |
 | Your local outbox and what happened to each record | `rrn wallet show` (add `--all` for history) |
+| See or change the station your wallet belongs to | `rrn wallet station` |
 
 `confirm` checks the payment before it signs. Online it fetches the payer's
-signed proposal from the station; offline you give it the voucher or bundle the
-payer handed you with `--from`. It then shows who pays whom. A **payment
+signed proposal from the station; offline you give it, with `--from`, the
+voucher or [payment note](#pay-a-neighbour-offline-with-a-payment-note) the
+payer handed you. It does not read a whole bundle, which would show you every
+other pending payment of the payer. It then shows who pays whom. A **payment
 request**, where *you* would pay, is refused unless you add `--accept-debit`,
 so "confirm this id, I paid you" cannot trick you into signing a debit.
 
@@ -189,6 +215,50 @@ end: see [When a payment is refused](#when-a-payment-is-refused).
 If you come back into Wi-Fi range before the courier does, just run
 `rrn wallet submit`: the station recognizes anything it already has.
 
+### Pay a neighbour offline with a payment note
+
+To pay someone without a certificate while the station is out of reach, hand
+them a **payment note**: a small file or QR code that holds this one payment.
+They can confirm from it without the station, and without seeing your other
+payments.
+
+The payer signs the payment and writes the note:
+
+```sh
+rrn wallet pay rrn1<receiver> 0.50 --memo "eggs" --carrier slow   # prints the transaction id
+rrn wallet note <tx-id> --out note.txt
+```
+
+Give the receiver the file, or print it with
+`rrn paper render --in note.txt --out sheets/`. The receiver checks it and
+confirms from it:
+
+```sh
+rrn paper show --in note.txt --receiver rrn1<their own address>
+rrn wallet confirm --from note.txt --unbacked
+```
+
+Then **both of you deliver**, with `rrn wallet submit` or through a courier. The
+receiver's confirmation alone is not enough. If it reaches the station first,
+the station refuses it for now and the receiver's wallet keeps it. The receiver
+then runs `submit` again, or carries it again, after the payer has delivered.
+
+> **A payment note promises nothing.** No certificate backs it. The receiver is
+> paid only if the payment also reaches the station and the payer has the credit
+> when it does. `rrn paper show` never reports a note as `ok`. A receiver who
+> hands over goods against a note is trusting the payer.
+
+- **Agree how you will pay before you sign.** A signed payment stays signed even
+  if the receiver turns the note down. If you then pay another way, you can pay
+  twice.
+- **Whoever holds the note can deliver the payment.** It is not encrypted, so
+  they can also read who pays whom, the amount, and the memo.
+- **If you lose your wallet, ask the receiver before you pay again.**
+- The phone app cannot read a payment note.
+
+Where a seller needs more than trust, reserve a certificate before you go
+offline and pay with a voucher.
+
 ## Headroom certificates
 
 A receiver cannot see your balance, and offline no station checks the payment,
@@ -249,7 +319,10 @@ says so. `rrn paper show` reports such a voucher as expired. If the receiver's
 wallet says they have not been paid, they have not. If it says to show the
 voucher to the operator, do that.
 A payment without a certificate is not carried this way: it arrives only if the
-payer delivers it.
+payer delivers it (see
+[payment notes](#pay-a-neighbour-offline-with-a-payment-note)). If you need the
+voucher of a pending payment again, `rrn wallet voucher <tx-id> --out <file>`
+writes it.
 
 A payment against a certificate takes no number in your sequence of records, so
 delivering it early does not disturb your other payments.
@@ -288,10 +361,9 @@ The `not signed` message says what you can do next. There is no override.
   answering `outbox-fork`, and the block stays.
 - `rrn wallet abandon` stops carrying a confirmation. It revokes nothing and
   does not lift the block.
-- A confirmation refused as `outbox-fork` means another copy of your key signed
-  at the same position, and the station records that against you. The wallet
-  prints what to do: stop signing from more than one copy, run
-  `rrn wallet sync`, then confirm again.
+- A record refused as `outbox-fork` means another copy of your key signed at
+  the same position. See
+  [After an `outbox-fork` refusal](#after-an-outbox-fork-refusal).
 - A payment the station turns out to hold shows as `admitted after all`. Do not
   pay it again unless the line says it paid nothing.
 - `sync` needs the wallet to be paired. A wallet that never paired keeps the
@@ -302,6 +374,42 @@ losing or restoring a wallet, while a second copy of it exists, while a payment
 still shows as pending, or after you abandoned a confirmation of their request
 that the station never answered. The rule is
 [ADR-0041](https://github.com/railroad-network/station/blob/main/docs/adr/0041-a-certificate-backed-spend-takes-no-number.md).
+
+### After an `outbox-fork` refusal
+
+Your key signed two different records at one position, usually because a second
+copy of the wallet signed without syncing first. The station counts that against
+you: your standing drops to nothing and a jury case opens.
+
+1. Stop signing from more than one copy.
+2. Run `rrn wallet sync` and do what it says. A copy that `sync` says cannot
+   sign may stay locked. Use your current copy.
+3. Settle the refused record. What you do depends on what it was:
+   - **Your own payment without `--cert`.** It is closed, and `submit` may print
+     no advice. Run `rrn wallet sync`. When it says the payment can no longer be
+     admitted, pay again from the copy that can sign.
+   - **Your own payment with `--cert`.** It may still go through, because the
+     seller can deliver it from the voucher. Do not pay it again or another way.
+   - **A vote or a dispute that `submit` refused.** It is closed, and the wallet
+     may print no advice. Sign it again from the copy that can sign, while there
+     is still time.
+   - **`submit` said the station did not take your confirmation.** That
+     confirmation is closed. Check `rrn wallet transactions`. If the payment
+     shows as anything but pending, do not confirm it again. Otherwise confirm
+     it again, from the copy that can sign.
+   - **A receipt brought by a courier, or fetched by `sync`, says
+     `outbox-fork`.** A receipt does not say whose copy was refused, so a
+     confirmation, vote, or dispute stays pending. Run `rrn wallet sync`. If it warns of another
+     copy or lists the record, run `rrn wallet abandon <hash>` and confirm
+     again. If it warns of nothing, `rrn wallet submit` settles it. If you
+     cannot reach the station, `abandon` stops your wallet from carrying it.
+   - **It was a certificate payment you were carrying for the payer.** Your
+     wallet keeps it. Run `rrn wallet sync`. If that re-anchors your wallet,
+     confirm from the voucher again. If not, ask the payer to deliver it.
+
+Follow what `rrn wallet` prints if it differs, since it knows the details of
+your case. If the fork was an honest mistake, such as a restored backup, the
+jury can [overturn the penalty](#rule-on-an-equivocation-case).
 
 ## Back up the wallet
 
@@ -409,19 +517,28 @@ directory, the old one is renamed aside rather than deleted. The full member-sid
 ## Rule on an equivocation case
 
 When two conflicting records signed by one member reach the station, the
-station opens an equivocation case and seats three jurors. Two matching
-ballots decide it. If you are seated, you rule from this wallet:
+station opens an equivocation case and calls three members to judge it, and one
+more for each who has not voted after three days. The first three ballots are
+the jury, and two that match decide. Nothing tells you that you were called, so
+look at the list. If you were called, you rule from this wallet:
 
 ```sh
 rrn wallet equivocation list                     # every case and where it stands
-rrn wallet equivocation show <case>              # the evidence, the round, who holds a seat
+rrn wallet equivocation show <case>              # who is accused, the round, your own seat
 rrn wallet equivocation rule <case> overturn     # or confirm
 rrn wallet equivocation reseat <case>            # open the next round of a lapsed case
 ```
 
 `confirm` means the evidence stands and so does the penalty. `overturn` lifts
-the penalty. The station refuses a ballot from a wallet that holds no seat in
-the current round and tells you so. If the round's window closes with no
+the penalty. Only the accused, the members who were to be paid, and the jurors
+may read the proof, and you see no other juror's ballot. The station refuses a
+ballot from a wallet that was not called in the current round, or once three
+ballots are in, and tells you so.
+
+> **The command-line wallet does not show you the proof.** `show` prints the
+> hash of the record that holds it, not the record. Today only the phone app
+> displays the proof to a juror. From this wallet you would vote without having
+> seen it, so ask the people involved what happened first. If the round's window closes with no
 majority, the case lapses and the penalty stays. Then any established member
 other than the accused can open the next round with `reseat`. These commands
 need the station reachable. [Disputes](../organizers/disputes.md#equivocation-cases)
@@ -438,9 +555,10 @@ explains the case itself.
   confirm, vote, dispute, vouch, and the equivocation-case commands. Listings, inquiries, contracts, and
   authoring or co-signing proposals are in the app, or in the operator's
   console commands for the station's own wallet.
-- **No jury duty on a contested payment.** If you are drawn as a juror on a
-  disputed payment, there is no wallet command to rule with yet. Equivocation
-  cases are the exception (see
+- **No jury duty on a contested payment.** Nothing tells you that you were
+  called, and there is no wallet command to find the case or to rule. There is
+  also no command to answer a dispute, appeal a ruling, or vote on an appeal.
+  Equivocation cases are the exception (see
   [Rule on an equivocation case](#rule-on-an-equivocation-case)).
 - **One device per key**, as above.
 

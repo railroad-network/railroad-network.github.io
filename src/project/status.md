@@ -24,13 +24,16 @@ Railroad Network is built in phases, each meant to be useful on its own.
 - Vouching, computed standing, established members, bootstrap grace.
 - A marketplace: listings, needs, inquiries, recurring contracts.
 - Charter founding ceremony, proposals, co-signing, voting, statutes.
-- Jury disputes by sortition, escalation, appeal, equivocation cases.
+- Jury disputes by sortition, escalation, appeal, equivocation cases. A
+  dispute is shown only to the people in it. The
+  [limit below](#what-does-not-work-yet) on who can rule applies.
 - Emergency governance with a two-thirds declaration and hard expiry.
 - Every window and electorate anchored on the station's admission clock, so a
   device's clock cannot move a deadline.
 - Offline signing into a durable outbox, headroom certificates, delivery by
   courier, paper, or LoRa radio, and signed receipts, **from the command-line
-  wallet** (see the next section for the phone). A seller on that wallet can
+  wallet** (see the next section for the phone). A payer without a certificate
+  can hand the receiver one payment as a payment note. A seller on that wallet can
   deliver a buyer's certificate payment from the voucher, and the wallet will
   not sign a second payment that could pay the same person twice after a
   refusal, within the limits on
@@ -51,14 +54,13 @@ Railroad Network is built in phases, each meant to be useful on its own.
   [When the network is down](../members/when-the-network-is-down.md) exist in
   the app's Rust core and ship today in the
   [command-line wallet](../members/using-a-computer.md); the phone screens are
-  not written. The app also cannot make a payment voucher or confirm from one.
-- **Members cannot rule on a contested payment.** The app opens a dispute only
-  from your own payments, nothing notifies a juror, and the command-line wallet
-  has no command for it. Expect a dispute to lapse. Equivocation cases can be
-  ruled on.
-- **Disputes are not private.** Any paired member can read a disputed payment
-  or an equivocation case, and no date is set for changing that. See
-  [What others can see](../members/index.md#what-others-can-see).
+  not written. The app also cannot make a payment voucher or confirm from one,
+  and cannot read a payment note.
+- **Members cannot rule on a contested payment.** Nothing tells a member that
+  they were called to a jury, the app opens a dispute only from your own
+  payments, and the command-line wallet has no command to rule with. The same
+  holds for a vote on an appeal. Expect a dispute to end with the payment
+  standing. Equivocation cases can be ruled on.
 - **Three dispute actions in the app trust the station's description.**
   Raising a dispute, responding to one, and opening an appeal or escalation
   sign over a payment the phone has not checked. Confirming, ruling, ballots,

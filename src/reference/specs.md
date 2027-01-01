@@ -5,7 +5,7 @@ carrier. They live in the `station` repo and are the authority.
 
 | Spec | What it defines |
 | --- | --- |
-| [QR payloads](https://github.com/railroad-network/station/blob/main/docs/spec/qr-payloads.md) | The `rrnp:`, `rrncert:`, and `rrnspend:` text formats printed as QR codes for the paper path, including chunking. |
+| [QR payloads](https://github.com/railroad-network/station/blob/main/docs/spec/qr-payloads.md) | The `rrnp:`, `rrncert:`, `rrnspend:`, and `rrnnote:` text formats printed as QR codes for the paper path, including chunking. |
 | [DTN bundles](https://github.com/railroad-network/station/blob/main/docs/spec/dtn-bundles.md) | The delay-tolerant bundle a courier, radio, or phone carries to the station, and the receipt that comes back. |
 | [SMS carrier](https://github.com/railroad-network/station/blob/main/docs/spec/sms-carrier.md) | Records as text-message chunks, the sender registry, rate caps, and what is reserved for the not-yet-built modem gateway. |
 | [VMK boot ceremony](https://github.com/railroad-network/station/blob/main/docs/spec/vmk-boot-ceremony.md) | The request and response formats of the encrypted-at-rest unlock ceremony. |

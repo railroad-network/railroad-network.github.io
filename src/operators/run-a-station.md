@@ -183,7 +183,10 @@ compares the two. The writer serves its log only to loopback and the
 addresses under `[network] replicas`, and a replica receives every record on
 the log, so list only machines you run. The connection is not encrypted: for a
 replica off your LAN, use a VPN, or an SSH tunnel to `127.0.0.1:7400` on the
-writer. Upgrade the writer and its replicas together. See the
+writer. Upgrade the writer and its replicas together. Do not host a replica with
+a member who trades: they can read every record, and so can try wordings of a
+[dispute](../organizers/disputes.md#what-the-rules-cannot-stop) until the jury
+suits them. See the
 [configuration reference](../reference/configuration.md); the runbook covers
 the rest.
 
