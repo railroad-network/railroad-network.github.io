@@ -86,9 +86,9 @@ lot, in which higher standing tends to come earlier:
    vouch.
 3. Founders who are not established members yet.
 
-While the community is new, with fewer than three established members, its
-founders count as established: they are called in the first two groups, and
-they vote on appeals.
+While the community has fewer than three established members, as every new one
+does, its founders count as established: they are called in the first two
+groups, and they vote on appeals.
 
 **When the jury starts.** Nobody is called until the other side has answered,
 or two days have passed.

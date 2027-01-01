@@ -53,11 +53,13 @@ parties are in none.
    party, or if a party vouched for them before they were established and they
    are not a founder.
 3. **Founders who are not established members.** The station's own identity is
-   never one of them once the community has three established members.
+   never one of them while the community has three or more established
+   members.
 
 While the community has fewer than three established members, its founders
 count as established here: they are called in the first two groups, they vote
-on appeals, and they can re-seat a case. Every new community starts this way.
+on appeals, and they can re-seat a case. Every new community starts this way,
+and can [fall back to it](how-decisions-get-made.md#bootstrap-grace).
 
 ## When the jury starts and ends
 

@@ -16,6 +16,10 @@ a young community runs in **bootstrap grace**: while fewer than three members
 are established, the electorate is the founders plus whoever is established.
 Your founders *are* the functioning government of the early community.
 
+Grace is not only for the start. It comes back whenever fewer than three members
+are established, and the founders you choose now govern again then. See
+[Bootstrap grace](how-decisions-get-made.md#bootstrap-grace).
+
 Three to five trusted people is a good shape for a pilot of around twenty.
 Fewer, and one absence stalls everything. More, and the ceremony drags.
 
