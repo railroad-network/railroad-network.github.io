@@ -1081,7 +1081,7 @@ Options:
           [default: text]
 
       --price <PRICE>
-          The agreed price, in Commons (for `--outcome agreed`); omitted takes the listed price
+          The agreed price, in Commons (for `--outcome agreed`); omitted takes the listed price when the buyer asked
 
       --color <COLOR>
           Colorize text output. Off unless asked for

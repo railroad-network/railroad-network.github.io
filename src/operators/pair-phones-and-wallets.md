@@ -106,6 +106,8 @@ not a real, separate person. Use it only when that is what you mean.
   seat. If a founder's phone is stolen, tell the others at once.
 - The key keeps what it holds, and certificates already issued to it are still
   honored.
+- A recurring contract the key pays for is not ended. A charge is taken only
+  while the key holds enough to cover it.
 
 If you revoke a fake while a vote is open, tell your organizers straight away.
 The [operator runbook](https://github.com/railroad-network/station/blob/main/docs/community-setup.md)

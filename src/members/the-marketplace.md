@@ -29,7 +29,9 @@ standing, or only members of this community, may take it up.
 
 After publishing you can change the price, description, availability, and
 expiry. You cannot change the surface, category, title, or requirements;
-those are what the listing *is*. Close a listing when it no longer applies.
+those are what the listing *is*. Close a listing when it no longer applies. A
+change or a close applies to later inquiries only: see
+[What a change does not undo](#what-a-change-does-not-undo).
 
 Every member can see your listing's price and requirements, and how many
 vouches you have received. A stock count is not private either: members see the
@@ -61,6 +63,16 @@ closes it as **agreed**, at a price, or **declined**. A message holds at most
 
 The inquiry is the place to sort out details: when, where, how many. Nothing
 moves until it is agreed.
+
+### What a change does not undo
+
+An inquiry keeps the listed price, and whether offers are invited, as they were
+when the buyer opened it. Once something is agreed, it stays agreed, and a
+running contract keeps going, even if the listing changes or closes or either
+side's standing falls.
+
+A listing's requirements are checked once, when the inquiry is opened. A
+provider can still agree with a buyer whose standing has fallen since.
 
 ## Paying for what you agreed
 
