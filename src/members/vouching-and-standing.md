@@ -15,9 +15,22 @@ standing behind them. If they turn out to be a fraud, or a second key for a
 person who already has one, it costs you. So vouch for people you actually
 know, and expect the same of others.
 
-To vouch: find the person in the community list, check the address on their
-phone matches the one you see, and tap **Vouch**. Vouching needs the station
-reachable; it is one of the few things you cannot queue up offline.
+To vouch, meet the person:
+
+1. In the app, open **Community → Vouch for someone**.
+2. Scan the QR code on their address screen. They open it with **Request** on
+   their Home screen, or **Settings → Your address**.
+3. Check that the short address your app shows matches the start and the end of
+   theirs.
+4. Write your statement, review the vouch, and tap **Sign & vouch**.
+
+Vouching needs the station reachable; it is one of the few things you cannot
+queue up offline.
+
+You can give the person a name that stays on your phone. If their code carries
+a name, the app shows it in quotation marks and uses it only if you tap **Use
+that name**. To change or remove a saved name later, open **Community →
+Vouches I've made**, tap the person, and use **Save name** or **Remove name**.
 
 ## Standing
 

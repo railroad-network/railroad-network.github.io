@@ -53,8 +53,6 @@ Railroad Network is built in phases, each meant to be useful on its own.
   [command-line wallet](../members/using-a-computer.md); the phone screens are
   not written. The app also cannot make a payment voucher or confirm from one.
 
-- **The phone app shows a short address before you pay,** not the full one.
-  Check it with the person you are paying.
 - **Members cannot rule on a contested payment.** The app opens a dispute only
   from your own payments, nothing notifies a juror, and the command-line wallet
   has no command for it. Expect a dispute to lapse. Equivocation cases can be

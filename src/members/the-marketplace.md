@@ -67,6 +67,9 @@ both members' history naming the listing it paid for. See
 Only the buyer can settle an inquiry, and settling it twice returns the same
 payment rather than paying twice.
 
+In the app, the provider's whole address appears above the button, both to pay
+and to set up a contract. Check it with them before you tap.
+
 ## Recurring services
 
 For a service that repeats, such as weekly deliveries or a standing patrol,

@@ -33,6 +33,15 @@ it, so a nickname never stands in for an address. A note someone wrote appears
 in quotation marks on its own line. A notification about a payment carries only
 the amount and the short address.
 
+Before you sign a payment, check who it goes to. The app shows the whole
+address above the button, in groups of four. Compare it, group by group, with
+the other person's address screen: they tap **Request** on their Home screen,
+or **Settings → Your address**. You see the whole address when you send, when
+you pay a payment request, and when you pay or set up a contract from a
+marketplace inquiry. If you saved a name for them, it appears with the address,
+marked **Name saved on this phone**. An app that shows only a short address
+there is older, so ask for a newer build.
+
 A payment request reads as a request. The screen says "This is a request for
 you to pay", the confirm button reads **Pay** followed by the amount, and the
 other button reads **Decline**.
