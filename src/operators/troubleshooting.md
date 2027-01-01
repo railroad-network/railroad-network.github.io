@@ -10,10 +10,12 @@ rrn status      # connectivity: role, peers, the phone listener, pending queues,
 rrn history     # the log; the last entries tell you what actually landed
 ```
 
-`rrn status` reports the station's **role** (writer or replica), whether the
-phone listener bound and is advertised, how many delivery receipts are waiting
-for a courier, and the radio sidecar's state: `disabled`, `running` with its
-version, `degraded` with a reason, or `restarting`.
+`rrn status` reports the station's **role** (writer or replica), the address
+the phone port listens on (`0.0.0.0` means every interface), how many delivery
+receipts are waiting for a courier, and
+the radio sidecar's state: `disabled`, `running` with its version, `degraded`
+with a reason, or `restarting`. When a radio adapter is configured, it also
+shows a `radio adapter` line.
 
 ## Pairing and discovery
 
@@ -24,12 +26,12 @@ version, `degraded` with a reason, or `restarting`.
 | | The station is down. | `rrn whoami` on the station machine. Start it. |
 | *Add by address* fails too | Firewall on the station machine. | Allow inbound TCP 7500 from the LAN. Port 7400 stays closed. |
 | | Wrong IP. | Check the router, or `ip addr` on the station. |
-| | The listener did not bind. | `rrn status` shows the mobile listener as unbound. Another process holds port 7500, or `[mobile] listen` is wrong. |
+| | The station is not running: it stops at start when it cannot open the phone port. | Read the start-up error. See [Station and daemon](#station-and-daemon). |
 | Pairing codes do not match | Something else answered in the station's place. | **Do not pair.** Identify the machine that owns that IP before pairing anyone. |
 | The app says the station "couldn't be verified" | Same as above: the endpoint cannot prove it holds the station key. | Refuse. |
 | `station pair-mobile` lists nothing | The phone has not sent its request yet, or sent it to a different machine. | Have the member tap Join again while you watch. |
 | | The request is more than 5 minutes old and expired, or the device has not finished the handshake yet. | Have the member pair again. Each attempt shows a new code. |
-| The phone says "pairing protocol v1 is retired; update the app" | The phone app predates the current pairing handshake. No updated app has shipped yet. | Pair the member with [a computer](pair-phones-and-wallets.md#a-computer-instead-of-a-phone) for now. Phones paired earlier keep working. |
+| The phone says "pairing protocol v1 is retired; update the app" | The app was built before 28 December 2026. | Give the member a current app and install it over the old one. |
 | `station pair-mobile` says "the code does not match the pending request" | A typo, the wrong address, or the code is from an older attempt. | Read the code off the device again and retype it. If it still does not match, treat it like codes that do not match: **do not pair.** |
 | A wallet on a laptop refuses a receipt or a pairing reply | The address pinned at `rrn wallet init` is not this station's. | Compare `rrn whoami` with what the member typed. A wrong pin means a fresh `init`. |
 
@@ -43,6 +45,7 @@ See [Pair phones and wallets](pair-phones-and-wallets.md).
 | Phone quiet for days, then a flood when opened | The vendor's app-killer is suppressing wakes. | The per-vendor table on that page. |
 | Phone quiet overnight on a shelf, current when picked up | Wi-Fi sleeps and the phone falls back to mobile data. | A "keep Wi-Fi on during sleep" setting. |
 | A previously fine phone goes quiet | An OS update or a "battery review" reset the exemption. | Re-walk the setup. |
+| A phone gets nothing new after you restored the station | Its app is older than the fix for a restored log. | Install a current app. See [After you restore the station](keeping-phones-in-sync.md#after-you-restore-the-station). |
 | A **Connecting…** pill on cold start | Normal: the app is re-establishing its subscription. | Wait a second. |
 | **Offline** that persists on the right Wi-Fi | The station is unreachable from the phone. | Work the pairing table above. |
 | The member force-stopped the app "to fix it" | Force-stop disables all background wakes until the app is opened. | Open the app. Tell them not to. |
@@ -63,8 +66,16 @@ not check.
 
 ## Payments and refusals
 
+The app says what went wrong in its own words. Where it shows a **Details**
+link, ask the member for the code and text under it.
+
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
+| The app says a payment may have gone through | The station's reply never arrived. | Press **Check again**, which cannot send it twice while the app stays open. If the app was closed since, check History first. |
+| `rrn wallet` says `not signed … so this could pay them twice` | An earlier payment to that person was refused and may still go through. | Follow the message. Usually `rrn wallet submit`, then `rrn wallet sync`. There is no override. See [When a payment is refused](../members/using-a-computer.md#when-a-payment-is-refused). |
+| A seller's wallet says they have not been paid | The station refused the buyer's certificate payment for good. | Ask for the voucher. Check the station's clock and what it answered for that payment. |
+| Refused `not-enrolled` | The signer is not enrolled, so they can spend only what they hold. | Pair them, or run `station enroll <address>` after the same in-person check. |
+| A record is refused as too long | A field or the whole record is over its size limit. | Shorten it. The limits are in [Configuration](../reference/configuration.md#fixed-size-limits). |
 | A payment is refused with a debt-floor message | It would take the payer below the floor, counting what they have already signed. | Wait for something to settle, or the payer sells something. The floor is a community setting, not a personal one. |
 | A payment of 50 Commons or more is refused | Tier 3 is not served. Refused, never shrunk. | Split it into smaller payments over time. |
 | A confirmed payment sits as pending for a day or two | The settlement window. Normal. | Nothing. Tier 1 settles after 24 hours, Tier 2 after 48. |
@@ -86,10 +97,13 @@ receipt. See [The courier desk](courier-desk.md) for the full table.
 | --- | --- | --- |
 | `station run` rejects the passphrase | It wants the *wallet* passphrase from `station init`, not the machine login. | Lost it? [Key recovery](backups-and-key-recovery.md), today. |
 | The daemon refuses to start with peers configured | A writer never pulls, so a writer with a non-empty `[peers]` list refuses to run. | Remove the peers, or set `role = "replica"` if this really is a read-only copy. |
+| `station run` stops with `bind mobile listener` or `bind peer listener` | Another program holds that port, or the LAN address in `listen` is not on the machine yet. | Free the port or change it in `config.toml`. |
+| `another station process is using …; stop it first` | A station is already running on this data directory. | Stop it first. Never delete `station.lock`. |
+| The station cannot open its files after a `sudo` command | The command left files owned by root. | `sudo chown -R <user> <data-dir>`. |
 | `rrn` says it cannot connect | The daemon is not running, or `--socket` points elsewhere. | Start the daemon; check the data directory. |
 | A replica never catches up; the writer logs "refusing a peer-port read from an address that is not a configured replica" (the replica logs "the peer refused this station as a replica") | The writer does not list the replica's IP address. | Add it to the writer's `[network] replicas` and restart the writer. Through an SSH tunnel, tunnel to `127.0.0.1:7400` on the writer so the replica arrives from loopback. |
 | A replica shows the writer unreachable right after an upgrade | The writer and the replica run different versions; the copy protocol changed. | Upgrade both to the same version. |
-| Balances read zero on a replica | Expected: a replica cannot re-derive station-signed records under its own key. It is a copy of the chain for audit, not a balance oracle. | Read balances on the writer. |
+| Balances read zero on a replica | Expected: a replica cannot re-derive station-signed records under its own key. It holds the writer's records for audit and does not compute balances. | Read balances on the writer. |
 | Shutdown hangs when a peer is configured by hostname | Name resolution on a dead resolver cannot be cancelled. | Configure peers by IP. |
 | Sweeps seem late (settlement, contract charges, enactments) | The background timers run on coarse intervals: thirty seconds for settlement, minutes to an hour for the rest. | Normal. See the timers in the [configuration reference](../reference/configuration.md). |
 | Nothing settles, no window runs | The station is the one writer. While it is down, nothing moves. | Bring it back. Members' signed records are preserved in their outboxes. |
@@ -103,7 +117,8 @@ receipt. See [The courier desk](courier-desk.md) for the full table.
 | The same sheet ingested twice | Nothing wrong. | The station returns the same receipts; nothing double-counts. |
 | A member never got their receipt | The receipt is waiting at the station. | `rrn paper export-receipts --author <addr>`; exporting twice is safe. |
 | `rrn dtn status` shows a push `abandoned` | Retried for a week with no receipt back. | The peer was unreachable that whole time. Re-push, or send the bundle on paper. |
-| The sidecar reads `degraded` | Usually a version mismatch: only `1.5.x` is accepted. | `rnsd --version`; reinstall pinned. The station keeps running without it. |
+| The sidecar reads `degraded` | Usually a version mismatch (only `1.5.x` is accepted), or `rnsd_path` does not point at `rnsd`. | Run `scripts/reticulum/install.sh` as the station's user, set the paths it prints, and restart. The station keeps running without it. |
+| The `radio adapter` line reads `restarting` | The adapter exited, or the station could no longer hear it. The station restarts it. | Read the reason on the line. Check `adapter_script` and `adapter_python`. |
 | The station runs but no radio interface appears | `[lora.rnode]` absent, or the generated Reticulum config predates it. | Set the section; delete the generated config so it is rewritten. See [Radio and text message](radio-and-sms.md). |
 | No serial port, or permission denied | The user is not in the serial group. | `sudo usermod -aG dialout $USER`, log out and in. |
 | Two radios see no path to each other | Frequency, bandwidth, or spreading factor differ. | They must match exactly on every node. |

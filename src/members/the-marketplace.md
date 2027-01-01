@@ -37,8 +37,11 @@ nobody can claim a history they do not have.
 
 ## Looking for something
 
-You can **browse** the listings by surface, category, free text, price cap,
-and the provider's minimum standing. Or you can post a **need**: a category,
+You can **browse** the listings by surface, category, words, price cap, and
+the provider's minimum standing. Search takes plain words. A listing matches
+if its title, description, or category has any of them, and punctuation or
+words such as `OR` have no special meaning. A search holds at most 256 bytes
+and 32 words. Or you can post a **need**: a category,
 a quantity, the most you will pay, and how long the need stands. The station
 then shows you the **matches**, the listings that answer it, and keeps
 matching as new listings appear.
@@ -86,10 +89,11 @@ early.
 
 ## From the command line
 
-Members using the [command-line wallet](install-the-app.md#using-a-computer-instead)
-and operators at the station console have the same marketplace under `rrn`:
-`list`, `browse`, `need`, `matches`, `inquire`, `inquiry-reply`,
-`inquiry-close`, `settle-inquiry`, and `contract`. The
+The operator has the marketplace at the station console, under `rrn`: `list`,
+`browse`, `need`, `matches`, `inquire`, `inquiry-reply`, `inquiry-close`,
+`settle-inquiry`, and `contract`. These commands act as the station's own
+wallet. The members' command-line wallet has no marketplace, and the app cannot
+yet post a need. The
 [command reference](../reference/cli/rrn.md#rrn-list) has every option.
 
 The data model is locked in

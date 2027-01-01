@@ -110,7 +110,9 @@ volume key's address, and waits. Nothing has switched yet: the station is
 still on the plaintext profile.
 
 Have each holder scan their QR **in person**, in the app under Settings →
-**Shards you hold**. Their phone stores it as an ordinary recovery shard. It
+**Shards you hold**, and tap **Keep this piece** after they check the address
+against the one the command printed. Their phone stores it as an ordinary
+recovery shard. It
 reads as "a shard for `rrn1…`", naming the volume key's address rather than
 the station's. That is expected.
 
@@ -174,7 +176,10 @@ The ceremony, step by step:
    one you read, all sixteen characters. **Only if they match** do they enter
    their passphrase and show you the response QR.
 4. Scan each response and paste the `rrnrecover-resp:…` lines into the waiting
-   command. When enough are in, the volume mounts.
+   command, then press Enter on an empty line. When enough good ones are in,
+   the volume mounts. If they are not, the command keeps what you pasted and
+   asks for more. A wrong response is named and left out, so ask one holder
+   more than the threshold.
 
 The fingerprint is the whole safety check. Before the volume is unlocked the
 station has no key of its own, so the request cannot be signed. Someone who

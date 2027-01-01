@@ -17,6 +17,11 @@ arrive and receipts go out.
 
 ## What a courier carries
 
+A seller's bundle can carry the buyer's signed payment as well as the seller's
+confirmation, when the seller confirmed a certificate payment from a voucher.
+The station judges that payment by the buyer's signature, and the couriers can
+read its payer, amount, and memo.
+
 A **courier** is anyone who physically moves records between a cut-off member
 and the station: a neighbour walking to the community hall, the person who
 drives to town, a bicycle. There are three kinds of thing in their pocket.
@@ -102,6 +107,13 @@ The commonest reasons, and what to tell the courier to tell the member:
 | `bad-signature` | The bytes do not match the signature: a scan error, a corrupted line, or tampering. | Re-scan. If it persists, the sheet is not what the member printed. |
 | `cert-expired`, `cert-overspent`, `cert-returned`, `cert-unknown`, `cert-wrong-member` | A certificate-backed spend failed one of its checks. On a spend, `cert-returned` means the payer had already returned the certificate, and this spend takes the total past what the return declared. | The receiver should have caught most of these when they accepted the payment. A spend past the certificate's cap, or past what its return declared, is recorded as equivocation, which costs the payer their whole standing. |
 | `read-replica` | You are at a replica, not the community's writer. | Carry the sheet to the writer station. A replica admits nothing. |
+| `not-enrolled` | The signer is not enrolled here, so they can spend only what they hold. | Have them pair, or, for a member who never pairs, run `station enroll <address>` after the same in-person check. The same record can then be carried again. |
+| `expired` | The record arrived after its expiry. | The member signs a new one. |
+
+**A refusal is not always final.** For reasons such as `nonce-gap`,
+`debt-floor`, or `not-enrolled`, the station can still accept the same signed
+record later. Do not tell a courier that a refused payment is dead. The
+member's wallet tracks it and says what they can sign next.
 
 ## Receipts go back
 

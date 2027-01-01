@@ -21,13 +21,14 @@ weighted by standing, excluding the parties. The draw is deterministic from
 the history, so anyone can verify that the panel is the one the rules produce
 and not one somebody picked.
 
-Jurors are notified in the app. Each casts a verdict: uphold the dispute (the
-payment is voided) or reject it (the payment stands). **Majority rules.**
+Each juror casts a verdict: uphold the dispute (the payment is voided) or
+reject it (the payment stands). **Majority rules.**
 
-Before a juror can rule in the app, the phone fetches the disputed payment's
-signed copy, checks it, and shows its amount, payer, payee, and what it was
-for. A member voting on an appeal or escalation sees the same checked details.
-If the phone cannot check the payment, it offers no way to rule or vote.
+> **Members cannot rule on a contested payment yet.** Nothing notifies a juror.
+> The app opens a dispute only from a member's own payments, and the
+> command-line wallet has no command to rule with. The same is true of a vote
+> on an appeal or escalation. Only the station's own wallet can rule, so expect
+> a dispute to lapse and the payment to settle. Tell your members this.
 
 ## Every path fails open
 
@@ -69,12 +70,12 @@ old backup and signed again from it. If the window closes without a ruling,
 the case **lapses and the penalty stands**. Any established member other than
 the accused can then **re-seat** it, which draws a new panel for a new round.
 
-A juror rules, and a member re-seats a lapsed case, from their own wallet on a
-computer with `rrn wallet equivocation`. Each signs with their own key. The
-operator's `rrn dispute equivocation` casts only the station wallet's ballot,
-so a ruling still needs at least one juror who rules from their own wallet. The
-app does not show these cases yet, so a juror who has only a phone cannot rule.
-See [Rule on an equivocation case](../members/using-a-computer.md#rule-on-an-equivocation-case).
+A juror rules, and a member re-seats a lapsed case, in the app under
+**Community → Equivocation cases**, or from their own wallet on a computer with
+`rrn wallet equivocation`. Each signs with their own key. The operator's
+`rrn dispute equivocation` casts only the station wallet's ballot, so a ruling
+still needs at least one juror who rules with their own key. See
+[Rule on an equivocation case](../members/using-a-computer.md#rule-on-an-equivocation-case).
 
 ## What organizers should do
 

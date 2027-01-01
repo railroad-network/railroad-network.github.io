@@ -47,11 +47,13 @@ You need **two** radios to test a link: one at the station, one at a peer. A
 board must carry a Semtech LoRa transceiver, be on the RNode firmware's
 supported list (LilyGO T-Beam and T3, Heltec LoRa32, RAK4631-class boards are
 common choices), and match your regional band on both ends. The definitive
-check takes five minutes and no code:
+check takes five minutes and no code. Run these in a `station` checkout, as the
+user that runs the station:
 
 ```sh
-pipx install "rns==1.5.2" "lxmf==1.1.1"   # Reticulum, pinned to the version the station manages
-rnodeconf --autoinstall                    # detects the board; offers firmware only if supported
+scripts/reticulum/install.sh
+export PATH="$HOME/.local/share/rrn-reticulum/bin:$PATH"   # in each shell that uses the tools
+rnodeconf --autoinstall
 ```
 
 A board that `rnodeconf` does not recognise is not an RNode target. Test with a
@@ -63,8 +65,14 @@ The station runs the Reticulum daemon as a managed child: version-pinned,
 restarted with backoff, killed cleanly on shutdown. Its loss is a connectivity
 event, never a reason the station exits. Two things before you enable it:
 
-- **Install it yourself.** Reticulum is not bundled. The station refuses to
-  manage a version other than the one it was validated against, any `1.5.x`.
+- **Install it yourself.** Reticulum is not bundled.
+  `scripts/reticulum/install.sh` installs only the files whose hashes the
+  `station` repo records, into `~/.local/share/rrn-reticulum`, and prints the
+  paths for `config.toml`. It needs Python 3.11 to 3.15 on 64-bit Linux
+  (Raspberry Pi OS 64-bit included) or on a Mac with Apple silicon. On
+  Debian-based systems you may first need `sudo apt install python3-venv`. The station
+  refuses to manage a version other than the one it was validated against, any
+  `1.5.x`.
 - **Know what you are installing.** Reticulum is under its own licence,
   permissive but with two use restrictions, and not an OSI-approved one. The
   station never links it; by enabling the sidecar you choose to run that
@@ -76,11 +84,13 @@ Then, in the station's `config.toml`:
 ```toml
 [sidecar]
 enabled = true                 # off by default
+rnsd_path = "/home/railroad/.local/share/rrn-reticulum/venv/bin/rnsd"
 
 [lora]
 # An absolute path: the station resolves it against its working directory,
 # which is "/" under systemd.
 adapter_script = "/opt/railroad/station/scripts/reticulum/lxmf_adapter.py"
+adapter_python = "/home/railroad/.local/share/rrn-reticulum/venv/bin/python"
 
 [lora.rnode]
 port = "/dev/ttyACM0"          # the radio's serial port
@@ -122,7 +132,7 @@ the guide has presets per region. Every key is in the
 ### Watching traffic cross
 
 ```sh
-rrn status          # the connectivity block: sidecar disabled / running / degraded / restarting
+rrn status          # the connectivity block: the sidecar and the radio adapter
 rrn dtn status      # every tracked push: peer, records, state, attempts, and the receipt's outcome
 ```
 

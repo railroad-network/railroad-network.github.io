@@ -19,8 +19,9 @@ Here is what the app lets you do today, in the order you will meet it:
    command-line wallet keeps signing. [When the network is down](when-the-network-is-down.md).
 7. **Offer and find things** in the marketplace, agree a price, and pay for
    what you agreed. [The marketplace](the-marketplace.md).
-8. **Contest a payment** that went wrong, respond when someone contests
-   yours, and serve on a jury when drawn. [Contest a payment](contest-a-payment.md).
+8. **Contest a payment** that went wrong, and respond when someone contests
+   yours. Members cannot yet rule on a contested payment, so read the warning
+   first. [Contest a payment](contest-a-payment.md).
 9. **Take part in governance**: read the Charter, co-sign and vote on
    proposals. See the organizers' section for how it works: [How decisions get made](../organizers/how-decisions-get-made.md).
 10. **Use a laptop instead of a phone** if you have no Android phone, with the

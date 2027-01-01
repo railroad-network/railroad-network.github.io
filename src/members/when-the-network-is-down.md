@@ -10,12 +10,12 @@ that can happen later.
 > project's 72-hour outage simulation exercises. The **phone app does not do
 > it yet**: when the app cannot reach the station it refuses to send, confirm,
 > vote, or contest, tells you so, and you try again when connected. Nothing is
-> queued on the phone. The Rust core behind the app already has the outbox,
-> certificate, and bundle functions; the screens are not written. Until they
-> are, a phone member's offline options are to wait, or to trade on paper
-> through a member with a laptop. The rest of this page describes the
-> mechanism as it exists, so you know what a receipt or a certificate is when
-> you meet one.
+> queued on the phone. It cannot make or accept a payment voucher either. The
+> Rust core behind the app already has the outbox, certificate, and bundle
+> functions; the screens are not written. Until they are, a phone member's
+> offline options are to wait, or to trade on paper through a member with a
+> laptop. The rest of this page describes the mechanism as it exists, so you
+> know what a receipt or a certificate is when you meet one.
 
 ## What actually happens
 
@@ -76,6 +76,54 @@ Defaults a community can change (see [Configuration](../reference/configuration.
 | Live certificates one member may hold | 4 |
 | How long a certificate can be spent against | 7 days |
 | How late a spend against it may arrive and still count | 14 days |
+
+A payment against a certificate stands on its own. If it reaches the station
+before your earlier payments do, they are not affected.
+
+## Handing over a voucher is paying
+
+When you pay against a certificate, your wallet can write a **voucher** for the
+seller. Handing it over is the same as handing over the money.
+
+- **The seller can finish the payment without you.** A seller who uses the
+  command-line wallet sends your signed payment to the station along with their
+  own confirmation. That works even if you never connect again.
+- **Your time to dispute starts then.** You have 24 hours, or 48 for a larger
+  payment, from the moment the station receives the seller's confirmation. The
+  time runs even while you are offline. When it runs out, the payment settles.
+- **If you lose your wallet, ask the seller before you pay again.** A new or
+  restored wallet may not know about the voucher, so you could pay twice.
+
+If you are the seller, confirm from the voucher right away. You have to run
+that command while the certificate is still valid, 7 days from the day it was
+issued by default. Your confirmation then has to reach the station, directly or
+by courier, within 21 days of that day.
+
+The phone app can do none of this. It cannot make a voucher or confirm from
+one. A seller who has only a phone is paid only when the buyer delivers the
+payment.
+
+## When the station refuses a payment
+
+A refusal is not always the end. Someone may still hold a signed copy of the
+payment, such as a courier, and the station may accept that copy later. Until
+the station settles what happened, the command-line wallet stops you from
+paying the same person twice.
+
+| What the station refused | What you can still sign for that person |
+| --- | --- |
+| An ordinary payment | Only an ordinary payment that takes its place, so at most one of the two can go through. |
+| A payment against a certificate | Nothing, until the station accepts it or refuses it for good. This can take up to 21 days by default. |
+| Your confirmation of their payment request | Only that same confirmation again. |
+
+There is no way to override this. You can still pay other people. Some
+refusals are final, such as an expired payment, and then nothing is blocked.
+[Using a computer](using-a-computer.md#when-a-payment-is-refused) gives the
+commands that settle a refused payment.
+
+The wallet can only protect you from what it remembers. Ask the person you paid
+before you pay again if you have lost or restored your wallet, if you keep a
+second copy of it, or if your first payment still shows as pending.
 
 ## The one thing you must not do
 

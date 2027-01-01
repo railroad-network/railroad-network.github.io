@@ -19,7 +19,8 @@ it. This page is for the person facilitating.
 > [courier desk](../operators/courier-desk.md), and phone members play the
 > part of the people who were out of range and come back when the network
 > does. That is still most of the drill, and it is an honest picture of a
-> pilot today.
+> pilot today. A merchant who takes a payment voucher needs the command-line
+> wallet too: the phone app cannot confirm from one.
 
 ## Why drill
 

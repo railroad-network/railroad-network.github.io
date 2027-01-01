@@ -64,6 +64,11 @@ listen = "127.0.0.1:7401"
 role = "replica"
 ```
 
+A replica holds the writer's records, not an exact copy of its log: it keeps one
+of each record, in the order it received them. Two stations on one machine need
+different `[network] listen` and `[mobile] listen` values, because a station
+stops at start when it cannot open either one.
+
 A writer with a non-empty `[peers] list` **refuses to start** and names the
 fix. A replica with an empty list is valid but useless, and the station warns.
 The rule is
@@ -93,10 +98,10 @@ How paired phones and command-line wallets reach this station.
 
 | Key | Default | Meaning |
 | --- | --- | --- |
-| `listen` | `"0.0.0.0:7500"` | `host:port` of the member-facing listener. Must be reachable from the LAN, so it defaults to all interfaces. 7500 is what the app expects. |
+| `listen` | `"0.0.0.0:7500"` | `host:port` of the member-facing listener. Must be reachable from the LAN, so it defaults to all interfaces. 7500 is what the app expects. The station stops at start if it cannot open it. |
 | `name` | *(derived)* | The name advertised on the local network. When omitted it is derived from the station's own address, so it is stable across restarts and distinct between stations. |
 | `advertise` | `true` | Whether to announce on the LAN at all. `false` runs dark: members must type the station's address and port by hand. |
-| `subscribe_hold_secs` | `30` | How long a phone's long-poll is held open before an empty heartbeat is returned. |
+| `subscribe_hold_secs` | `30` | How long a phone's long-poll is held open before an empty heartbeat is returned. A phone asking from past the end of the log, as after a restore from an older backup, is held for 3 seconds at most. |
 
 ## `[settlement]`
 
@@ -159,7 +164,8 @@ LoRa radio. Off by default. Reticulum is strictly a carrier and never the
 security boundary, per
 [ADR-0013](https://github.com/railroad-network/station/blob/main/docs/adr/0013-federation-transport-reticulum.md)
 and [ADR-0026](https://github.com/railroad-network/station/blob/main/docs/adr/0026-reticulum-sidecar-ratified.md).
-You install `rnsd` yourself; see [Radio and text message](../operators/radio-and-sms.md).
+You install `rnsd` yourself with `scripts/reticulum/install.sh`; see
+[Radio and text message](../operators/radio-and-sms.md).
 
 | Key | Default | Meaning |
 | --- | --- | --- |
@@ -250,6 +256,29 @@ unencrypted boot directory would hand whoever seized the machine a list of
 people to pressure. The authoritative record lives inside the container and is
 readable, once unlocked, with `station vmk status`.
 
+## Fixed size limits
+
+These are not settings. The station applies them when it accepts a record.
+Records already on the log are not affected. Sizes are in bytes of UTF-8 text,
+so a letter with an accent counts as more than one.
+
+| What | Limit |
+| --- | --- |
+| A whole record from a member | 128 KiB |
+| Payment memo | 2,048 |
+| Dispute reason or response | 2,048 |
+| Vouch statement | 1,024 |
+| Listing title | 200 |
+| Listing description | 8 KiB |
+| Inquiry message | 4 KiB |
+| Proposal title | 200 |
+| Proposal body | 16 KiB |
+| Replacement Charter | 32 principles and 32 rights, each new one 1,024 bytes |
+| Emergency declaration reason | 1,024 |
+| Emergency declaration scope, administrative rule scope | 200 |
+| Contract metric name and value | 64 and 256 |
+| Search text | 256 bytes and 32 words |
+
 ## Environment variables
 
 | Variable | Read by | Meaning |
@@ -273,8 +302,9 @@ The `rrn` console finds the station's socket at
 | `station.db` | The community's log and everything derived from it. | Yes. Irreplaceable. |
 | `paired_mobiles.json` | Which phones and wallets are paired. | Yes. Losing it means re-pairing everyone. |
 | `config.toml` | This page. | Yes. |
-| `recovery.rrnrecovery` | The station's key-recovery package, once armed. | Yes. |
+| `recovery.rrnrecovery` | The station's key-recovery package, once armed. | `station backup` leaves it out. Run `station recovery setup` again after a restore. |
 | `station.sock` | The console socket. | No. Runtime scratch. |
+| `station.lock` | Keeps a second station process off this directory. Never delete it. | No. |
 | `marketplace_index/` | The search index. | No. Rebuilt from the log. |
 | `reticulum/` | The generated Reticulum configuration and adapter identity, when the sidecar is on. | Optional. |
 
@@ -282,7 +312,7 @@ The `rrn` console finds the station's socket at
 
 **Encrypted profile.** The directory you pass as `--data-dir` becomes the
 unencrypted **boot directory**, holding only `config.toml`, `station.sock`,
-the container `state.img`, and a tiny `vmk.descriptor` that records the
+`station.lock`, the container `state.img`, and a tiny `vmk.descriptor` that records the
 threshold and nothing about who the holders are. Everything else above lives
 inside the container, mounted at `state/` once unlocked, alongside
 `vmk.rrnrecovery`, the full holder record. Backups cover what is inside the

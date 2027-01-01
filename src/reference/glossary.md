@@ -67,7 +67,9 @@ cross-community trade. Planned for Phase 3; not built.
 
 **Headroom certificate.** A station-signed reservation of part of a member's
 credit headroom, requested while connected, so that a later offline payment
-against it is accepted on arrival. Capped, time-limited, returnable.
+against it is accepted on arrival. Capped, time-limited, returnable. A payment
+against one takes no number in the payer's sequence of records, and the
+receiver can deliver it.
 
 **Log.** The hash-chained, signed, append-only record of everything that has
 happened in a community. The single source of truth: balances, standing,
@@ -96,9 +98,9 @@ it was admitted, was already known, or was refused and why.
 **Recovery circle.** The 3 to 7 members who each hold one sealed shard of a
 member's key; any three rebuild it on a new device.
 
-**Replica.** An optional second station that pulls the writer's log for audit
-or off-site backup. Admits nothing, so it can never fork the community. Not a
-failover.
+**Replica.** An optional second station that pulls the writer's records for
+audit or off-site backup. It is not an exact copy of the writer's log. Admits
+nothing, so it can never fork the community. Not a failover.
 
 **Sealed envelope.** The per-message encryption and signature between a
 member's device and the station, so the plain-HTTP transport needs no TLS
@@ -140,6 +142,10 @@ Commons and up) is refused rather than shrunk.
 **Volume master key.** The key of the encrypted at-rest container, split
 among member holders and never written to disk; rebuilt at every boot by the
 unlock ceremony.
+
+**Voucher.** What a payer hands the receiver with a certificate payment: the
+signed payment and what the receiver needs to check it offline. Handing it over
+is paying.
 
 **Vouch.** A signed attestation by one member that another member's key
 belongs to a real, known person. Carries a stake; feeds standing and identity
