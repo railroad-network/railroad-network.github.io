@@ -99,7 +99,8 @@ Get the new address from your operator **in person**, as the first time.
 Whoever holds the key for that address answers as your station, and its receipts
 mark your waiting records as delivered.
 
-- Your outbox is kept, and `rrn wallet export` works at once.
+- Your outbox is kept, and `rrn wallet export` works at once. Export again
+  anything you sent on its way before: it was sealed to the old address.
 - The pairing is forgotten. Run `pair`, then `sync`, before you sign.
 - The command lists the payments the old station may have admitted. Ask the
   receiver before you pay one of them again.
@@ -136,7 +137,7 @@ sign a record the station reads as a forked identity.
 
 | You want to | Command |
 | --- | --- |
-| See your address, pairing, and how many records are pending | `rrn wallet status` (never unlocks the key) |
+| See your address, pairing, how many records are pending, and which sheets have no answer yet | `rrn wallet status` (never unlocks the key) |
 | Pay someone | `rrn wallet pay rrn1<receiver> 3.50 --memo "eggs"` |
 | Confirm a payment addressed to you | `rrn wallet confirm <tx-id>` (offline: `--from <voucher or note file>`) |
 | Hand one offline payment to its receiver | `rrn wallet note <tx-id> --out note.txt` |
@@ -151,10 +152,17 @@ sign a record the station reads as a forked identity.
 `confirm` checks the payment before it signs. Online it fetches the payer's
 signed proposal from the station; offline you give it, with `--from`, the
 voucher or [payment note](#pay-a-neighbour-offline-with-a-payment-note) the
-payer handed you. It does not read a whole bundle, which would show you every
-other pending payment of the payer. It then shows who pays whom. A **payment
+payer handed you. It does not read a whole delivery, which holds every pending
+record of the payer and which only their station can open. It then shows who
+pays whom. A **payment
 request**, where *you* would pay, is refused unless you add `--accept-debit`,
 so "confirm this id, I paid you" cannot trick you into signing a debit.
+
+`pay` warns you when an earlier payment to the same person has no confirmation
+your wallet knows of, and names its amount, memo and date. It signs the new one
+all the same, since buying twice from one person is normal. If you use more
+than one copy of your key, run `sync` first. Even then, the warning cannot show
+a payment signed on a copy that never reached the station.
 
 Every signing command chains the record into your **outbox**. Nothing reaches
 the station until it is submitted or carried there, so the normal online rhythm
@@ -164,8 +172,8 @@ is: sign, then
 rrn wallet submit
 ```
 
-which bundles everything pending, sends it over the channel, and applies the
-station's receipts in one go. `transactions` and `sync` read live, so they
+which sends everything pending over the channel and applies the station's
+receipts in one go. `transactions` and `sync` read live, so they
 need the station reachable. Vouching and equivocation rulings are **online
 only**. You cannot queue them up offline.
 
@@ -186,29 +194,46 @@ rrn wallet pay rrn1<receiver> 4.00 --memo "firewood" --carrier slow
 
 # Export what is pending, either as printable QR sheets ...
 rrn wallet export qr --out ~/to-carry/
-#   -> chunk_NN_of_MM.png, a captioned sheet.pdf, and bundle.txt (the raw lines)
+#   -> delivery-<id>.pdf to print, delivery-<id>.txt (the same as text),
+#      and one chunk_NN_of_MM.png per QR code
 
-# ... or as one raw file for a radio or USB stick.
+# ... or as one file for a radio.
 rrn wallet export bundle --out ~/to-carry/
-#   -> payload.bundle, for the operator's `rrn dtn push --bundle`
+#   -> delivery-<id>.sealed, for the operator's `rrn dtn push --bundle`
 ```
 
-Hand the sheet or the file to a **courier**: anyone walking to the station. You
-do not have to trust them with your money. Every record is signed by you and
-re-checked by the station; a courier can lose or delay it, never alter it. They
-can read it. Re-exporting and sending the same records twice is always safe.
+Both are sealed to the station your wallet names, so whoever carries them
+cannot read them. The `<id>` is printed on every page of the sheet. Each page
+also has a blank **From:** line. Write your name on it, because the sheet does
+not otherwise say whose it is.
+
+Hand the sheet to a **courier**: anyone walking to the station. To send it on a
+USB stick, copy the `.txt` file. You do not have to trust the courier with your
+money. Every record is signed by you and re-checked by the station; a courier
+can lose or delay it, never read or alter it. Re-exporting and sending the same
+records twice is always safe.
+
+`rrn wallet export` takes `--to rrn1…` to seal to another station. Only that
+station can open what it writes, so leave it out unless your operator gives you
+the address.
 
 At the station, the operator ingests the sheet at the
 [courier desk](../operators/courier-desk.md) and prints your **delivery
-receipts** for the return trip. When they reach you:
+receipts** for the return trip. Each is sealed to you. When they reach you:
 
 ```sh
 rrn wallet receipts apply --in ~/carried-back/receipts.txt
 ```
 
+This asks for your passphrase, to open the receipt. If the pile holds another
+member's receipts, the wallet says so and leaves them alone.
+
 Each receipt says whether the record was admitted, was already known, or was
 refused and why. Until a receipt arrives, the record stays pending in
-`rrn wallet show`. A receipt is proof; the absence of one is not proof of
+`rrn wallet show`. `rrn wallet status` lists each sheet that still has a record
+waiting and whose carried answer you have not applied, by the id on its pages.
+An answer that came by `sync` or `submit` names no sheet, so the sheet stays
+listed until its records are finished. A receipt is proof; the absence of one is not proof of
 anything, so keep re-sending until it comes back. A refusal is not always the
 end: see [When a payment is refused](#when-a-payment-is-refused).
 
@@ -251,7 +276,7 @@ then runs `submit` again, or carries it again, after the payer has delivered.
 - **Agree how you will pay before you sign.** A signed payment stays signed even
   if the receiver turns the note down. If you then pay another way, you can pay
   twice.
-- **Whoever holds the note can deliver the payment.** It is not encrypted, so
+- **Whoever holds the note can deliver the payment.** It is not sealed, so
   they can also read who pays whom, the amount, and the memo.
 - **If you lose your wallet, ask the receiver before you pay again.**
 - The phone app cannot read a payment note.
@@ -282,8 +307,8 @@ nothing signed. To print the voucher, run
 `rrn paper render --in voucher.txt --out sheets/`.
 
 The voucher holds that one payment and the certificate, not your earlier
-payments. It is not encrypted. The receiver needs an up-to-date wallet,
-because an older one cannot read this voucher. Update your own wallet too: a
+payments. It is not sealed, so whoever holds it can read it. The receiver
+needs an up-to-date wallet, because an older one cannot read this voucher. Update your own wallet too: a
 voucher written by an older one also carries your earlier payments on that
 certificate, with their amounts and notes.
 
@@ -524,21 +549,26 @@ look at the list. If you were called, you rule from this wallet:
 
 ```sh
 rrn wallet equivocation list                     # every case and where it stands
-rrn wallet equivocation show <case>              # who is accused, the round, your own seat
-rrn wallet equivocation rule <case> overturn     # or confirm
+rrn wallet equivocation show <case>              # the round, your own seat, and the proof
+rrn wallet equivocation rule <case> overturn     # or confirm; shows the proof, then signs
 rrn wallet equivocation reseat <case>            # open the next round of a lapsed case
 ```
 
+The proof is the signed records that conflict: who signed each, the amounts,
+who was to be paid and what was written on them. Your wallet checks them itself
+before it shows them. The station shows them only to the member accused, the
+members who were to be paid and the jurors of the current round. For spending
+past a certificate's limit, the limit is not among them, so they do not by
+themselves show that it was passed.
+
 `confirm` means the evidence stands and so does the penalty. `overturn` lifts
-the penalty. Only the accused, the members who were to be paid, and the jurors
-may read the proof, and you see no other juror's ballot. The station refuses a
+the penalty. `rule` signs nothing unless it could show you a checked proof. If
+the proof does not check out and you want to vote all the same, add
+`--without-proof`. You see no other juror's ballot. The station refuses a
 ballot from a wallet that was not called in the current round, or once three
 ballots are in, and tells you so.
 
-> **The command-line wallet does not show you the proof.** `show` prints the
-> hash of the record that holds it, not the record. Today only the phone app
-> displays the proof to a juror. From this wallet you would vote without having
-> seen it, so ask the people involved what happened first. If the round's window closes with no
+If the round's window closes with no
 majority, the case lapses and the penalty stays. Then any established member
 other than the accused can open the next round with `reseat`. These commands
 need the station reachable. [Disputes](../organizers/disputes.md#equivocation-cases)

@@ -13,9 +13,8 @@ established members. During grace the electorate and jury pool are the
 founders plus whoever is established. It ends when a third member is
 established, and returns if the count falls below three again.
 
-**Bundle.** One or more members' signed records packaged for carriage to the
-station over a route other than direct Wi-Fi: another phone, a radio, a text
-message, or paper.
+**Bundle.** Signed records packaged for the station. Over paper, a file, radio
+or text message it travels as a sealed delivery.
 
 **Centicommon.** One hundredth of a Common. Every amount in the software is a
 whole number of centicommons; there are no fractions or floats anywhere in a
@@ -40,12 +39,17 @@ pair with it. In protocol documents this word is preferred over "station" for
 the entity, to keep it distinct from the software.
 
 **Courier.** Anyone who physically carries records between a cut-off member
-and the station. Can read what they carry but not change it: every record is
-signed by its author and re-checked by the station.
+and the station. Cannot change what they carry, and cannot read a delivery or a
+receipt. Can read a voucher, a payment note, a certificate card or a recovery
+piece.
 
 **Debt floor.** The lowest balance a member may sign themselves down to. The
 default is 20 Commons in debt. Counts settled balance plus pending signed
 debits.
+
+**Delivery.** One member's signed records, sealed so that only the station
+they are addressed to can open them, on paper, in a file, over radio or by
+text. The receipt that comes back is sealed to the member.
 
 **Dispute.** A signed record contesting a confirmed payment inside its
 settlement window. Freezes settlement of that payment until a jury or a
@@ -120,6 +124,10 @@ nothing, so it can never fork the community. Not a failover.
 member's device and the station, so the plain-HTTP transport needs no TLS
 and the pairing-code comparison is the only trust step.
 
+**Retiring and revoking a key.** The operator's two ways to end an
+enrollment. Retiring is for a lost phone, a departure or a death: the vouches
+the key gave stand. Revoking a fake voids them.
+
 **Settlement window.** The delay between a payment being confirmed and the
 balances moving: 24 hours for Tier 1, 48 hours for Tier 2. Doubles as the
 window in which it can be contested.
@@ -159,7 +167,7 @@ unlock ceremony.
 
 **Voucher.** What a payer hands the receiver with a certificate payment: the
 signed payment and the certificate, which is what the receiver needs to check
-it offline. It holds no other payment and is not encrypted. Handing it over is
+it offline. It holds no other payment and is not sealed. Handing it over is
 paying.
 
 **Vouch.** A signed attestation by one member that another member's key

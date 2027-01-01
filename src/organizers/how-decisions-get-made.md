@@ -51,8 +51,11 @@ While grace is back, as an organizer expect this:
 - **Any member can confirm a Tier 2 payment again,** whatever their standing.
 
 In a small community, think about this before you ask the operator to end an
-enrollment. Ending one can also cost other members their place, if their
-standing counted only through that member's vouches.
+enrollment. [Retiring a lost or departed member's key](../operators/pair-phones-and-wallets.md#when-a-phone-is-lost-or-a-member-leaves)
+costs nobody else their place, though that member no longer counts. Revoking a
+fake can also cost other members theirs, if their standing counted only through
+the fake's vouches. A vote already open keeps the voters it started with, so an
+ended key can still vote on it.
 
 ## The life of a proposal
 

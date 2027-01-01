@@ -67,13 +67,13 @@ private:
   vouches you have received. For goods with a stock count they see the units
   left, so a fall shows a sale and, at the listed price, about what it paid. For
   a sold-out listing they see when the last sale settled.
-- **Whatever someone carries for you.** A voucher, payment note or bundle is
-  not encrypted, so whoever carries it can read it. A receipt shows no names or amounts: only a
-  hash for each record, whether the station accepted it, and why it refused one.
-  Someone who knows a receipt is yours learns those outcomes, and so does a
-  member who hands your payment to the station. A reason for refusal can be that
-  you are at the debt floor. Sent by radio between two stations, a delivery is
-  encrypted on the air, but the people running both stations read it.
+- **Some things people carry for you.** The records you send to the station by
+  paper, file or radio are sealed to it, and the receipt that comes back is
+  sealed to you, so a courier can read neither. A payment voucher, a payment
+  note, a certificate card and a recovery piece are **not** sealed. A member who
+  hands your payment to the station with their own confirmation learns whether
+  the station took it, and why not. See
+  [Who can read what is carried](when-the-network-is-down.md#who-can-read-what-is-carried).
 
 **Whoever runs the station can read everything:** every balance, payment and
 note, and how every juror voted. So can anyone who hosts a read-replica of it, and anyone who can open a

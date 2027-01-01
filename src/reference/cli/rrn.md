@@ -47,8 +47,8 @@ Commands:
   dispute             Disputes: contest a confirmed payment, respond, rule as a juror, resolve (ADR-0014)
   cert                Offline spending certificates: reserve debt-floor headroom before a partition, and list your outstanding certificates (ADR-0021)
   paper               Paper fallback: export payloads to printable QR sheets and ingest scanned QR text (ADR-0020 §3 / ADR-0021 §4). The CLI consumes scanned QR *text* — one payload string per line, from any scanner app — it does not read camera images. A member exporting their *own* signed records prints them with `rrn wallet export` (ADR-0028); these tools are the courier's
-  dtn                 Delay-tolerant networking: originate an outbound bundle push to a peer over the Reticulum transport, inspect tracked pushes, and publish this station's own reachability binding (ADR-0013, ADR-0020)
-  wallet              The self-custody member wallet (ADR-0028): hold your own key on a computer with no phone, sign payments offline into a durable outbox, carry them on paper or a DTN bundle, and pair/sync over the sealed channel when online
+  dtn                 Delay-tolerant networking: originate an outbound delivery push to a peer over the Reticulum transport, inspect tracked pushes, and publish this station's own reachability binding (ADR-0013, ADR-0020)
+  wallet              The self-custody member wallet (ADR-0028): hold your own key on a computer with no phone, sign payments offline into a durable outbox, carry them on paper or a sealed file, and pair/sync over the sealed channel when online
   help                Print this message or the help of the given subcommand(s)
 
 Options:
@@ -2546,7 +2546,7 @@ Usage: rrn paper [OPTIONS] <COMMAND>
 
 Commands:
   show             Classify and pretty-print any paper payload(s) without ingesting them — the courier's inspection path. Verifies every signature it can and reports missing chunks for incomplete multi-part groups. Needs no station
-  ingest           Reassemble scanned QR text, submit carried bundles to the station, and print each record's outcome. Re-ingesting the same input is idempotent
+  ingest           Reassemble scanned QR text, give carried deliveries to the station, and print whose each one was and each record's outcome. Re-ingesting the same input is idempotent
   export-receipts  Fetch pending delivery receipts and render them for a courier to carry back to their authors (the carry-back leg). Fetching never confirms delivery — only the author's own device does
   cert             Print a headroom-certificate wallet card: an existing certificate (by id) or one requested now, as an `rrncert:` QR with member, cap, and expiry
   credential       Print a member credential card: the member's bare address QR (qr-payloads §1 — no new format) with an optional name
@@ -2584,7 +2584,7 @@ Options:
 ```text
 Classify and pretty-print any paper payload(s) without ingesting them — the courier's inspection path. Verifies every signature it can and reports missing chunks for incomplete multi-part groups. Needs no station.
 
-A station-signed artifact (certificate, receipt, a voucher's certificate) is reported verified only when its signer is the station given with `--station`; without it, the output says the signer was not checked. A spend voucher gets the receiver's full offline verdict only with both `--station` and `--receiver`.
+A station-signed artifact (a certificate, a voucher's certificate) is reported verified only when its signer is the station given with `--station`; without it, the output says the signer was not checked. A spend voucher gets the receiver's full offline verdict only with both `--station` and `--receiver`. A delivery is sealed to its station, so only that it is one is shown; a receipt is sealed to its member, so only the sheet it answers.
 
 Usage: rrn paper show [OPTIONS] --in <INPUT>
 
@@ -2626,7 +2626,7 @@ Options:
 #### `rrn paper ingest`
 
 ```text
-Reassemble scanned QR text, submit carried bundles to the station, and print each record's outcome. Re-ingesting the same input is idempotent
+Reassemble scanned QR text, give carried deliveries to the station, and print whose each one was and each record's outcome. Re-ingesting the same input is idempotent
 
 Usage: rrn paper ingest [OPTIONS] --in <INPUT>
 
@@ -2647,7 +2647,7 @@ Options:
           [default: text]
 
       --out <OUT>
-          Write the station's delivery receipts here (as `receipts.txt` + QR sheet) for the carry-back leg
+          Write the station's answers here (as `receipts.txt` + QR sheet), each sealed to its member, for the carry-back leg
 
       --color <COLOR>
           Colorize text output. Off unless asked for
@@ -2830,15 +2830,16 @@ Options:
 ### `rrn dtn`
 
 ```text
-Delay-tolerant networking: originate an outbound bundle push to a peer over the Reticulum transport, inspect tracked pushes, and publish this station's own reachability binding (ADR-0013, ADR-0020)
+Delay-tolerant networking: originate an outbound delivery push to a peer over the Reticulum transport, inspect tracked pushes, and publish this station's own reachability binding (ADR-0013, ADR-0020)
 
 Usage: rrn dtn [OPTIONS] <COMMAND>
 
 Commands:
-  push    Push a bundle file to a peer over the DTN transport. Returns a queued acknowledgement — delivery is confirmed later by the peer's receipt (watch `rrn dtn status`)
-  status  List tracked outbound pushes: peer, records, state, attempts, and the correlated receipt's outcome summary
-  bind    Publish this station's own transport binding at a Reticulum destination hex, and print the signed binding envelope to carry to peers
-  help    Print this message or the help of the given subcommand(s)
+  push     Push a sealed delivery file to a peer over the DTN transport. Returns a queued acknowledgement — the peer's answer comes later, sealed to the member (watch `rrn dtn status`, then `rrn dtn answers`)
+  status   List tracked outbound pushes: peer, state, and attempts. An answer is sealed to the member, so this says only that one came back
+  answers  Write the answers that came back for pushes, for their members to apply with `rrn wallet receipts apply`
+  bind     Publish this station's own transport binding at a Reticulum destination hex, and print the signed binding envelope to carry to peers
+  help     Print this message or the help of the given subcommand(s)
 
 Options:
       --socket <SOCKET>
@@ -2869,7 +2870,7 @@ Options:
 #### `rrn dtn push`
 
 ```text
-Push a bundle file to a peer over the DTN transport. Returns a queued acknowledgement — delivery is confirmed later by the peer's receipt (watch `rrn dtn status`)
+Push a sealed delivery file to a peer over the DTN transport. Returns a queued acknowledgement — the peer's answer comes later, sealed to the member (watch `rrn dtn status`, then `rrn dtn answers`)
 
 Usage: rrn dtn push [OPTIONS] --peer <PEER> --bundle <BUNDLE>
 
@@ -2881,7 +2882,7 @@ Options:
           Path to the station's Unix socket
 
       --bundle <BUNDLE>
-          Path to a bundle file (encoded bytes), e.g. one produced by the paper tooling
+          Path to a sealed delivery file, as `rrn wallet export bundle` writes one
 
       --format <FORMAT>
           Output format
@@ -2908,11 +2909,47 @@ Options:
 #### `rrn dtn status`
 
 ```text
-List tracked outbound pushes: peer, records, state, attempts, and the correlated receipt's outcome summary
+List tracked outbound pushes: peer, state, and attempts. An answer is sealed to the member, so this says only that one came back
 
 Usage: rrn dtn status [OPTIONS]
 
 Options:
+      --socket <SOCKET>
+          Path to the station's Unix socket
+
+      --format <FORMAT>
+          Output format
+
+          Possible values:
+          - text: Terse, human/grep-friendly lines
+          - json: One-line JSON for piping
+          
+          [default: text]
+
+      --color <COLOR>
+          Colorize text output. Off unless asked for
+
+          Possible values:
+          - never:  No escape codes, ever
+          - always: Colorize, whatever stdout is attached to
+          
+          [default: never]
+
+  -h, --help
+          Print help (see a summary with '-h')
+```
+
+#### `rrn dtn answers`
+
+```text
+Write the answers that came back for pushes, for their members to apply with `rrn wallet receipts apply`
+
+Usage: rrn dtn answers [OPTIONS] --out <OUT>
+
+Options:
+      --out <OUT>
+          Where to write `answers.txt` and the QR sheet
+
       --socket <SOCKET>
           Path to the station's Unix socket
 
@@ -2977,7 +3014,7 @@ Options:
 ### `rrn wallet`
 
 ```text
-The self-custody member wallet (ADR-0028): hold your own key on a computer with no phone, sign payments offline into a durable outbox, carry them on paper or a DTN bundle, and pair/sync over the sealed channel when online
+The self-custody member wallet (ADR-0028): hold your own key on a computer with no phone, sign payments offline into a durable outbox, carry them on paper or a sealed file, and pair/sync over the sealed channel when online
 
 Usage: rrn wallet [OPTIONS] <COMMAND>
 
@@ -2997,7 +3034,7 @@ Commands:
   vouch         Vouch for another member (online only — needs the station reachable)
   cert          Headroom certificates (ADR-0021): request, import, list, return
   equivocation  Equivocation cases, online only (ADR-0025): list them, show one, rule as a seated juror, or re-seat a lapsed one
-  export        Export pending outbox entries as QR sheets or a raw bundle (offline path). A payment you carry for its payer is left out once a `submit` is told `outbox-fork`
+  export        Export pending outbox entries as QR sheets or a raw file, sealed to the station so that whoever carries them cannot read them (offline path). A payment you carry for its payer is left out once a `submit` is told `outbox-fork`
   submit        Submit pending entries online: bundle → channel → apply receipts. A payment you carry for its payer is left out once a `submit` is told `outbox-fork`
   receipts      Delivery receipts
   abandon       Stop carrying a pending record that can never succeed
@@ -3271,6 +3308,8 @@ Options:
 Sign a payment: chained into the outbox, pending until submitted/carried.
 
 While a payment the station refused can still be admitted, what you can sign to that receiver depends on what was refused. After an ordinary payment: only another without `--cert`, at the refused one's number, so that at most one of the two is admitted. After a `--cert` spend: nothing. After your confirmation of their payment request: only another confirmation of that request. `rrn wallet sync` asks the station whether the refused one still can be; a `--cert` spend has to be delivered again first, with `rrn wallet submit` or by courier.
+
+A payment you already made to the same receiver, with no confirmation this wallet knows of, is named in a warning on standard error. The new one is signed all the same. Run `rrn wallet sync` first to include what another copy of your key delivered; a payment signed on a copy that has not reached the station cannot be seen.
 
 Usage: rrn wallet pay [OPTIONS] <RECEIVER> <AMOUNT>
 
@@ -3639,7 +3678,7 @@ Usage: rrn wallet equivocation [OPTIONS] <COMMAND>
 
 Commands:
   list    List every equivocation case, terminal ones included
-  show    Show one case: its evidence records, current round, and jury
+  show    Show one case: its current round and jury, and the records that prove it
   rule    Cast this wallet's ballot in the case's current round (it must have been called)
   reseat  Re-seat a lapsed case in its next round (this wallet must be an established member other than the subject)
   help    Print this message or the help of the given subcommand(s)
@@ -3673,7 +3712,7 @@ Options:
 #### `rrn wallet export`
 
 ```text
-Export pending outbox entries as QR sheets or a raw bundle (offline path). A payment you carry for its payer is left out once a `submit` is told `outbox-fork`.
+Export pending outbox entries as QR sheets or a raw file, sealed to the station so that whoever carries them cannot read them (offline path). A payment you carry for its payer is left out once a `submit` is told `outbox-fork`.
 
 The encoding is a positional argument (`qr` or `bundle`): the global `--format json|text` already owns `--format`, so this cannot reuse it.
 
@@ -3681,11 +3720,11 @@ Usage: rrn wallet export [OPTIONS] --out <OUT> <ENCODING>
 
 Arguments:
   <ENCODING>
-          `qr` (printable sheets) or `bundle` (raw `payload.bundle`)
+          `qr` (printable sheets) or `bundle` (one raw file)
 
           Possible values:
           - qr:     Printable QR sheets (`rrnp:` chunks + PNG + PDF), for `rrn paper ingest`
-          - bundle: A single `payload.bundle` of raw bytes, for `rrn dtn push --bundle`
+          - bundle: A single `delivery-<id>.sealed` file, for `rrn dtn push --bundle`
 
 Options:
       --out <OUT>
@@ -3714,6 +3753,9 @@ Options:
           - always: Colorize, whatever stdout is attached to
           
           [default: never]
+
+      --to <TO>
+          Seal to this station instead of the one the wallet names. Only the holder of its key can open what is written
 
   -h, --help
           Print help (see a summary with '-h')
@@ -3763,7 +3805,7 @@ Delivery receipts
 Usage: rrn wallet receipts [OPTIONS] <COMMAND>
 
 Commands:
-  apply  Apply station-signed receipts from scanned QR text or raw bytes
+  apply  Apply the station's receipts, sealed to you, from scanned QR text or hex lines. Needs the passphrase, to open them
   help   Print this message or the help of the given subcommand(s)
 
 Options:

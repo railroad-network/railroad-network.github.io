@@ -143,8 +143,9 @@ out of date or wrong, so run `station recovery setup` again.
 | Machine dies **and** passphrase lost | `station recovery restore --from-backup <archive>` | Both |
 | A member loses their phone | They rebuild their key on a new device from their recovery circle (**Recover an existing identity** in the app, or `rrn wallet recover` on a laptop), or restore their wallet export | Each member, in-app |
 | A member's phone is stolen | `station unpair <addr>` **first**, then the member recovers on a new phone and re-pairs | Nothing to prepare |
+| A member cannot get their key back | `station unpair <addr>`, then [`station enroll <addr> --retire-key`](pair-phones-and-wallets.md#when-a-phone-is-lost-or-a-member-leaves), and pair the new key | Nothing to prepare |
 
-The first three rows protect the community. The last two protect a member,
+The first three rows protect the community. The last three protect a member,
 which is why nudging everyone through the recovery circle and the export in
 [Back up and recover your keys](../members/keep-your-keys-safe.md) is operator
 work too. Order matters when a phone was stolen: the thief holds the same key

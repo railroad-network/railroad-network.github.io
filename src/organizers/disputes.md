@@ -38,7 +38,9 @@ juror's name, before or after. In a small community members can guess, and a
 unanimous count then says how each ruled.
 
 Once a case closes, nobody can open it in the app or with `rrn dispute`. The
-payment's own screen shows how it came out. The records stay in the station's
+station does let the two parties read it, with the count and no juror's name,
+but no released screen or command shows them that. The payment's own screen
+shows how it came out. The records stay in the station's
 history, and anyone who hosts a read-replica or can open a backup reads them
 all.
 
@@ -149,9 +151,10 @@ opens.
   that is the round that decided it. The records are usually payments, with
   amounts and notes, but two copies of one wallet can conflict over any record.
 - A juror sees only their own ballot.
-- The phone app shows a juror the proof. `rrn wallet` does not: it prints only
-  the hash of the record, so a juror who uses it votes without seeing the
-  proof.
+- A juror sees the proof before voting, in the phone app and in `rrn wallet`,
+  which checks each record itself. For spending past a certificate's limit, the
+  limit is not among the records, so they do not by themselves show that it was
+  passed.
 
 Three members are called, and one more for each who has not voted after three
 days. They are called in the same order, by their ties to the accused. The

@@ -340,6 +340,10 @@ with your station again.
 3. **Do not create a fresh wallet** on the new phone hoping to merge later;
    you cannot. A fresh wallet is a new identity starting from zero.
 
+If you cannot rebuild your key at all, tell the operator. They retire the old
+key, which costs nobody you vouched for their place. You start again with a new
+one, and an established member has to vouch for it.
+
 ## Housekeeping that matters
 
 - **Updates:** install a newer app over the old one. **Never uninstall

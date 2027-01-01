@@ -76,6 +76,18 @@ start on a fresh log, or do all of this:
 A station and wallets on different sides of this change can refuse each other's
 ordinary payments as `nonce-gap`.
 
+**What is carried is sealed.** A station takes a delivery from paper, a file,
+radio or text only in sealed form, and answers with sealed receipts. A sheet
+written by an older `rrn wallet` is not taken, and an updated wallet does not
+apply a receipt that is not sealed. Update the station and the laptop wallets
+together, and have members export again anything still on its way.
+
+**Enrollment commands changed.** `station enroll --revoke` no longer ends an
+enrollment: use `--retire-key` or `--revoke-fake`
+([which one](pair-phones-and-wallets.md#when-a-phone-is-lost-or-a-member-leaves)).
+Once you have retired a key, never run an older station on that history: it
+skips the retirement and treats the key as enrolled.
+
 **Check the ports.** A station now stops at start if it cannot open its
 `[network] listen` or `[mobile] listen` address. An older station started anyway
 when the phone port was taken.

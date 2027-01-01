@@ -36,6 +36,14 @@ newer build.
 > can get your identity back from a [wallet export or your recovery circle](keep-your-keys-safe.md),
 > but only if you set one of those up beforehand.
 
+## What the next version changes
+
+No version of the app has been published yet. The next one shows the cases that
+need you, such as a contested payment you are called to judge, lets you answer,
+rule, appeal and vote, and can send one notification that a case needs you. The
+rest of this site describes the app before that change, so until your app does
+these things, expect a dispute to end with the payment standing.
+
 ## If the app stops syncing in the background
 
 Some phones, Motorola in particular, cut off a backgrounded app's network
