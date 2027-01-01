@@ -105,10 +105,13 @@ of them.
   changes nothing.
 
 Where fewer than two members can be called, either party may ask the
-established members at once. Cancelling the payment then needs the same three
-things, so it rarely happens. A dispute can go to the community only once. A
-vote opened while only one member can vote can never cancel the payment, and it
-uses up that chance.
+established members instead. Cancelling the payment then needs the same three
+things, so it rarely happens. A dispute can go to the community only once, so
+the station does not open the vote while fewer than two members can vote. It
+refuses and records nothing, and either party can ask again until day 14.
+
+The cost: until two members can vote, neither party can end the dispute early,
+and the payment stays frozen until day 14.
 
 **Appeals can be opened but not usefully voted on yet.** A party can appeal from
 the dispute screen in the app, or with `rrn dispute appeal` for the station
