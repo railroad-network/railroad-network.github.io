@@ -10,12 +10,12 @@ that can happen later.
 > project's 72-hour outage simulation exercises. The **phone app does not do
 > it yet**: when the app cannot reach the station it refuses to send, confirm,
 > vote, or contest, tells you so, and you try again when connected. Nothing is
-> queued on the phone. The Rust core behind the app already has the outbox,
-> certificate, and bundle functions; the screens are not written. Until they
-> are, a phone member's offline options are to wait, or to trade on paper
-> through a member with a laptop. The rest of this page describes the
-> mechanism as it exists, so you know what a receipt or a certificate is when
-> you meet one.
+> queued on the phone. It cannot make or accept a payment voucher either. The
+> Rust core behind the app already has the outbox, certificate, and bundle
+> functions; the screens are not written. Until they are, a phone member's
+> offline options are to wait, or to trade on paper through a member with a
+> laptop. The rest of this page describes the mechanism as it exists, so you
+> know what a receipt or a certificate is when you meet one.
 
 ## What actually happens
 
@@ -35,32 +35,40 @@ Routes a record can take:
   courier carries the sheet to the station's [courier desk](../operators/courier-desk.md).
   Receipts come back the same way.
 - **Radio.** Where the community has set up LoRa radios, a bundle hops over
-  the air with no infrastructure. See [Radio and text message](../operators/radio-and-sms.md).
+  the air with no infrastructure. The link between the two stations is
+  encrypted, so radio listeners cannot read it, but the people running both
+  stations can. That covers nothing a person carries. See
+  [Radio and text message](../operators/radio-and-sms.md#what-each-one-leaks).
 - **Text message.** Designed and tested, but the physical gateway is not
   built. Do not count on it today.
 
-A courier needs no trust. Every record is signed by its author and re-checked
-by the station. A courier can lose or delay what they carry. They cannot forge
-or alter it. Sending the same record twice is always safe: the station
-recognises it and never admits a payment twice.
+You do not have to trust a courier with your money. Every record is signed by
+its author and re-checked by the station. A courier can lose or delay what they
+carry. They cannot forge or alter it. They can read it, so choose one you are
+content to show who paid whom, how much and the note. Sending the same record
+twice is always safe: the station recognises it and never admits a payment
+twice.
 
 > **A receipt is proof. The absence of one is not proof of anything.** Keep
 > re-sending until the receipt comes back.
 
 ## Before the storm: headroom certificates
 
-Here is the one problem offline cannot solve by itself. When you pay someone
-offline, they cannot see your balance, so they cannot know whether the payment
-will clear the debt floor when it finally arrives.
+Here is the one problem offline cannot solve by itself. The person you pay
+cannot see your balance, and offline no station is there to check the payment,
+so they cannot know whether it will clear the debt floor when it finally
+arrives.
 
 A **headroom certificate** fixes that. While you are still connected, you ask
 the station to reserve part of your credit headroom, say 10 Commons. The
 station signs a certificate saying so. Later, offline, you pay against it: the
-receiver checks the certificate is genuine, is yours, has room, and has not
-expired. They can hand over the goods knowing the credit was already set
-aside. The command-line wallet requests, holds, and spends against
-certificates and writes a **spend voucher** the receiver can verify without
-the station; the operator can also print a certificate as a wallet card.
+receiver checks that the certificate is genuine and is yours, that this
+payment fits its limit, and that it has not expired. The station set that
+credit aside, but the receiver cannot tell [how much of it you have
+used](#what-a-seller-can-and-cannot-see). The command-line wallet requests,
+holds, and spends against certificates and writes a **spend voucher** the
+receiver can verify without the station; the operator can also print a
+certificate as a wallet card.
 
 The trade is that reserved headroom is idle headroom. A 10-Common certificate
 is 10 Commons you cannot spend online until you return what you did not use.
@@ -77,26 +85,97 @@ Defaults a community can change (see [Configuration](../reference/configuration.
 | How long a certificate can be spent against | 7 days |
 | How late a spend against it may arrive and still count | 14 days |
 
-## The one thing you must not do
+A payment against a certificate stands on its own. If it reaches the station
+before your earlier payments do, they are not affected.
 
-A certificate holder could try to spend the same certificate twice with two
-different people, each of whom can only see the spends the payer chooses to
-show. The cap on the certificate bounds what the community can lose. When both
-records reach the station, the second is refused and the double-spend is
-recorded as **provable equivocation**: your standing drops to nothing, you can
-issue no new certificates, and a jury case opens.
+## Handing over a voucher is paying
 
-This is the one fraud the system cannot prevent offline, only price. The price
-is your whole standing. The rules are locked in
-[ADR-0021](https://github.com/railroad-network/station/blob/main/docs/adr/0021-escrowed-offline-spending-certificates.md)
-and [ADR-0025](https://github.com/railroad-network/station/blob/main/docs/adr/0025-equivocation-dispute-cases.md).
+When you pay against a certificate, your wallet can write a **voucher** for the
+seller. Handing it over is the same as handing over the money. A voucher holds
+this one payment and the certificate. It is not encrypted, so whoever receives,
+finds or photographs it can read who paid whom, how much and the note.
+
+- **The seller can finish the payment without you.** A seller who uses the
+  command-line wallet sends your signed payment to the station along with their
+  own confirmation. That works even if you never connect again.
+- **Your time to dispute starts then.** You have 24 hours, or 48 for a larger
+  payment, from the moment the station receives the seller's confirmation. The
+  time runs even while you are offline. When it runs out, the payment settles.
+- **If you lose your wallet, ask the seller before you pay again.** A new or
+  restored wallet may not know about the voucher, so you could pay twice.
+
+If you are the seller, confirm from the voucher right away. Your confirmation
+has to reach the station, directly or by courier, within 21 days of the day the
+certificate was issued, by default. The certificate itself is valid for the
+first 7 of those days. After that your wallet still lets you confirm, but warns
+that the station may refuse the payment. You are not paid until a receipt from
+the station says so.
+
+The phone app can do none of this. It cannot make a voucher or confirm from
+one. A seller who has only a phone is paid only when the buyer delivers the
+payment.
+
+## When the station refuses a payment
+
+A refusal is not always the end. Someone may still hold a signed copy of the
+payment, such as a courier, and the station may accept that copy later. Until
+the station settles what happened, the command-line wallet stops you from
+paying the same person twice.
+
+| What the station refused | What you can still sign for that person |
+| --- | --- |
+| An ordinary payment | Only an ordinary payment that takes its place, so at most one of the two can go through. |
+| A payment against a certificate | Nothing, until the station accepts it or refuses it for good. This can take up to 21 days by default. |
+| Your confirmation of their payment request | Only that same confirmation again. |
+
+There is no way to override this. You can still pay other people. Some
+refusals are final, such as an expired payment, and then nothing is blocked.
+[Using a computer](using-a-computer.md#when-a-payment-is-refused) gives the
+commands that settle a refused payment.
+
+The wallet can only protect you from what it remembers. Ask the person you paid
+before you pay again if you have lost or restored your wallet, if you keep a
+second copy of it, or if your first payment still shows as pending.
+
+## What a seller can and cannot see
+
+A seller who gets a voucher sees this payment and the certificate's limit. They
+do not see whom else you paid, or what is left of the certificate. The voucher
+does carry the number of payments you made on that certificate before this one,
+and nothing else about them.
+
+> **If you are the seller,** assume the payer may have spent from the
+> certificate already. Never accept more than its limit from one certificate in
+> all, counting everything you have taken against it. Then you can lose no more
+> than the limit to that certificate.
+
+The station never admits more than the limit against one certificate. A payment
+that would go over it is refused and recorded against the payer as **provable
+equivocation**: their standing drops to nothing, they can get no new
+certificates, and a jury case opens.
+
+The station also refuses every payment past the 15th on one certificate, and
+records nothing for it.
+
+The command-line wallet refuses to sign either kind of payment. Someone who
+changes the software, or gets two copies of one wallet past its checks, can
+sign one anyway, and nothing offline can stop that. Going over the limit has a
+price. Going past the 15th payment does not. The rules are locked in
+[ADR-0021](https://github.com/railroad-network/station/blob/main/docs/adr/0021-escrowed-offline-spending-certificates.md),
+[ADR-0025](https://github.com/railroad-network/station/blob/main/docs/adr/0025-equivocation-dispute-cases.md)
+and
+[ADR-0040](https://github.com/railroad-network/station/blob/main/docs/adr/0040-certificate-backed-spends-cannot-be-voided-by-their-signer.md).
 
 ## What the station does meanwhile
 
 Nothing settles, no window runs, and no vote closes while the station is
 unreachable; it is the one thing that writes the community's history, by
 design ([ADR-0020](https://github.com/railroad-network/station/blob/main/docs/adr/0020-single-writer-log-dtn-submission.md)).
-Members' outboxes preserve everything signed. When the station comes back,
-whether from a power cut or from a restored backup, the outboxes replay and
-the history continues. How a community rehearses all this is
+The command-line wallet keeps what has no receipt yet, and delivers it when the
+station comes back. A station restored from a backup has lost what it received
+after that backup, disputes included, and a record you already have a receipt
+for is not sent again. Check your payments after a restore, and raise a lost
+dispute again while its window is open (see
+[Backups](../operators/backups-and-key-recovery.md#backups)). How a community
+rehearses all this is
 [Running an outage drill](../organizers/outage-drill.md).

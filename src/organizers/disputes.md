@@ -12,7 +12,15 @@ window, from the app or the command line. Contesting **freezes settlement** of
 that one payment; nothing else is affected. The disputer writes a short
 reason and may attach a fingerprint of evidence held elsewhere.
 
+If the station is restored from a backup made before the dispute, the dispute
+is lost and the payment can settle, so tell members to [check after a
+restore](../operators/backups-and-key-recovery.md#backups).
+
 The other party may file a response. Neither is required to.
+
+Tell both sides that a dispute is not private. While it is open, and on a
+read-replica afterwards too, any member can ask the station for the payment,
+its amount and note, the reason, the response, the jurors and their verdicts.
 
 ## The jury
 
@@ -21,13 +29,14 @@ weighted by standing, excluding the parties. The draw is deterministic from
 the history, so anyone can verify that the panel is the one the rules produce
 and not one somebody picked.
 
-Jurors are notified in the app. Each casts a verdict: uphold the dispute (the
-payment is voided) or reject it (the payment stands). **Majority rules.**
+Each juror casts a verdict: uphold the dispute (the payment is voided) or
+reject it (the payment stands). **Majority rules.**
 
-Before a juror can rule in the app, the phone fetches the disputed payment's
-signed copy, checks it, and shows its amount, payer, payee, and what it was
-for. A member voting on an appeal or escalation sees the same checked details.
-If the phone cannot check the payment, it offers no way to rule or vote.
+> **Members cannot rule on a contested payment yet.** Nothing notifies a juror.
+> The app opens a dispute only from a member's own payments, and the
+> command-line wallet has no command to rule with. The same is true of a vote
+> on an appeal or escalation. Only the station's own wallet can rule, so expect
+> a dispute to lapse and the payment to settle. Tell your members this.
 
 ## Every path fails open
 
@@ -59,9 +68,11 @@ Both use the same bounded windows and fail open the same way.
 
 One kind of case is opened by the station rather than a member: **provable
 equivocation**, when two conflicting records signed by the same member reach
-the station, for instance a headroom certificate spent twice offline. The
-member's standing drops to nothing immediately, and a jury case opens with the
-evidence attached.
+the station, for instance offline payments that add up to more than their
+headroom certificate's limit. The member's standing drops to nothing
+immediately, and a jury case opens with the evidence attached. Any member can
+read the case: who is accused, the conflicting records in full (usually
+payments, with amounts and notes), the jurors and each ballot.
 
 The jury either **confirms** the evidence or **overturns** it, which lifts the
 penalty. The common honest case for an overturn is a member who restored an
@@ -69,12 +80,12 @@ old backup and signed again from it. If the window closes without a ruling,
 the case **lapses and the penalty stands**. Any established member other than
 the accused can then **re-seat** it, which draws a new panel for a new round.
 
-A juror rules, and a member re-seats a lapsed case, from their own wallet on a
-computer with `rrn wallet equivocation`. Each signs with their own key. The
-operator's `rrn dispute equivocation` casts only the station wallet's ballot,
-so a ruling still needs at least one juror who rules from their own wallet. The
-app does not show these cases yet, so a juror who has only a phone cannot rule.
-See [Rule on an equivocation case](../members/using-a-computer.md#rule-on-an-equivocation-case).
+A juror rules, and a member re-seats a lapsed case, in the app under
+**Community → Equivocation cases**, or from their own wallet on a computer with
+`rrn wallet equivocation`. Each signs with their own key. The operator's
+`rrn dispute equivocation` casts only the station wallet's ballot, so a ruling
+still needs at least one juror who rules with their own key. See
+[Rule on an equivocation case](../members/using-a-computer.md#rule-on-an-equivocation-case).
 
 ## What organizers should do
 

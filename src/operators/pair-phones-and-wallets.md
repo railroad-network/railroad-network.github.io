@@ -11,13 +11,10 @@ station checks it against its own and refuses a mismatch.
 
 ## A phone
 
-> **Phones cannot pair yet (October 2026).** The station's pairing handshake
-> was replaced with a stronger one, and the phone app does not speak it yet.
-> A phone that tries gets "pairing protocol v1 is retired; update the app",
-> and there is no update to install yet. Phones that were already paired keep
-> working. Until the app is updated, pair a new member with
-> [a computer](#a-computer-instead-of-a-phone). The steps below describe the
-> phone once it is.
+> **Hand out a current app.** An app built before 28 December 2026 cannot pair
+> with an up-to-date station. It shows "pairing protocol v1 is retired; update
+> the app". Build a newer one from the `mobile` repo, following its
+> [sideload guide](https://github.com/railroad-network/mobile/blob/main/SIDELOAD.md).
 
 **On the phone.** After creating a wallet, the member taps **Join your
 community**. The station appears by name, or they tap *Add by address* and
@@ -30,7 +27,9 @@ type the station's IP and port 7500. They unlock; the phone shows a
 station pair-mobile
 ```
 
-lists the pending requests, each with a code and the phone's `rrn1…` address.
+lists the pending requests, newest first, each with a code and the phone's
+`rrn1…` address. It shows the newest 50. You can still confirm a phone that is
+not listed, with its address and code.
 
 **Together.** Compare the code on the phone with the one the station printed.
 If, and only if, they match, type the code **as the phone shows it** (case
@@ -56,6 +55,12 @@ Housekeeping over the community's life:
 station list-mobiles          # who is paired
 station unpair <rrn1-addr>    # revoke a lost or departed member's phone
 ```
+
+A member can also forget your station in the app, under **Settings → Station
+pairing → Unpair**.
+That changes only their phone, so run `station unpair` as well. When they forget
+their last station, the app turns background sync off and deletes the second
+copy of their key.
 
 ## A computer instead of a phone
 
@@ -112,7 +117,9 @@ slot that are still free. If `sync` reports that the station has no record of
 the key and the home has nothing left to deliver, the member runs
 `rrn wallet sync --start-new-chain`. Upgrade the station before the wallets,
 because a restored wallet re-anchors only on an answer that names the writer,
-which an older station does not give.
+which an older station does not give. A restored or lost wallet may not know
+about its latest payments, so the member asks the people they paid before paying
+them again.
 
 ## After pairing
 

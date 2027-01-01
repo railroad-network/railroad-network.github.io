@@ -77,8 +77,9 @@ wallet, and each needs to be physically present, one at a time. See
 6. **Hand out the shards.** The app shows **one holder's QR at a time**. For
    each holder, in person:
    - The holder opens Settings → **Shards you hold** and scans your screen.
-   - Their app checks the shard is addressed to them and reports "You're now
-     holding a recovery piece."
+   - Their app checks the shard is addressed to them and shows your address.
+     They check it is yours and tap **Keep this piece**.
+   - Their app reports "You're now holding a recovery piece."
    - You tap **Scanned**, then **Next holder**.
 7. **Finish.** Once at least 3 are marked scanned, **Finish** unlocks. If some
    holders are not present you can tap **Finish — distribute the rest later**
@@ -109,14 +110,14 @@ wallet, and each needs to be physically present, one at a time. See
 Settings → Social recovery → **Update my circle** runs the same steps again
 with a new list. Your identity and address do not change, and neither does
 your key: the new pieces are a fresh split of the same key. Hand a new piece to
-everyone in the new circle, not just the new people. Old and new pieces cannot
-be mixed in one recovery.
+everyone in the new circle, not just the new people. A recovery needs three
+pieces from the same split. Old and new pieces do not add up together.
 
 **Your old pieces still work.** Enough of your former holders, together, can
 still rebuild your key, and nobody can take a piece back. Ask anyone you remove
-to forget theirs (Settings → Shards you hold → **Forget**). If you no longer
-trust enough of your old holders, a new circle will not protect you: start a
-new identity instead.
+to forget theirs (Settings → Shards you hold → **Forget**, then **Forget this
+piece**). If you no longer trust enough of your old holders, a new circle will
+not protect you: start a new identity instead.
 
 ## Walkthrough: hold a shard for someone
 
@@ -128,26 +129,31 @@ day they need you.
    real recovery shard. A plain address or any other QR is rejected with an
    explanation, and so is a shard made for a different identity ("This piece
    isn't addressed to you"): your phone could never use it.
-3. The app confirms, naming whose piece it is: "Piece saved for …", with
-   their full address and how many of their holders it takes to bring them
-   back.
+3. **Check whose piece it is before you keep it.** The app shows their full
+   address and asks. Tap **Keep this piece** only if your friend gave it to you
+   themselves and the address is theirs. Anyone can make a code that claims to
+   be theirs, and your phone cannot tell. The app then confirms "Piece saved
+   for …".
 4. **If you already hold a piece for that person** and scan a different one,
-   the app asks first, and its default is **Keep my current piece**. Replace
-   it only if they asked you, in person, to take a new one. A shard carries no
-   proof of who made it, so anyone can make a code that claims to be theirs;
-   swap enough real pieces for fakes and they cannot recover.
+   the app says there are two different pieces and asks which to keep. Ask your
+   friend, in person or by voice on a number you already had, whether they gave
+   you the one you just scanned. If they did, tap **Use the new piece**.
+   Otherwise tap **Keep my current piece**. Swap enough real pieces for fakes
+   and they cannot recover.
 
-   > Steps 2–4 need app version 1.1 or later. An older app files a shard
-   > without checking whom it is for and replaces a held piece without
-   > asking, so update first, and until you do, never scan a "new piece" you
-   > did not watch the owner make.
+   > An app older than version 1.1 files a shard without checking whom it is
+   > for and replaces a held piece without asking. Update first, and until you
+   > do, never scan a "new piece" you did not watch the owner make. A build
+   > from before 1 January 2027 may also keep a first piece without asking.
 5. **Keep your phone and your wallet.** The shard lives inside your wallet's
    secure storage. If you change phones or reset, it is gone; tell your
    friend so they can re-run setup.
 6. **Do not forget a shard** (the "Forget" action on that screen) unless the
    owner asks you to, for example because they took you out of their circle.
    A piece from an earlier split still works with the other pieces from that
-   split, so forgetting it when asked matters.
+   split, so forgetting it when asked matters. The app asks before it drops a
+   piece: **Forget this piece** or **Keep it**. Your phone cannot bring a
+   forgotten piece back; your friend would have to give it to you again.
 
 You cannot read the shard, and nobody can make you hand it over without your
 passphrase. Holding one for someone is safe.
@@ -165,6 +171,10 @@ its encrypted volume. Whichever it is, it shows a **request QR** and a
 > the station console, `rrn wallet`, and app 1.1. An older app shows a
 > shorter code that cannot match a laptop or station ceremony. A shorter
 > code that does not match is a mismatch: stop, and update the app.
+
+If the app says your phone cannot use the piece you hold, or that the piece
+would not open although your passphrase was right, tell your friend. They can
+ask their other holders.
 
 1. Open Settings → Shards you hold → **Help someone recover**.
 2. **Scan the request** the station is showing. The app checks that you
@@ -210,14 +220,22 @@ help or hinder.
    aloud and you confirm it matches yours.** If it does not, stop: someone
    else is running a ceremony with your address. They enter their passphrase
    and their phone shows a **response QR**.
-6. **Scan each response.** The app counts pieces gathered. A response from a
-   different ceremony or a stale circle is rejected with an explanation. If
-   you have a piece from everyone and it still will not rebuild, one holder
-   has a shard from an older split; start over with a fresh request.
-7. When three responses are in, your key is rebuilt. Choose a **new
+6. **Scan each response.** The app counts pieces gathered. A response made for
+   a different request is rejected with an explanation. A wrong or outdated
+   piece does not stop the others: scan more holders. Holders from an earlier
+   circle of yours can help too, because enough of their pieces also bring you
+   back. The app takes at most 16 responses for one request. If it says the
+   request is full, start over with a new one and show it only to people in
+   your circle.
+7. When three good responses are in, your key is rebuilt. Choose a **new
    passphrase**, optionally set up fingerprint or face unlock, and
    **re-pair** with the station as on your first day. Your address, balance,
    standing, and history are exactly as they were.
+
+A build from before 1 January 2027 cannot work around a wrong piece. Use a
+current one. If some of the pieces you scanned were not used, the app says so
+once your key is rebuilt; tap **Continue**. That is nobody's fault. If you have
+had more than one circle, give your current circle fresh pieces.
 
 Leaving the screen part way discards the gathered pieces, and your holders
 would have to scan a fresh request; finish in one sitting.
@@ -292,6 +310,26 @@ are in [Use a computer](using-a-computer.md#back-up-the-wallet).
 > **Rehearse this once**, on a laptop, while your phone still works. A backup
 > you have never restored is a hope, not a plan.
 
+## If your phone will not open your wallet
+
+A phone can stop releasing the wallet it stores, for example after the screen
+lock is removed while the fingerprint lock is on. The lock screen then says your
+passphrase was not checked and offers **Restore this wallet**.
+
+1. Try to unlock once more first. If you removed only your fingerprint or face,
+   add one again in the phone's settings.
+2. Tap **Restore this wallet**, then choose your recovery circle or a wallet
+   export, as for a new phone.
+3. Choose a new passphrase.
+
+Only the stored wallet is replaced. The pieces you hold for other people, your
+pairings, and your preferences stay. If the phone can tell that you are
+restoring a different identity from the one it was set up for, the app says
+**This is a different identity** and waits for you to keep the stored wallet or
+replace it. Replacing
+it removes the other identity's recovery setup and background sync, and you pair
+with your station again.
+
 ## If your phone is lost or stolen
 
 1. **Tell the operator.** They **unpair** the old phone so it can no longer
@@ -306,8 +344,11 @@ are in [Use a computer](using-a-computer.md#back-up-the-wallet).
 
 - **Updates:** install a newer app over the old one. **Never uninstall
   first**; that erases the wallet on the phone.
-- **Factory reset** in Settings erases the wallet and every shard you hold
-  for others. It is for handing the phone on, not for troubleshooting.
+- **Factory reset** in Settings erases everything the app stores on the phone:
+  the wallet, every shard you hold for others, your station pairings, saved
+  nicknames and preferences, and the background-sync copy of your key. It does
+  not tell the station, so ask your operator to unpair the phone. Factory reset
+  is for handing the phone on, not for troubleshooting.
 - **Change passphrase** is in Settings. Re-export afterwards.
 
 ## If you use the command-line wallet
@@ -329,3 +370,5 @@ The command-line wallet can *rebuild* from a circle (`rrn wallet recover`)
 but cannot yet *set one up*; you split your key from the phone app. That
 surface is deferred in
 [ADR-0028](https://github.com/railroad-network/station/blob/main/docs/adr/0028-non-mobile-member-wallet.md).
+A restored wallet may not know about your latest payments, so ask the people you
+paid before you pay them again.

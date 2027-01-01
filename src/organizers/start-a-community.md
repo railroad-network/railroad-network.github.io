@@ -19,6 +19,26 @@ Your founders *are* the functioning government of the early community.
 Three to five trusted people is a good shape for a pilot of around twenty.
 Fewer, and one absence stalls everything. More, and the ceremony drags.
 
+## Tell members what others can see
+
+Say this to each person before they join.
+
+- A member cannot read another member's balance or payment history.
+- A disputed payment can be read by any member while the dispute is open, and
+  on a read-replica afterwards too: who paid whom, the amount, the note, what
+  each side said, the jurors and their verdicts. So can a case against a
+  member for spending past a certificate's limit or signing conflicting
+  records, with the records that prove it.
+- A goods listing's stock count shows when it sells.
+- Standing is visible to others: the band, and the score rounded down to a half
+  point.
+- **Whoever runs the station can read everything.** So can anyone who hosts a
+  read-replica of it, and anyone who can open a backup or copy its database.
+  Choose those people with care, and name them to your members.
+
+The member page [What others can see](../members/index.md#what-others-can-see)
+says more.
+
 ## Write the Charter
 
 The Charter has three kinds of content:

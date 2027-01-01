@@ -36,8 +36,8 @@ pair with it. In protocol documents this word is preferred over "station" for
 the entity, to keep it distinct from the software.
 
 **Courier.** Anyone who physically carries records between a cut-off member
-and the station. Needs no trust: every record is signed by its author and
-re-checked by the station.
+and the station. Can read what they carry but not change it: every record is
+signed by its author and re-checked by the station.
 
 **Debt floor.** The lowest balance a member may sign themselves down to. The
 default is 20 Commons in debt. Counts settled balance plus pending signed
@@ -52,8 +52,8 @@ window for emergency-kind proposals to 24 hours, freezes the Charter, pins the
 electorate, and changes nothing else. Self-expiring.
 
 **Equivocation.** Two conflicting records signed by the same member, such as
-a headroom certificate spent twice offline. Provable from the log; costs the
-member their entire standing and opens a jury case.
+a headroom certificate spent past its limit offline. Provable from the log;
+costs the member their entire standing and opens a jury case.
 
 **Established member.** A member whose computed standing is at least 2.0 and
 whose identity is anchored by vouches. The electorate and the jury pool.
@@ -67,7 +67,9 @@ cross-community trade. Planned for Phase 3; not built.
 
 **Headroom certificate.** A station-signed reservation of part of a member's
 credit headroom, requested while connected, so that a later offline payment
-against it is accepted on arrival. Capped, time-limited, returnable.
+against it is accepted on arrival. Capped, time-limited, returnable. A payment
+against one takes no number in the payer's sequence of records, and the
+receiver can deliver it.
 
 **Log.** The hash-chained, signed, append-only record of everything that has
 happened in a community. The single source of truth: balances, standing,
@@ -91,14 +93,15 @@ Charter amendment, or an emergency measure. Co-signed, then voted on, then
 tallied from the log.
 
 **Receipt.** The station's signed answer to a delivered record, saying whether
-it was admitted, was already known, or was refused and why.
+it was admitted, was already known, or was refused and why. It shows no names
+or amounts.
 
 **Recovery circle.** The 3 to 7 members who each hold one sealed shard of a
 member's key; any three rebuild it on a new device.
 
-**Replica.** An optional second station that pulls the writer's log for audit
-or off-site backup. Admits nothing, so it can never fork the community. Not a
-failover.
+**Replica.** An optional second station that pulls the writer's records for
+audit or off-site backup. It is not an exact copy of the writer's log. Admits
+nothing, so it can never fork the community. Not a failover.
 
 **Sealed envelope.** The per-message encryption and signature between a
 member's device and the station, so the plain-HTTP transport needs no TLS
@@ -140,6 +143,11 @@ Commons and up) is refused rather than shrunk.
 **Volume master key.** The key of the encrypted at-rest container, split
 among member holders and never written to disk; rebuilt at every boot by the
 unlock ceremony.
+
+**Voucher.** What a payer hands the receiver with a certificate payment: the
+signed payment and the certificate, which is what the receiver needs to check
+it offline. It holds no other payment and is not encrypted. Handing it over is
+paying.
 
 **Vouch.** A signed attestation by one member that another member's key
 belongs to a real, known person. Carries a stake; feeds standing and identity

@@ -167,10 +167,10 @@ rrn wallet export bundle --out ~/to-carry/
 #   -> payload.bundle, for the operator's `rrn dtn push --bundle`
 ```
 
-Hand the sheet or the file to a **courier**: anyone walking to the station.
-They need no trust. Every record is signed by you and re-checked by the
-station; a courier can lose or delay it, never alter it. Re-exporting and
-sending the same records twice is always safe.
+Hand the sheet or the file to a **courier**: anyone walking to the station. You
+do not have to trust them with your money. Every record is signed by you and
+re-checked by the station; a courier can lose or delay it, never alter it. They
+can read it. Re-exporting and sending the same records twice is always safe.
 
 At the station, the operator ingests the sheet at the
 [courier desk](../operators/courier-desk.md) and prints your **delivery
@@ -183,15 +183,16 @@ rrn wallet receipts apply --in ~/carried-back/receipts.txt
 Each receipt says whether the record was admitted, was already known, or was
 refused and why. Until a receipt arrives, the record stays pending in
 `rrn wallet show`. A receipt is proof; the absence of one is not proof of
-anything, so keep re-sending until it comes back.
+anything, so keep re-sending until it comes back. A refusal is not always the
+end: see [When a payment is refused](#when-a-payment-is-refused).
 
 If you come back into Wi-Fi range before the courier does, just run
 `rrn wallet submit`: the station recognizes anything it already has.
 
 ## Headroom certificates
 
-A receiver who cannot reach the station cannot see your balance, so they
-cannot know an offline payment will clear your debt floor. A **headroom
+A receiver cannot see your balance, and offline no station checks the payment,
+so they cannot know it will clear your debt floor. A **headroom
 certificate** reserves part of your credit while you are still connected, so a
 later offline payment against it is accepted on arrival. The idea is explained
 in [When the network is down](when-the-network-is-down.md#before-the-storm-headroom-certificates).
@@ -200,14 +201,58 @@ in [When the network is down](when-the-network-is-down.md#before-the-storm-headr
 rrn wallet cert request 10          # reserve 10 Commons of headroom (needs the station)
 rrn wallet cert list                # what you hold, with caps and expiries
 rrn wallet pay rrn1<receiver> 6.00 --cert <cert-id-or-prefix> --carrier slow \
-    --voucher-out ~/to-carry/       # also writes rrnspend: lines the receiver can verify offline
+    --voucher-out voucher.txt
 rrn wallet cert return <cert-id>    # give back what you did not use (a chained record, carried like any other)
 rrn wallet cert import --in card.txt   # load a certificate from an rrncert: line; its spend history is unknown, so return it, do not spend it
 ```
 
-The receiver checks a voucher offline with
-`rrn paper show --in voucher.txt --station rrn1<station> --receiver rrn1<their own address>`,
-or confirms straight from it with `rrn wallet confirm --from voucher.txt`.
+`--voucher-out` takes a file name. The wallet checks that it can write there
+before it signs, so a folder, or another path it cannot write, fails with
+nothing signed. To print the voucher, run
+`rrn paper render --in voucher.txt --out sheets/`.
+
+The voucher holds that one payment and the certificate, not your earlier
+payments. It is not encrypted. The receiver needs an up-to-date wallet,
+because an older one cannot read this voucher. Update your own wallet too: a
+voucher written by an older one also carries your earlier payments on that
+certificate, with their amounts and notes.
+
+**Handing over the voucher is paying.** The receiver can deliver the payment
+without you, and your time to dispute it starts when they do, even while you
+are offline. If you lose this wallet, ask the receiver before you pay again.
+[When the network is down](when-the-network-is-down.md#handing-over-a-voucher-is-paying)
+says this in full.
+
+The receiver checks the voucher offline, then confirms from it:
+
+```sh
+rrn paper show --in voucher.txt --station rrn1<station> --receiver rrn1<their own address>
+rrn wallet confirm --from voucher.txt
+rrn wallet submit
+```
+
+With no station in reach, export it for a courier instead of the last command.
+
+Both `show` and `confirm` tell the receiver the certificate's limit, and that
+you may have spent from it already. A receiver who accepts no more than the
+limit from one certificate in all can lose no more than that to it.
+
+For a payment against a certificate, `confirm --from` puts the payer's signed
+payment in the receiver's outbox ahead of the confirmation. One delivery then
+carries both, and the station admits one payment however many people deliver
+it. Run that `confirm` right away. The records have to reach the station within
+the certificate's validity plus the delivery grace (21 days from issue by
+default). After the certificate has expired (7 days from issue by default),
+`confirm --from` still accepts the voucher, even for the first time, and warns
+that the station may refuse it. The receiver is not paid until a station receipt
+says so. `rrn paper show` reports such a voucher as expired. If the receiver's
+wallet says they have not been paid, they have not. If it says to show the
+voucher to the operator, do that.
+A payment without a certificate is not carried this way: it arrives only if the
+payer delivers it.
+
+A payment against a certificate takes no number in your sequence of records, so
+delivering it early does not disturb your other payments.
 
 Reserved headroom is idle headroom: a 10-Common certificate is 10 Commons you
 cannot spend online until you return what you did not use. If you never return
@@ -215,10 +260,48 @@ it, the headroom stays reserved past its expiry, through the delivery grace
 (14 days by default) and the clock-skew tolerance. Reserve before a market
 day or a trip; return the remainder when you are back.
 
-> **Never spend one certificate twice.** The station will refuse the second
-> spend when both arrive and record the double-spend as provable equivocation.
-> Your standing drops to nothing and a jury case opens. This is the one fraud
-> the system cannot prevent offline, only price.
+> **Never go past a certificate's limit.** Several payments from one
+> certificate are fine while their total stays within it. Your wallet refuses
+> to sign past the limit, or to sign a 16th payment. If a payment over the
+> limit reaches the station anyway, the station refuses it and records provable
+> equivocation: your standing drops to nothing and a jury case opens.
+
+## When a payment is refused
+
+`rrn wallet status` and `rrn wallet show` list each refused payment that the
+station may still accept from another copy. Until the station settles it, the
+wallet signs the same person only what cannot lead to paying twice:
+
+| Refused | Still signed to that receiver | To settle it |
+| --- | --- | --- |
+| A payment without `--cert` | A payment without `--cert` that takes the same number. | `rrn wallet sync` |
+| A payment with `--cert` | Nothing. | `rrn wallet submit` (or carry it again), then `rrn wallet sync` |
+| Your confirmation of their payment request | That same confirmation again. | `rrn wallet sync` |
+
+The `not signed` message says what you can do next. There is no override.
+
+- A refused certificate payment or confirmation stays pending and is carried
+  again. Do not sign it again, and do not pay it another way.
+- A certificate payment is settled at the latest when the certificate can no
+  longer be used, 21 days from its issue by default. The exception is a wallet
+  that signed two different records at one position: the station keeps
+  answering `outbox-fork`, and the block stays.
+- `rrn wallet abandon` stops carrying a confirmation. It revokes nothing and
+  does not lift the block.
+- A confirmation refused as `outbox-fork` means another copy of your key signed
+  at the same position, and the station records that against you. The wallet
+  prints what to do: stop signing from more than one copy, run
+  `rrn wallet sync`, then confirm again.
+- A payment the station turns out to hold shows as `admitted after all`. Do not
+  pay it again unless the line says it paid nothing.
+- `sync` needs the wallet to be paired. A wallet that never paired keeps the
+  block on anything only `sync` can settle.
+
+The wallet cannot see every case. Ask the receiver before you pay again after
+losing or restoring a wallet, while a second copy of it exists, while a payment
+still shows as pending, or after you abandoned a confirmation of their request
+that the station never answered. The rule is
+[ADR-0041](https://github.com/railroad-network/station/blob/main/docs/adr/0041-a-certificate-backed-spend-takes-no-number.md).
 
 ## Back up the wallet
 
@@ -230,8 +313,8 @@ rrn wallet backup /Volumes/usb/rrn-wallet-backup
 ```
 
 The backup holds the key file and a consistent copy of the outbox database.
-A backup of the key file alone loses the chain, because the outbox and its
-position live beside the key. Full-disk encryption on the laptop is your
+A backup of the key file alone loses the chain, because the outbox, its
+position, and any refused payment still on record live beside the key. Full-disk encryption on the laptop is your
 responsibility: the key file is encrypted under your passphrase, but the
 decrypted key is in memory while a command runs.
 
@@ -265,6 +348,9 @@ Losing the guard costs you one `sync`. A whole-machine snapshot rolled back
 with the guard in it still goes unnoticed, which is one reason the sync is
 your step and not only the wallet's.
 
+A restored wallet may not know about your latest payments. Ask the people you
+paid before you pay them again.
+
 Restore only once everything the old copy signed has reached the station.
 Records still being carried on paper, radio or SMS are invisible to the station
 and to the wallet. Certificates do not carry over a restore, because the backup
@@ -287,7 +373,7 @@ A wallet exported from the phone app restores the same way; see
 
 **One key, one device.** Do not copy a wallet directory to a second machine
 and sign from both. Two records at the same outbox position are equivocation,
-with the same consequence as a double-spent certificate, and the software
+with the same consequence as an overspent certificate, and the software
 cannot stop a determined member from doing it to themselves.
 
 ## Recover a lost key from your circle
@@ -307,8 +393,13 @@ version 1.1 or later; an older app shows a shorter code that will not match,
 so they cannot confirm a laptop ceremony. See
 [Keep your keys safe](keep-your-keys-safe.md).) Each holder scans the request in the app under **Shards you hold
 → Help someone recover** and shows you a response QR; paste each response line
-into the waiting command. When enough are in, the key is rebuilt on your
-machine. Nothing touches the station.
+into the waiting command. Then press Enter on an empty line, and the key is
+rebuilt on your machine. Nothing touches the station.
+
+Paste more than three responses if you can. One wrong or outdated piece does
+not stop the recovery when at least three good ones are in. The wallet names
+each response it did not use. Set up recovery again afterwards, because one of
+those pieces is out of date or wrong.
 
 The recovered wallet is treated as restored: it refuses to sign until
 `rrn wallet sync` re-anchors it. If you recover over an existing wallet

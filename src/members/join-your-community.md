@@ -4,19 +4,18 @@ Joining is a short in-person ceremony between you and the community's
 operator. It proves to your phone that it is talking to the real station, and
 to the station that your phone is welcome. Do it face to face.
 
-> **Phones cannot join yet (October 2026).** The station's pairing handshake
-> was replaced with a stronger one, and the phone app does not speak it yet.
-> If you try, the app shows "pairing protocol v1 is retired; update the app",
-> and there is no update to install yet. If your phone was already paired, it
-> keeps working. To join now, use
-> [a computer instead of a phone](using-a-computer.md). The steps below
-> describe the phone once the app is updated.
+> **Your app must be current to join.** An app built before 28 December 2026
+> cannot pair with an up-to-date station. It shows "pairing protocol v1 is
+> retired; update the app". Ask your operator for a newer
+> `app-release.apk` and [install it over the old one](install-the-app.md#updating).
 
 ## Before you start
 
 - You have [installed the app](install-the-app.md) and created a wallet.
 - Your phone is on the same Wi-Fi as the station.
 - The operator is next to you, at the station's console.
+- You have read [what others can see](index.md#what-others-can-see). Whoever
+  runs the station can read every payment you make.
 
 ## The pairing ceremony
 

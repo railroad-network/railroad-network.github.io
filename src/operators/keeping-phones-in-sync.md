@@ -59,18 +59,22 @@ Railroad Network → Notifications.
 sync*. This is the switch that makes killed-app and after-reboot sync possible
 at all. Flipping it does two things:
 
-- The app provisions a **background signing credential**: the wallet is
-  re-encrypted under a random device-held secret so the background task can
-  sign sync requests without a passphrase. The trade is real and deliberate:
-  while the *device* is unlocked, the app process can sign without the
-  member's passphrase. It is opt-in and device-bound, and a member who
-  declines simply gets no sync while the app is closed. That is a legitimate
-  choice.
+- The app keeps a **second copy of the member's signing key**, encrypted under a
+  random secret stored beside it, so the background task can sign sync requests
+  without a passphrase. The trade is real and deliberate: that copy opens
+  without the passphrase or fingerprint, and on Android it opens even while the
+  phone is locked. It is opt-in and stays on the device, and a member who
+  declines gets no sync while the app is closed. That is a legitimate choice.
 - The app immediately shows the system **battery-exemption dialog**. **The
   member should accept it.** On many phones (Motorola, verified first-hand in
   this project) the battery optimiser does not just slow a backgrounded app;
   it **cuts its network access entirely**. The wake fires, the pass runs, and
   the station is simply unreachable.
+
+The switch needs the wallet unlocked and a paired station. The app deletes the
+second copy of the key when the member turns the switch off, unpairs their last
+station, runs a factory reset, or restores a different identity onto the phone.
+A background wake that finds no station deletes it too.
 
 **3. Clear the vendor's own app-killer.** Stock Android's exemption is
 necessary but on several brands not sufficient. Find the brand in the table
@@ -160,6 +164,16 @@ app. A backlog of missed notifications appearing at once means wakes are being
 suppressed: keep digging in the vendor's battery manager. Nothing appearing
 even in the foreground means it is not a background problem at all: check
 pairing and Wi-Fi in [Troubleshooting](troubleshooting.md).
+
+## After you restore the station
+
+A station restored from an older backup has a shorter log than some phones have
+already read. An app built after 31 December 2026 notices this and reads from
+the end of the restored log. It can take one extra wake. Anything the
+restored station added before that first request is not sent as a notification,
+so ask members to open the app and check their History. An older app stops
+receiving updates until the restored log passes the place where it was. Hand out
+a current app.
 
 ## Setting member expectations
 

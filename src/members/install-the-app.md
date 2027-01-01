@@ -28,7 +28,9 @@ station, can act as you.
 ## Updating
 
 When you are handed a newer `app-release.apk`, install it over the top. Your
-wallet and history are preserved.
+wallet and history are preserved. These pages describe the current app. If a
+screen or a button they name is missing on your phone, ask your operator for a
+newer build.
 
 > **Do not uninstall first.** Uninstalling erases the wallet on the phone. You
 > can get your identity back from a [wallet export or your recovery circle](keep-your-keys-safe.md),

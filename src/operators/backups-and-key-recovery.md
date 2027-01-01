@@ -43,10 +43,31 @@ station restore <archive>
 station run
 ```
 
+Stop the station before you restore. Restore is refused while a station process
+is using the data directory. It checks that the archive was signed by this
+station's key and verifies every ledger entry before it replaces anything. If a
+restore is cut short, by a power loss for example, the station refuses to start
+until you run the same restore again with `--force`.
+
 Restore refuses to overwrite an existing station unless you add `--force`. It
 restores everything, pairings included, so members' phones simply resume. The
 ledger resumes from the snapshot: anything transacted after your last backup
 is gone. That is why the routine is weekly.
+
+**A dispute raised after that backup is lost too, and the payment it froze can
+then settle**, about 30 seconds after the station starts if its window has
+passed. Tell members to check after a restore and to raise the dispute again
+while the window is still open, because once the payment has settled only a
+payment back undoes it.
+
+The archive does not hold the key-recovery package, so run
+`station recovery setup` again after a restore. An archive made before
+7 December 2026 is unsigned. It still restores with the passphrase, with a
+warning.
+
+An app built before 1 January 2027 may stop receiving updates from a restored
+station. See
+[After you restore the station](keeping-phones-in-sync.md#after-you-restore-the-station).
 
 ## Key recovery
 
@@ -73,10 +94,13 @@ can act alone, and losing one or two does not sink you. Holders must be paired
 members. Pick people unlikely to leave together.
 
 The command prints a **QR code per holder**. Each holder scans theirs, in
-person, in the app under **Settings → Shards you hold**. The shard sits on
+person, in the app under **Settings → Shards you hold**, checks the address
+shown is your station's, and taps **Keep this piece**. The shard sits on
 their phone doing nothing, possibly for years. If a holder leaves, re-run
-setup with a new roster; a re-run re-splits the key and invalidates every
-earlier shard.
+setup with a new roster. A re-run splits the same key again, and old and new
+shards do not add up together. **Old shards still work among themselves.**
+Enough former holders, together, can still rebuild the station's key, and
+nobody can take a shard back. Ask anyone you remove to forget theirs.
 
 ```sh
 station recovery status              # the current roster
@@ -100,9 +124,15 @@ fingerprint** (`XXXX-XXXX-XXXX-XXXX`). Each holder opens **Shards you hold →
 Help someone recover**, scans it, checks the station address shown is really
 yours and that all four groups of the fingerprint match yours, unlocks with
 their own passphrase, and their phone shows a **response QR**. Scan each response and paste the `rrnrecover-resp:…` lines into the
-waiting command. With enough responses in, you choose a new passphrase and
-the station is yours again. **Take a fresh backup immediately**: the old
-archives still answer only to the old key wrapping.
+waiting command. Then press Enter on an empty line. With enough good responses
+in, you choose a new passphrase and the station is yours again. **Take a fresh
+backup immediately**: the old archives still answer only to the old key
+wrapping.
+
+**Gather one or two holders more than the threshold.** A wrong or outdated
+response does not stop the recovery, as long as a threshold of good ones are in.
+The station names each response it did not use. That means a holder's piece is
+out of date or wrong, so run `station recovery setup` again.
 
 ## The disaster table
 

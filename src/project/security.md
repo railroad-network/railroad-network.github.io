@@ -48,19 +48,33 @@ Some limitations worth knowing as a user:
 - **A compromised phone or station OS is out of scope.** The software
   defends the wire and the disk; it cannot defend against a machine that is
   already someone else's.
-- **Radio and SMS leak metadata.** They carry only signed, public records, but
-  a radio has a location and a phone number has an owner. Communities under
+- **Members can read some of each other's records.** A balance and a payment
+  history are private between members. A disputed payment, an equivocation case
+  with the records that prove it, a goods listing's stock count and standing
+  are not. See [What others can see](../members/index.md#what-others-can-see).
+- **The operator reads everything.** So can anyone who hosts a read-replica,
+  and anyone who can open a backup or copy the database.
+- **Carried records are signed, not encrypted.** Paper, a courier's drive and
+  SMS show them to whoever handles them. Over Reticulum, link encryption
+  between the two stations keeps radio listeners out, but it is unaudited and
+  not counted as a protection boundary. Radio and SMS also leak metadata: a
+  radio has a location and a phone number has an owner. Communities under
   surveillance pressure should prefer paper for sensitive traffic.
-- **Offline double-spending cannot be prevented, only priced.** See
-  [When the network is down](../members/when-the-network-is-down.md).
-- **Nothing rate-limits a paired member.** Every input is size-bounded, but
-  no surface limits how often one identity may call it. At pilot scale the
-  pairing gate is the accepted bound.
+- **Offline overspending cannot be prevented.** A seller sees one payment and
+  the certificate's limit, not what the payer spent elsewhere. Going over the
+  limit is recorded against the payer. Payments past the 15th on one
+  certificate are refused without a record. See
+  [What a seller can and cannot see](../members/when-the-network-is-down.md#what-a-seller-can-and-cannot-see).
+- **Nothing rate-limits a paired member.** Every input is size-bounded, and the
+  station bounds what one caller can hold open, but no surface limits how often
+  one identity may call it. At pilot scale the pairing gate is the accepted
+  bound.
 - **The encrypted at-rest profile defends a powered-off station only.** A
   station seized while running has its keys in memory. See
   [Encrypted at rest](../operators/encrypted-at-rest.md).
-- **A read replica is a copy of the history, not a second source of
-  balances.** Its derived views are empty by design, loudly.
+- **A read replica holds the writer's records. It is not a second source of
+  balances.** Its log is not an exact copy of the writer's, and its derived
+  views are empty by design, loudly.
 - **A replica receives every record on the log.** The writer serves its log
   only to loopback and the addresses listed in `[network] replicas`, but it
   recognizes a replica by its network address, not a key, and the connection

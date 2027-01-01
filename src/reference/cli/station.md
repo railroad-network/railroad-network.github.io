@@ -200,7 +200,7 @@ Manage key recovery: split the station key across trusted holders so a threshold
 Usage: station recovery [OPTIONS] <COMMAND>
 
 Commands:
-  setup       Arm recovery: split the station key across holders and print a shard QR for each. Prompts for the wallet passphrase. Re-running re-splits and invalidates shards handed out before
+  setup       Arm recovery: split the station key across holders and print a shard QR for each. Prompts for the wallet passphrase
   status      Show the current recovery configuration
   show-shard  Re-display one holder's shard QR (for redelivery)
   restore     Reconstruct the station key from a threshold of holders after a lost passphrase. Prints a request QR for holders to scan, then reads their responses. In place by default (data dir intact); pass a backup archive to rebuild on a fresh machine
@@ -214,15 +214,24 @@ Options:
 #### `station recovery setup`
 
 ```text
-Arm recovery: split the station key across holders and print a shard QR for each. Prompts for the wallet passphrase. Re-running re-splits and invalidates shards handed out before
+Arm recovery: split the station key across holders and print a shard QR for each. Prompts for the wallet passphrase.
+
+Re-running splits the same key again. Shards handed out before stay valid: enough of them together still rebuild the key. Ask anyone you remove to forget theirs (Settings → Shards you hold).
 
 Usage: station recovery setup [OPTIONS] --holder <ADDRESS> --threshold <THRESHOLD>
 
 Options:
-      --data-dir <DATA_DIR>    Data directory (wallet, database, socket, config)
-      --holder <ADDRESS>       A holder's `rrn1…` address. Repeat once per holder (N total)
-      --threshold <THRESHOLD>  K — how many holders must cooperate to recover (2 ≤ K ≤ N)
-  -h, --help                   Print help
+      --data-dir <DATA_DIR>
+          Data directory (wallet, database, socket, config)
+
+      --holder <ADDRESS>
+          A holder's `rrn1…` address. Repeat once per holder (N total)
+
+      --threshold <THRESHOLD>
+          K — how many holders must cooperate to recover (2 ≤ K ≤ N)
+
+  -h, --help
+          Print help (see a summary with '-h')
 ```
 
 #### `station recovery status`

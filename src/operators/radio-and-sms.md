@@ -6,19 +6,33 @@ no infrastructure at all. **Text message** could move them anywhere a phone
 has signal. One is built and bench-proven; the other stops at a software seam.
 This page says which is which and how to bring the radio up.
 
-Both are **dumb carriers**. They see only signed, already-public records. They
-are never the identity, the integrity, or the encryption boundary: a record
-that crosses a radio is checked at the station exactly as if a courier had
-walked it in. That is locked in
+Both are **dumb carriers**. They see only signed records. They are never the
+identity, the integrity, or the encryption boundary: a record that crosses a
+radio is checked at the station exactly as if a courier had walked it in. That
+is locked in
 [ADR-0013](https://github.com/railroad-network/station/blob/main/docs/adr/0013-federation-transport-reticulum.md).
 
 ## What each one leaks
 
-Content is community-public either way. What a carrier adds is **metadata**:
-a radio has a location and a traffic pattern; a phone number has an owner and
-a carrier that logs who texted whom, and when. A community under surveillance
-pressure should route sensitive traffic on [paper](courier-desk.md), which has
-no electronic trace, and treat radio and SMS as conveniences for reach.
+A record is signed, not encrypted. Treat its contents (who paid whom, how
+much, the note) as readable by whoever carries it: a person with a sheet or a
+USB stick, and the phone network for a text message.
+
+Reticulum is the exception. It encrypts the link between the two stations'
+adapters, so a radio listener or a relay node cannot read a delivery, and
+nothing else hides it on the air. The operators of both stations read what is
+sent, as does a compromised adapter or Reticulum package, and this project has
+not audited the encryption and does not count it as a protection boundary
+([threat
+model](https://github.com/railroad-network/station/blob/main/docs/threat-model.md)).
+
+A carrier also adds **metadata**. A radio listener learns when a station sends
+and how much, can find the transmitter, and sees from its unencrypted
+announcements, named `rrn-station`, what it is. A phone number has an owner
+and a carrier that logs who texted whom, and when. A community under
+surveillance pressure should route sensitive traffic on
+[paper](courier-desk.md), which has no electronic trace, and treat radio and
+SMS as conveniences for reach.
 
 ## LoRa radio
 
@@ -33,11 +47,11 @@ change, not a code change.
 | --- | --- |
 | Reticulum sidecar, supervised by the station | Built. Off by default. |
 | Bundle push and receipt over the radio | Built. Two radios verified over the air on the bench on 2026-09-11. |
-| Airtime budget, money-first pacing | Built. |
+| Pacing to the radio settings, money first | Built. |
 | Field acceptance at real range | **Pending**: a human sign-off with the checklist in the bring-up guide. |
 
-The full procedure, with board compatibility, flashing, the regional
-compliance table, airtime presets, and the acceptance checklist, is the
+The full procedure, with board compatibility, flashing, the frequency and power
+table by region, and the acceptance checklist, is the
 [LoRa radio bring-up guide](https://github.com/railroad-network/station/blob/main/docs/lora-radio-bringup.md)
 in the `station` repo. This page is the map; that guide is the territory.
 
@@ -46,16 +60,18 @@ in the `station` repo. This page is the map; that guide is the territory.
 You need **two** radios to test a link: one at the station, one at a peer. A
 board must carry a Semtech LoRa transceiver, be on the RNode firmware's
 supported list (LilyGO T-Beam and T3, Heltec LoRa32, RAK4631-class boards are
-common choices), and match your regional band on both ends. The definitive
-check takes five minutes and no code:
+common choices), and match your regional band on both ends. To flash a board,
+run these in a `station` checkout, as the user that runs the station:
 
 ```sh
-pipx install "rns==1.5.2" "lxmf==1.1.1"   # Reticulum, pinned to the version the station manages
-rnodeconf --autoinstall                    # detects the board; offers firmware only if supported
+scripts/reticulum/install.sh
+export PATH="$HOME/.local/share/rrn-reticulum/bin:$PATH"   # in each shell that uses the tools
+rnodeconf --autoinstall
 ```
 
-A board that `rnodeconf` does not recognise is not an RNode target. Test with a
-known-good board instead.
+`rnodeconf` cannot identify a board that does not run RNode firmware yet. It
+asks you to pick the board from a list, so find yours on the firmware's
+supported list before you flash it.
 
 ### The sidecar
 
@@ -63,8 +79,14 @@ The station runs the Reticulum daemon as a managed child: version-pinned,
 restarted with backoff, killed cleanly on shutdown. Its loss is a connectivity
 event, never a reason the station exits. Two things before you enable it:
 
-- **Install it yourself.** Reticulum is not bundled. The station refuses to
-  manage a version other than the one it was validated against, any `1.5.x`.
+- **Install it yourself.** Reticulum is not bundled.
+  `scripts/reticulum/install.sh` installs only the files whose hashes the
+  `station` repo records, into `~/.local/share/rrn-reticulum`, and prints the
+  paths for `config.toml`. It needs Python 3.11 to 3.15 on 64-bit Linux
+  (Raspberry Pi OS 64-bit included) or on a Mac with Apple silicon. On
+  Debian-based systems you may first need `sudo apt install python3-venv`. The station
+  refuses to manage a version other than the one it was validated against, any
+  `1.5.x`.
 - **Know what you are installing.** Reticulum is under its own licence,
   permissive but with two use restrictions, and not an OSI-approved one. The
   station never links it; by enabling the sidecar you choose to run that
@@ -76,11 +98,13 @@ Then, in the station's `config.toml`:
 ```toml
 [sidecar]
 enabled = true                 # off by default
+rnsd_path = "/home/railroad/.local/share/rrn-reticulum/venv/bin/rnsd"
 
 [lora]
 # An absolute path: the station resolves it against its working directory,
 # which is "/" under systemd.
 adapter_script = "/opt/railroad/station/scripts/reticulum/lxmf_adapter.py"
+adapter_python = "/home/railroad/.local/share/rrn-reticulum/venv/bin/python"
 
 [lora.rnode]
 port = "/dev/ttyACM0"          # the radio's serial port
@@ -97,7 +121,7 @@ afterwards. If `[lora.rnode]` is absent, the generated configuration carries a
 commented example and a pointer to the guide instead. **The station never
 transmits on a frequency or power that nobody chose.**
 
-> **Warning.** Choosing a frequency, power, and duty cycle that are legal where
+> **Warning.** Choosing a frequency and power that are legal where
 > you operate is your responsibility, and it varies by country. Antenna gain
 > counts toward the radiated-power cap. The bring-up guide has a starting
 > table by region and links to the regulators; confirm before keying up, and
@@ -108,21 +132,35 @@ transmits on a frequency or power that nobody chose.**
 > regenerated. Delete it (the station rewrites it on the next start) or add
 > the interface stanza by hand.
 
-### The airtime budget
+> **Tip.** A station set up with an earlier version may still limit the radio.
+> Remove any `airtime_limit_long`, `airtime_limit_short` and `announce_cap`
+> lines from that file, and `raw_bytes_per_sec` and `duty_cycle_percent` from
+> `config.toml`, unless you mean to keep a limit.
 
-LoRa is slow, and duty-cycle rules make sustained throughput slower still:
-single-digit bytes per second in the conservative European setting. The
-station paces to a budget of `raw_bytes_per_sec × duty_cycle_percent / 100`
-and sends **money before governance before bulk**, so a payment never waits
-behind a marketplace listing. The defaults are the conservative setting.
-After a link test, measure your real on-air rate and set the budget to it;
-the guide has presets per region. Every key is in the
-[configuration reference](../reference/configuration.md).
+### How fast the station sends
+
+The radio holds about 6 kB that it has not sent yet and drops what does not
+fit, without telling anyone. The station therefore paces what it hands to
+Reticulum, and sends **money before governance before bulk**, so a payment
+never waits behind a marketplace listing. It works the pace out from
+`spreading_factor`, `bandwidth_hz` and `coding_rate`: about 74 frame bytes a
+second at SF8 and 125 kHz, or some 27 seconds for a 2 kB message. These are
+formula values until the field test measures them. Your own
+`[lora] raw_bytes_per_sec` replaces the worked-out pace.
+
+By default nothing limits how long the radio is on air. If you have to follow a
+local transmit rule, set `[lora] duty_cycle_percent` (`1.0` where the limit is
+1 %, as on the common EU 868 MHz sub-bands). The station then slows its pace,
+and writes the radio's own limits into a Reticulum configuration it generates.
+It never rewrites an existing one, so after you set or change the figure,
+delete `<data_dir>/reticulum/config` or edit those lines yourself, then restart
+the station. Every key is in the [configuration
+reference](../reference/configuration.md).
 
 ### Watching traffic cross
 
 ```sh
-rrn status          # the connectivity block: sidecar disabled / running / degraded / restarting
+rrn status          # the connectivity block: the sidecar and the radio adapter
 rrn dtn status      # every tracked push: peer, records, state, attempts, and the receipt's outcome
 ```
 
@@ -190,7 +228,8 @@ What is built is enough to know how it will behave:
   driven, exactly like paper: a member keeps texting their outbox until the
   receipt comes back, and the station re-ingests idempotently.
 - **The carrier sees everything**: both numbers, the timing, and the bytes.
-  The bytes are public signed records; the numbers and timing are the leak.
+  The bytes are signed records, not encrypted ones, so the carrier can read who
+  paid whom, how much and the note.
 
 The format is pinned in the
 [SMS carrier spec](https://github.com/railroad-network/station/blob/main/docs/spec/sms-carrier.md).

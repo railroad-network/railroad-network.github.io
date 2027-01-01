@@ -19,8 +19,9 @@ Here is what the app lets you do today, in the order you will meet it:
    command-line wallet keeps signing. [When the network is down](when-the-network-is-down.md).
 7. **Offer and find things** in the marketplace, agree a price, and pay for
    what you agreed. [The marketplace](the-marketplace.md).
-8. **Contest a payment** that went wrong, respond when someone contests
-   yours, and serve on a jury when drawn. [Contest a payment](contest-a-payment.md).
+8. **Contest a payment** that went wrong, and respond when someone contests
+   yours. Members cannot yet rule on a contested payment, so read the warning
+   first. [Contest a payment](contest-a-payment.md).
 9. **Take part in governance**: read the Charter, co-sign and vote on
    proposals. See the organizers' section for how it works: [How decisions get made](../organizers/how-decisions-get-made.md).
 10. **Use a laptop instead of a phone** if you have no Android phone, with the
@@ -44,3 +45,35 @@ clock. While it runs, either side can contest. When it stops, balances move.
 This is on purpose: it is how the community catches mistakes and fraud without
 a central authority. Do not expect instant finality, and do not worry when a
 confirmed payment shows as pending.
+
+## What others can see
+
+Your balance and your payment history are private from other members. The
+station answers each member about their own money only. Some things are not
+private:
+
+- **A disputed payment.** While the dispute is open, any member can ask the
+  station who paid whom, the amount, the note, your reason and the response, who
+  the jurors are and how each voted. A read-replica of the station never learns
+  that the dispute ended, so it goes on giving all of this out.
+- **A case against a member.** Spending past a certificate's limit, or signing
+  two conflicting records, opens one. Any member can read who is accused, the
+  conflicting records in full (usually payments, with amounts and notes), the
+  jurors and each ballot.
+- **Your standing.** Others see your band, and your score rounded down to a half
+  point.
+- **Your listings.** Every member sees the price, the requirements and how many
+  vouches you have received. For goods with a stock count they see the units
+  left, so a fall shows a sale and, at the listed price, about what it paid. For
+  a sold-out listing they see when the last sale settled.
+- **Whatever someone carries for you.** A voucher or bundle is not encrypted,
+  so whoever carries it can read it. A receipt shows no names or amounts: only a
+  hash for each record, whether the station accepted it, and why it refused one.
+  Someone who knows a receipt is yours learns those outcomes, and so does a
+  member who hands your payment to the station. A reason for refusal can be that
+  you are at the debt floor. Sent by radio between two stations, a delivery is
+  encrypted on the air, but the people running both stations read it.
+
+**Whoever runs the station can read everything:** every balance, payment and
+note. So can anyone who hosts a read-replica of it, and anyone who can open a
+backup or copy its database. Ask your community who those people are.

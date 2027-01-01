@@ -53,6 +53,33 @@ log instead. The "Upgrade precondition" in
 [ADR-0040](https://github.com/railroad-network/station/blob/main/docs/adr/0040-certificate-backed-spends-cannot-be-voided-by-their-signer.md)
 gives the details.
 
+**Settle refused payments before you update older code.** This applies if the
+code you run does not have
+[ADR-0041](https://github.com/railroad-network/station/blob/main/docs/adr/0041-a-certificate-backed-spend-takes-no-number.md).
+To find out, run this in your `station` checkout before you pull:
+
+```sh
+ls docs/adr/0041-*
+```
+
+If it finds no file, the new station can accept an old copy of a payment that
+your station refused for good, after the member has already paid again. Either
+start on a fresh log, or do all of this:
+
+1. Have every member deliver their outbox.
+2. Have members sign no payment until every earlier ordinary payment has
+   expired. 14 days covers the wallet's defaults. A member who set a longer
+   `--expires-in` needs longer.
+3. Update the station and the laptop wallets together, and have each laptop
+   member run `rrn wallet sync`.
+
+A station and wallets on different sides of this change can refuse each other's
+ordinary payments as `nonce-gap`.
+
+**Check the ports.** A station now stops at start if it cannot open its
+`[network] listen` or `[mobile] listen` address. An older station started anyway
+when the phone port was taken.
+
 To update the station:
 
 1. Take a [backup](backups-and-key-recovery.md#backups).
@@ -67,6 +94,12 @@ To update the station:
    again. Update a writer and its replicas together.
 4. Take a fresh backup. Station code from before 7 December 2026 made
    unsigned archives, and lost-passphrase recovery refuses them.
+
+If you run a replica and update it from code dated 31 December 2026 or earlier,
+delete the replica's log and let it copy the writer's again. Stop the replica,
+remove `station.db`, `station.db-wal`, and `station.db-shm` from its data
+directory, and start it. **Never do this on the writer.** An older replica could
+keep a copy of a record signed by someone else in place of the genuine one.
 
 Paired phones reconnect by themselves. Members do not pair them again.
 
@@ -115,6 +148,7 @@ identity.
 | `paired_mobiles.json` | Which phones are paired. Losing it means re-pairing everyone. |
 | `config.toml` | Settings. |
 | `station.sock`, `marketplace_index/` | Runtime scratch, rebuilt automatically. Never back these up. |
+| `station.lock` | Keeps a second station process off this directory. Never delete it. |
 
 ## 3. Configure
 
@@ -143,7 +177,9 @@ Two practical notes:
 Your station is a **writer**: it owns the log and there is exactly one per
 community. A writer has no peers. You can optionally run a second station as
 a read-only **replica** for off-site audit; it can never write, so it can
-never fork the community. The writer serves its log only to loopback and the
+never fork the community. A replica holds the writer's records, not an exact copy of
+its log: it keeps one of each record, in the order it received them, and nothing
+compares the two. The writer serves its log only to loopback and the
 addresses under `[network] replicas`, and a replica receives every record on
 the log, so list only machines you run. The connection is not encrypted: for a
 replica off your LAN, use a VPN, or an SSH tunnel to `127.0.0.1:7400` on the
@@ -164,6 +200,20 @@ from the same machine:
 rrn whoami        # the station's rrn1… address
 rrn history       # the ledger log, empty at first
 ```
+
+The station stops at start, and names the address, if it cannot open
+`[network] listen` or `[mobile] listen`. Usually another program holds the port.
+Free it, or set another one in `config.toml`. A member who adds the station by
+address then types the new port. Two stations on one machine need different
+values for both. If you set `listen` to one LAN address, the machine must
+already have that address when the station starts.
+
+Only one station process can use a data directory at a time. While the station
+runs, a second `station run`, `station restore`, `station recovery restore`, and
+`station encrypt-in-place` are all refused. A command run with `sudo` leaves
+files that the station cannot open, so give the directory back to the user the
+station runs as: `sudo chown -R <user> <data-dir>`. The directory must be on a
+disk that supports file locks.
 
 ### Surviving reboots
 
