@@ -119,16 +119,22 @@ Options:
 ### `station unpair`
 
 ```text
-Revoke a mobile's pairing by its bech32 address. The member stays enrolled; see `station enroll --retire-key` and `--revoke-fake`
+Revoke a mobile's pairing by its bech32 address. The member stays enrolled; see `station enroll --retire-key` and `--revoke-fake`.
+
+Records the key signs are still taken from paper or radio, and pairing the same key again lets every copy of it back in. For a stolen wallet that someone else can open, retire the key.
 
 Usage: station unpair [OPTIONS] <ADDRESS>
 
 Arguments:
-  <ADDRESS>  The mobile's bech32 address
+  <ADDRESS>
+          The mobile's bech32 address
 
 Options:
-      --data-dir <DATA_DIR>  Data directory (wallet, database, socket, config)
-  -h, --help                 Print help
+      --data-dir <DATA_DIR>
+          Data directory (wallet, database, socket, config)
+
+  -h, --help
+          Print help (see a summary with '-h')
 ```
 
 ### `station enroll`
@@ -149,7 +155,7 @@ Options:
           Data directory (wallet, database, socket, config)
 
       --retire-key
-          End a real person's finished key: a lost phone that could not be recovered, a departure, a death. The people they vouched for keep their place
+          End a real person's finished key: a lost phone that could not be recovered, a stolen one someone else can open, a departure, a death. The people they vouched for keep their place
 
       --revoke-fake
           Revoke a key that is not a real, separate person. Its vouches are void, so the people it brought in lose their place too

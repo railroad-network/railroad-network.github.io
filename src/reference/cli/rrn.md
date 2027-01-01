@@ -37,9 +37,9 @@ Commands:
   show-inquiry        Show one inquiry thread in full
   inquiries           Show the inquiries you are a party to
   inquiry-reply       Reply in an inquiry, optionally with a counter-offer
-  inquiry-close       Close an inquiry: agree on a price, or decline
-  settle-inquiry      Pay for an inquiry the provider has agreed. Signs a listing-linked payment at the agreed price, which the provider then confirms with `rrn confirm`. Only the inquiry's buyer may settle it; a second run returns the existing payment rather than paying twice
-  contract            Sign up to a recurring service, from an inquiry the provider has agreed
+  inquiry-close       Close an inquiry: agree on a price, or decline. On your own recurring service, `declined` after your yes takes it back until the buyer signs up
+  settle-inquiry      Pay for a one-off inquiry the provider has agreed. Signs a listing-linked payment at the agreed price, which the provider then confirms with `rrn confirm`. Only the inquiry's buyer may settle it; a second run returns the existing payment rather than paying twice
+  contract            Sign up to a recurring service, from an inquiry the provider has agreed, within seven days of their yes
   contracts           Show the service contracts you are a party to
   show-contract       Show one service contract in full
   terminate-contract  End one of your service contracts early
@@ -1054,7 +1054,7 @@ Options:
 ### `rrn inquiry-close`
 
 ```text
-Close an inquiry: agree on a price, or decline
+Close an inquiry: agree on a price, or decline. On your own recurring service, `declined` after your yes takes it back until the buyer signs up
 
 Usage: rrn inquiry-close [OPTIONS] --outcome <OUTCOME> <INQUIRY_ID>
 
@@ -1099,7 +1099,7 @@ Options:
 ### `rrn settle-inquiry`
 
 ```text
-Pay for an inquiry the provider has agreed. Signs a listing-linked payment at the agreed price, which the provider then confirms with `rrn confirm`. Only the inquiry's buyer may settle it; a second run returns the existing payment rather than paying twice
+Pay for a one-off inquiry the provider has agreed. Signs a listing-linked payment at the agreed price, which the provider then confirms with `rrn confirm`. Only the inquiry's buyer may settle it; a second run returns the existing payment rather than paying twice
 
 Usage: rrn settle-inquiry [OPTIONS] <INQUIRY_ID>
 
@@ -1136,7 +1136,7 @@ Options:
 ### `rrn contract`
 
 ```text
-Sign up to a recurring service, from an inquiry the provider has agreed
+Sign up to a recurring service, from an inquiry the provider has agreed, within seven days of their yes
 
 Usage: rrn contract [OPTIONS] <INQUIRY_ID>
 
@@ -2001,7 +2001,7 @@ Commands:
   rule          Cast the station wallet's juror verdict (the wallet must have been called)
   resolve       Enact terminal outcomes and lapse expired disputes. With no `tx_id`, sweeps them all; with one, resolves just that dispute
   escalate      Escalate to the electorate because the jury cannot seat a panel (station-signed; the wallet must be a party)
-  appeal        Appeal a jury ruling to the electorate (station-signed; the wallet must be a party)
+  appeal        Appeal a jury ruling to the electorate (station-signed; the wallet must be the side the ruling went against)
   vote          Cast the station wallet's ballot in an open escalation (must be an eligible, non-party established member)
   equivocation  Equivocation cases: list them, show one, rule as a seated juror, or re-seat a lapsed one (ADR-0025)
   help          Print this message or the help of the given subcommand(s)
@@ -2307,7 +2307,9 @@ Options:
 #### `rrn dispute appeal`
 
 ```text
-Appeal a jury ruling to the electorate (station-signed; the wallet must be a party).
+Appeal a jury ruling to the electorate (station-signed; the wallet must be the side the ruling went against).
+
+Refused while fewer than two members can vote on it (ADR-0045).
 
 Open for two days after the ruling, which is held meanwhile. The ruling stands unless the votes against it outnumber those for it, number at least three (two where fewer than five can vote) and are at least 30% of those who can vote (ADR-0045).
 
@@ -3030,7 +3032,7 @@ Commands:
   voucher       Write again the voucher of a pending certificate payment, as `pay --voucher-out` does. Local only: no passphrase, no station
   confirm       Confirm a proposed payment addressed to you
   vote          Cast a governance ballot
-  dispute       Contest a confirmed payment
+  dispute       Disputes: contest a payment, give your side, rule as a juror, appeal and vote (ADR-0014)
   vouch         Vouch for another member (online only — needs the station reachable)
   cert          Headroom certificates (ADR-0021): request, import, list, return
   equivocation  Equivocation cases, online only (ADR-0025): list them, show one, rule as a seated juror, or re-seat a lapsed one
@@ -3117,6 +3119,8 @@ Options:
 Rebuild a lost key from your recovery circle, into a fresh wallet home.
 
 Runs the reconstruction ceremony on *this* device: prints a request QR and a fingerprint for your holders to confirm, gathers their responses, and rebuilds your key locally — nothing touches the station (ADR-0006). The recovered wallet is treated as restored: it refuses signing until one `sync` re-anchors it (ADR-0028).
+
+Recovery rebuilds the same key. If the old wallet was stolen and someone else can open it, do not recover it: ask your operator to retire that key, and start a new wallet with `init`.
 
 Usage: rrn wallet recover [OPTIONS] --station <STATION>
 
@@ -3544,23 +3548,24 @@ Options:
 #### `rrn wallet dispute`
 
 ```text
-Contest a confirmed payment
+Disputes: contest a payment, give your side, rule as a juror, appeal and vote (ADR-0014)
 
-Usage: rrn wallet dispute [OPTIONS] --reason <REASON> <TX_ID>
+Usage: rrn wallet dispute [OPTIONS] <COMMAND>
 
-Arguments:
-  <TX_ID>
-          The hex transaction id
+Commands:
+  list      The disputes and other cases you have a part in: what each asks of you, and by when. Needs the station
+  show      One dispute: the payment and each side's words, checked on this computer, where it stands and what you can do. Needs the station
+  raise     Contest a confirmed payment. Queued in the outbox: send it with `submit`, or export it for a courier
+  respond   Give your side of a dispute. Queued like `raise`
+  rule      Rule as a juror who has been called. Needs the station
+  appeal    Put a jury's ruling to the community, within two days of it. Needs the station
+  escalate  Ask the community where no jury can be called. Needs the station
+  vote      Vote on a dispute put to the community. Needs the station
+  help      Print this message or the help of the given subcommand(s)
 
 Options:
-      --reason <REASON>
-          A bounded free-text statement of the grievance
-
       --socket <SOCKET>
           Path to the station's Unix socket
-
-      --evidence-hash <EVIDENCE_HASH>
-          Optional content hash of out-of-band evidence (hex)
 
       --format <FORMAT>
           Output format
