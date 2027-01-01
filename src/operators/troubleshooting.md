@@ -86,7 +86,6 @@ link, ask the member for the code and text under it.
 | A buyer cannot set up a contract for a regular service | The seller's yes is more than seven days old, or was taken back. | The buyer asks again. |
 | `rrn wallet sync` warns `do not sign` | Another copy of the key signed, or this wallet home was rolled back. | [One wallet signs from one place at a time](../members/using-a-computer.md#one-wallet-signs-from-one-place-at-a-time). |
 | `rrn wallet` stops with `UNIQUE constraint failed` | An older `rrn`, with a copy that fell behind twice. | Update `rrn`, then `rrn wallet sync`. |
-| A vouch is refused with a velocity message | The rate limit on how fast anyone can vouch or gain standing. | Wait. It is not personal. |
 | A carried record is refused `nonce-gap` | An earlier record from that device has not arrived. Records land in order. | Wait for it, or have the member re-send. Re-ingest afterwards. |
 | Refused `bad-signature` | The record does not match its own signature. A scan error shows as a damaged sheet instead. | Have the member update `rrn` and export again. If it repeats, report it. |
 | Refused `outbox-fork` | The member's device signed two different records at the same position, usually a restored wallet that did not sync first. | The member's standing is gone by rule, and an equivocation case opens, which a jury can overturn. Prevent it: a restored wallet must `rrn wallet sync` before signing. Then have the member follow [After an `outbox-fork` refusal](../members/using-a-computer.md#after-an-outbox-fork-refusal). |

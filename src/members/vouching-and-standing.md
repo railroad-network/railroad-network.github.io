@@ -100,9 +100,9 @@ identity is anchored by vouches, you are an **established member**. Established
 members are the community's electorate: they vote on proposals, sit in the jury
 pool for disputes, and can be recovery holders for the station.
 
-This takes at least seven weeks, because standing counts at most one event of
-each kind a week. Being paid counts as well as paying: you confirm payments
-made to you, and confirming builds standing.
+This takes at least seven weeks (see [Limits on new
+members](#limits-on-new-members)). Being paid counts as well as paying: you
+confirm payments made to you, and confirming builds standing.
 
 A community with fewer than three established members is in **bootstrap
 grace**: the founders join whoever is established as the electorate, so the
@@ -112,7 +112,7 @@ falls below three again.
 
 ## Limits on new members
 
-To make it expensive to flood a community with fake people, the software rate
-limits how quickly a member can vouch and how fast a new identity can gain
-standing. If a vouch is refused with a velocity message, wait and try later;
-it is not personal.
+To make it expensive to flood a community with fake people, standing is slow to
+build. It counts at most one event of each kind a week, so doing more in a week
+does not raise it faster. A newcomer's score is also held down until a vouch
+counts for them.
