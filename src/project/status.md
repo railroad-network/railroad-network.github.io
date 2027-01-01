@@ -52,7 +52,6 @@ Railroad Network is built in phases, each meant to be useful on its own.
   the app's Rust core and ship today in the
   [command-line wallet](../members/using-a-computer.md); the phone screens are
   not written. The app also cannot make a payment voucher or confirm from one.
-
 - **Members cannot rule on a contested payment.** The app opens a dispute only
   from your own payments, nothing notifies a juror, and the command-line wallet
   has no command for it. Expect a dispute to lapse. Equivocation cases can be

@@ -94,10 +94,12 @@ seller. Handing it over is the same as handing over the money.
 - **If you lose your wallet, ask the seller before you pay again.** A new or
   restored wallet may not know about the voucher, so you could pay twice.
 
-If you are the seller, confirm from the voucher right away. You have to run
-that command while the certificate is still valid, 7 days from the day it was
-issued by default. Your confirmation then has to reach the station, directly or
-by courier, within 21 days of that day.
+If you are the seller, confirm from the voucher right away. Your confirmation
+has to reach the station, directly or by courier, within 21 days of the day the
+certificate was issued, by default. The certificate itself is valid for the
+first 7 of those days. After that your wallet still lets you confirm, but warns
+that the station may refuse the payment. You are not paid until a receipt from
+the station says so.
 
 The phone app can do none of this. It cannot make a voucher or confirm from
 one. A seller who has only a phone is paid only when the buyer delivers the

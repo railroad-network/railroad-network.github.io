@@ -206,10 +206,10 @@ rrn wallet cert return <cert-id>    # give back what you did not use (a chained 
 rrn wallet cert import --in card.txt   # load a certificate from an rrncert: line; its spend history is unknown, so return it, do not spend it
 ```
 
-`--voucher-out` takes a file name, not a folder. If you give it a folder, the
-command fails after the payment is already signed and waiting in your outbox,
-so do not run it again. Run `rrn wallet show` to see the payment. To print the
-voucher, run `rrn paper render --in voucher.txt --out sheets/`.
+`--voucher-out` takes a file name. The wallet checks that it can write there
+before it signs, so a folder, or another path it cannot write, fails with
+nothing signed. To print the voucher, run
+`rrn paper render --in voucher.txt --out sheets/`.
 
 **Handing over the voucher is paying.** The receiver can deliver the payment
 without you, and your time to dispute it starts when they do, even while you
@@ -230,11 +230,14 @@ With no station in reach, export it for a courier instead of the last command.
 For a payment against a certificate, `confirm --from` puts the payer's signed
 payment in the receiver's outbox ahead of the confirmation. One delivery then
 carries both, and the station admits one payment however many people deliver
-it. The receiver has to run that `confirm` while the certificate is still valid
-(7 days from issue by default), or the wallet refuses the voucher. The records
-then have to reach the station within the validity plus the delivery grace (21
-days from issue by default). If the receiver's wallet says they have not been
-paid, they have not. If it says to show the voucher to the operator, do that.
+it. Run that `confirm` right away. The records have to reach the station within
+the certificate's validity plus the delivery grace (21 days from issue by
+default). After the certificate has expired (7 days from issue by default),
+`confirm --from` still accepts the voucher, even for the first time, and warns
+that the station may refuse it. The receiver is not paid until a station receipt
+says so. `rrn paper show` reports such a voucher as expired. If the receiver's
+wallet says they have not been paid, they have not. If it says to show the
+voucher to the operator, do that.
 A payment without a certificate is not carried this way: it arrives only if the
 payer delivers it.
 
@@ -274,6 +277,10 @@ The `not signed` message says what you can do next. There is no override.
   answering `outbox-fork`, and the block stays.
 - `rrn wallet abandon` stops carrying a confirmation. It revokes nothing and
   does not lift the block.
+- A confirmation refused as `outbox-fork` means another copy of your key signed
+  at the same position, and the station records that against you. The wallet
+  prints what to do: stop signing from more than one copy, run
+  `rrn wallet sync`, then confirm again.
 - A payment the station turns out to hold shows as `admitted after all`. Do not
   pay it again unless the line says it paid nothing.
 - `sync` needs the wallet to be paired. A wallet that never paired keeps the

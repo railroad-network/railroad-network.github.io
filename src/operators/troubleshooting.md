@@ -83,7 +83,7 @@ link, ask the member for the code and text under it.
 | A vouch is refused with a velocity message | The rate limit on how fast anyone can vouch or gain standing. | Wait. It is not personal. |
 | A paper or bundle record is refused `nonce-gap` | An earlier record from that device has not arrived. Records land in order. | Wait for it, or have the member re-send. Re-ingest afterwards. |
 | Refused `bad-signature` | A scan error, a corrupted line, or tampering. | Re-scan. If it persists the sheet is not what the member printed. |
-| Refused `outbox-fork` | The member's device signed two different records at the same position, usually a restored wallet that did not sync first. | The member's standing is gone by rule. Prevent it: a restored wallet must `rrn wallet sync` before signing. |
+| Refused `outbox-fork` | The member's device signed two different records at the same position, usually a restored wallet that did not sync first. | The member's standing is gone by rule. Prevent it: a restored wallet must `rrn wallet sync` before signing. For a refused confirmation, have the member follow what `rrn wallet` prints. |
 | Refused `cert-overspent` | The same certificate was spent past its cap. | Recorded as equivocation. Costs the payer their whole standing and opens a jury case. |
 | Refused `read-replica` | This station is a replica, not the writer. | Carry the record to the writer. A replica admits nothing. |
 | Refused `tier-unsupported` | A carried record asked for a tier the station does not serve. | Same as the 50-Common case. |
