@@ -597,7 +597,7 @@ Options:
           Path to the station's Unix socket
 
       --text <TEXT>
-          Free-text query over titles and descriptions
+          Words to look for in titles, descriptions, and categories
 
       --format <FORMAT>
           Output format
@@ -3218,7 +3218,9 @@ Options:
 #### `rrn wallet pay`
 
 ```text
-Sign a payment: chained into the outbox, pending until submitted/carried
+Sign a payment: chained into the outbox, pending until submitted/carried.
+
+While an earlier payment the station refused can still be admitted, a new one to the same receiver is signed only without `--cert` and at the same number, and no payment request from them is confirmed; `rrn wallet sync` asks the station whether it still can.
 
 Usage: rrn wallet pay [OPTIONS] <RECEIVER> <AMOUNT>
 
@@ -3270,7 +3272,7 @@ Options:
           [default: fast]
 
       --voucher-out <VOUCHER_OUT>
-          Also write `rrnspend:` voucher lines for offline verification
+          Also write `rrnspend:` voucher lines for offline verification. Handing the voucher over is paying: the receiver can deliver the payment, and your time to dispute it starts then, even while you are offline
 
   -h, --help
           Print help (see a summary with '-h')
@@ -3282,6 +3284,8 @@ Options:
 Confirm a proposed payment addressed to you.
 
 The wallet signs only a proposal it has checked: fetched from the station by id (online), or read from a carried `rrnspend:` voucher or exported bundle (`--from`). It shows who pays whom first; a payment *request* — you pay — needs `--accept-debit`.
+
+For a certificate-backed payment read with `--from`, the payer's signed proposal joins your outbox ahead of your confirmation, so it reaches the station even if the payer never delivers it. Confirming again carries again what you abandoned or the station refused.
 
 Usage: rrn wallet confirm [OPTIONS] [TX_ID]
 
@@ -3656,7 +3660,7 @@ Options:
 ```text
 Stop carrying a pending record that can never succeed.
 
-For example, a confirmation of a payment whose sender never delivers it, so it no longer holds up the outbox. Not a revocation: a copy already carried can still be admitted. A record the station never received leaves its chain position empty there for good, which `sync` reports. A proposal cannot be abandoned. Local only: no passphrase, no station.
+For example, a confirmation of a payment whose sender never delivers it, so it no longer holds up the outbox. Not a revocation: a copy already carried can still be admitted. A record the station never received leaves its chain position empty there for good, which `sync` reports. A proposal you signed cannot be abandoned; a payer's, which `confirm --from` put in your outbox, can. Local only: no passphrase, no station.
 
 Usage: rrn wallet abandon [OPTIONS] <RECORD_HASH>
 
