@@ -131,10 +131,14 @@ two:
 The payment stays frozen while this runs, up to 21 days in all.
 
 If fewer than two members can be called for a jury, either of you can put the
-dispute to the community at once, with **Ask the community**. Cancelling the
+dispute to the community instead, with **Ask the community**. Cancelling the
 payment then takes the same votes, so it rarely happens. A dispute can go to
-the community only once, and if only one member can vote then, it can never
-cancel the payment.
+the community only once, so the station does not open the vote while fewer than
+two members can vote. It refuses, and either of you can ask again before
+day 14. The app does not yet say that this is the reason.
+
+**The cost:** until two members can vote, neither of you can end the dispute
+early, and the payment stays frozen until day 14.
 
 **Today the other members cannot find the vote** in the app or the command-line
 wallet. Expect the jury's ruling to stand.
