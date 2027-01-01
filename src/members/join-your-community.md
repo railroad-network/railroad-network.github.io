@@ -53,7 +53,8 @@ that the first handshake was with the right machine.
 - **Read the Charter.** Community → Governance shows the founding document
   everyone signed up to.
 
-If you see a banner about **bootstrap grace**, the community is young and has
-fewer than three established members. During grace, the founders act as the
-electorate and jury pool so the community can function. It ends by itself as
-members build standing.
+If you see a banner about **bootstrap grace**, the community has fewer than
+three established members. That is normal in a young community, and it can
+happen again later. During grace, the founders join the established members as
+the electorate and jury pool so the community can function. It ends when three
+members are established.

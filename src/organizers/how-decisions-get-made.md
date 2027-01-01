@@ -33,8 +33,26 @@ minted into the electorate by fiat.
 A brand-new community has no established members. Rather than leave it unable
 to govern, the software runs a **grace**: while fewer than three members are
 established, the electorate is the founders plus whoever *is* established. The
-app shows a banner while grace is on. It ends by itself the moment a third
-member becomes established, and it never comes back.
+app shows a banner while grace is on.
+
+Grace is not a stage that a community passes once. The members are counted again
+each time, so grace ends when a third member is established and **comes back**
+if the count falls below three. That can happen when a member's standing decays,
+when a member takes a dispute penalty or is found to have signed conflicting
+records, or when the operator ends a member's enrollment.
+
+While grace is back, as an organizer expect this:
+
+- **The founders named in the founding Charter govern again.** They can co-sign,
+  vote, be called to juries, and vote on appeals. That includes the station's
+  own wallet, if the Charter names it.
+- **Every founder counts toward the quorum,** including one who has stopped
+  taking part. A founder whose enrollment you ended keeps the seat too.
+- **Any member can confirm a Tier 2 payment again,** whatever their standing.
+
+In a small community, think about this before you ask the operator to end an
+enrollment. Ending one can also cost other members their place, if their
+standing counted only through that member's vouches.
 
 ## The life of a proposal
 

@@ -10,10 +10,22 @@ A **vouch** is a signed statement from one member that another member's key
 belongs to a real, known person. It is recorded in the community's history
 like everything else.
 
-Vouching is not free. When you vouch for someone you put a little of your own
-standing behind them. If they turn out to be a fraud, or a second key for a
-person who already has one, it costs you. So vouch for people you actually
-know, and expect the same of others.
+**A wrong vouch does not lower your standing today.** The app asks for
+**Reputation to stake**, and the command-line wallet takes `--stake`. The number
+is recorded with the vouch, but nothing takes it from you. If the person turns
+out to be a fraud, or a second key for someone who already has one, your score
+does not fall.
+
+Vouch only for people you actually know anyway, and expect the same of others:
+
+- **Your vouch can open the door.** If your own standing is 2.0 or more when you
+  vouch, your vouch lets the other person's standing count in full. They can
+  then become an established member, who votes and sits on juries.
+- **You cannot take it back.** Neither the app nor the command-line wallet can
+  withdraw a vouch, and it stays in the community's history, signed by you. If
+  you learn that it was wrong, tell your operator, who can end that person's
+  enrollment. Their vouches, both given and received, then stop helping anyone
+  become established.
 
 To vouch, meet the person:
 
@@ -35,7 +47,8 @@ Vouches I've made**, tap the person, and use **Save name** or **Remove name**.
 ## Standing
 
 **Standing** is the score the software computes for every member from the
-history: vouches received, trades completed, and how recently, less a penalty
+history: vouches received and given, trades completed, and how recently, less a
+penalty
 for each confirmation that a dispute showed to be false. That penalty does not
 fade.
 Two things about it are unusual:
@@ -59,9 +72,10 @@ members are the community's electorate: they vote on proposals, sit in the jury
 pool for disputes, and can be recovery holders for the station.
 
 A community with fewer than three established members is in **bootstrap
-grace**: the founders stand in as the electorate so the community can govern
-itself from day one. The app shows a banner while grace is on. It ends by
-itself.
+grace**: the founders join whoever is established as the electorate, so the
+community can govern itself from day one. The app shows a banner while grace is
+on. It ends when a third member is established, and it comes back if the count
+falls below three again.
 
 ## Limits on new members
 

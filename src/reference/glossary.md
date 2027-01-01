@@ -10,7 +10,8 @@ ruling. The ruling stands unless enough of them vote against it.
 
 **Bootstrap grace.** The state of a community with fewer than three
 established members. During grace the electorate and jury pool are the
-founders plus whoever is established. Ends by itself and never returns.
+founders plus whoever is established. It ends when a third member is
+established, and returns if the count falls below three again.
 
 **Bundle.** One or more members' signed records packaged for carriage to the
 station over a route other than direct Wi-Fi: another phone, a radio, a text
@@ -162,7 +163,7 @@ it offline. It holds no other payment and is not encrypted. Handing it over is
 paying.
 
 **Vouch.** A signed attestation by one member that another member's key
-belongs to a real, known person. Carries a stake; feeds standing and identity
-anchoring.
+belongs to a real, known person. Records a stake that nothing takes today;
+feeds standing and identity anchoring.
 
 **Writer.** The one station per community that owns and appends to the log.
