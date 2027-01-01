@@ -14,6 +14,10 @@ reason and may attach a fingerprint of evidence held elsewhere.
 
 The other party may file a response. Neither is required to.
 
+Tell both sides that a dispute is not private. While it is open, and on a
+read-replica afterwards too, any member can ask the station for the payment,
+its amount and note, the reason, the response, the jurors and their verdicts.
+
 ## The jury
 
 The software draws **three jurors** by lot from the established members,
@@ -62,7 +66,9 @@ One kind of case is opened by the station rather than a member: **provable
 equivocation**, when two conflicting records signed by the same member reach
 the station, for instance a headroom certificate spent twice offline. The
 member's standing drops to nothing immediately, and a jury case opens with the
-evidence attached.
+evidence attached. Any member can read the case: who is accused, the
+conflicting records in full (usually payments, with amounts and notes), the
+jurors and each ballot.
 
 The jury either **confirms** the evidence or **overturns** it, which lifts the
 penalty. The common honest case for an overturn is a member who restored an

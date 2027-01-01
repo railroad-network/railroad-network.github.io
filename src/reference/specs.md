@@ -17,7 +17,7 @@ Two rules every format follows:
   deterministic encoding of the payload, never the envelope it travels in, so
   the same record is byte-identical on every platform.
 - **Carriers are dumb.** Radio, SMS, paper, and the phone transport see only
-  signed, already-public records. None of them is an identity, integrity, or
+  signed records. None of them is an identity, integrity, or
   encryption boundary.
 
 The mobile app verifies its encodings against fixtures in the `station` repo,

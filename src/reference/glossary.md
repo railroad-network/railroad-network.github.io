@@ -36,8 +36,8 @@ pair with it. In protocol documents this word is preferred over "station" for
 the entity, to keep it distinct from the software.
 
 **Courier.** Anyone who physically carries records between a cut-off member
-and the station. Needs no trust: every record is signed by its author and
-re-checked by the station.
+and the station. Can read what they carry but not change it: every record is
+signed by its author and re-checked by the station.
 
 **Debt floor.** The lowest balance a member may sign themselves down to. The
 default is 20 Commons in debt. Counts settled balance plus pending signed

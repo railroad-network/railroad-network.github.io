@@ -45,3 +45,32 @@ clock. While it runs, either side can contest. When it stops, balances move.
 This is on purpose: it is how the community catches mistakes and fraud without
 a central authority. Do not expect instant finality, and do not worry when a
 confirmed payment shows as pending.
+
+## What others can see
+
+Your balance and your payment history are private from other members. The
+station answers each member about their own money only. Some things are not
+private:
+
+- **A disputed payment.** While the dispute is open, any member can ask the
+  station who paid whom, the amount, the note, your reason and the response, who
+  the jurors are and how each voted. A read-replica of the station never learns
+  that the dispute ended, so it goes on giving all of this out.
+- **A case against a member.** Spending the same money twice, or signing two
+  conflicting records, opens one. Any member can read who is accused, the
+  conflicting records in full (usually payments, with amounts and notes), the
+  jurors and each ballot.
+- **Your standing.** Others see your band, and your score rounded down to a half
+  point.
+- **Your listings.** Every member sees the price, the requirements and how many
+  vouches you have received. For goods with a stock count they see the units
+  left, so a fall shows a sale and, at the listed price, about what it paid. For
+  a sold-out listing they see when the last sale settled.
+- **Whatever someone carries for you.** A sheet, voucher or bundle is not
+  encrypted. Whoever carries it can read it, and a member who hands your payment
+  to the station learns whether it was accepted and, if not, why. The reason can
+  be that you are at the debt floor.
+
+**Whoever runs the station can read everything:** every balance, payment and
+note. So can anyone who hosts a read-replica of it, and anyone who can open a
+backup or copy its database. Ask your community who those people are.

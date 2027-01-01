@@ -34,11 +34,12 @@ drives to town, a bicycle. There are three kinds of thing in their pocket.
 - **Cards**, printed once and carried by their owner: a member's address as a
   credential card, or a headroom certificate as a wallet card.
 
-**A courier needs no trust.** Every record is signed by its author and the
-station re-checks every signature. A courier can lose, delay, or duplicate
-what they carry. They cannot forge or alter it. A sheet holds no secret: losing
-one is a delay, never a loss of funds. This is the whole design of the offline
-path, locked in
+**A courier needs no trust with anyone's money.** Every record is signed by its
+author and the station re-checks every signature. A courier can lose, delay, or
+duplicate what they carry. They cannot forge or alter it. A sheet holds no key:
+losing one is a delay, never a loss of funds. It is not encrypted, so whoever
+holds it can read who paid whom, how much and the note. This is the whole
+design of the offline path, locked in
 [ADR-0020](https://github.com/railroad-network/station/blob/main/docs/adr/0020-single-writer-log-dtn-submission.md).
 
 ## What you need at the desk

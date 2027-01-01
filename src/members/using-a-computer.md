@@ -167,10 +167,10 @@ rrn wallet export bundle --out ~/to-carry/
 #   -> payload.bundle, for the operator's `rrn dtn push --bundle`
 ```
 
-Hand the sheet or the file to a **courier**: anyone walking to the station.
-They need no trust. Every record is signed by you and re-checked by the
-station; a courier can lose or delay it, never alter it. Re-exporting and
-sending the same records twice is always safe.
+Hand the sheet or the file to a **courier**: anyone walking to the station. You
+do not have to trust them with your money. Every record is signed by you and
+re-checked by the station; a courier can lose or delay it, never alter it. They
+can read it. Re-exporting and sending the same records twice is always safe.
 
 At the station, the operator ingests the sheet at the
 [courier desk](../operators/courier-desk.md) and prints your **delivery
@@ -191,8 +191,8 @@ If you come back into Wi-Fi range before the courier does, just run
 
 ## Headroom certificates
 
-A receiver who cannot reach the station cannot see your balance, so they
-cannot know an offline payment will clear your debt floor. A **headroom
+A receiver cannot see your balance, and offline no station checks the payment,
+so they cannot know it will clear your debt floor. A **headroom
 certificate** reserves part of your credit while you are still connected, so a
 later offline payment against it is accepted on arrival. The idea is explained
 in [When the network is down](when-the-network-is-down.md#before-the-storm-headroom-certificates).

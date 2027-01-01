@@ -14,6 +14,8 @@ to the station that your phone is welcome. Do it face to face.
 - You have [installed the app](install-the-app.md) and created a wallet.
 - Your phone is on the same Wi-Fi as the station.
 - The operator is next to you, at the station's console.
+- You have read [what others can see](index.md#what-others-can-see). Whoever
+  runs the station can read every payment you make.
 
 ## The pairing ceremony
 

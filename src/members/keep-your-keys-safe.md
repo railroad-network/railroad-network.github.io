@@ -115,9 +115,9 @@ pieces from the same split. Old and new pieces do not add up together.
 
 **Your old pieces still work.** Enough of your former holders, together, can
 still rebuild your key, and nobody can take a piece back. Ask anyone you remove
-to forget theirs (Settings → Shards you hold → **Forget**). If you no longer
-trust enough of your old holders, a new circle will not protect you: start a
-new identity instead.
+to forget theirs (Settings → Shards you hold → **Forget**, then **Forget this
+piece**). If you no longer trust enough of your old holders, a new circle will
+not protect you: start a new identity instead.
 
 ## Walkthrough: hold a shard for someone
 
@@ -151,7 +151,9 @@ day they need you.
 6. **Do not forget a shard** (the "Forget" action on that screen) unless the
    owner asks you to, for example because they took you out of their circle.
    A piece from an earlier split still works with the other pieces from that
-   split, so forgetting it when asked matters.
+   split, so forgetting it when asked matters. The app asks before it drops a
+   piece: **Forget this piece** or **Keep it**. Your phone cannot bring a
+   forgotten piece back; your friend would have to give it to you again.
 
 You cannot read the shard, and nobody can make you hand it over without your
 passphrase. Holding one for someone is safe.
@@ -231,8 +233,9 @@ help or hinder.
    standing, and history are exactly as they were.
 
 A build from before 1 January 2027 cannot work around a wrong piece. Use a
-current one. If it took more than three responses, set up your recovery circle
-again, because someone's piece is out of date or wrong.
+current one. If some of the pieces you scanned were not used, the app says so
+once your key is rebuilt; tap **Continue**. That is nobody's fault. If you have
+had more than one circle, give your current circle fresh pieces.
 
 Leaving the screen part way discards the gathered pieces, and your holders
 would have to scan a fresh request; finish in one sitting.

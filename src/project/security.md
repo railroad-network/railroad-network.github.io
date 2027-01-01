@@ -48,9 +48,15 @@ Some limitations worth knowing as a user:
 - **A compromised phone or station OS is out of scope.** The software
   defends the wire and the disk; it cannot defend against a machine that is
   already someone else's.
-- **Radio and SMS leak metadata.** They carry only signed, public records, but
-  a radio has a location and a phone number has an owner. Communities under
-  surveillance pressure should prefer paper for sensitive traffic.
+- **Members can read some of each other's records.** A balance and a payment
+  history are private between members. A disputed payment, an equivocation case
+  with the records that prove it, a goods listing's stock count and standing
+  are not. See [What others can see](../members/index.md#what-others-can-see).
+- **The operator reads everything.** So can anyone who hosts a read-replica,
+  and anyone who can open a backup or copy the database.
+- **Radio and SMS carry signed records, not encrypted ones**, and they leak
+  metadata: a radio has a location and a phone number has an owner. Communities
+  under surveillance pressure should prefer paper for sensitive traffic.
 - **Offline double-spending cannot be prevented, only priced.** See
   [When the network is down](../members/when-the-network-is-down.md).
 - **Nothing rate-limits a paired member.** Every input is size-bounded, and the

@@ -39,19 +39,22 @@ Routes a record can take:
 - **Text message.** Designed and tested, but the physical gateway is not
   built. Do not count on it today.
 
-A courier needs no trust. Every record is signed by its author and re-checked
-by the station. A courier can lose or delay what they carry. They cannot forge
-or alter it. Sending the same record twice is always safe: the station
-recognises it and never admits a payment twice.
+You do not have to trust a courier with your money. Every record is signed by
+its author and re-checked by the station. A courier can lose or delay what they
+carry. They cannot forge or alter it. They can read it, so choose one you are
+content to show who paid whom, how much and the note. Sending the same record
+twice is always safe: the station recognises it and never admits a payment
+twice.
 
 > **A receipt is proof. The absence of one is not proof of anything.** Keep
 > re-sending until the receipt comes back.
 
 ## Before the storm: headroom certificates
 
-Here is the one problem offline cannot solve by itself. When you pay someone
-offline, they cannot see your balance, so they cannot know whether the payment
-will clear the debt floor when it finally arrives.
+Here is the one problem offline cannot solve by itself. The person you pay
+cannot see your balance, and offline no station is there to check the payment,
+so they cannot know whether it will clear the debt floor when it finally
+arrives.
 
 A **headroom certificate** fixes that. While you are still connected, you ask
 the station to reserve part of your credit headroom, say 10 Commons. The

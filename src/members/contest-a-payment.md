@@ -28,20 +28,25 @@ while you are offline, and your 24 or 48 hours run all the same.
 ## How
 
 In the app, open the payment from your transaction history and tap **Something
-wrong? Raise a dispute**. Write a short reason, then tap **Raise dispute**. From
-the command-line wallet it is `rrn wallet dispute`. Only the command line lets
-you attach the fingerprint of evidence held somewhere else, such as photos or a
-message thread, so it can be checked later.
+wrong? Raise a dispute**. Write a short reason, then tap **Raise dispute**. A
+reason or a response holds at most 2,048 bytes, and the app says when yours is
+too long. From the command-line wallet it is `rrn wallet dispute`. Only the
+command line lets you attach the fingerprint of evidence held somewhere else,
+such as photos or a message thread, so it can be checked later.
 
 Contesting **freezes that one payment**. Nothing else about your account
-changes.
+changes. It also ends that payment's privacy: while the dispute is open, and on
+a read-replica afterwards too, any member can ask the station for the payment,
+its note and what each side said.
+See [What others can see](index.md#what-others-can-see).
 
 ## If someone contests yours
 
 Nothing notifies you. The payment shows as **Disputed** in your History. Open
-it and tap **View dispute** to file a **response**. You do not have to.
-The jury sees the reason, your response if any, and the payment itself. Keep
-your response factual; it is signed by you and lives in the history.
+it and tap **View dispute** to file a **response**. You do not have to. The
+jury sees the reason, your response if any, and the payment itself, and so can
+any member who asks the station. Keep your response factual; it is signed by
+you and lives in the history.
 
 ## What happens next
 

@@ -56,6 +56,9 @@ Railroad Network is built in phases, each meant to be useful on its own.
   from your own payments, nothing notifies a juror, and the command-line wallet
   has no command for it. Expect a dispute to lapse. Equivocation cases can be
   ruled on.
+- **Disputes are not private.** Any paired member can read a disputed payment
+  or an equivocation case, and no date is set for changing that. See
+  [What others can see](../members/index.md#what-others-can-see).
 - **Three dispute actions in the app trust the station's description.**
   Raising a dispute, responding to one, and opening an appeal or escalation
   sign over a payment the phone has not checked. Confirming, ruling, ballots,

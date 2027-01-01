@@ -44,7 +44,8 @@ Two things about it are unusual:
   deliberate choice so that standing means the same thing across communities
   when they eventually connect.
 
-Your Standing screen shows your composite score and what feeds it. Standing
+Your Standing screen shows your composite score and what feeds it. Other
+members see your band and your score rounded down to a half point. Standing
 decays slowly if you stop taking part, so it reflects who you are now, not who
 you were.
 

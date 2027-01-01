@@ -31,19 +31,24 @@ After publishing you can change the price, description, availability, and
 expiry. You cannot change the surface, category, title, or requirements;
 those are what the listing *is*. Close a listing when it no longer applies.
 
+Every member can see your listing's price and requirements, and how many
+vouches you have received. A stock count is not private either: members see the
+units left, so a fall shows a sale. See [What others can
+see](index.md#what-others-can-see).
+
 A listing's track record is not something you write. The count of completed
 trades against it is computed from settled payments that reference it, so
 nobody can claim a history they do not have.
 
 ## Looking for something
 
-You can **browse** the listings by surface, category, words, price cap, and
-the provider's minimum standing. Search takes plain words. A listing matches
-if its title, description, or category has any of them, and punctuation or
-words such as `OR` have no special meaning. A search holds at most 256 bytes
-and 32 words. Or you can post a **need**: a category,
-a quantity, the most you will pay, and how long the need stands. The station
-then shows you the **matches**, the listings that answer it, and keeps
+You can **browse** the listings by surface, category, words, price cap, and the
+provider's minimum standing. Search takes plain words. A listing matches if its
+title, description, or category has any of them, and punctuation or words such
+as `OR` have no special meaning. A search holds at most 256 bytes and 32 words,
+and the app says when yours is too long. Or you can post a **need**: a
+category, a quantity, the most you will pay, and how long the need stands. The
+station then shows you the **matches**, the listings that answer it, and keeps
 matching as new listings appear.
 
 ## Agreeing a price
@@ -51,7 +56,8 @@ matching as new listings appear.
 An **inquiry** is the conversation between a buyer and a listing's provider.
 The buyer opens it, accepting the listed price or making an offer, with a
 message. Either side replies, with a counter-offer or without. The provider
-closes it as **agreed**, at a price, or **declined**.
+closes it as **agreed**, at a price, or **declined**. A message holds at most
+4,096 bytes; the app says when yours is too long and does not send it.
 
 The inquiry is the place to sort out details: when, where, how many. Nothing
 moves until it is agreed.

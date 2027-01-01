@@ -183,15 +183,15 @@ shows its state.
 
 ## `[lora]`
 
-The airtime budget the radio transport paces to, and the adapter that drives
-it. Radio throughput is small and duty-cycle rules cut it further; the station
-sends money before governance before bulk.
+How fast the radio transport sends, and the adapter that drives it. Radio
+throughput is small; the station sends money before governance before bulk. By
+default nothing limits how long the radio is on air.
 
 | Key | Default | Meaning |
 | --- | --- | --- |
-| `raw_bytes_per_sec` | `250.0` | Raw carrier throughput before the duty cycle. |
-| `duty_cycle_percent` | `1.0` | Duty cycle as a percentage; `1.0` is 1%, the conservative EU-868 ceiling. A laxer region may raise it. Sustained throughput is raw × duty ÷ 100. |
-| `burst_bytes` | `500` | The largest catch-up burst after idle, and the largest single frame the budget passes. Must be at least `frame_bytes`. |
+| `raw_bytes_per_sec` | *(unset)* | Frame bytes a second the station paces to, before any duty cycle. Unset, it is worked out from the spreading factor, bandwidth and coding rate in `[lora.rnode]`, or from their defaults: about 74 at SF8 and 125 kHz. |
+| `duty_cycle_percent` | *(unset: no limit)* | The share of time the radio may be on air, as a percentage (`1.0` is 1%), for an operator who has to follow a local transmit rule. It slows the pace, and becomes the radio's own limit in a Reticulum configuration the station generates. With a radio configured, a value below 0.01 or above 100 stops the station at start. |
+| `burst_bytes` | `500` | The largest catch-up burst after idle, and the largest single frame the pacer passes. Must be at least `frame_bytes`. |
 | `frame_bytes` | `480` | The largest carrier frame the framing layer targets. |
 | `adapter_script` | *(unset)* | Path to the LXMF adapter script (`scripts/reticulum/lxmf_adapter.py` in the `station` repo). Set this **and** enable `[sidecar]` and delay-tolerant traffic flows over Reticulum. Unset, the sidecar is supervised but carries nothing. |
 | `adapter_python` | `"python3"` | The interpreter that has the `rns` and `lxmf` packages. |
