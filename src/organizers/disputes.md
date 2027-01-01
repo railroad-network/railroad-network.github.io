@@ -6,9 +6,9 @@ then stay out of the way.
 
 > **Members cannot rule on a contested payment yet.** Nothing tells a member
 > that they were called, and neither the phone app nor `rrn wallet` lets them
-> find the case. The station wallet can cast one ruling, and a decision takes
-> two. So for now, expect a dispute to end with the payment standing. Tell your
-> members this before they trade.
+> find the case. At most the station wallet can cast one ruling, and a decision
+> takes two. So for now, expect a dispute to end with the payment standing. Tell
+> your members this before they trade.
 
 ## Raising a dispute
 
@@ -30,14 +30,17 @@ restore](../operators/backups-and-key-recovery.md#backups).
 | A juror | The same, from the call until the case closes. |
 | A voter in a community vote | The same, while the vote is open. Everyone in the dispute sees the running count. |
 | Any other member | Nothing. The station answers as if there were no such payment. |
-| Whoever runs the station | Every case whole, including how each juror voted (`rrn dispute show`). |
+| Whoever runs the station | Every open case whole, including how each juror voted (`rrn dispute show`). |
 
 While the jury is out, a juror sees their own ruling and no count. Once two
 rulings agree, everyone in the dispute sees the count. No member is told a
 juror's name, before or after. In a small community members can guess, and a
 unanimous count then says how each ruled.
 
-Anyone who hosts a read-replica or can open a backup reads every record too.
+Once a case closes, nobody can open it in the app or with `rrn dispute`. The
+payment's own screen shows how it came out. The records stay in the station's
+history, and anyone who hosts a read-replica or can open a backup reads them
+all.
 
 ## Who is called
 
@@ -51,6 +54,10 @@ parties are in none.
    are not a founder.
 3. **Founders who are not established members.** The station's own identity is
    never one of them once the community has three established members.
+
+While the community has fewer than three established members, its founders
+count as established here: they are called in the first two groups, they vote
+on appeals, and they can re-seat a case. Every new community starts this way.
 
 ## When the jury starts and ends
 
@@ -97,7 +104,9 @@ of them.
 
 Where fewer than two members can be called, either party may ask the
 established members at once. Cancelling the payment then needs the same three
-things, so it rarely happens. A dispute can go to the community only once.
+things, so it rarely happens. A dispute can go to the community only once. A
+vote opened while only one member can vote can never cancel the payment, and it
+uses up that chance.
 
 **Appeals can be opened but not usefully voted on yet.** A party can appeal from
 the dispute screen in the app, or with `rrn dispute appeal` for the station
@@ -135,9 +144,14 @@ opens.
   that is the round that decided it. The records are usually payments, with
   amounts and notes, but two copies of one wallet can conflict over any record.
 - A juror sees only their own ballot.
+- The phone app shows a juror the proof. `rrn wallet` does not: it prints only
+  the hash of the record, so a juror who uses it votes without seeing the
+  proof.
 
 Three members are called, and one more for each who has not voted after three
-days. There is no response to wait for. The first three ballots are the jury,
+days. They are called in the same order, by their ties to the accused. The
+accused and the members who were to be paid are never called. There is no
+response to wait for. The first three ballots are the jury,
 and two that match decide it. The jury either **confirms** the evidence or
 **overturns** it, which lifts the penalty. The common honest case for an
 overturn is a member who restored an old backup and signed again from it. If
@@ -151,8 +165,10 @@ A juror rules, and a member re-seats a lapsed case, in the app under
 `rrn wallet equivocation`. Each signs with their own key. Nothing tells a
 juror that they were called, so ask members to look at the list when a case
 opens. The operator's `rrn dispute equivocation` casts only the station
-wallet's ballot, so a ruling still needs at least one juror who rules with
-their own key. See
+wallet's ballot, and only if that wallet was called. It can be called only
+while there are fewer than three established members and the Charter names it a
+founder. After that, a ruling needs two members who rule with their own keys.
+See
 [Rule on an equivocation case](../members/using-a-computer.md#rule-on-an-equivocation-case).
 
 ## What organizers should do

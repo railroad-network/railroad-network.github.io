@@ -17,9 +17,9 @@ same community. Amendments need a higher bar than ordinary rules.
 process. A statute cannot contradict the Charter.
 
 **Precedent.** Jury rulings in disputes are how the rules get read in
-practice. Only the people in a dispute see its ruling, so a community that
-wants shared precedent has to talk about cases itself, with the consent of the
-people involved.
+practice. Only the people in a dispute can see it, and only while it is open,
+so a community that wants shared precedent has to talk about cases itself, with
+the consent of the people involved.
 
 ## Who decides
 

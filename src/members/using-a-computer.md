@@ -240,8 +240,8 @@ rrn wallet confirm --from note.txt --unbacked
 
 Then **both of you deliver**, with `rrn wallet submit` or through a courier. The
 receiver's confirmation alone is not enough. If it reaches the station first,
-the station refuses it for now, and the receiver's wallet keeps it and sends it
-again.
+the station refuses it for now and the receiver's wallet keeps it. The receiver
+then runs `submit` again, or carries it again, after the payer has delivered.
 
 > **A payment note promises nothing.** No certificate backs it. The receiver is
 > paid only if the payment also reaches the station and the payer has the credit
@@ -384,14 +384,22 @@ you: your standing drops to nothing and a jury case opens.
 1. Stop signing from more than one copy.
 2. Run `rrn wallet sync` and do what it says. A copy that `sync` says cannot
    sign may stay locked. Use your current copy.
-3. Settle the refused record. What you do depends on what the wallet told you:
+3. Settle the refused record. What you do depends on what it was:
+   - **Your own payment without `--cert`.** It is closed, and `submit` may print
+     no advice. Run `rrn wallet sync`. When it says the payment can no longer be
+     admitted, pay again from the copy that can sign.
+   - **Your own payment with `--cert`.** It may still go through, because the
+     seller can deliver it from the voucher. Do not pay it again or another way.
+   - **A vote or a dispute that `submit` refused.** It is closed, and the wallet
+     may print no advice. Sign it again from the copy that can sign, while there
+     is still time.
    - **`submit` said the station did not take your confirmation.** That
      confirmation is closed. Check `rrn wallet transactions`. If the payment
      shows as anything but pending, do not confirm it again. Otherwise confirm
      it again, from the copy that can sign.
    - **A receipt brought by a courier, or fetched by `sync`, says
      `outbox-fork`.** A receipt does not say whose copy was refused, so a
-     confirmation stays pending. Run `rrn wallet sync`. If it warns of another
+     confirmation, vote, or dispute stays pending. Run `rrn wallet sync`. If it warns of another
      copy or lists the record, run `rrn wallet abandon <hash>` and confirm
      again. If it warns of nothing, `rrn wallet submit` settles it. If you
      cannot reach the station, `abandon` stops your wallet from carrying it.
@@ -523,9 +531,14 @@ rrn wallet equivocation reseat <case>            # open the next round of a laps
 
 `confirm` means the evidence stands and so does the penalty. `overturn` lifts
 the penalty. Only the accused, the members who were to be paid, and the jurors
-can see the proof, and you see no other juror's ballot. The station refuses a
+may read the proof, and you see no other juror's ballot. The station refuses a
 ballot from a wallet that was not called in the current round, or once three
-ballots are in, and tells you so. If the round's window closes with no
+ballots are in, and tells you so.
+
+> **The command-line wallet does not show you the proof.** `show` prints the
+> hash of the record that holds it, not the record. Today only the phone app
+> displays the proof to a juror. From this wallet you would vote without having
+> seen it, so ask the people involved what happened first. If the round's window closes with no
 majority, the case lapses and the penalty stays. Then any established member
 other than the accused can open the next round with `reseat`. These commands
 need the station reachable. [Disputes](../organizers/disputes.md#equivocation-cases)

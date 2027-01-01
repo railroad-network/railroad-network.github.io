@@ -30,7 +30,8 @@ while you are offline, and your 24 or 48 hours run all the same.
 In the app, open the payment from your transaction history and tap **Something
 wrong? Raise a dispute**. Write a short reason, then tap **Raise dispute**. A
 reason or a response holds at most 2,048 bytes, and the app says when yours is
-too long. From the command-line wallet it is `rrn wallet dispute`. Only the
+too long. From the command-line wallet it is `rrn wallet dispute`, then
+`rrn wallet submit`: until you submit, the payment is not contested. Only the
 command line lets you attach the fingerprint of evidence held somewhere else,
 such as photos or a message thread, so it can be checked later.
 
@@ -52,6 +53,9 @@ While the jury is deciding, votes are hidden. A juror sees only their own
 ruling. Once the jury has ruled, the people in the dispute see the count, but
 no member is told who the jurors were or how each one ruled. In a small
 community people can still guess.
+
+Once the case closes, nobody can open it in the app. The payment's own screen
+shows how it came out. The records stay in the community's history.
 
 **Whoever runs the station sees everything,** including how each juror voted.
 So does anyone who hosts a read-only copy of the station or can open a backup.
@@ -81,6 +85,10 @@ lot, in which higher standing tends to come earlier:
    vouched for them before they were established. A founder is not tied by your
    vouch.
 3. Founders who are not established members yet.
+
+While the community is new, with fewer than three established members, its
+founders count as established: they are called in the first two groups, and
+they vote on appeals.
 
 **When the jury starts.** Nobody is called until the other side has answered,
 or two days have passed.
@@ -125,7 +133,8 @@ The payment stays frozen while this runs, up to 21 days in all.
 If fewer than two members can be called for a jury, either of you can put the
 dispute to the community at once, with **Ask the community**. Cancelling the
 payment then takes the same votes, so it rarely happens. A dispute can go to
-the community only once.
+the community only once, and if only one member can vote then, it can never
+cancel the payment.
 
 **Today the other members cannot find the vote** in the app or the command-line
 wallet. Expect the jury's ruling to stand.
