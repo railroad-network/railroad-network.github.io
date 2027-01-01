@@ -121,6 +121,12 @@ which an older station does not give. A restored or lost wallet may not know
 about its latest payments, so the member asks the people they paid before paying
 them again.
 
+**If the address was wrong, or you move to a new station,** the member does not
+need a new wallet. Read the right address to them in person. They run
+`rrn wallet station rrn1<your-station-address>`, which keeps their outbox, and
+then pair and sync again
+([details](../members/using-a-computer.md#if-the-station-address-is-wrong-or-changes)).
+
 ## After pairing
 
 Nudge every member through two things in the first week: the recovery circle

@@ -35,7 +35,8 @@ Vouches I've made**, tap the person, and use **Save name** or **Remove name**.
 ## Standing
 
 **Standing** is the score the software computes for every member from the
-history: vouches received, trades completed, disputes lost, and how recently.
+history: vouches received, trades completed, confirmations that a dispute
+showed to be false, and how recently.
 Two things about it are unusual:
 
 - **It is never stored, only computed.** Any station can replay the history

@@ -5,6 +5,9 @@ to the log. Every time-bounded rule (settlement windows, voting windows,
 dispute windows) is anchored on it, never on the time a phone wrote into the
 record, because phones' clocks may be wrong or lying.
 
+**Appeal.** A party's request that the established members overturn a jury's
+ruling. The ruling stands unless enough of them vote against it.
+
 **Bootstrap grace.** The state of a community with fewer than three
 established members. During grace the electorate and jury pool are the
 founders plus whoever is established. Ends by itself and never returns.
@@ -44,8 +47,8 @@ default is 20 Commons in debt. Counts settled balance plus pending signed
 debits.
 
 **Dispute.** A signed record contesting a confirmed payment inside its
-settlement window. Freezes settlement of that payment until a jury rules or
-the dispute lapses.
+settlement window. Freezes settlement of that payment until a jury or a
+community vote decides it, or it lapses. Only the people in it can see it.
 
 **Emergency.** A supermajority-declared state that compresses the voting
 window for emergency-kind proposals to 24 hours, freezes the Charter, pins the
@@ -53,14 +56,15 @@ electorate, and changes nothing else. Self-expiring.
 
 **Equivocation.** Two conflicting records signed by the same member, such as
 a headroom certificate spent past its limit offline. Provable from the log;
-costs the member their entire standing and opens a jury case.
+costs the member their entire standing and opens a jury case. Every member can
+see the case, and only the people in it can see the proof.
 
 **Established member.** A member whose computed standing is at least 2.0 and
 whose identity is anchored by vouches. The electorate and the jury pool.
 
-**Fails open.** The property that every dispute and governance path, if
-nobody acts in time, resolves to the confirmed status quo rather than
-stalling. Nothing can be frozen forever by inaction.
+**Fails open.** The property that every dispute and governance path ends by
+itself if nobody acts in time, and changes nothing by doing so: the payment, or
+the jury's ruling, takes effect. Nothing can be frozen forever by inaction.
 
 **Federation.** Connection between communities: shared reputation, treaties,
 cross-community trade. Planned for Phase 3; not built.
@@ -70,6 +74,9 @@ credit headroom, requested while connected, so that a later offline payment
 against it is accepted on arrival. Capped, time-limited, returnable. A payment
 against one takes no number in the payer's sequence of records, and the
 receiver can deliver it.
+
+**Jury.** Three rulings on a dispute or an equivocation case, from members
+called in an order drawn by lot. Two that agree decide.
 
 **Log.** The hash-chained, signed, append-only record of everything that has
 happened in a community. The single source of truth: balances, standing,
@@ -87,6 +94,11 @@ wallet keeps one; the phone app does not.
 station establish that they are talking to each other, by comparing a
 10-character code aloud; the operator then types the device's code to confirm.
 The code is new for every pairing. The security boundary of the transport.
+
+**Payment note.** One signed payment without a certificate, written to a file
+or QR code so that the receiver can confirm it without the station. It is not a
+voucher and promises nothing: the receiver is paid only if the payment reaches
+the station and the payer has the credit.
 
 **Proposal.** A signed motion to the electorate: an ordinary statute, a
 Charter amendment, or an emergency measure. Co-signed, then voted on, then
@@ -122,8 +134,8 @@ the holder it is handed to. A threshold of shards rebuilds the key; fewer
 reveal nothing. Used for member circles, station key recovery, and the
 encrypted at-rest volume.
 
-**Sortition.** Selection by lot. Juries are three members drawn by a
-standing-weighted, deterministic, log-derivable draw.
+**Sortition.** Selection by lot. Members are called to a jury in an order drawn
+by lot, weighted by standing and derived from the log.
 
 **Standing.** The reputation score computed for every member from the log by
 one formula that no community can tune. Never stored authoritatively; every

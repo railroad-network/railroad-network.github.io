@@ -143,7 +143,7 @@ pilot; a demo shortens the first two.
 | `inquiry_expiry_interval_secs` | `3600` (1 hour) | Closes marketplace inquiries idle for seven days. |
 | `contract_charge_interval_secs` | `300` (5 minutes) | Bills every period a recurring service contract has due. Re-sweeping a period is harmless. |
 | `governance_implementation_interval_secs` | `3600` (1 hour) | Puts passed proposals whose implementation delay has run into force. |
-| `dispute_resolution_interval_secs` | `3600` (1 hour) | Enacts jury majorities and lapses disputes whose window closed unresolved. |
+| `dispute_resolution_interval_secs` | `3600` (1 hour) | Enacts rulings whose appeal time has passed and lapses disputes that no jury decided. |
 | `dtn_prune_interval_secs` | `3600` (1 hour) | Removes delivery-receipt tracking past its retention (see `[dtn]`). |
 
 On a replica the sweeps that would append to the log do not run.

@@ -48,18 +48,25 @@ Some limitations worth knowing as a user:
 - **A compromised phone or station OS is out of scope.** The software
   defends the wire and the disk; it cannot defend against a machine that is
   already someone else's.
-- **Members can read some of each other's records.** A balance and a payment
-  history are private between members. A disputed payment, an equivocation case
-  with the records that prove it, a goods listing's stock count and standing
-  are not. See [What others can see](../members/index.md#what-others-can-see).
-- **The operator reads everything.** So can anyone who hosts a read-replica,
-  and anyone who can open a backup or copy the database.
+- **Members can see some things about each other.** A balance and a payment
+  history are private between members. A disputed payment is shown only to the
+  people in the dispute. That a member is accused of signing conflicting
+  records is shown to everyone, and the proof only to the people in the case. A
+  goods listing's stock count and standing are visible to all. See
+  [What others can see](../members/index.md#what-others-can-see).
+- **The operator reads everything,** including how each juror voted. So can
+  anyone who hosts a read-replica, and anyone who can open a backup or copy the
+  database.
+- **A jury can be shopped for by whoever reads the whole log.** Members cannot
+  predict a draw. The operator and a replica host can try wordings of a dispute
+  until one suits them. Do not host a replica with a member who trades.
 - **Carried records are signed, not encrypted.** Paper, a courier's drive and
   SMS show them to whoever handles them. Over Reticulum, link encryption
   between the two stations keeps radio listeners out, but it is unaudited and
   not counted as a protection boundary. Radio and SMS also leak metadata: a
   radio has a location and a phone number has an owner. Communities under
-  surveillance pressure should prefer paper for sensitive traffic.
+  surveillance pressure should prefer paper for sensitive traffic. A sealed
+  form that only its reader can open is being built, and nothing uses it yet.
 - **Offline overspending cannot be prevented.** A seller sees one payment and
   the certificate's limit, not what the payer spent elsewhere. Going over the
   limit is recorded against the payer. Payments past the 15th on one

@@ -37,6 +37,7 @@ what surprised it.
 - A printer and a phone with any QR-scanner app, at the courier desk.
 - At least one or two members with `rrn wallet` on a laptop, set up and paired
   **before** the day. Two is better: they can pay each other.
+- A spare laptop and a throwaway identity, if you drill the two-copy spend.
 - Optionally a LoRa pair, if the community has brought radios up.
 - Paper and pens for the log sheet.
 - About 8 to 20 members and four hours.
@@ -80,10 +81,22 @@ Assign before the day:
 Choose two or three. The software should catch every one; the drill is to see
 whether the people notice.
 
-1. **Spend past a certificate's limit.** Pay two receivers amounts that add up
-   to more than the limit. Expect the adversary's own wallet to refuse to sign
-   the second. An unchanged wallet, used as one copy, goes no further, so the
-   drill does not reach the station's refusal or the penalty.
+1. **Spend from two copies of one wallet**, with a throwaway identity, because
+   the penalty is real and the case stays in the community's history. Set it up
+   before the cut:
+   1. On the first laptop, the throwaway makes one payment and runs
+      `rrn wallet submit`.
+   2. Put a copy of its `member.rrnwallet` file on the second laptop.
+   3. On the second laptop, run
+      `rrn wallet init --station rrn1<station> --restore <copy>`, then
+      `rrn wallet pair --url <host:port>`. The operator confirms the pairing.
+      Then run `rrn wallet sync`.
+
+   During the outage, sign one payment on each laptop and get both to the
+   station. Expect the payment that arrives second to be refused
+   `outbox-fork`, the throwaway's standing to drop to nothing, and a jury case
+   to open. Going over a certificate's limit cannot be drilled this way,
+   because `rrn wallet` refuses to sign it.
 2. **Hand a courier a sheet with one page missing.** Expect the rest to land
    and the author to re-send the missing record later.
 3. **Scan the same sheet twice.** Expect the same receipt and nothing
@@ -102,7 +115,8 @@ Afterwards verify with the steward:
   The software test checks exactly this; you check it on paper.
 - **No record was silently lost.** Everything on the log sheet has a receipt
   or a known re-send.
-- **The planted overspend was never signed**, and nothing honest was flagged.
+- **The two-copy spend was flagged**, if you planted it
+  (`rrn dispute equivocation list`), and nothing honest was.
 - **No settlement happened before its window elapsed** from *arrival* at the
   station, not from when the record was signed.
 - **The unlock ceremony completed** with the holders you actually had, in the

@@ -15,7 +15,7 @@ is locked in
 ## What each one leaks
 
 A record is signed, not encrypted. Treat its contents (who paid whom, how
-much, the note) as readable by whoever carries it: a person with a sheet or a
+much, the memo) as readable by whoever carries it: a person with a sheet or a
 USB stick, and the phone network for a text message.
 
 Reticulum is the exception. It encrypts the link between the two stations'
@@ -229,7 +229,7 @@ What is built is enough to know how it will behave:
   receipt comes back, and the station re-ingests idempotently.
 - **The carrier sees everything**: both numbers, the timing, and the bytes.
   The bytes are signed records, not encrypted ones, so the carrier can read who
-  paid whom, how much and the note.
+  paid whom, how much and the memo.
 
 The format is pinned in the
 [SMS carrier spec](https://github.com/railroad-network/station/blob/main/docs/spec/sms-carrier.md).

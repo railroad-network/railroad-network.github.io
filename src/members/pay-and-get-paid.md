@@ -83,8 +83,9 @@ it shows the code to pass on to your operator.
 
 The window is the community's chance to catch a mistake or a lie. During it,
 either party can [contest the payment](contest-a-payment.md), which freezes
-settlement until a jury rules or the dispute lapses. Members cannot yet rule on
-one, so do not count on it. If nobody contests, the payment settles.
+settlement while a jury is called. Do not count on it yet: nothing tells a
+member that they were called, and no app or wallet lets them find the case, so
+for now expect the payment to stand. If nobody contests, the payment settles.
 
 The window starts when the station receives the confirmation. If you paid with a
 voucher, the seller can deliver your payment while you are offline, and your
@@ -92,9 +93,10 @@ time to contest starts then. See
 [Handing over a voucher is paying](when-the-network-is-down.md#handing-over-a-voucher-is-paying).
 
 Larger (Tier 2) payments ask more of the person confirming: they need enough
-standing to stake on it, and an upheld dispute costs them some of that
-standing. This is what makes confirming a real-world trade you did not
-actually receive a bad idea.
+standing to stake on it. If a dispute cancels a payment, of either tier, the
+person who confirmed it loses some standing, unless they raised the dispute.
+This is what makes confirming a real-world trade you did not actually receive a
+bad idea.
 
 Payments at or above 50 Commons would need evidence the software cannot yet
 weigh, so for now they are refused outright. Split a large trade into smaller
