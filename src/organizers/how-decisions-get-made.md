@@ -17,9 +17,10 @@ same community. Amendments need a higher bar than ordinary rules.
 process. A statute cannot contradict the Charter.
 
 **Precedent.** Jury rulings in disputes are how the rules get read in
-practice. Only the people in a dispute can see it, and only while it is open,
-so a community that wants shared precedent has to talk about cases itself, with
-the consent of the people involved.
+practice. Only the people in a dispute can see it, and no released screen
+shows it to them once it has closed, so a community that wants shared
+precedent has to talk about cases itself, with the consent of the people
+involved.
 
 ## Who decides
 
@@ -51,8 +52,11 @@ While grace is back, as an organizer expect this:
 - **Any member can confirm a Tier 2 payment again,** whatever their standing.
 
 In a small community, think about this before you ask the operator to end an
-enrollment. Ending one can also cost other members their place, if their
-standing counted only through that member's vouches.
+enrollment. [Retiring a lost or departed member's key](../operators/pair-phones-and-wallets.md#when-a-phone-is-lost-or-a-member-leaves)
+costs nobody else their place, though that member no longer counts. Revoking a
+fake can also cost other members theirs, if their standing counted only through
+the fake's vouches. A vote already open keeps the voters it started with, so an
+ended key can still vote on it.
 
 ## The life of a proposal
 

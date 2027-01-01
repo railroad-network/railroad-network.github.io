@@ -31,9 +31,10 @@ shows a `radio adapter` line.
 | The app says the station "couldn't be verified" | Same as above: the endpoint cannot prove it holds the station key. | Refuse. |
 | `station pair-mobile` lists nothing | The phone has not sent its request yet, or sent it to a different machine. | Have the member tap Join again while you watch. |
 | | The request is more than 5 minutes old and expired, or the device has not finished the handshake yet. | Have the member pair again. Each attempt shows a new code. |
+| A member lost their phone and cannot get the key back | The old key is still enrolled. | [Unpair it and retire it](pair-phones-and-wallets.md#when-a-phone-is-lost-or-a-member-leaves), then enroll the new one. |
 | The phone says "pairing protocol v1 is retired; update the app" | The app was built before 28 December 2026. | Give the member a current app and install it over the old one. |
 | `station pair-mobile` says "the code does not match the pending request" | A typo, the wrong address, or the code is from an older attempt. | Read the code off the device again and retype it. If it still does not match, treat it like codes that do not match: **do not pair.** |
-| A wallet on a laptop refuses a receipt or a pairing reply | The address pinned at `rrn wallet init` is not this station's. | Compare `rrn whoami` with what the member typed. A wrong pin means a fresh `init`. |
+| A wallet on a laptop refuses a pairing reply, or says a receipt is not from its station | The address the wallet names is not this station's. | Compare `rrn whoami` with `rrn wallet station`. The member changes it with `rrn wallet station rrn1…`, then pairs and syncs. No new wallet is needed. |
 
 See [Pair phones and wallets](pair-phones-and-wallets.md).
 
@@ -81,8 +82,8 @@ link, ask the member for the code and text under it.
 | A confirmed payment sits as pending for a day or two | The settlement window. Normal. | Nothing. Tier 1 settles after 24 hours, Tier 2 after 48. |
 | A payment never settles | Someone contested it. | `rrn dispute list`. Every path resolves or lapses on its own, within 21 days. |
 | A vouch is refused with a velocity message | The rate limit on how fast anyone can vouch or gain standing. | Wait. It is not personal. |
-| A paper or bundle record is refused `nonce-gap` | An earlier record from that device has not arrived. Records land in order. | Wait for it, or have the member re-send. Re-ingest afterwards. |
-| Refused `bad-signature` | A scan error, a corrupted line, or tampering. | Re-scan. If it persists the sheet is not what the member printed. |
+| A carried record is refused `nonce-gap` | An earlier record from that device has not arrived. Records land in order. | Wait for it, or have the member re-send. Re-ingest afterwards. |
+| Refused `bad-signature` | The record does not match its own signature. A scan error shows as a damaged sheet instead. | Have the member update `rrn` and export again. If it repeats, report it. |
 | Refused `outbox-fork` | The member's device signed two different records at the same position, usually a restored wallet that did not sync first. | The member's standing is gone by rule, and an equivocation case opens, which a jury can overturn. Prevent it: a restored wallet must `rrn wallet sync` before signing. Then have the member follow [After an `outbox-fork` refusal](../members/using-a-computer.md#after-an-outbox-fork-refusal). |
 | `rrn wallet pair` says the station identifies as a different address | The wallet is pinned to an address that is wrong or old. | Read the right address to them in person. They run `rrn wallet station rrn1…`, then pair and sync. See [If the station address is wrong or changes](../members/using-a-computer.md#if-the-station-address-is-wrong-or-changes). |
 | A wallet says `could not reach the station at …` | The station is down or unreachable, or its IP address or port changed. | Check that the station runs and the member is on its network. If the address moved, they run `rrn wallet pair --url <host:port>`, you confirm the code, and they run `rrn wallet sync`. |
@@ -116,9 +117,14 @@ receipt. See [The courier desk](courier-desk.md) for the full table.
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
 | A sheet will not reassemble | A chunk is missing, or two payloads' sheets are mixed. | `rrn paper show --in scanned.txt` names the missing indexes. Re-scan the whole set. |
+| `ingest` says the station cannot open a sheet | It was sealed to another station, usually because the wallet names the wrong address, or it was altered on the way. | Find the member by the **From:** line. They run `rrn wallet status`, compare the station address, correct it with `rrn wallet station`, and export again. |
+| `ingest` says a sheet is not sealed | An older wallet made it. | The member updates `rrn` and exports again. |
+| `ingest` says a sheet is damaged or incomplete | A scan error or a lost page. | Scan every page again. If that does not help, the member prints or exports again. |
+| A member's wallet says the receipts are for another member | They were handed someone else's. | `rrn paper export-receipts --author <addr>` for them, and write their name on it. |
+| A member's wallet says a receipt is not sealed | The station is older than the wallet. | [Update the station](run-a-station.md#update-the-station), then export the receipt again. |
 | The same sheet ingested twice | Nothing wrong. | The station returns the same receipts; nothing double-counts. |
 | A member never got their receipt | The receipt is waiting at the station. | `rrn paper export-receipts --author <addr>`; exporting twice is safe. |
-| `rrn dtn status` shows a push `abandoned` | Retried for a week with no receipt back. | The peer was unreachable that whole time. Re-push, or send the bundle on paper. |
+| `rrn dtn status` shows a push `abandoned` | Retried for a week with no answer back. | The peer was unreachable that whole time. Re-push, or have the member export a sheet. |
 | The sidecar reads `degraded` | Usually a version mismatch (only `1.5.x` is accepted), or `rnsd_path` does not point at `rnsd`. | Run `scripts/reticulum/install.sh` as the station's user, set the paths it prints, and restart. The station keeps running without it. |
 | The `radio adapter` line reads `restarting` | The adapter exited, or the station could no longer hear it. The station restarts it. | Read the reason on the line. Check `adapter_script` and `adapter_python`. |
 | The station runs but no radio interface appears | `[lora.rnode]` absent, or the generated Reticulum config predates it. | Set the section; delete the generated config so it is rewritten. See [Radio and text message](radio-and-sms.md). |

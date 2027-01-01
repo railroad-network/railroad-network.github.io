@@ -333,12 +333,21 @@ with your station again.
 ## If your phone is lost or stolen
 
 1. **Tell the operator.** They **unpair** the old phone so it can no longer
-   sync. The key on it is still encrypted under your passphrase; a thief
-   needs that to use it.
-2. **Rebuild on a new phone** from your circle or your export, as above,
-   then re-pair. Your identity carries over intact.
-3. **Do not create a fresh wallet** on the new phone hoping to merge later;
-   you cannot. A fresh wallet is a new identity starting from zero.
+   sync or vouch. The key on it is still encrypted under your passphrase; a
+   thief needs that to use it.
+2. **Can anyone else open it?** Say so if they may know your passphrase, or
+   took the phone while the app was unlocked. Then **do not rebuild the same
+   key**: once it is paired again, their copy is accepted too. Go to the last
+   paragraph below.
+3. **Otherwise, rebuild on a new phone** from your circle or your export, as
+   above, then re-pair. Your identity carries over intact.
+4. **Do not create a fresh wallet** while you can still rebuild this one; you
+   cannot merge them later. A fresh wallet is a new identity starting from zero.
+
+If someone else can open your key, or you cannot rebuild it at all, the
+operator retires the old key, which costs nobody you vouched for their place.
+You start again with a new one, and an established member has to vouch for it.
+What the old key held or owed stays on it.
 
 ## Housekeeping that matters
 

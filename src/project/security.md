@@ -60,13 +60,20 @@ Some limitations worth knowing as a user:
 - **A jury can be shopped for by whoever reads the whole log.** Members cannot
   predict a draw. The operator and a replica host can try wordings of a dispute
   until one suits them. Do not host a replica with a member who trades.
-- **Carried records are signed, not encrypted.** Paper, a courier's drive and
-  SMS show them to whoever handles them. Over Reticulum, link encryption
-  between the two stations keeps radio listeners out, but it is unaudited and
-  not counted as a protection boundary. Radio and SMS also leak metadata: a
+- **Carried deliveries and receipts are sealed, with limits.** On paper, in
+  files, by radio and by text message, only the station opens a delivery and
+  only its member a receipt. There is no forward secrecy: whoever saved them and
+  later gets the key can open them. Vouchers, payment notes, certificate cards
+  and recovery pieces are not sealed. Radio and SMS still leak metadata: a
   radio has a location and a phone number has an owner. Communities under
-  surveillance pressure should prefer paper for sensitive traffic. A sealed
-  form that only its reader can open is being built, and nothing uses it yet.
+  surveillance pressure should prefer paper for sensitive traffic. See
+  [Who can read what is carried](../members/when-the-network-is-down.md#who-can-read-what-is-carried).
+- **A stolen key acts as its member until its enrollment is ended.** Unpairing
+  the phone stops it syncing and vouching, but records it signs are still taken
+  from paper or radio. Recovering the same key and pairing it again lets the
+  stolen copy back in. Vouches made before the unpairing stand unless the
+  operator revokes the whole key as a fake. See
+  [When a phone is lost or a member leaves](../operators/pair-phones-and-wallets.md#when-a-phone-is-lost-or-a-member-leaves).
 - **Offline overspending cannot be prevented.** A seller sees one payment and
   the certificate's limit, not what the payer spent elsewhere. Going over the
   limit is recorded against the payer. Payments past the 15th on one

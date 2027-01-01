@@ -17,35 +17,55 @@ arrive and receipts go out.
 
 ## What a courier carries
 
-A seller's bundle can carry the buyer's signed payment as well as the seller's
-confirmation, when the seller confirmed a certificate payment from a voucher.
-The station judges that payment by the buyer's signature, and the couriers can
-read its payer, amount, and memo.
-
 A **courier** is anyone who physically moves records between a cut-off member
 and the station: a neighbour walking to the community hall, the person who
 drives to town, a bicycle. There are three kinds of thing in their pocket.
 
-- **A bundle**, going *to* the station. One or more members' signed records:
-  payments, confirmations, ballots, disputes. On paper it is a sheet of
-  numbered QR codes. On a USB stick it is a single file.
+- **A delivery**, going *to* the station: one member's signed records, such as
+  payments, confirmations, ballots and disputes, sealed so that only the station
+  can open them. On paper it is a sheet of numbered QR codes. On a USB stick it
+  is the sheet's `.txt` file. A single `.sealed` file is for a
+  [radio](radio-and-sms.md).
 - **Delivery receipts**, going *back* to each author. The station's signed
-  answer, per record: admitted, already known, or refused and why.
+  answer, per record: admitted, already known, or refused and why. Each is
+  sealed to its author.
 - **Cards**, printed once and carried by their owner: a member's address as a
   credential card, or a headroom certificate as a wallet card.
 
 **A courier needs no trust with anyone's money.** Every record is signed by
 its author and the station re-checks every signature. A courier can lose,
 delay, or duplicate what they carry. They cannot forge or alter it. A sheet
-holds no key: losing one is a delay, never a loss of funds. Nothing on it is
-encrypted. Whoever holds a bundle or a voucher can read who paid whom, how
-much and the memo. A bundle also shows every other record in it, such as a
-vote or a dispute. A receipt sheet shows no names or amounts, only record
-hashes, outcomes and refusal reasons. A **payment note** is not a courier's
-sheet: a payer hands it to the receiver. It shows that one payment, and whoever
-holds it can deliver the payment. This is the whole design of the offline
-path, locked in
-[ADR-0020](https://github.com/railroad-network/station/blob/main/docs/adr/0020-single-writer-log-dtn-submission.md).
+holds no key: losing one is a delay, never a loss of funds. This is the whole
+design of the offline path, locked in
+[ADR-0020](https://github.com/railroad-network/station/blob/main/docs/adr/0020-single-writer-log-dtn-submission.md)
+and
+[ADR-0047](https://github.com/railroad-network/station/blob/main/docs/adr/0047-a-delivery-and-its-answer-open-only-to-their-reader.md).
+
+## What a courier can read
+
+| Carried | What others can see |
+| --- | --- |
+| A delivery | Its size and page count, and the id printed on it. Only the station opens it. |
+| A receipt | Its size, and which sheet it answers. Only its member opens it. |
+| A **voucher** or a **payment note** | Who pays whom, how much and the memo. Whoever holds a note can also deliver the payment. |
+| A certificate card | The member's address and the limit. |
+| A credential card | The member's address, and their name if you gave one with `--name`. |
+| A piece of a recovery circle | Whose key it is, who holds it and how many are needed. |
+
+A seller's delivery can carry the buyer's signed payment along with the
+seller's confirmation, when the seller confirmed a certificate payment from a
+voucher. The station judges that payment by the buyer's signature, and the
+couriers cannot read it.
+
+The seal does not protect what was carried if the key is stolen later. Someone
+who saved sheets and later gets the station's key can open them all, and someone
+who saved receipts and gets a member's key can open that member's.
+
+**Write names on sheets.** A delivery says nothing of whose it is. Each page has
+a **From:** line: when you take a sheet, make sure the member's name is on it,
+so that its receipt, or a sheet the station cannot open, finds its way back.
+Fold a voucher, a note or a card and seal it in an envelope, and let the member
+choose a courier they are content to show it to.
 
 ## What you need at the desk
 
@@ -68,24 +88,25 @@ Then:
 
 ```sh
 # Look before you ingest. Works with the daemon stopped. Pass your station's
-# address so certificates and receipts are checked against it.
+# address so certificates are checked against it.
 rrn paper show --station rrn1<your-station> --in scanned.txt
 
-# Ingest: reassemble, submit to the station, print each record's outcome,
-# and write the receipts for the return trip.
+# Ingest: reassemble, submit to the station, print whose each delivery was and
+# each record's outcome, and write the sealed receipts for the return trip.
 rrn paper ingest --in scanned.txt --out carryback/
 ```
 
 `show` classifies every payload, verifies every signature it can, and reports
-which chunks are missing from an incomplete group. A certificate or receipt is
-reported verified only when your station signed it: without `--station`, `show`
-says the signer was not checked and reports `verified: false`, because anyone
-can sign a well-formed certificate with a key of their own. Bundle entries are
-checked against their own authors; whether an author is a member is the
-station's decision at ingest. Use it when a sheet looks
-damaged or a courier is unsure what they were handed.
+which chunks are missing from an incomplete group. A certificate is reported
+verified only when your station signed it: without `--station`, `show` says the
+signer was not checked and reports `verified: false`, because anyone can sign a
+well-formed certificate with a key of their own. Of a delivery it can say only
+that it is one, and of a receipt only which sheet it answers, because both are
+sealed. Use it when a sheet looks damaged or a courier is unsure what they were
+handed.
 
-`ingest` prints one line per carried record with its outcome:
+`ingest` is where you learn whose each delivery was. It prints the member's
+address, then one line per record with its outcome:
 
 | Outcome | Meaning |
 | --- | --- |
@@ -94,13 +115,26 @@ damaged or a courier is unsure what they were handed.
 | **refused** | Rejected, with a reason. The record never touched the log. |
 
 **Re-ingesting is always safe.** Scan the same sheet twice, or receive the
-same bundle from two couriers, and the station recognises it and returns the
+same delivery from two couriers, and the station recognises it and returns the
 same receipt. Nothing is admitted twice.
 
 Every sheet's QR codes are labelled with the payload's short id and their
 index, `3 of 7`, so a dropped page can be spotted by eye. Chunks of two
 different payloads mixed together are refused as a group rather than combined
 into nonsense, and a clean re-scan rebuilds the set.
+
+### A sheet `ingest` does not take
+
+`ingest` says why, takes the other sheets in the same pile, and ends with an
+error. The member's wallet still holds the records, so nothing is lost but the
+trip. The name on the **From:** line tells you whom to tell.
+
+| What `ingest` says | What to do |
+| --- | --- |
+| The station cannot open it: sealed to another station, or altered on the way | The member runs `rrn wallet status`, compares the station address with yours, corrects it with `rrn wallet station` if it differs, and exports again. |
+| Not sealed: made by an older wallet | The member updates `rrn` and exports again. |
+| Damaged, or missing pages | Scan the sheet again, every page of it. If that does not help, the member prints or exports again. |
+| A form your station does not read | Update the station. If the sheet was damaged, the member exports again. |
 
 ### Reading a refusal
 
@@ -110,9 +144,9 @@ The commonest reasons, and what to tell the courier to tell the member:
 | --- | --- | --- |
 | `nonce-gap` | An earlier record from this member has not arrived yet. Records from one device form a chain and land in order. | Wait. The earlier one is on its way, or was lost and needs re-sending. Re-ingest this sheet afterwards. |
 | `debt-floor` | The payment would have taken the payer below the debt floor, and no headroom certificate backed it. | The payer needs a certificate before going offline next time. See below. |
-| `bad-signature` | The bytes do not match the signature: a scan error, a corrupted line, or tampering. | Re-scan. If it persists, the sheet is not what the member printed. |
-| `cert-expired`, `cert-overspent`, `cert-returned`, `cert-unknown`, `cert-wrong-member` | A certificate-backed spend failed one of its checks. On a spend, `cert-returned` means the payer had already returned the certificate, and this spend takes the total past what the return declared. | The receiver checks only the one payment, so they cannot see a total over the cap or a returned certificate. A spend past the certificate's cap, or past what its return declared, is recorded as equivocation, which costs the payer their whole standing. A payment past the 15th on one certificate is refused as `rejected`, and nothing is recorded. |
-| `read-replica` | You are at a replica, not the community's writer. | Carry the sheet to the writer station. A replica admits nothing. |
+| `bad-signature` | The record does not match its own signature. A scan error shows as a damaged sheet instead, so scanning again will not help. | Have the member update `rrn` and export again. If it repeats, report it. |
+| `cert-expired`, `cert-overspent`, `cert-returned`, `cert-unknown` | A certificate-backed spend failed one of its checks. On a spend, `cert-returned` means the payer had already returned the certificate, and this spend takes the total past what the return declared. | The receiver checks only the one payment, so they cannot see a total over the cap or a returned certificate. A spend past the certificate's cap, or past what its return declared, is recorded as equivocation, which costs the payer their whole standing. A payment past the 15th on one certificate is refused as `rejected`, and nothing is recorded. |
+| `read-replica` | You are at a replica, not the community's writer. It takes no delivery. | Carry the sheet to the writer. If the writer cannot open it, the member's wallet names the wrong station: see the table above. |
 | `not-enrolled` | The signer is not enrolled here, so they can spend only what they hold. | Have them pair, or, for a member who never pairs, run `station enroll <address>` after the same in-person check. The same record can then be carried again. |
 | `expired` | The record arrived after its expiry. | The member signs a new one. |
 
@@ -133,6 +167,11 @@ rrn paper export-receipts --author rrn1<member> --out receipts/
 # Or the whole pending queue, for a courier doing the rounds:
 rrn paper export-receipts --out receipts/
 ```
+
+Your screen lists the sheet id and member each receipt answers. The printed
+receipts name neither member, so write the names on them, or export one member
+at a time with `--author`. A member who is handed another's receipt can do
+nothing with it: their wallet says it is not theirs.
 
 Exporting never marks a receipt delivered. Only the author's device does that,
 when it applies the receipt. So it is safe to export the same receipts twice,
@@ -171,7 +210,9 @@ in [ADR-0021](https://github.com/railroad-network/station/blob/main/docs/adr/002
 
 ## What is in an output directory
 
-Every `--out` directory gets the same three things:
+Every `--out` directory gets the same three things. A delivery sheet written by
+`rrn wallet export qr` is named for its id, `delivery-<id>.pdf` and
+`delivery-<id>.txt`, and carries the **From:** line.
 
 | File | What it is |
 | --- | --- |
@@ -184,9 +225,10 @@ into a printable sheet. It is the primitive the other commands use.
 
 ## Limits worth knowing
 
-- A paper payload is at most 64 chunks. In practice that is around a hundred
-  small records per sheet set. A larger bundle is electronic-only: a USB stick
-  or a [radio](radio-and-sms.md).
+- A paper payload is at most 64 chunks, which is about 80 payments with short
+  memos. A larger delivery can go only by [radio](radio-and-sms.md). A member on
+  paper can export fewer with `--max-entries`. It takes the oldest waiting
+  records, so the rest wait until the member has applied that sheet's receipt.
 - A payment signed for a slow carrier should carry a long validity window. The
   command-line wallet's `--carrier slow` sets two weeks instead of one day, so
   the record survives the trip.
@@ -198,8 +240,9 @@ into a printable sheet. It is the primitive the other commands use.
 
 At a market day or during an outage, the desk runs like this:
 
-1. Couriers arrive with sheets. `show`, then `ingest`, then read the outcomes
-   aloud to the courier.
+1. Couriers arrive with sheets. Check that each has a name on it, `ingest`,
+   and tell each member their own outcomes. Do not read them out: a refusal can
+   say that a member is at their debt floor.
 2. Before each courier leaves, `export-receipts` for the members they are
    heading back toward, and print the sheet.
 3. Members who reach Wi-Fi again pick up their receipts themselves; the paper

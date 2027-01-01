@@ -23,9 +23,9 @@ Vouch only for people you actually know anyway, and expect the same of others:
   then become an established member, who votes and sits on juries.
 - **You cannot take it back.** Neither the app nor the command-line wallet can
   withdraw a vouch, and it stays in the community's history, signed by you. If
-  you learn that it was wrong, tell your operator, who can end that person's
-  enrollment. Their vouches, both given and received, then stop helping anyone
-  become established.
+  you learn that it was wrong, tell your operator. If the key is not a real,
+  separate person, the operator can revoke it as a fake, and its vouches, both
+  given and received, stop helping anyone become established.
 
 To vouch, meet the person:
 
@@ -43,6 +43,14 @@ You can give the person a name that stays on your phone. If their code carries
 a name, the app shows it in quotation marks and uses it only if you tap **Use
 that name**. To change or remove a saved name later, open **Community →
 Vouches I've made**, tap the person, and use **Save name** or **Remove name**.
+
+## When someone loses their phone or leaves
+
+A lost phone, a departure or a death does not cost anyone else their vote. The
+operator retires that key. It can no longer vouch, and it is left out of votes
+and juries that start afterwards, except a founder's seat while the founders
+hold the vote. The vouches it gave stand, so the people it brought in keep
+their place.
 
 ## Standing
 

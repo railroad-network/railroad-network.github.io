@@ -33,6 +33,9 @@ Say this to each person before they join.
 - A case against a member for spending past a certificate's limit or signing
   conflicting records is listed for every member: who is accused, on what
   ground and where it stands. Only the people in it can read the proof.
+- What a courier carries to the station, and the receipt back, is sealed. A
+  payment voucher, a payment note, a certificate card and a recovery piece are
+  not: whoever holds one can read it.
 - A goods listing's stock count shows when it sells.
 - Standing is visible to others: the band, and the score rounded down to a half
   point.

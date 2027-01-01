@@ -19,7 +19,7 @@ Commands:
   peers             Inspect the static peer configuration
   pair-mobile       Confirm a device's pairing request (ADR-0008). With no address, lists the pending requests and their confirmation codes; pass an address and the code the device shows to confirm it. The station checks the code against its own and refuses a mismatch
   list-mobiles      List the mobiles currently paired with this station
-  unpair            Revoke a mobile's pairing by its bech32 address. The member stays enrolled; use `station enroll --revoke` to end its credit
+  unpair            Revoke a mobile's pairing by its bech32 address. The member stays enrolled; see `station enroll --retire-key` and `--revoke-fake`
   enroll            Enroll a member who never pairs — paper-first or radio-only — after the same in-person check as pairing (ADR-0038). Only an enrolled member may go into debt; any other key can spend only what it holds. Pairing a phone enrolls it automatically
   backup            Write an encrypted backup of this station (wallet + ledger + config)
   restore           Restore a station from an encrypted backup archive into the data dir
@@ -119,7 +119,7 @@ Options:
 ### `station unpair`
 
 ```text
-Revoke a mobile's pairing by its bech32 address. The member stays enrolled; use `station enroll --revoke` to end its credit
+Revoke a mobile's pairing by its bech32 address. The member stays enrolled; see `station enroll --retire-key` and `--revoke-fake`
 
 Usage: station unpair [OPTIONS] <ADDRESS>
 
@@ -134,18 +134,34 @@ Options:
 ### `station enroll`
 
 ```text
-Enroll a member who never pairs — paper-first or radio-only — after the same in-person check as pairing (ADR-0038). Only an enrolled member may go into debt; any other key can spend only what it holds. Pairing a phone enrolls it automatically
+Enroll a member who never pairs — paper-first or radio-only — after the same in-person check as pairing (ADR-0038). Only an enrolled member may go into debt; any other key can spend only what it holds. Pairing a phone enrolls it automatically.
+
+To end an enrollment, say which kind: `--retire-key` or `--revoke-fake`. From then on the key spends only what it holds, vouches for nobody, and joins no electorate or jury pool drawn afterwards; certificates already issued to it are still honored. Votes and juries already open, an emergency's electorate, and a charter founder's seat while the founders hold the vote are unchanged. Both show what would change and ask first.
 
 Usage: station enroll [OPTIONS] <ADDRESS|--list>
 
 Arguments:
-  [ADDRESS]  The member's bech32 address
+  [ADDRESS]
+          The member's bech32 address
 
 Options:
-      --data-dir <DATA_DIR>  Data directory (wallet, database, socket, config)
-      --revoke               Revoke the member's enrollment instead: from now on it can spend only what it holds. Its outstanding certificates are still honored
-      --list                 List the enrolled members, with the basis and log position of each
-  -h, --help                 Print help
+      --data-dir <DATA_DIR>
+          Data directory (wallet, database, socket, config)
+
+      --retire-key
+          End a real person's finished key: a lost phone that could not be recovered, a departure, a death. The people they vouched for keep their place
+
+      --revoke-fake
+          Revoke a key that is not a real, separate person. Its vouches are void, so the people it brought in lose their place too
+
+      --yes
+          End the enrollment without asking, for scripts
+
+      --list
+          List the enrolled members, who is established, and whose vouch anchors each
+
+  -h, --help
+          Print help (see a summary with '-h')
 ```
 
 ### `station backup`

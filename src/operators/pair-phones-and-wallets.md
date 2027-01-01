@@ -53,7 +53,7 @@ Housekeeping over the community's life:
 
 ```sh
 station list-mobiles          # who is paired
-station unpair <rrn1-addr>    # revoke a lost or departed member's phone
+station unpair <rrn1-addr>    # disconnect a phone; the member stays enrolled
 ```
 
 A member can also forget your station in the app, under **Settings → Station
@@ -61,6 +61,71 @@ pairing → Unpair**.
 That changes only their phone, so run `station unpair` as well. When they forget
 their last station, the app turns background sync off and deletes the second
 copy of their key.
+
+## When a phone is lost or a member leaves
+
+Unpairing removes a phone from the station, so it can no longer sync or vouch.
+It leaves the key **enrolled**: the key keeps its vote, and records it signs are
+still taken from paper or radio, on the member's credit. If the phone was
+stolen, unpair it at once, whatever comes next.
+
+Then ask whether anyone else can open that wallet. Do they know the
+passphrase, or was the phone taken unlocked?
+
+- **No, and the member can rebuild the key** from their recovery circle or an
+  export: they
+  [recover](../members/keep-your-keys-safe.md#if-your-phone-is-lost-or-stolen)
+  and pair again. Nothing else is needed.
+- **Yes, or the key cannot be rebuilt:** end its enrollment, and have the
+  member start with a new key. Do not pair a recovered copy of a key someone
+  else can open. Pairing is by key, so their copy is accepted again too.
+
+To end an enrollment, unpair first, then say which of two endings you mean:
+
+```sh
+station enroll --list                       # who is enrolled and established, and whose vouch anchors each
+station enroll <rrn1-addr> --retire-key     # a real person's finished key
+station enroll <rrn1-addr> --revoke-fake    # not a real, separate person
+```
+
+| | `--retire-key` | `--revoke-fake` |
+| --- | --- | --- |
+| Use it for | A lost phone that cannot be recovered, someone who left, someone who died | A fake, or a second key for one person |
+| The ended key | Spends only what it holds, vouches for nobody, and joins no electorate or jury pool drawn afterwards | The same |
+| The people it vouched for | **Keep their place** | Lose it, unless another vouch holds them |
+
+Both show what would change and then ask: the vouches the key gave in the last
+30 days, who would stop being established or be held to the newcomer limit
+again, how many established members remain, whether the founders would hold the
+vote again, and which open proposals the key can still vote on. Read the list
+of vouches. A retirement leaves them all standing, including one a thief made;
+only `--revoke-fake` voids it, and it voids all the others too.
+
+`--revoke-fake` is your statement, on the community's history, that the key is
+not a real, separate person. Use it only when that is what you mean.
+
+**What neither ending takes away:**
+
+- A vote already open keeps its voters, so the key can still vote on it, and a
+  ballot already cast counts.
+- A dispute already open keeps its jury order, so the key can still be called.
+- An emergency in force keeps the voters it started with.
+- While the founders hold the vote, a founder named in the Charter keeps their
+  seat. If a founder's phone is stolen, tell the others at once.
+- The key keeps what it holds, and certificates already issued to it are still
+  honored. A thief who has the key can still spend both.
+- A recurring contract is not ended. Where the ended key pays, a charge is
+  taken only while it holds enough. Where it is paid, the other member keeps
+  paying until they end the contract.
+
+If you revoke a fake while a vote is open, tell your organizers straight away.
+The [operator runbook](https://github.com/railroad-network/station/blob/main/docs/community-setup.md)
+says what to do about the vote. The rule is
+[ADR-0049](https://github.com/railroad-network/station/blob/main/docs/adr/0049-a-lost-key-is-retired-not-revoked.md).
+
+A member who starts again with a new key pairs it like anyone else. An
+established member has to vouch for it again, and a founder's new key is not a
+founder's. Whatever the old key held or owed stays on it.
 
 ## A computer instead of a phone
 

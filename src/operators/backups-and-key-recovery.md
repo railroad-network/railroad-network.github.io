@@ -142,13 +142,16 @@ out of date or wrong, so run `station recovery setup` again.
 | Passphrase lost, machine fine | `station recovery restore` | Key recovery |
 | Machine dies **and** passphrase lost | `station recovery restore --from-backup <archive>` | Both |
 | A member loses their phone | They rebuild their key on a new device from their recovery circle (**Recover an existing identity** in the app, or `rrn wallet recover` on a laptop), or restore their wallet export | Each member, in-app |
-| A member's phone is stolen | `station unpair <addr>` **first**, then the member recovers on a new phone and re-pairs | Nothing to prepare |
+| A member's phone is stolen | `station unpair <addr>` **first**. The member recovers on a new phone and re-pairs only if nobody else can open the stolen wallet. Otherwise, retire the key (next row). | Nothing to prepare |
+| A member cannot get their key back, or someone else can open it | `station unpair <addr>`, then [`station enroll <addr> --retire-key`](pair-phones-and-wallets.md#when-a-phone-is-lost-or-a-member-leaves), and pair the new key | Nothing to prepare |
 
-The first three rows protect the community. The last two protect a member,
+The first three rows protect the community. The last three protect a member,
 which is why nudging everyone through the recovery circle and the export in
 [Back up and recover your keys](../members/keep-your-keys-safe.md) is operator
-work too. Order matters when a phone was stolen: the thief holds the same key
-until you unpair it, so unpair first, then let the member recover. The
+work too. Order matters when a phone was stolen: the thief holds the same key,
+so unpair first. Recovery brings back that same key, and pairing it again lets
+a thief who can open the old copy back in ([what to
+do](pair-phones-and-wallets.md#when-a-phone-is-lost-or-a-member-leaves)). The
 member's reconstruction runs on their own device and never touches the
 station; every holder confirms the ceremony fingerprint out loud before
 contributing.

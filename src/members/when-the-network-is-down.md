@@ -35,20 +35,42 @@ Routes a record can take:
 - **Paper.** Export the outbox as QR codes, print or photograph them, and a
   courier carries the sheet to the station's [courier desk](../operators/courier-desk.md).
   Receipts come back the same way.
-- **Radio.** Where the community has set up LoRa radios, a bundle hops over
-  the air with no infrastructure. The link between the two stations is
-  encrypted, so radio listeners cannot read it, but the people running both
-  stations can. That covers nothing a person carries. See
-  [Radio and text message](../operators/radio-and-sms.md#what-each-one-leaks).
+- **Radio.** Where the community has set up LoRa radios, you hand a file to
+  the operator of a station with a radio, and it crosses the air with no
+  infrastructure. See
+  [Radio and text message](../operators/radio-and-sms.md).
 - **Text message.** Designed and tested, but the physical gateway is not
   built. Do not count on it today.
 
 You do not have to trust a courier with your money. Every record is signed by
 its author and re-checked by the station. A courier can lose or delay what they
-carry. They cannot forge or alter it. They can read it, so choose one you are
-content to show who paid whom, how much and the memo. Sending the same record
-twice is always safe: the station recognises it and never admits a payment
-twice.
+carry. They cannot forge or alter it. Sending the same record twice is always
+safe: the station recognises it and never admits a payment twice.
+
+## Who can read what is carried
+
+**A delivery and its receipt are sealed.** A delivery is what you send to the
+station: your waiting records, locked so that only the station can open them.
+The receipt that comes back is locked so that only you can open it. This holds
+on paper, in files, by radio and by text message. A courier, a radio listener
+or a phone network cannot read who paid whom, how much or the memo.
+
+They can still see that you sent something: how big it is, how many pages, and
+when. Write your name on the **From:** line of each sheet, because the sheet
+itself does not say whose it is, and the name is how the receipt finds you.
+
+**Some things are not sealed, and whoever holds one can read it:**
+
+| Not sealed | What it shows |
+| --- | --- |
+| A payment voucher or a payment note | Who pays whom, how much and the memo |
+| A certificate card | The member's address and the limit |
+| A piece of someone's recovery circle | Whose key it is, who holds the piece and how many are needed. The secret in it is locked to its holder. |
+
+**One limit of the seal.** It does not protect the past if a key is stolen
+later. Someone who saved your sheets and later gets the station's key can open
+all of them. Someone who saved your receipts and later gets your key can open
+those.
 
 > **A receipt is proof. The absence of one is not proof of anything.** Keep
 > re-sending until the receipt comes back.
@@ -106,7 +128,7 @@ before your earlier payments do, they are not affected.
 
 When you pay against a certificate, your wallet can write a **voucher** for the
 seller. Handing it over is the same as handing over the money. A voucher holds
-this one payment and the certificate. It is not encrypted, so whoever receives,
+this one payment and the certificate. It is not sealed, so whoever receives,
 finds or photographs it can read who paid whom, how much and the memo.
 
 - **The seller can finish the payment without you.** A seller who uses the

@@ -1,6 +1,6 @@
 # Status and roadmap
 
-*Last updated 2026-12-31.*
+*Last updated 2027-01-01.*
 
 Railroad Network is built in phases, each meant to be useful on its own.
 
@@ -32,7 +32,9 @@ Railroad Network is built in phases, each meant to be useful on its own.
   device's clock cannot move a deadline.
 - Offline signing into a durable outbox, headroom certificates, delivery by
   courier, paper, or LoRa radio, and signed receipts, **from the command-line
-  wallet** (see the next section for the phone). A payer without a certificate
+  wallet** (see the next section for the phone). What is carried is sealed: only
+  the station opens a delivery and only its member a receipt. Vouchers, payment
+  notes, certificate cards and recovery pieces are not sealed. A payer without a certificate
   can hand the receiver one payment as a payment note. A seller on that wallet can
   deliver a buyer's certificate payment from the voucher, and the wallet will
   not sign a second payment that could pay the same person twice after a
@@ -42,6 +44,8 @@ Railroad Network is built in phases, each meant to be useful on its own.
   recovery from a recovery circle on a new phone or laptop, and an optional
   encrypted at-rest profile unlocked by a member quorum.
 - A self-custody command-line wallet for members without a phone.
+- Two ways for an operator to end an enrollment: retire a lost or departed
+  member's key, which costs nobody else their vote, or revoke a fake.
 - A 72-hour outage simulation that runs in seconds and checks conservation,
   the debt floor, forks, and reproducibility.
 
@@ -61,6 +65,10 @@ Railroad Network is built in phases, each meant to be useful on its own.
   payments, and the command-line wallet has no command to rule with. The same
   holds for a vote on an appeal. Expect a dispute to end with the payment
   standing. Equivocation cases can be ruled on.
+- **The next version of the app is not published.** No version of the app has
+  been published yet. The next one shows the cases that need you, lets you
+  answer, rule, appeal and vote, and can send one notification that a case needs
+  you. The rest of this site describes the app before that change.
 - **Three dispute actions in the app trust the station's description.**
   Raising a dispute, responding to one, and opening an appeal or escalation
   sign over a payment the phone has not checked. Confirming, ruling, ballots,

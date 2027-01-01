@@ -14,22 +14,28 @@ is locked in
 
 ## What each one leaks
 
-A record is signed, not encrypted. Treat its contents (who paid whom, how
-much, the memo) as readable by whoever carries it: a person with a sheet or a
-USB stick, and the phone network for a text message.
+A **delivery**, the records on their way to the station, is sealed so that only
+that station opens it. The **receipt** going back is sealed to its member. Over
+radio and by text message, as on paper, nobody in between can read who paid
+whom, how much or the memo. That includes a radio listener, a relay node, the
+operator of a station that only passes a file on, and the phone network.
 
-Reticulum is the exception. It encrypts the link between the two stations'
-adapters, so a radio listener or a relay node cannot read a delivery, and
-nothing else hides it on the air. The operators of both stations read what is
-sent, as does a compromised adapter or Reticulum package, and this project has
-not audited the encryption and does not count it as a protection boundary
+A voucher or a payment note is not sealed. A member who texts one by hand shows
+it to the phone network.
+
+A later theft of a key opens what was saved. Whoever records deliveries and
+later gets the station's key can read them, and receipts fall the same way to a
+member's key
+([ADR-0047](https://github.com/railroad-network/station/blob/main/docs/adr/0047-a-delivery-and-its-answer-open-only-to-their-reader.md)).
+Reticulum also encrypts the link between the two stations' adapters, which this
+project has not audited and does not count as a protection boundary
 ([threat
 model](https://github.com/railroad-network/station/blob/main/docs/threat-model.md)).
 
-A carrier also adds **metadata**. A radio listener learns when a station sends
-and how much, can find the transmitter, and sees from its unencrypted
-announcements, named `rrn-station`, what it is. A phone number has an owner
-and a carrier that logs who texted whom, and when. A community under
+A carrier also adds **metadata**, which no seal hides. A radio listener learns
+when a station sends and how much, can find the transmitter, and sees from its
+unencrypted announcements, named `rrn-station`, what it is. A phone number has
+an owner and a carrier that logs who texted whom, and when. A community under
 surveillance pressure should route sensitive traffic on
 [paper](courier-desk.md), which has no electronic trace, and treat radio and
 SMS as conveniences for reach.
@@ -38,7 +44,7 @@ SMS as conveniences for reach.
 
 The station does not speak radio itself. It supervises **Reticulum**, a mesh
 networking stack that drives LoRa boards running the RNode firmware, and
-carries bundles over it. Adding a radio is a firmware and configuration
+carries sealed deliveries over it. Adding a radio is a firmware and configuration
 change, not a code change.
 
 ### Status
@@ -46,8 +52,8 @@ change, not a code change.
 | Piece | State |
 | --- | --- |
 | Reticulum sidecar, supervised by the station | Built. Off by default. |
-| Bundle push and receipt over the radio | Built. Two radios verified over the air on the bench on 2026-09-11. |
-| Pacing to the radio settings, money first | Built. |
+| Delivery push and receipt over the radio | Built. Two radios verified over the air on the bench on 2026-09-11, before deliveries were sealed. |
+| Pacing to the radio settings | Built. |
 | Field acceptance at real range | **Pending**: a human sign-off with the checklist in the bring-up guide. |
 
 The full procedure, with board compatibility, flashing, the frequency and power
@@ -141,11 +147,11 @@ transmits on a frequency or power that nobody chose.**
 
 The radio holds about 6 kB that it has not sent yet and drops what does not
 fit, without telling anyone. The station therefore paces what it hands to
-Reticulum, and sends **money before governance before bulk**, so a payment
-never waits behind a marketplace listing. It works the pace out from
-`spreading_factor`, `bandwidth_hz` and `coding_rate`: about 74 frame bytes a
-second at SF8 and 125 kHz, or some 27 seconds for a 2 kB message. These are
-formula values until the field test measures them. Your own
+Reticulum. A sealed delivery shows no record kinds, so every push is queued as
+money, and a payment can wait behind a delivery of votes. The station works
+the pace out from `spreading_factor`, `bandwidth_hz` and `coding_rate`: about
+74 frame bytes a second at SF8 and 125 kHz, or some 27 seconds for a 2 kB
+message. These are formula values until the field test measures them. Your own
 `[lora] raw_bytes_per_sec` replaces the worked-out pace.
 
 By default nothing limits how long the radio is on air. If you have to follow a
@@ -161,29 +167,34 @@ reference](../reference/configuration.md).
 
 ```sh
 rrn status          # the connectivity block: the sidecar and the radio adapter
-rrn dtn status      # every tracked push: peer, records, state, attempts, and the receipt's outcome
+rrn dtn status      # every tracked push: sheet id, state, attempts and peer
 ```
 
-A push goes `queued`, then `delivered` once the peer's signed receipt
-correlates back, or `abandoned` after a week of retries. Nothing is dropped
-silently. To send by hand:
+A push is `pending`, then `answered, not checked` once an answer comes back, or
+`abandoned` after a week of retries. The sending station cannot check the
+answer, because it is sealed to the member, so treat the state as a hint and
+the member's receipt as the proof. Nothing is dropped silently. To send by
+hand:
 
 ```sh
 rrn dtn bind --destination <this station's Reticulum hex>   # publish your own reachability
-rrn dtn push --peer <peer hex> --bundle payload.bundle      # returns "queued"; watch status
+rrn dtn push --peer <peer hex> --bundle delivery-<id>.sealed  # returns "queued"; watch status
+rrn dtn answers --out answers/                              # the answers, as sheets for their members
 ```
 
-A member on the command-line wallet produces `payload.bundle` with
+A member on the command-line wallet produces `delivery-<id>.sealed` with
 `rrn wallet export bundle`, having signed with `--carrier slow` so the record
-survives a slow link. The receiving member gets their receipt the normal way:
-a sync when they next reach the writer's network, or a receipt sheet from the
-[courier desk](courier-desk.md). A push's status line shows only a summary,
-not the receipt bytes.
+survives a slow link. It is sealed to the station their wallet names, which
+should be the community's writer, so the operator who sends it cannot read it.
+The member gets their receipt from `rrn dtn answers` at the sending station,
+by a sync when they next reach the writer's network, or as a receipt sheet from
+the [courier desk](courier-desk.md), and applies a sheet with
+`rrn wallet receipts apply`.
 
 ### The scripted acceptance run
 
-`scripts/field-test-lora.sh` in the `station` repo drives one signed bundle
-across the radio and confirms the receipt returns, printing pass or fail per
+`scripts/field-test-lora.sh` in the `station` repo drives one sealed delivery
+across the radio and confirms an answer returns, printing pass or fail per
 stage. Start a station on each of two machines yourself, then run the
 receiver role first (it prints the destination hex the sender needs) and the
 sender role second. `--dry-run` rehearses every stage with no hardware and is
@@ -196,7 +207,7 @@ Two `rnsd` instances cannot share one host, so this is two machines, not one.
 SMS is designed as a **carrier for already-signed records**, never as a way
 to command the station. A phone with cellular text but no data encodes its
 outbox into text chunks, texts them to the station's number, and the station
-texts the signed receipt back. The feature-phone model, a person texting
+texts the signed receipt back, both sealed. The feature-phone model, a person texting
 `PAY 5 TO ALICE` with the station holding their keys, is out of scope by
 decision: keys stay with members
 ([ADR-0006](https://github.com/railroad-network/station/blob/main/docs/adr/0006-m1-client-architecture.md)).
@@ -227,9 +238,8 @@ What is built is enough to know how it will behave:
 - **There is no acknowledgement protocol in SMS.** Reliability is re-send
   driven, exactly like paper: a member keeps texting their outbox until the
   receipt comes back, and the station re-ingests idempotently.
-- **The carrier sees everything**: both numbers, the timing, and the bytes.
-  The bytes are signed records, not encrypted ones, so the carrier can read who
-  paid whom, how much and the memo.
+- **The carrier sees who texts whom**: both numbers, the timing, the size and
+  the bytes. The bytes are sealed, so it cannot read a delivery or a receipt.
 
 The format is pinned in the
 [SMS carrier spec](https://github.com/railroad-network/station/blob/main/docs/spec/sms-carrier.md).
@@ -242,7 +252,7 @@ The format is pinned in the
 | A member across the valley, no internet either end | Radio, if both ends have one. Otherwise paper. |
 | Sensitive traffic, surveillance pressure | Paper. No electronic trace. |
 | Cellular signal but no data | Paper today. SMS once the gateway exists. |
-| Volume too large for a sheet | A bundle on a USB stick, or the radio. |
+| Volume too large for a sheet | The radio, or a [smaller first batch](courier-desk.md#limits-worth-knowing). |
 
 All of them end at the same front door. Whatever the carrier, the station
 checks every signature, every nonce, and every window as if the member had
