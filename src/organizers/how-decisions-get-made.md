@@ -129,11 +129,13 @@ A title holds 200 bytes, the text 16 KiB, and **Applies to** 200 bytes. A member
 can have five proposals open at a time. A new proposal waits when the member's
 [daily limit](../members/index.md#a-daily-limit-on-what-you-send) is used up.
 
+While an emergency is in force, a member who can vote can also [propose a
+measure](emergencies.md#measures-under-an-emergency), which is decided in a day.
+
 **What members cannot start:**
 
 - A Charter amendment. No tool writes one, and the app lets nobody co-sign or
   vote on one.
-- An emergency measure.
 - Anything from `rrn wallet`, which can vote and nothing more here.
 
 The operator can also propose at the station, with `rrn governance propose`, but

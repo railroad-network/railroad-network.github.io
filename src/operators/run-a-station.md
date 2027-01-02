@@ -319,7 +319,9 @@ compares the two. The writer serves its log only to loopback and the
 addresses under `[network] replicas`, and a replica receives every record on
 the log, so list only machines you run. The connection is not encrypted: for a
 replica off your LAN, use a VPN, or an SSH tunnel to `127.0.0.1:7400` on the
-writer. Upgrade the writer and its replicas together. Do not host a replica with
+writer. Upgrade the writer and its replicas together: a replica that finds its
+writer records a newer format stops copying it, and says so at the top of `rrn
+status`. Do not host a replica with
 a member who trades: they can read every record, and so can try wordings of a
 [dispute](../organizers/disputes.md#what-the-rules-cannot-stop) until the jury
 suits them. See the
@@ -419,7 +421,8 @@ mistake.
 
 `rrn status` opens with a `WARNING:` line for each thing it can see is wrong: a
 restore that still waits, a clock behind the newest record, little room on the
-disk, a write that failed for lack of room, and an overdue backup. Nothing sends
+disk, a write that failed for lack of room, and an overdue backup. A replica
+also warns when its writer is a newer build and it has stopped copying. Nothing sends
 them to you, so look. [Troubleshooting](troubleshooting.md#what-rrn-status-warns-about)
 says what to do about each.
 

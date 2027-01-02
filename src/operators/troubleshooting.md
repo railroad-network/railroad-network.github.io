@@ -30,6 +30,7 @@ means that it saw none, not that all is well.
 | `station clock … is behind the newest record` | See [A wrong clock](#a-wrong-clock). |
 | `only … MiB free on the volume holding …` | Less than 256 MiB is left. [Make room](#a-full-disk) now. |
 | `a write failed for lack of disk space at …` | Make room, then restart the station. The line stays until you do. |
+| `the writer at … is a newer build` | A replica only. It has stopped copying the writer. Update the replica. |
 | `the nightly backup is overdue or wrongly dated` | See [The nightly backup is overdue](#the-nightly-backup-is-overdue). A station with no backup recorded at all gets no warning, so read the last line too. |
 
 ## If the station broke in the night
@@ -216,9 +217,14 @@ gets none.
 **The station is behind, or ahead, by more than five minutes.** It refuses every
 phone and laptop. The app says `One of the two clocks is wrong: this phone’s and
 the station’s are more than five minutes apart`, and asks the member to check
-their own first and then to ask you. `rrn wallet` says `this computer's clock is
-more than 300 seconds away from the station's`. If the members' clocks are
-right, set the station's, from your own shell:
+their own first and then to ask you. `rrn wallet` gives both times, then says
+`The station's clock looks wrong`, `This computer's clock looks wrong`, or `This
+wallet cannot tell which is wrong`. It can blame one only when the station has
+told it the time before. Facing a station that has not been updated, it says
+only `this computer's clock is more than 300 seconds away from the station's`.
+While a wallet is pairing, it says only `requested_at outside allowed clock
+skew`, from any station.
+If the members' clocks are right, set the station's, from your own shell:
 
 ```sh
 sudo date -u -s "2027-03-14 16:30"   # Linux: the real date and time now, in UTC
@@ -312,7 +318,7 @@ link, ask the member for the code and text under it.
 | `rrn wallet` says `malformed delivery receipt` since the station was updated | The `rrn` is older than the station and cannot read the newer reasons. | Rebuild `rrn`, then apply the receipt again, or run `rrn wallet submit` or `sync` again. |
 | Refused `not-enrolled` | The signer is not enrolled, so they can spend only what they hold. | Pair them, or run `station enroll <address>` after the same in-person check. |
 | A record is refused as too long | A field or the whole record is over its size limit. | Shorten it. The limits are in [Configuration](../reference/configuration.md#fixed-size-limits). |
-| A payment is refused with a debt-floor message | It would take the payer below the floor, counting what they have already signed. | Wait for something to settle, or the payer sells something. The floor is a community setting, not a personal one. |
+| A payment is refused with a debt-floor message | It would take the payer below the floor, counting what they have already signed. | Wait for something to settle, or for a payment nobody confirmed to [run out](../members/pay-and-get-paid.md#you-cannot-take-a-payment-back), or the payer sells something. The floor is a community setting, not a personal one. |
 | A payment of 50 Commons or more is refused | Tier 3 is not served. Refused, never shrunk. | Split it into smaller payments over time. |
 | A confirmed payment sits as pending for a day or two | The settlement window. Normal. | Nothing. Tier 1 settles after 24 hours, Tier 2 after 48, or after the [longer times](run-a-station.md#longer-settlement-windows) your community set. After a restore, the time counts again from your confirmation. |
 | A payment never settles | Someone contested it. | `rrn dispute list`. Every path resolves or lapses on its own, within 21 days. |
@@ -323,8 +329,9 @@ link, ask the member for the code and text under it.
 | A carried payment is refused `nonce-gap` | An earlier payment from that member has not arrived, or another copy of their wallet used this payment number. | Wait for the earlier one, or have the member re-send it, then re-ingest. If another copy used the number, the member runs `rrn wallet sync`, which says when the payment can no longer be admitted. They check with the seller before paying again. |
 | Refused `bad-signature` | The record does not match its own signature. A scan error shows as a damaged sheet instead. | Have the member update `rrn` and export again. If it repeats, report it. |
 | Refused `outbox-fork` for a member's record | The station has not been updated. | [Update the station](run-a-station.md#update-the-station). The update also drops a case it opened that way, and its penalty. |
-| `pair-mobile` or `station enroll` says the key was retired or revoked, and asks | You, or an earlier operator, ended that key. | Say no unless you know why it ended and that nobody else holds it. |
+| `pair-mobile` or `station enroll` says the key was retired or revoked, and asks | You, or an earlier operator, ended that key. | Say no unless you know why it ended and that nobody else holds it. To let its owner pay out what a retired key holds, use [`--money-only`](pair-phones-and-wallets.md#commons-left-on-a-retired-key). |
 | A member's standing dropped and no dispute went against them | You ended as a fake a key they had vouched for. | Expected. If you were wrong about the key, enroll it again. |
+| `rrn wallet` says `paired for its money only` | A retired key, paired so that its owner can pay out what it holds. | Expected. [Unpair it](pair-phones-and-wallets.md#commons-left-on-a-retired-key) once they have paid. |
 | A member's listings left the market, or a member is refused `station.member_ended` | The enrollment of one side was [retired or revoked](pair-phones-and-wallets.md#when-a-phone-is-lost-or-a-member-leaves). | Expected. If you were wrong about the key, enroll it again. |
 | `rrn wallet pair` says the station identifies as a different address | The wallet is pinned to an address that is wrong or old. | Read the right address to them in person. They run `rrn wallet station rrn1…`, then pair and sync. See [If the station address is wrong or changes](../members/using-a-computer.md#if-the-station-address-is-wrong-or-changes). |
 | A wallet says `could not reach the station at …` | The station is down or unreachable, or its IP address or port changed. | Check that the station runs and the member is on its network. If the address moved, they run `rrn wallet pair --url <host:port>`, you confirm the code, and they run `rrn wallet sync`. |
@@ -344,6 +351,7 @@ receipt. See [The courier desk](courier-desk.md) for the full table.
 | The station cannot open its files after a `sudo` command | The command left files owned by root. | `sudo chown -R <user> <data-dir>`. |
 | `rrn` says it cannot connect | The daemon is not running, `--socket` points elsewhere, or you are not the user it runs as. | See [If the station broke in the night](#if-the-station-broke-in-the-night). |
 | A replica never catches up; the writer logs "refusing a peer-port read from an address that is not a configured replica" (the replica logs "the peer refused this station as a replica") | The writer does not list the replica's IP address. | Add it to the writer's `[network] replicas` and restart the writer. Through an SSH tunnel, tunnel to `127.0.0.1:7400` on the writer so the replica arrives from loopback. |
+| `rrn status` on a replica says `the writer at … is a newer build`, and `this replica has stopped copying it` | The writer was updated and the replica was not. | Update the replica. |
 | A replica shows the writer unreachable right after an upgrade | The writer and the replica run different versions; the copy protocol changed. | Upgrade both to the same version. |
 | Balances read zero on a replica | Expected: a replica cannot re-derive station-signed records under its own key. It holds the writer's records for audit and does not compute balances. | Read balances on the writer. |
 | Shutdown hangs when a peer is configured by hostname | Name resolution on a dead resolver cannot be cancelled. | Configure peers by IP. |

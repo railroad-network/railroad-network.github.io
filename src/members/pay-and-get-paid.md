@@ -13,9 +13,8 @@ by the station, with a pause built in before it becomes final.
 3. **Settle.** When the window closes with no dispute, the station records the
    settlement and both balances move. The payment is now final.
 
-A proposal that is never confirmed simply expires. You cannot cancel a payment.
-Once it is confirmed, you can only
-[contest it](contest-a-payment.md).
+Check before you send: [you cannot take a payment
+back](#you-cannot-take-a-payment-back).
 
 **Request** on the Home screen shows your address, so that the other person can
 pay you. A member cannot ask for an amount. The one payment request there is
@@ -87,6 +86,30 @@ The app explains a refusal in its own words. Where there is a **Details** link,
 it shows the code to pass on to your operator. A station can also refuse a new
 payment because you have sent a lot lately, whatever the payment is. See [A
 daily limit on what you send](index.md#a-daily-limit-on-what-you-send).
+
+## You cannot take a payment back
+
+Neither the app nor `rrn wallet` can cancel or withdraw a payment you have
+signed and sent.
+
+**Before the receiver confirms,** no money has moved. The payment runs out if
+nobody confirms it in time: **24 hours** after you signed it. Until then it
+counts against your debt floor. Some payments from `rrn wallet` wait longer:
+one sent with `--carrier slow` waits 14 days, `--expires-in` sets its own time,
+and one backed by a [certificate](when-the-network-is-down.md) can be confirmed
+for up to 21 days from the day the certificate was issued, by default. `rrn
+wallet transactions` may go on listing a payment that ran out as `pending`.
+
+**Reject does not cancel it.** When the receiver taps **Reject**, or
+**Decline** on a payment request, nothing is sent. Their phone marks the
+payment **Cancelled**, but it is not, and you are not told. The station still
+holds it, and it can still be confirmed until it runs out. If the app is closed
+and opened again, it asks them about it again. If you paid by mistake, ask them
+not to confirm it.
+
+**After the receiver confirms,** you can only [contest
+it](contest-a-payment.md), inside the settlement window. After that, only a new
+payment the other way puts it right.
 
 ## The settlement window
 

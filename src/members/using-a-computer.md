@@ -138,6 +138,12 @@ signs nothing until it has synced. `sync` also warns you when [another copy of
 your key has signed](#use-one-copy-of-your-wallet), and ends with a line for
 each case that asks something of you.
 
+**If the clocks disagree** by more than five minutes, the station refuses your
+wallet. The message gives both times, and says which clock looks wrong or that
+it cannot tell. Unless it says the station's looks wrong, check your computer's
+date, time and time zone first. If they are right, tell your operator. While you
+pair, it says only `requested_at outside allowed clock skew`: check both clocks.
+
 ## Everyday use
 
 | You want to | Command |
@@ -573,7 +579,8 @@ a second time. Update it and run `sync` again. The rule is
 
 If the old phone or laptop was stolen, [decide first whether anyone else can
 open it](keep-your-keys-safe.md#if-your-phone-or-laptop-is-lost-or-stolen). If
-they can, do not recover that key.
+they can, do not recover that key, except to [pay out what it
+holds](keep-your-keys-safe.md#commons-left-on-a-retired-key) once it is retired.
 
 If you set up a recovery circle on your phone and then lost the phone, you can
 rebuild the key on a laptop. Gather at least three of your holders in person:
@@ -594,6 +601,10 @@ Paste more than three responses if you can. One wrong or outdated piece does
 not stop the recovery when at least three good ones are in. The wallet names
 each response it did not use. Set up recovery again afterwards, because one of
 those pieces is out of date or wrong.
+
+If the key was retired, recovering it does not let it pair as before. See
+[Commons left on a retired
+key](keep-your-keys-safe.md#commons-left-on-a-retired-key).
 
 The recovered wallet is treated as restored: it refuses to sign until
 `rrn wallet sync` re-anchors it. If you recover over an existing wallet

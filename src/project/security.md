@@ -76,7 +76,9 @@ Some limitations worth knowing as a user:
   the phone stops it syncing and vouching, but records it signs are still taken
   from paper or radio. Recovering the same key and pairing it again lets the
   stolen copy back in, so recover it only if nobody else can open the stolen
-  wallet. Otherwise retire it. Vouches that counted before then stand unless the
+  wallet. Otherwise retire it. The operator can later pair a retired key for its
+  money only, and whoever holds a copy of the key can use that pairing to see
+  its balance and payments and pay them out. Vouches that counted before then stand unless the
   operator revokes the whole key as a fake. See
   [When a phone is lost or a member leaves](../operators/pair-phones-and-wallets.md#when-a-phone-is-lost-or-a-member-leaves).
 - **A vouch cannot be taken back.** One given early can start to count weeks
