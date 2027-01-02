@@ -256,10 +256,13 @@ Then do this:
 3. **Check your History.** What you did after the backup may have to be done
    again. Before you pay anyone again, agree with them. The wallet does not send
    again what it already has a receipt for.
-4. **If you paid with a voucher, do not pay again yet.** The person you paid can
-   still deliver that payment: they run `rrn wallet confirm --from` with the
-   voucher, then `rrn wallet submit`. Pay again only if the station refuses it,
-   or if they have only a phone, which cannot do this. Otherwise you can pay
+4. **If you paid with a voucher, look for that payment first**, with `rrn wallet
+   transactions`. If it is there, do not pay again. If it is still waiting, the
+   person you paid only has to confirm it. If it is not there, do not pay again
+   yet: they can still deliver it, by running `rrn wallet confirm --from` with
+   the voucher, then `rrn wallet submit`. Look again afterwards. Pay again only
+   if it is still not there, after they have tried or because they cannot: they
+   no longer have the voucher, or they have only a phone. Otherwise you can pay
    twice.
 5. **Do not spend or accept a certificate issued after the backup.** The station
    no longer knows it and refuses the payment (`cert-unknown`), although the
