@@ -49,6 +49,12 @@ updates, and can transact.
 > **If the codes do not match, refuse.** Something on the network answered in
 > the station's place. Find out what before pairing anyone.
 
+**If the key was ended before** (retired or revoked), the pending list says so,
+and `pair-mobile` says how and when and asks before it enrolls the key again.
+`station enroll` asks the same. **Say no unless you know why it ended and that
+nobody else holds the key.** Enrolling it again lets every copy back in. The
+member can start a new key instead. In a script, `--yes` answers the question.
+
 Housekeeping over the community's life:
 
 ```sh
@@ -82,9 +88,8 @@ break into it counts as yes.
   [recover](../members/keep-your-keys-safe.md#if-your-phone-or-laptop-is-lost-or-stolen)
   and pair again, keeping their address, balance, and standing. From a laptop,
   first make sure everything the old one signed has reached the station. A
-  record still on paper or radio that arrives after the new laptop has signed
-  counts as signing twice, which zeroes standing. If that cannot be known,
-  retire the key instead.
+  payment still on paper or radio can be made again from the new laptop, and
+  then paid twice.
 - **Yes, or the key cannot be rebuilt:** end its enrollment, and have the
   member start with a new key. Do not pair a recovered copy of a key someone
   else can open. Pairing is by key, so their copy is accepted again too.
@@ -105,6 +110,7 @@ station enroll <rrn1-addr> --revoke-fake    # not a real, separate person
 | Use it for | A lost phone that cannot be recovered, a stolen one someone else can open, someone who left, someone who died | A fake, or a second key for one person |
 | The ended key | Spends only what it holds, vouches for nobody, and joins no electorate or jury pool drawn afterwards | The same |
 | The people it vouched for | **Keep their place** | Lose it, unless another vouch holds them |
+| The people who vouched for it | Lose nothing | **Lose standing** |
 
 Both show what would change and then ask: the vouches the key gave in the last
 30 days, who would stop being established or be held to the newcomer limit
@@ -119,6 +125,33 @@ unless you enroll a retired key again. Have someone else vouch for those people.
 
 `--revoke-fake` is your statement, on the community's history, that the key is
 not a real, separate person. Use it only when that is what you mean.
+
+**`--revoke-fake` costs everyone who vouched for the key.** Each loses what
+those vouches earned, and 0.50 of attestation accuracy, which is what one upheld
+dispute costs. A vouch that had not started to count costs the same. The command
+lists them and marks who stops being established.
+
+- **Do not end a fake just before a vote opens** unless it cannot wait. In a
+  young community one ending can take the vote from several members and
+  founders, usually for a week or two, and a vote opened meanwhile goes on
+  without them. Waiting has a price too: a vote that opens first counts the
+  fake.
+- **A member cannot have themselves declared a fake.** Somebody who wants to
+  leave, or says they should not have joined, is retired. Their asking is no
+  evidence, and their vouchers would pay for it.
+- **If you were wrong, enroll the same key again** (`station enroll <address>`).
+  The cost ends. The vouches the revocation voided do not come back, so members
+  vouch again.
+- **Tell the members it charges,** and why. Nothing else tells them.
+- **This is a large power in one pair of hands.** The history shows the key,
+  that it was ended as a fake, and when. It holds no reason and no evidence.
+  Members have no appeal in the app: they can ask you, and you can enroll the
+  key again. Agree with your organizers how you decide a key is a fake before
+  you need to. See [Ending a key as a
+  fake](../organizers/how-decisions-get-made.md#ending-a-key-as-a-fake).
+
+The rule is
+[ADR-0051](https://github.com/railroad-network/station/blob/main/docs/adr/0051-vouching-for-a-fake-costs-standing.md).
 
 **What neither ending takes away:**
 
@@ -137,11 +170,31 @@ not a real, separate person. Use it only when that is what you mean.
   taken only while it holds enough. Where it is paid, the other member keeps
   paying until they end the contract.
 
+### Contracts with someone you removed
+
+When you end a member's enrollment, or a proven equivocation stands against
+them, the other side of each of their recurring contracts may end it **at once,
+with no notice and no fee**. Nothing ends by itself, and the station tells
+nobody, so tell the other side.
+
+They end it the usual way: the end button on the phone, or, for a contract the
+station's own wallet is in, `rrn terminate-contract <contract-id>`.
+`rrn show-contract` says `may_leave_at_once` when that applies. The phone app
+does not say it yet, so its warning about notice and a fee is wrong there, and
+it has no button on a contract already under notice.
+
+The removed person cannot stop their own charges. An unpaired phone can send
+nothing, and one still paired gives notice and pays the fee as before. A buyer
+whose enrollment you ended is charged only from the Commons they hold. A buyer
+with a proven equivocation is still enrolled, so they can be charged down to the
+debt floor. You cannot end a contract between two other members.
+
+Unpairing alone changes nothing here. A contract someone left this way stays
+ended if you enroll the person again, or if a jury later overturns the case.
+
 **After ending an enrollment, tell people.** Members should stop paying the old
-address. Anyone paying
-it under a recurring contract compares what ending it costs (the notice period
-and any early-termination penalty, both paid to the old key) with what is left
-to pay, and ends it if that is less. If the member held recovery pieces for
+address, and the other side of each of its contracts can [leave at
+once](#contracts-with-someone-you-removed). If the member held recovery pieces for
 others (a member's key, the station key, the encrypted volume), tell those
 owners to set up their circles again: the member no longer has the piece, and a
 thief who opens the wallet does.
@@ -193,11 +246,15 @@ Two things the member must understand:
   folder to the wallet home's path (`~/.railroad/wallet` by default) or
   pointing `--home` at it. Keep the wallet's guard folder out of backups
   ([details](../members/using-a-computer.md#back-up-the-wallet)).
+- **One copy is the safe way.** Using two is no offence, but it can refuse
+  payments and pay one bill twice. A member who wants to pay while offline keeps
+  the wallet on the laptop, not on the phone. See [Use one copy of your
+  wallet](../members/using-a-computer.md#use-one-copy-of-your-wallet).
 - **Full-disk encryption is their responsibility.** The wallet encrypts its
   key file, but the decrypted key is in memory while a command runs.
 
 After any restore they must reach the station and run `rrn wallet sync` before
-signing again, so their chain cannot fork. A guard kept outside the wallet home
+signing again, so they do not sign below what the station already holds. A guard kept outside the wallet home
 catches a restored, copied, moved or rolled-back home, but not a whole-machine
 snapshot rolled back with the guard in it, so do not rely on it. A
 certificate does not survive a restore. The restored wallet will not spend

@@ -142,7 +142,7 @@ The commonest reasons, and what to tell the courier to tell the member:
 
 | Reason | What it means | What to do |
 | --- | --- | --- |
-| `nonce-gap` | An earlier record from this member has not arrived yet. Records from one device form a chain and land in order. | Wait. The earlier one is on its way, or was lost and needs re-sending. Re-ingest this sheet afterwards. |
+| `nonce-gap` | An earlier payment from this member has not arrived yet, or another copy of their wallet used this payment number. | Wait. The earlier one may be on its way, or was lost and needs re-sending; re-ingest this sheet afterwards. If the member's `rrn wallet sync` says the payment can no longer be admitted, they pay again. |
 | `debt-floor` | The payment would have taken the payer below the debt floor, and no headroom certificate backed it. | The payer needs a certificate before going offline next time. See below. |
 | `bad-signature` | The record does not match its own signature. A scan error shows as a damaged sheet instead, so scanning again will not help. | Have the member update `rrn` and export again. If it repeats, report it. |
 | `cert-expired`, `cert-overspent`, `cert-returned`, `cert-unknown` | A certificate-backed spend failed one of its checks. On a spend, `cert-returned` means the payer had already returned the certificate, and this spend takes the total past what the return declared. | The receiver checks only the one payment, so they cannot see a total over the cap or a returned certificate. A spend past the certificate's cap, or past what its return declared, is recorded as equivocation, which costs the payer their whole standing. A payment past the 15th on one certificate is refused as `rejected`, and nothing is recorded. |

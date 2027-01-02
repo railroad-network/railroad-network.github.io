@@ -18,8 +18,8 @@ you sign, and nobody can act as you without it.
 - A member without a smartphone, or with an iPhone (which the app does not
   support for pilots).
 - A member who wants a second, offline-capable identity on a laptop. Note that
-  this is a *separate* identity from a phone wallet; one key must live on
-  exactly one device (below).
+  this is a *separate* identity from a phone wallet; one key belongs on one
+  device at a time ([below](#use-one-copy-of-your-wallet)).
 - Anyone who wants to rehearse the paper path before the storm.
 
 You need to be comfortable typing commands and reading their output. Every
@@ -130,9 +130,10 @@ rrn wallet sync
 Sync pulls your nonce, the position of your outbox as the station knows it,
 your balance, and any delivery receipts waiting for you. Run it whenever you
 are back in range. **It is mandatory after any restore or recovery** (see
-below), because a wallet that does not know how far its own history got would
-sign a record the station reads as a forked identity. `sync` also ends with a
-line for each case that asks something of you.
+below): a restored wallet may not know what it signed since its backup, so it
+signs nothing until it has synced. `sync` also warns you when [another copy of
+your key has signed](#use-one-copy-of-your-wallet), and ends with a line for
+each case that asks something of you.
 
 ## Everyday use
 
@@ -145,7 +146,7 @@ line for each case that asks something of you.
 | Vote on a proposal | `rrn wallet vote <proposal-id> yes` (or `no`, `abstain`) |
 | Contest a confirmed payment | `rrn wallet dispute raise <tx-id> "…"`, then `submit` |
 | See the [disputes](#disputes-from-a-laptop) you have a part in | `rrn wallet dispute list` |
-| Vouch for someone | `rrn wallet vouch rrn1<address> --statement "…" --stake <amount>` |
+| Vouch for someone | `rrn wallet vouch rrn1<address> --statement "…"` |
 | Rule on an equivocation case you were called to | `rrn wallet equivocation rule <case> confirm` (or `overturn`) |
 | Your transactions, live from the station | `rrn wallet transactions` |
 | Your local outbox and what happened to each record | `rrn wallet show` (add `--all` for history) |
@@ -159,6 +160,10 @@ record of the payer and which only their station can open. It then shows who
 pays whom. A **payment
 request**, where *you* would pay, is refused unless you add `--accept-debit`,
 so "confirm this id, I paid you" cannot trick you into signing a debit.
+
+Vouch only for someone you know to be a real, separate person. If the operator
+ends that key as a fake, [you lose
+standing](vouching-and-standing.md#if-you-vouch-for-a-fake-you-lose-standing).
 
 `pay` warns you when an earlier payment to the same person has no confirmation
 your wallet knows of, and names its amount, memo and date. It signs the new one
@@ -364,7 +369,8 @@ day or a trip; return the remainder when you are back.
 > certificate are fine while their total stays within it. Your wallet refuses
 > to sign past the limit, or to sign a 16th payment. If a payment over the
 > limit reaches the station anyway, the station refuses it and records provable
-> equivocation: your standing drops to nothing and a jury case opens.
+> equivocation: your standing drops to nothing and a jury case opens. This
+> holds when two copies of one wallet spent the certificate between them.
 
 ## When a payment is refused
 
@@ -383,14 +389,16 @@ The `not signed` message says what you can do next. There is no override.
 - A refused certificate payment or confirmation stays pending and is carried
   again. Do not sign it again, and do not pay it another way.
 - A certificate payment is settled at the latest when the certificate can no
-  longer be used, 21 days from its issue by default. The exception is a wallet
-  that signed two different records at one position: the station keeps
-  answering `outbox-fork`, and the block stays.
-- `rrn wallet abandon` stops carrying a confirmation. It revokes nothing and
-  does not lift the block.
-- A record refused as `outbox-fork` means another copy of your key signed at
-  the same position. See
-  [After an `outbox-fork` refusal](#after-an-outbox-fork-refusal).
+  longer be used, 21 days from its issue by default.
+- A payment refused as `nonce-gap` can mean that [another copy of your
+  wallet](#use-one-copy-of-your-wallet) used its number. `rrn wallet sync` says
+  when it can no longer be admitted.
+- If the wallet says the station gave a reason it does not know, do not pay
+  again. Update `rrn`, then run `rrn wallet submit`.
+- `rrn wallet abandon` stops carrying a confirmation, or a payment without
+  `--cert` once [another copy has been
+  found](#use-one-copy-of-your-wallet). It revokes nothing and does not lift the
+  block.
 - A payment the station turns out to hold shows as `admitted after all`. Do not
   pay it again unless the line says it paid nothing.
 - `sync` needs the wallet to be paired. A wallet that never paired keeps the
@@ -398,45 +406,9 @@ The `not signed` message says what you can do next. There is no override.
 
 The wallet cannot see every case. Ask the receiver before you pay again after
 losing or restoring a wallet, while a second copy of it exists, while a payment
-still shows as pending, or after you abandoned a confirmation of their request
-that the station never answered. The rule is
+still shows as pending, or after you abandoned a payment to them, or a
+confirmation of their request that the station never answered. The rule is
 [ADR-0041](https://github.com/railroad-network/station/blob/main/docs/adr/0041-a-certificate-backed-spend-takes-no-number.md).
-
-### After an `outbox-fork` refusal
-
-Your key signed two different records at one position, usually because a second
-copy of the wallet signed without syncing first. The station counts that against
-you: your standing drops to nothing and a jury case opens.
-
-1. Stop signing from more than one copy.
-2. Run `rrn wallet sync` and do what it says. A copy that `sync` says cannot
-   sign may stay locked. Use your current copy.
-3. Settle the refused record. What you do depends on what it was:
-   - **Your own payment without `--cert`.** It is closed, and `submit` may print
-     no advice. Run `rrn wallet sync`. When it says the payment can no longer be
-     admitted, pay again from the copy that can sign.
-   - **Your own payment with `--cert`.** It may still go through, because the
-     seller can deliver it from the voucher. Do not pay it again or another way.
-   - **A vote or a dispute that `submit` refused.** It is closed, and the wallet
-     may print no advice. Sign it again from the copy that can sign, while there
-     is still time.
-   - **`submit` said the station did not take your confirmation.** That
-     confirmation is closed. Check `rrn wallet transactions`. If the payment
-     shows as anything but pending, do not confirm it again. Otherwise confirm
-     it again, from the copy that can sign.
-   - **A receipt brought by a courier, or fetched by `sync`, says
-     `outbox-fork`.** A receipt does not say whose copy was refused, so a
-     confirmation, vote, or dispute stays pending. Run `rrn wallet sync`. If it warns of another
-     copy or lists the record, run `rrn wallet abandon <hash>` and confirm
-     again. If it warns of nothing, `rrn wallet submit` settles it. If you
-     cannot reach the station, `abandon` stops your wallet from carrying it.
-   - **It was a certificate payment you were carrying for the payer.** Your
-     wallet keeps it. Run `rrn wallet sync`. If that re-anchors your wallet,
-     confirm from the voucher again. If not, ask the payer to deliver it.
-
-Follow what `rrn wallet` prints if it differs, since it knows the details of
-your case. If the fork was an honest mistake, such as a restored backup, the
-jury can [overturn the penalty](#rule-on-an-equivocation-case).
 
 ## Back up the wallet
 
@@ -488,7 +460,8 @@ paid before you pay them again.
 
 Restore only once everything the old copy signed has reached the station.
 Records still being carried on paper, radio or SMS are invisible to the station
-and to the wallet. Certificates do not carry over a restore, because the backup
+and to the wallet, so a bill you pay again can be paid twice. Certificates do
+not carry over a restore, because the backup
 may not know what was spent against them. The restored wallet refuses to spend
 against them, and returning one gives back nothing. A return from a wallet
 that does not know the spends declares the whole cap spent. Returned or not,
@@ -506,34 +479,61 @@ positions this copy already used.
 A wallet exported from the phone app restores the same way; see
 [Back up and recover your keys](keep-your-keys-safe.md#restoring-from-an-export).
 
-### One wallet signs from one place at a time
+### Use one copy of your wallet
 
-Do not copy a wallet to a second machine and sign from both. Two records at the
-same outbox position are equivocation: your standing drops to nothing and a jury
-case opens. The software cannot stop a determined member from doing it to
-themselves.
+Keep your key on one device. Using two is not an offence: the station judges
+each record on its own, whichever copy signed it, and nobody loses standing for
+a restored or copied wallet. It can still cost you:
 
-If `sync` warns `do not sign`:
+- A payment can be refused, because the other copy already used its number.
+- **The same bill can be paid twice,** once from each copy, if the seller
+  confirms both.
+- A wallet that finds records another copy signed stops until a second `sync`,
+  and can then only return the certificates it holds, not spend them.
+- **A certificate used from two copies can still cost your standing.**
+- **A thief's copy is not frozen.** If someone else signs with your key, nothing
+  stops them until the operator [ends that
+  key](keep-your-keys-safe.md#if-your-phone-or-laptop-is-lost-or-stolen).
+
+**To pay while offline, keep your wallet on the laptop,** not on the phone.
+Only the laptop can spend a certificate.
+
+`rrn wallet sync` looks for another copy when it reaches the station. When it
+finds one it says `Another copy of your key has signed`. A payment from your
+phone counts, so if you also pay from a phone, your laptop warns you at the next
+`sync` after it. **If it was not you, someone else has your key. Tell your
+operator now.**
+
+When `sync` warns you:
 
 1. Stop using every copy but one.
-2. Do what the message says. If this copy is only behind the station, run `sync`
-   again once no other copy is signing, and it catches up.
-3. If it says the station holds a different record, or says not to `submit` or
-   `export`, deliver nothing from this copy. Use the copy whose record the
-   station has.
+2. If it also says the wallet will not sign yet, run `sync` again. The wallet
+   goes on from there, and certificates it holds can then only be returned.
+3. Read the payments it lists as still queued. `submit` and `export` still send
+   them. If another copy already paid one of those bills, run `rrn wallet
+   abandon <hash>`.
+4. Ask the person you paid before you pay them again.
 
-`sync` may then list records that could conflict with what another copy signed.
-For each one the other copy signed at the same position, run `rrn wallet abandon
-<hash>`.
+About `abandon`:
 
-**A payment you signed cannot be abandoned**, and `submit` and `export` send it
-every time, along with anything new. If one is listed, do not run either from
-this copy again unless you know no other copy signed at that position. Use the
-other copy. If you no longer have it, ask your operator before you send
-anything.
+- It works on a payment you signed only after `sync` has found another copy.
+- It never works on a certificate payment.
+- A copy already handed to a courier or the station can still arrive. Until the
+  station is done with it, your wallet signs that person only a payment that
+  takes its number, so at most one of the two can go through.
+- Payments you queued after it can be refused. The command names them.
+
+**The warning can be missing,** so no warning does not prove there is no other
+copy:
+
+- The wallet sees only the last record the station holds and your next payment
+  number. Some of what another copy did does not show in either.
+- A restored or moved wallet can miss payments made before its first `sync`.
+- A member who only uses paper is never warned.
 
 An older `rrn` can stop with `UNIQUE constraint failed` when a copy falls behind
-a second time. Update it and run `sync` again.
+a second time. Update it and run `sync` again. The rule is
+[ADR-0052](https://github.com/railroad-network/station/blob/main/docs/adr/0052-an-outbox-position-is-not-a-promise.md).
 
 ## Recover a lost key from your circle
 
@@ -595,8 +595,9 @@ your own seat, and which statements are sent at all are the station's word.
 
 ## Rule on an equivocation case
 
-When two conflicting records signed by one member reach the station, the
-station opens an equivocation case and calls three members to judge it, and one
+When a member's certificate spending goes past its limit, or past what they
+declared when they returned it, the station opens an equivocation case and
+calls three members to judge it, and one
 more for each who has not voted after three days. The first three ballots are
 the jury, and two that match decide. `rrn wallet sync` tells you when you are
 called, and `list` shows every case. If you were called, you rule from this
@@ -643,7 +644,7 @@ explains the case itself.
   confirm, vote, dispute, vouch, and the equivocation-case commands. Listings, inquiries, contracts, and
   authoring or co-signing proposals are in the app, or in the operator's
   console commands for the station's own wallet.
-- **One device per key**, as above.
+- **One device per key** is the safe way to use it, as above.
 
 The wallet is specified by
 [ADR-0028](https://github.com/railroad-network/station/blob/main/docs/adr/0028-non-mobile-member-wallet.md),

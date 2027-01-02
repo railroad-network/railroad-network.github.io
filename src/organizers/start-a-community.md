@@ -39,8 +39,8 @@ Say this to each person before they join.
 - A member cannot read another member's balance or payment history.
 - A disputed payment is seen only by the people in it: the two parties, the
   jurors, and the voters while a community vote is open.
-- A case against a member for spending past a certificate's limit or signing
-  conflicting records is listed for every member: who is accused, on what
+- A case against a member for spending past a certificate's limit is listed for
+  every member: who is accused, on what
   ground and where it stands. Only the people in it can read the proof.
 - What a courier carries to the station, and the receipt back, is sealed. A
   payment voucher, a payment note, a certificate card and a recovery piece are
@@ -107,7 +107,10 @@ The exact commands are in the operator's runbook under
 - **Vouch early.** Ask founders and members to vouch for the people they know
   as soon as those people have paired. A vouch from someone without standing
   yet waits and starts by itself, so nobody has to vouch twice. A vouch given
-  before pairing never counts. Vouches plus trade are what lift people to
+  before pairing never counts. Tell them to vouch only for someone they know to
+  be a real, separate person: a key the operator later [ends as a
+  fake](how-decisions-get-made.md#ending-a-key-as-a-fake) costs everyone who
+  vouched for it. Vouches plus trade are what lift people to
   established, which is what ends bootstrap grace.
 - **Expect nobody to be established for at least seven weeks.** Then several
   can become established at once, when a member who vouched for them reaches

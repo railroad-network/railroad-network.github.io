@@ -155,11 +155,12 @@ expect the jury's ruling to stand.
 ## Equivocation cases
 
 One kind of case is opened by the station rather than a member: **provable
-equivocation**, when two conflicting records signed by the same member reach
-the station, for instance offline payments that add up to more than their
-headroom certificate's limit, or two copies of one wallet signing different
-records. The member's standing drops to nothing immediately, and a jury case
-opens.
+equivocation**, when records signed by one member break a promise that others
+relied on: offline payments that add up to more than their headroom
+certificate's limit, or past what they declared when they returned it. The
+member's standing drops to nothing immediately, and a jury case opens. Two
+copies of one wallet signing different records is not equivocation: it costs no
+standing and opens no case.
 
 **The case is public among members. The proof is not.**
 
@@ -168,7 +169,7 @@ opens.
 - Only the accused, the members who were to be paid, and the jurors of the
   current round can read the signed records that prove it. For a decided case
   that is the round that decided it. The records are usually payments, with
-  amounts and notes, but two copies of one wallet can conflict over any record.
+  amounts and notes.
 - A juror sees only their own ballot.
 - A juror sees the proof before voting, in the phone app and in `rrn wallet`,
   which checks each record itself. In `rrn wallet`, tell jurors to run `show`
@@ -181,8 +182,8 @@ days. They are called in the same order, by their ties to the accused. The
 accused and the members who were to be paid are never called. There is no
 response to wait for. The first three ballots are the jury,
 and two that match decide it. The jury either **confirms** the evidence or
-**overturns** it, which lifts the penalty. The common honest case for an
-overturn is a member who restored an old backup and signed again from it. If
+**overturns** it, which lifts the penalty. The likeliest honest case for an
+overturn is a member whose two copies spent one certificate between them. If
 the 14-day window closes without a majority, the case **lapses and the penalty
 stands**. Any established member other than the accused can then **re-seat**
 it, which calls a new jury for a new round, even though that member may not

@@ -298,10 +298,11 @@ rrn wallet init --station rrn1<your-station-address> --restore member.rrnwallet
 rrn wallet sync
 ```
 
-The re-anchor step is not optional. A restored wallet does not know how far
-its own history got, and signing before it finds out would look to the
-station like a forked identity, which costs your whole standing. The app does
-the same on its first sync after a restore.
+The re-anchor step is not optional. A restored wallet may not know what it
+signed since its backup, so it refuses to sign until it has synced. Ask the
+person before you pay a bill again: a payment your old copy signed can still
+arrive, and the bill is then paid twice. The phone app asks the station for your
+next payment number each time it pays.
 
 The laptop wallet notices most restores itself, but not a whole-machine
 snapshot rolled back with its guard, so run the sync after every restore. If it says the station has no record of your key and the restored copy
@@ -345,21 +346,24 @@ Do these in order.
      lock or break into it.
    - You are not sure.
 3. **If nobody else can open it,** rebuild the same key from your circle, your
-   export, or your `rrn wallet backup` folder, and pair again. You keep your address, balance, and standing. On a
-   laptop, first make sure everything the old one signed has reached the
-   station. A record still on paper or radio that arrives after the new laptop
-   has signed counts as signing twice, and your standing drops to nothing. If
-   you cannot know, take step 4 instead.
+   export, or your `rrn wallet backup` folder, and pair again. You keep your
+   address, balance, and standing. On a laptop, first make sure everything the
+   old one signed has reached the station. A payment still on paper or radio can
+   be made again from the new laptop, and then paid twice.
 4. **If someone else can open it, do not rebuild and pair the same key.** Once
    it is paired again, their copy is accepted too. Ask the operator to retire
-   the key. Start a new wallet and pair it. Have someone who knows you vouch for
+   the key. If anyone later asks the operator to pair or enroll it, the station
+   says it was ended and asks first. Start a new wallet and pair it. Have
+   someone who knows you vouch for
    you again; it counts once they are established. Set up a new recovery circle
    in the phone app, or make a new `rrn wallet backup` on a laptop. Retiring
    costs nobody you vouched for their place. What the old key held or owed stays
    on it.
-5. **If you took step 4, tell people to stop paying your old address.** If
-   someone pays you under a recurring contract, they compare what ending it
-   costs with what is left to pay, and end it if that is less.
+5. **If you took step 4, tell people to stop paying your old address.** Tell
+   the other side of each of your recurring contracts too: they can [end it at
+   once, with no notice and no
+   fee](the-marketplace.md#if-the-other-person-has-been-removed). Nothing ends
+   by itself, and your new key cannot end the old one's contracts.
 6. **If you held recovery pieces for others,** ask them to set up their circles
    again. You no longer have the piece, and a thief who opens your wallet does.
 
@@ -374,7 +378,11 @@ merged.
 
 Unpairing does not stop everything. Until the operator retires the key, records
 it signs can still arrive by paper, file, or radio. A thief can pay in your name
-down to the debt floor, and propose, co-sign, and vote.
+down to the debt floor, and propose, co-sign, and vote. If their copy and yours
+sign different things, nothing freezes the key. A vouch a thief gives in your
+name [costs you standing](vouching-and-standing.md#if-you-vouch-for-a-fake-you-lose-standing)
+if that key is later ended as a fake, so tell your operator about any vouch you
+did not give.
 
 After the key is retired, they still have what it holds, including anything paid
 to it later, and any certificate it already had. They can still vote where a

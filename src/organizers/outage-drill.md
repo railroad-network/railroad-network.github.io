@@ -81,8 +81,8 @@ Assign before the day:
 Choose two or three. The software should catch every one; the drill is to see
 whether the people notice.
 
-1. **Spend from two copies of one wallet**, with a throwaway identity, because
-   the penalty is real and the case stays in the community's history. Set it up
+1. **Pay from two copies of one wallet**, with a throwaway identity. It costs
+   no standing, and the drill shows that a payment number still holds. Set it up
    before the cut:
    1. On the first laptop, the throwaway makes one payment and runs
       `rrn wallet submit`.
@@ -93,9 +93,11 @@ whether the people notice.
       Then run `rrn wallet sync`.
 
    During the outage, sign one payment on each laptop and get both to the
-   station. Expect the payment that arrives second to be refused
-   `outbox-fork`, the throwaway's standing to drop to nothing, and a jury case
-   to open. Going over a certificate's limit cannot be drilled this way,
+   station. Expect each to be judged on its own. Both used the same payment
+   number, so the one that arrives second is refused `nonce-gap`. The
+   throwaway's standing does not change and no case opens. `rrn wallet sync` on
+   that laptop then says another copy of the key has signed. Going over a
+   certificate's limit, which is still punished, cannot be drilled this way,
    because `rrn wallet` refuses to sign it.
 2. **Lose one member's sheet on the way,** or drop one page of it. Expect the
    other sheets to land, that member's `rrn wallet status` still to list the
@@ -117,8 +119,8 @@ Afterwards verify with the steward:
   The software test checks exactly this; you check it on paper.
 - **No record was silently lost.** Everything on the log sheet has a receipt
   or a known re-send.
-- **The two-copy spend was flagged**, if you planted it
-  (`rrn dispute equivocation list`), and nothing honest was.
+- **The two-copy payment cost nobody their standing**, if you planted it, and
+  no case was opened for it (`rrn dispute equivocation list`).
 - **No settlement happened before its window elapsed** from *arrival* at the
   station, not from when the record was signed.
 - **The unlock ceremony completed** with the holders you actually had, in the

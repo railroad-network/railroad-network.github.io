@@ -1,5 +1,43 @@
 # Vouching and standing
 
+## If you vouch for a fake, you lose standing
+
+Vouch only for someone you know to be a real, separate person. The operator can
+end a member's key as a **fake**: not a real person, or a second key for someone
+who already has one. Vouching for that key then costs you.
+
+- **What you lose:** what your vouches for that key earned you, and 0.50 of
+  **attestation accuracy** besides. That is the part of your standing built from
+  the vouches and confirmations you sign, and 0.50 is what one upheld dispute
+  costs. You lose it once for each fake, however many times you vouched for it.
+- **What it can mean:** if you drop below an [established
+  member](#established-members), you lose your vote and your jury seat until you
+  are back. A vouch of yours that is still waiting does not start until then,
+  and outside [bootstrap grace](#established-members) you cannot confirm a
+  payment of 5 Commons or more. In a young community one ending can do this to
+  several members at once, usually for a week or two.
+- **Who pays:** only the members who vouched for the fake key. Whoever vouched
+  for you does not. A vouch that was still waiting costs the same as one that
+  counted. A vouch given before both of you had joined earns nothing and costs
+  nothing, and neither does one given after the key was ended.
+- **When it is lifted:** only if the operator enrolls that same key again,
+  because they were wrong. What your vouch earned comes back, but it no longer
+  counts for the other person, so vouch for them again. The cost does not fade
+  with time.
+- **Nothing else that happens to the other person costs you.** A lost key that
+  is retired, a key revoked without calling it a fake, and a member who goes
+  past a certificate's limit cost their vouchers nothing.
+- **Nobody tells you, and there is no appeal in the app.** Ask your operator,
+  who can enroll the key again if they were wrong.
+
+**The phone app does not warn you of this before you sign.** It still asks for
+**Reputation to stake** and shows your number when you review and sign. Nothing
+reads it: what you can lose is fixed. The command-line wallet says what a vouch
+could cost only once you have given it, so decide first.
+
+The rule is
+[ADR-0051](https://github.com/railroad-network/station/blob/main/docs/adr/0051-vouching-for-a-fake-costs-standing.md).
+
 There is no sign-up form and no identity check. You become a real member of a
 community the way you would in a village: someone who is already known says
 they know you.
@@ -10,13 +48,7 @@ A **vouch** is a signed statement from one member that another member's key
 belongs to a real, known person. It is recorded in the community's history
 like everything else.
 
-**A wrong vouch does not lower your standing today.** The app asks for
-**Reputation to stake**, and the command-line wallet takes `--stake`. The number
-is recorded with the vouch, but nothing takes it from you. If the person turns
-out to be a fraud, or a second key for someone who already has one, your score
-does not fall.
-
-Vouch only for people you actually know anyway, and expect the same of others:
+Vouch only for people you actually know, and expect the same of others:
 
 - **Your vouch can open the door.** Once your vouch counts, the other person's
   standing counts in full. They can then become an established member, who
@@ -25,8 +57,9 @@ Vouch only for people you actually know anyway, and expect the same of others:
   withdraw a vouch, and it stays in the community's history, signed by you. It
   can start to count weeks later without asking you again. If you learn that it
   was wrong, tell your operator. If the key is not a real, separate person, the
-  operator can revoke it as a fake, and its vouches, both given and received,
-  stop helping anyone become established.
+  operator can revoke it as a fake. Its vouches, both given and received, then
+  stop helping anyone become established, and you [pay for having vouched for
+  it](#if-you-vouch-for-a-fake-you-lose-standing).
 
 ### Vouch early
 
@@ -63,8 +96,9 @@ Vouches I've made**, tap the person, and use **Save name** or **Remove name**.
 
 ## When someone loses their phone or leaves
 
-A lost phone, a departure or a death does not cost anyone else their vote. The
-operator retires that key. It can no longer vouch, and it is left out of votes
+A lost phone, a departure or a death does not cost anyone else their vote, and
+costs the people who vouched for that member nothing. The operator retires that
+key. It can no longer vouch, and it is left out of votes
 and juries that start afterwards, except a founder's seat while the founders
 hold the vote. The vouches it gave that already count stand, so the people it
 brought in keep their place. A vouch that was still waiting does not start, so
@@ -77,9 +111,9 @@ If your own phone or laptop was stolen, see
 
 **Standing** is the score the software computes for every member from the
 history: vouches received and given, trades completed, and how recently, less a
-penalty
-for each confirmation that a dispute showed to be false. That penalty does not
-fade.
+penalty for each confirmation that a dispute showed to be false, and for each
+[fake you vouched for](#if-you-vouch-for-a-fake-you-lose-standing). Those
+penalties do not fade.
 Two things about it are unusual:
 
 - **It is never stored, only computed.** Any station can replay the history

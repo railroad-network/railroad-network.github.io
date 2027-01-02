@@ -60,8 +60,9 @@ private:
   from the call until the case closes, and a voter while a community vote is
   open. No other member is told it exists. See
   [Who can see a dispute](contest-a-payment.md#who-can-see-a-dispute).
-- **A case against a member.** Spending past a certificate's limit, or signing
-  two conflicting records, opens one. Every member can see who is accused, on
+- **A case against a member.** Spending past a certificate's limit, or past
+  what was declared when it was returned, opens one. Every member can see who
+  is accused, on
   what ground and where the case stands. Only the accused, the members who were
   to be paid and the jurors can read the records that prove it, which are
   usually payments with their amounts and notes.

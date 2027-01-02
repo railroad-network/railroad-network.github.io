@@ -105,6 +105,27 @@ back. So say yes only when you mean to hold the place for a week.
 buyer who tries after seven days is only told that it did not work; ask the
 seller again. A yes that was taken back shows in the app as declined.
 
+### If the other person has been removed
+
+You may end a contract **at once, with no notice and no fee**, when the other
+person has been removed: the operator ended their enrollment, by retiring or
+revoking their key, or the community holds proof that they went past a
+certificate's limit and no jury has lifted that. Charges already due are still
+owed. It works even while a notice is running.
+
+Nothing ends by itself, and the station tells nobody. The removed person gains
+nothing: if they end the contract, they still give notice and pay the fee.
+Unpairing someone's phone alone does not remove them. A contract you left this
+way stays ended if they are enrolled again.
+
+If you are the one who was removed, your phone may no longer reach the station,
+and then you cannot stop your own charges. Ask the other side to end the
+contract.
+
+**The phone app does not say this yet.** End the contract the usual way. The
+app still warns you about notice and a fee, and neither applies. It has no
+button on a contract that is already under notice.
+
 ## Rules of the road
 
 - **Describe honestly.** A listing is signed by you and lives in the history
