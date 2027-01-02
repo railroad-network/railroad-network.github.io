@@ -147,6 +147,10 @@ first 7 of those days. After that your wallet still lets you confirm, but warns
 that the station may refuse the payment. You are not paid until a receipt from
 the station says so.
 
+**To pay while offline, keep your wallet on the laptop,** not on the phone. Only
+the laptop can spend a certificate, and [two copies of one
+wallet](using-a-computer.md#use-one-copy-of-your-wallet) can pay one bill twice.
+
 The phone app can do none of this. It cannot make a voucher or confirm from
 one. A seller who has only a phone is paid only when the buyer delivers the
 payment.

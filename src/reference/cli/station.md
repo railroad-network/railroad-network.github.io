@@ -101,6 +101,7 @@ Arguments:
 Options:
       --code <CODE>          The confirmation code shown on the device (`XXXXX-XXXXX`), typed from the device's screen
       --data-dir <DATA_DIR>  Data directory (wallet, database, socket, config)
+      --yes                  Do not ask before enrolling a key whose enrollment was ended; for scripts
   -h, --help                 Print help
 ```
 
@@ -144,6 +145,8 @@ Enroll a member who never pairs — paper-first or radio-only — after the same
 
 To end an enrollment, say which kind: `--retire-key` or `--revoke-fake`. From then on the key spends only what it holds, vouches for nobody, and joins no electorate or jury pool drawn afterwards; certificates already issued to it are still honored. Votes and juries already open, an emergency's electorate, and a charter founder's seat while the founders hold the vote are unchanged. Both show what would change and ask first.
 
+Enrolling an ended key again, here or by pairing it, lets every copy of it back in, so both commands say how and when it was ended and ask.
+
 Usage: station enroll [OPTIONS] <ADDRESS|--list>
 
 Arguments:
@@ -158,10 +161,10 @@ Options:
           End a real person's finished key: a lost phone that could not be recovered, a stolen one someone else can open, a departure, a death. The people they vouched for keep their place
 
       --revoke-fake
-          Revoke a key that is not a real, separate person. Its vouches are void, so the people it brought in lose their place too
+          Revoke a key that is not a real, separate person. Its vouches are void, so the people it brought in lose their place too, and whoever vouched for it loses standing
 
       --yes
-          End the enrollment without asking, for scripts
+          Do not ask before ending an enrollment, or before enrolling an ended key again; for scripts
 
       --list
           List the enrolled members, who is established, and whose vouch anchors each

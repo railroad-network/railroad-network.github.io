@@ -44,9 +44,13 @@ rule, appeal and vote, and can send one notification that a case needs you. The
 rest of this site describes the app before that change, so until your app does
 these things, expect a dispute to end with the payment standing wherever the
 called jurors use the app. Jurors with the [command-line
-wallet](using-a-computer.md#disputes-from-a-laptop) can rule today. As it
-stands, the next version still does not show whether a vouch counts yet, or when
-a seller's yes to a regular service runs out.
+wallet](using-a-computer.md#disputes-from-a-laptop) can rule today.
+
+The next one also shows by when you must sign up for a regular service, lets a
+seller take that yes back, and tells you when you may end a contract at once,
+with no notice and no fee, because the other person was removed. As it stands,
+it still does not say whether a vouch counts yet or what it could cost you, and
+still asks for **Reputation to stake**, which nothing reads.
 
 ## If the app stops syncing in the background
 

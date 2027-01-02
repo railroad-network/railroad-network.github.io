@@ -52,8 +52,8 @@ Some limitations worth knowing as a user:
   already someone else's.
 - **Members can see some things about each other.** A balance and a payment
   history are private between members. A disputed payment is shown only to the
-  people in the dispute. That a member is accused of signing conflicting
-  records is shown to everyone, and the proof only to the people in the case. A
+  people in the dispute. That a member is accused of going past a certificate's
+  limit is shown to everyone, and the proof only to the people in the case. A
   goods listing's stock count and standing are visible to all. See
   [What others can see](../members/index.md#what-others-can-see).
 - **The operator reads everything,** including how each juror voted. So can
@@ -80,6 +80,16 @@ Some limitations worth knowing as a user:
 - **A vouch cannot be taken back.** One given early can start to count weeks
   later without asking its giver, and the operator's list shows nothing of it
   until then. See [Vouch early](../members/vouching-and-standing.md#vouch-early).
+- **The operator can take standing from many members at once** by ending a key
+  as a fake, which costs everyone who vouched for it. The history shows that it
+  was done, not why. There is no appeal in the software, and no member is told.
+  See [If you vouch for a
+  fake](../members/vouching-and-standing.md#if-you-vouch-for-a-fake-you-lose-standing).
+- **A thief's copy of a wallet is not frozen by the software.** Using two copies
+  of one key costs no standing, so a stolen key keeps working until the operator
+  ends it. The warning about another copy can be missing, and a member who only
+  uses paper never gets it. See
+  [Use one copy of your wallet](../members/using-a-computer.md#use-one-copy-of-your-wallet).
 - **Offline overspending cannot be prevented.** A seller sees one payment and
   the certificate's limit, not what the payer spent elsewhere. Going over the
   limit is recorded against the payer. Payments past the 15th on one

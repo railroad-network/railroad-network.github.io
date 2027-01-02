@@ -45,7 +45,9 @@ Railroad Network is built in phases, each meant to be useful on its own.
   encrypted at-rest profile unlocked by a member quorum.
 - A self-custody command-line wallet for members without a phone.
 - Two ways for an operator to end an enrollment: retire a lost or departed
-  member's key, which costs nobody else their vote, or revoke a fake.
+  member's key, which costs nobody else their vote, or revoke a fake, which
+  costs standing to whoever vouched for it. Either lets the other side of that
+  member's recurring contracts leave at once with no fee.
 - A 72-hour outage simulation that runs in seconds and checks conservation,
   the debt floor, forks, and reproducibility.
 
@@ -68,10 +70,13 @@ Railroad Network is built in phases, each meant to be useful on its own.
 - **The next version of the app is not published.** No version of the app has
   been published yet. The next one shows the cases that need you, lets you
   answer, rule, appeal and vote, and can send one notification that a case needs
-  you. The rest of this site describes the app before that change.
-- **The phone app does not show some newer rules.** It does not say whether a
-  vouch counts yet or when a seller's yes to a regular service runs out, and it
-  has no button to take that yes back. The next version, as it stands, does not add these.
+  you. It also shows when a seller's yes to a regular service runs out, lets the
+  seller take it back, and says when you may leave a removed member's contract
+  at once. The rest of this site describes the app before these changes.
+- **The phone app does not show some newer rules about vouching.** It does not
+  say whether a vouch counts yet or what it could cost you, and it still asks
+  for a stake that nothing reads. The next version, as it stands, does not
+  change this.
 - **Three dispute actions in the app trust the station's description.**
   Raising a dispute, responding to one, and opening an appeal or escalation
   sign over a payment the phone has not checked. Confirming, ruling, ballots,

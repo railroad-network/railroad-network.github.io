@@ -126,6 +126,15 @@ keep a copy of a record signed by someone else in place of the genuine one.
 
 Paired phones reconnect by themselves. Members do not pair them again.
 
+**Vouching for a fake now costs standing.** If you ever ended a key with
+`--revoke-fake`, whoever vouched for it loses standing once the station is
+updated. Nothing tells them, so tell them yourself. Electorates and juries drawn
+before keep their members. See
+[When a phone is lost or a member leaves](pair-phones-and-wallets.md#when-a-phone-is-lost-or-a-member-leaves).
+
+**`--stake` is gone.** `rrn vouch` and `rrn wallet vouch` no longer take it, so
+remove it from any script.
+
 **Dispute commands changed.** `rrn wallet dispute <tx-id> --reason` is now
 `rrn wallet dispute raise <tx-id> "<reason>"`.
 
@@ -134,8 +143,12 @@ Paired phones reconnect by themselves. Members do not pair them again.
 [installed it](../members/using-a-computer.md#install), once the station is
 updated. An older wallet rejects a whole receipt when the station answers
 with a refusal reason the wallet does not know, such as `tx-closed`. Update
-the station first, because a restored or moved wallet re-anchors only on an
-answer that names the writer, and an older station does not give one.
+the station first, for two reasons. A restored or moved wallet re-anchors only
+on an answer that names the writer, and an older station does not give one. An
+older station also still treats two records at one position in a wallet's chain
+as equivocation, which costs the member their standing, and a newer wallet no
+longer steers around that. A case already opened that way stays until a jury
+overturns it.
 
 The first time the updated `rrn wallet` opens a wallet home that has already
 signed, it treats the home as restored. The member reaches the station and

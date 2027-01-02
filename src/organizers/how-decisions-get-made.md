@@ -38,8 +38,9 @@ app shows a banner while grace is on.
 Grace is not a stage that a community passes once. The members are counted again
 each time, so grace ends when a third member is established and **comes back**
 if the count falls below three. That can happen when a member's standing decays,
-when a member takes a dispute penalty or is found to have signed conflicting
-records, or when the operator ends a member's enrollment.
+when a member takes a dispute penalty or goes past a certificate's limit, or
+when the operator ends a member's enrollment or [ends a key as a
+fake](#ending-a-key-as-a-fake).
 
 Grace can also end with nobody doing anything new. A vouch given early [starts
 to count](../members/vouching-and-standing.md#vouch-early) when its giver is
@@ -60,6 +61,28 @@ costs nobody else their place, though that member no longer counts. Revoking a
 fake can also cost other members theirs, if their standing counted only through
 the fake's vouches. A vote already open keeps the voters it started with, so an
 ended key can still vote on it.
+
+### Ending a key as a fake
+
+The operator can end a key as not a real, separate person. **Every member who
+vouched for it then [loses
+standing](../members/vouching-and-standing.md#if-you-vouch-for-a-fake-you-lose-standing).**
+In a young community most members have vouched for most others, so one ending
+can take the vote from several members and founders, usually for a week or two,
+and bring grace back. A vote or a jury drawn meanwhile goes on without them.
+
+As organizers:
+
+- **Agree beforehand how you decide that a key is a fake.** There is no appeal
+  in the app. The history shows the key and the date, not the reason or the
+  evidence.
+- **Do not end one just before a vote opens** unless it cannot wait. Waiting has
+  a price too: a vote that opens first counts the fake.
+- **Tell the members it charges,** and why. Nothing else tells them.
+- **A member cannot have themselves declared a fake.** Somebody who wants to
+  leave is retired, which costs their vouchers nothing.
+- **If you were wrong, the operator enrolls the same key again.** The cost ends,
+  and members vouch for that person again.
 
 ## The life of a proposal
 

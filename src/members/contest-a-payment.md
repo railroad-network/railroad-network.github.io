@@ -171,7 +171,7 @@ You may be called for a dispute you have nothing to do with.
   opens a dispute only from your own payments.
 
 [Equivocation cases](../organizers/disputes.md#equivocation-cases), where
-someone signed two things that conflict, are different. You can rule on those
+someone spent past a certificate's limit, are different. You can rule on those
 in the app and from the command-line wallet.
 
 ## Good habits

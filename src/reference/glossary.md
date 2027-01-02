@@ -60,8 +60,9 @@ community vote decides it, or it lapses. Only the people in it can see it.
 window for emergency-kind proposals to 24 hours, freezes the Charter, pins the
 electorate, and changes nothing else. Self-expiring.
 
-**Equivocation.** Two conflicting records signed by the same member, such as
-a headroom certificate spent past its limit offline. Provable from the log;
+**Equivocation.** Records signed by one member that break a promise others
+relied on: a headroom certificate spent past its limit offline, or past what its
+return declared. Provable from the log;
 costs the member their entire standing and opens a jury case. Every member can
 see the case, and only the people in it can see the proof.
 
@@ -71,6 +72,10 @@ whose identity is anchored by vouches. The electorate and the jury pool.
 **Fails open.** The property that every dispute and governance path ends by
 itself if nobody acts in time, and changes nothing by doing so: the payment, or
 the jury's ruling, takes effect. Nothing can be frozen forever by inaction.
+
+**Fake.** A key the operator ends as not a real, separate person. Its vouches
+are void, and each member who vouched for it loses standing until the key is
+enrolled again.
 
 **Federation.** Connection between communities: shared reputation, treaties,
 cross-community trade. Planned for Phase 3; not built.
@@ -128,7 +133,7 @@ and the pairing-code comparison is the only trust step.
 **Retiring and revoking a key.** The operator's two ways to end an
 enrollment. Retiring is for a lost phone, a stolen one someone else can open, a
 departure or a death: the vouches that already count stand. Revoking a fake
-voids them.
+voids them, and costs standing to whoever vouched for the key.
 
 **Settlement window.** The delay between a payment being confirmed and the
 balances moving: 24 hours for Tier 1, 48 hours for Tier 2. Doubles as the
@@ -173,9 +178,9 @@ it offline. It holds no other payment and is not sealed. Handing it over is
 paying.
 
 **Vouch.** A signed attestation by one member that another member's key
-belongs to a real, known person. Records a stake that nothing takes today;
-feeds standing and identity anchoring. A vouch from someone without enough
-standing waits and starts by itself; one given before both members had joined
-never counts.
+belongs to a real, known person. Feeds standing and identity anchoring, and
+costs its giver standing if the key is later ended as a fake. A vouch from
+someone without enough standing waits and starts by itself; one given before
+both members had joined never counts.
 
 **Writer.** The one station per community that owns and appends to the log.
