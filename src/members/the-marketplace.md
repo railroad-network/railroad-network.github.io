@@ -137,6 +137,9 @@ button on a contract that is already under notice.
   of buyers; providers with little standing will find fewer takers.
 - **Not visible across communities yet.** Listings are local until federation
   arrives.
+- **Listing and messages can wait.** If you reach the [daily limit on what you
+  send](index.md#a-daily-limit-on-what-you-send), listings, questions and
+  messages wait. Saying yes, signing up and ending a contract still go through.
 
 ## From the command line
 

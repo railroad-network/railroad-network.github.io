@@ -173,6 +173,13 @@ refusals are final, such as an expired payment, and then nothing is blocked.
 [Using a computer](using-a-computer.md#when-a-payment-is-refused) gives the
 commands that settle a refused payment.
 
+A payment without a certificate can also **wait** because you have sent your
+station a lot lately. The receipt says `write-limit`, and the station has not
+examined the payment. Your wallet keeps it. Run `rrn wallet submit`, or export
+and carry it again, before the payment expires. **Do not sign it again:** the
+wallet does not stop you, and then both payments can go through. See [A daily
+limit on what you send](index.md#a-daily-limit-on-what-you-send).
+
 The wallet can only protect you from what it remembers. Ask the person you paid
 before you pay again if you have lost or restored your wallet, if you keep a
 second copy of it, or if your first payment still shows as pending.

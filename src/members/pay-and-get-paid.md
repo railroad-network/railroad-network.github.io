@@ -71,7 +71,9 @@ unanswered, the app first asks the station about the earlier one. If that one
 arrived, the app says so and does not send the new one until you send it again.
 
 The app explains a refusal in its own words. Where there is a **Details** link,
-it shows the code to pass on to your operator.
+it shows the code to pass on to your operator. A station can also refuse a new
+payment because you have sent a lot lately, whatever the payment is. See [A
+daily limit on what you send](index.md#a-daily-limit-on-what-you-send).
 
 ## The settlement window
 

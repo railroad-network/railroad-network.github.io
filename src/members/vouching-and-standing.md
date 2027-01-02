@@ -1,5 +1,13 @@
 # Vouching and standing
 
+There is no sign-up form and no identity check. You become a real member of a
+community the way you would in a village: someone who is already known says
+they know you.
+
+A **vouch** is a signed statement from one member that another member's key
+belongs to a real, known person. It is recorded in the community's history
+like everything else.
+
 ## If you vouch for a fake, you lose standing
 
 Vouch only for someone you know to be a real, separate person. The operator can
@@ -41,15 +49,7 @@ could cost only once you have given it, so decide first.
 The rule is
 [ADR-0051](https://github.com/railroad-network/station/blob/main/docs/adr/0051-vouching-for-a-fake-costs-standing.md).
 
-There is no sign-up form and no identity check. You become a real member of a
-community the way you would in a village: someone who is already known says
-they know you.
-
 ## Vouching
-
-A **vouch** is a signed statement from one member that another member's key
-belongs to a real, known person. It is recorded in the community's history
-like everything else.
 
 Vouch only for people you actually know, and expect the same of others:
 
@@ -123,7 +123,11 @@ Two things about it are unusual:
   and arrive at the same number. There is no field an administrator can edit.
 - **The formula is the same everywhere.** No community can tune it. This is a
   deliberate choice so that standing means the same thing across communities
-  when they eventually connect.
+  when they eventually connect. Nothing can take your standing to another
+  community yet. The history that is meant to carry it includes the disputes
+  you lost and what vouching for a fake cost you, and tells its reader which
+  side raised each of those disputes. It does not yet carry a penalty for going
+  past a certificate's limit.
 
 Your Standing screen shows your composite score and what feeds it. Other
 members see your band and your score rounded down to a half point. Standing

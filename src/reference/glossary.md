@@ -183,4 +183,9 @@ costs its giver standing if the key is later ended as a fake. A vouch from
 someone without enough standing waits and starts by itself; one given before
 both members had joined never counts.
 
+**Write allowance.** How much a station will store for one member: by default
+4 MiB at once, and 1 MiB back each day. Records with a deadline are still taken
+when it is used up. See [A daily limit on what you
+send](../members/index.md#a-daily-limit-on-what-you-send).
+
 **Writer.** The one station per community that owns and appends to the log.

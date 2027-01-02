@@ -48,6 +48,8 @@ Railroad Network is built in phases, each meant to be useful on its own.
   member's key, which costs nobody else their vote, or revoke a fake, which
   costs standing to whoever vouched for it. Either lets the other side of that
   member's recurring contracts leave at once with no fee.
+- A daily limit on what one member can make the station store, with records
+  that have a deadline still taken.
 - A 72-hour outage simulation that runs in seconds and checks conservation,
   the debt floor, forks, and reproducibility.
 
@@ -72,11 +74,14 @@ Railroad Network is built in phases, each meant to be useful on its own.
   answer, rule, appeal and vote, and can send one notification that a case needs
   you. It also shows when a seller's yes to a regular service runs out, lets the
   seller take it back, and says when you may leave a removed member's contract
-  at once. The rest of this site describes the app before these changes.
+  at once. It says whether a vouch you made counts, asks for no stake and says
+  what vouching for a fake would cost. When you recover an identity from the
+  first screen, it asks whether somebody else could open the old phone. It says when your phone is blocking
+  the notifications you asked for. The rest of this site describes the app
+  before these changes.
 - **The phone app does not show some newer rules about vouching.** It does not
   say whether a vouch counts yet or what it could cost you, and it still asks
-  for a stake that nothing reads. The next version, as it stands, does not
-  change this.
+  for a stake that nothing reads. The next version changes all three.
 - **Three dispute actions in the app trust the station's description.**
   Raising a dispute, responding to one, and opening an appeal or escalation
   sign over a payment the phone has not checked. Confirming, ruling, ballots,
@@ -90,8 +95,9 @@ Railroad Network is built in phases, each meant to be useful on its own.
 - **LoRa field sign-off pending.** The radios are bench-verified over the
   air; the field-acceptance run at real range has not been recorded.
 - **No app store, no iOS.** Android, sideloaded.
-- **No per-member rate limiting** on any surface, accepted at pilot scale
-  behind the pairing gate.
+- **No limit on how often a member may ask.** The daily limit bounds what a
+  member can store, not how busy they can keep the station. Accepted at pilot
+  scale behind the pairing gate.
 - **No independent audit.** See [Security and audits](security.md).
 - **English only.** The app, this site, and the command-line tools ship in
   English. How they will be translated is decided (the station sends codes,

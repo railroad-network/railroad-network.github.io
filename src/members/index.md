@@ -50,6 +50,49 @@ This is on purpose: it is how the community catches mistakes and fraud without
 a central authority. Do not expect instant finality, and do not worry when a
 confirmed payment shows as pending.
 
+## A daily limit on what you send
+
+The community's history keeps everything for good, so your station takes only
+so much from each member in a day. Ordinary use stays far below it: a seller
+who takes 200 payments in a day uses about a sixth of one day's share. A faulty
+phone or laptop that sends the same thing over and over can reach it.
+
+When your share is used up, these **wait** until some of it has come back:
+
+- a payment, or a request to be paid, without a certificate
+- asking for a certificate
+- a vouch
+- publishing, changing or closing a listing
+- asking about a listing, and messages about it
+- a new proposal, or declaring an emergency
+
+These are **still taken**:
+
+- confirming a payment, and a payment against a certificate you already hold
+- raising or answering a dispute, ruling as a juror, appealing and voting
+- your ruling on an [equivocation
+  case](../organizers/disputes.md#equivocation-cases), a case against a member,
+  and asking for a new jury on one
+- saying yes or no to a buyer, taking a yes back, signing up to a regular
+  service and ending a contract
+- co-signing and voting on proposals and emergencies, and returning a
+  certificate
+
+**The app does not keep what was refused.** It says that your station refused
+it. Where it shows a **Details** link, the text there says how long to wait.
+Send it again yourself after that. The [command-line
+wallet](using-a-computer.md#when-your-station-takes-no-more-for-now) keeps a
+waiting payment until you run `rrn wallet submit` again.
+
+Trying too early does no harm and does not make the wait longer. Confirming or
+voting in the meantime does make it a little longer, because those count too. A
+conversation about a listing still closes after seven quiet days, even if your
+next message was waiting.
+
+If you did nothing unusual, tell your operator: something on your phone or
+laptop may be sending on its own. The rule is
+[ADR-0054](https://github.com/railroad-network/station/blob/main/docs/adr/0054-a-members-daily-write-allowance.md).
+
 ## What others can see
 
 Your balance and your payment history are private from other members. The
