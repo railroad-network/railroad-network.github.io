@@ -160,11 +160,6 @@ station unlock          # prints a request QR and a 16-character fingerprint
 station run             # once the volume is mounted, the daemon starts normally
 ```
 
-> **Phone holders need app version 1.1 or later.** The console shows a
-> 16-character code, and so does app 1.1. An older app shows a shorter code
-> that never matches, so a holder on it must decline. Make sure enough of
-> your holders have updated before you rely on this ceremony.
-
 The ceremony, step by step:
 
 1. `station unlock` shows a **request QR** and a **ceremony fingerprint**,

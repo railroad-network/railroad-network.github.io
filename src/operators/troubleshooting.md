@@ -185,7 +185,6 @@ restore](backups-and-key-recovery.md#after-a-restore).
 | | The request is more than 5 minutes old and expired, or the device has not finished the handshake yet. | Have the member pair again. Each attempt shows a new code. |
 | A member's phone or laptop was stolen | Someone may hold the key. | `station unpair` at once, then [decide whether to retire the key](pair-phones-and-wallets.md#when-a-phone-is-lost-or-a-member-leaves). |
 | A member lost their phone and cannot get the key back | The old key is still enrolled. | [Unpair it and retire it](pair-phones-and-wallets.md#when-a-phone-is-lost-or-a-member-leaves), then enroll the new one. |
-| The phone says "pairing protocol v1 is retired; update the app" | The app was built before 28 December 2026. | Give the member a current app and install it over the old one. |
 | `station pair-mobile` says "the code does not match the pending request" | A typo, the wrong address, or the code is from an older attempt. | Read the code off the device again and retype it. If it still does not match, treat it like codes that do not match: **do not pair.** |
 | A wallet on a laptop refuses a pairing reply, or says a receipt is not from its station | The address the wallet names is not this station's. | Compare `rrn whoami` with `rrn wallet station`. The member changes it with `rrn wallet station rrn1…`, then pairs and syncs. No new wallet is needed. |
 
@@ -199,7 +198,6 @@ See [Pair phones and wallets](pair-phones-and-wallets.md).
 | Phone quiet for days, then a flood when opened | The vendor's app-killer is suppressing wakes. | The per-vendor table on that page. |
 | Phone quiet overnight on a shelf, current when picked up | Wi-Fi sleeps and the phone falls back to mobile data. | A "keep Wi-Fi on during sleep" setting. |
 | A previously fine phone goes quiet | An OS update or a "battery review" reset the exemption. | Re-walk the setup. |
-| A phone gets nothing new after you restored the station | Its app is older than the fix for a restored log. | Install a current app. See [After you restore the station](keeping-phones-in-sync.md#after-you-restore-the-station). |
 | A **Connecting…** pill on cold start | Normal: the app is re-establishing its subscription. | Wait a second. |
 | **Offline** that persists on the right Wi-Fi | The station is unreachable from the phone. | Work the pairing table above. |
 | The member force-stopped the app "to fix it" | Force-stop disables all background wakes until the app is opened. | Open the app. Tell them not to. |
@@ -241,7 +239,7 @@ link, ask the member for the code and text under it.
 | A payment of 50 Commons or more is refused | Tier 3 is not served. Refused, never shrunk. | Split it into smaller payments over time. |
 | A confirmed payment sits as pending for a day or two | The settlement window. Normal. | Nothing. Tier 1 settles after 24 hours, Tier 2 after 48. |
 | A payment never settles | Someone contested it. | `rrn dispute list`. Every path resolves or lapses on its own, within 21 days. |
-| A vouch has not made anyone established | Their own standing is not 2.0 yet, the vouch is waiting for its giver, or it was given before both had joined. | `station enroll --list` shows who is established. `rrn wallet vouch` says whether a vouch counts only as it is given. See [Vouch early](../members/vouching-and-standing.md#vouch-early). |
+| A vouch has not made anyone established | Their own standing is not 2.0 yet, the vouch is waiting for its giver, or it was given before both had joined. | `station enroll --list` shows who is established. In the app the giver sees each vouch's state under **Vouches I've made**; `rrn wallet vouch` says it only as the vouch is given. See [Vouch early](../members/vouching-and-standing.md#vouch-early). |
 | A buyer cannot set up a contract for a regular service | The seller's yes is more than seven days old, or was taken back. | The buyer asks again. |
 | `rrn wallet sync` says `Another copy of your key has signed` | A second copy, a restored wallet or a payment from the member's phone. If none of those was them, someone else has the key. | The member follows [Use one copy of your wallet](../members/using-a-computer.md#use-one-copy-of-your-wallet). If it was not them, [end the key](pair-phones-and-wallets.md#when-a-phone-is-lost-or-a-member-leaves). |
 | `rrn wallet` stops with `UNIQUE constraint failed` | An older `rrn`, with a copy that fell behind twice. | Update `rrn`, then `rrn wallet sync`. |
@@ -302,7 +300,6 @@ receipt. See [The courier desk](courier-desk.md) for the full table.
 | `station run` exits right after a reboot | The volume is locked. | `station status`, then `station unlock` with a quorum of holders. |
 | A systemd unit crash-loops after a reboot | Same. `Restart=always` retries before anyone can run the ceremony. | Use `Restart=on-failure` and start the unit after the ceremony. Expected behaviour. |
 | A holder's fingerprint does not match the console | Someone else is running a ceremony against your holders, or the holder scanned an old request. | **Stop.** Start a fresh `station unlock` and compare again. |
-| A holder's phone shows a shorter code than the console's 16 characters | The holder's app is older than version 1.1, which predates the current fingerprint. | The holder must not respond until they install version 1.1 or later; see [Encrypted at rest](encrypted-at-rest.md). |
 | A holder's phone says it is not holding a piece for this | They scanned a shard for a different key, or never scanned one. | `station vmk status` shows the real holder set. Re-issue with `station vmk refresh`. |
 | `encrypt-in-place` refuses to run | The station is already encrypted. | A rotation is a fresh migration; see [Encrypted at rest](encrypted-at-rest.md). |
 | `station status`, `station run`, or `encrypt-in-place` refuses, naming a half-built container | An earlier migration stopped before its key shares were confirmed. The plaintext station is intact. | If `encrypt-in-place` is still waiting in another terminal, answer it there or press Ctrl-D. Otherwise run the teardown that `station status` prints, then migrate again with every holder present. |

@@ -11,11 +11,6 @@ station checks it against its own and refuses a mismatch.
 
 ## A phone
 
-> **Hand out a current app.** An app built before 28 December 2026 cannot pair
-> with an up-to-date station. It shows "pairing protocol v1 is retired; update
-> the app". Build a newer one from the `mobile` repo, following its
-> [sideload guide](https://github.com/railroad-network/mobile/blob/main/SIDELOAD.md).
-
 **On the phone.** After creating a wallet, the member taps **Join your
 community**. The station appears by name, or they tap *Add by address* and
 type the station's IP and port 7500. They unlock; the phone shows a
@@ -179,9 +174,8 @@ nobody, so tell the other side.
 
 They end it the usual way: the end button on the phone, or, for a contract the
 station's own wallet is in, `rrn terminate-contract <contract-id>`.
-`rrn show-contract` says `may_leave_at_once` when that applies. The phone app
-does not say it yet, so its warning about notice and a fee is wrong there, and
-it has no button on a contract already under notice.
+`rrn show-contract` says `may_leave_at_once` when that applies, and the phone
+app says so on the contract.
 
 The removed person cannot stop their own charges. An unpaired phone can send
 nothing, and one still paired gives notice and pays the fee as before. A buyer
@@ -217,7 +211,7 @@ it. The new key needs its own recovery circle, or on a laptop its own backup.
 
 A member with a laptop and no Android phone can hold their own key with the
 built-in `rrn wallet`. Same identity model, driven from a terminal, and unlike
-the app today it works offline. The member's side of this is
+the app it works offline. The member's side of this is
 [Using a computer instead of a phone](../members/using-a-computer.md).
 
 **They learn the station's address from you, in person.** The wallet pins

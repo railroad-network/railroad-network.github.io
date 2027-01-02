@@ -6,10 +6,10 @@ the community from a terminal. It is the same identity model as the phone: the
 key is created on your machine and never leaves it, the station records what
 you sign, and nobody can act as you without it.
 
-> **Today this is also the most capable member device when the network is
-> down.** The command-line wallet can sign payments with no station in reach,
+> **This is also the most capable member device when the network is down.** The
+> command-line wallet can sign payments with no station in reach,
 > keep them in an outbox, print them as QR sheets for a courier, and spend
-> against a headroom certificate. The phone app cannot do any of that yet: it
+> against a headroom certificate. The phone app cannot do any of that: it
 > needs the station reachable to send or confirm a payment. See
 > [When the network is down](when-the-network-is-down.md).
 
@@ -584,10 +584,7 @@ rrn wallet recover --station rrn1<the-station-address> --address rrn1<your-old-a
 The command prints a **request QR** and a 16-character **ceremony
 fingerprint** (`XXXX-XXXX-XXXX-XXXX`). Read all four groups aloud; each holder
 must see the same code on their screen before they answer, which is what stops
-someone with a stolen request from tricking your holders. (Holders need app
-version 1.1 or later; an older app shows a shorter code that will not match,
-so they cannot confirm a laptop ceremony. See
-[Keep your keys safe](keep-your-keys-safe.md).) Each holder scans the request in the app under **Shards you hold
+someone with a stolen request from tricking your holders. Each holder scans the request in the app under **Shards you hold
 → Help someone recover** and shows you a response QR; paste each response line
 into the waiting command. Then press Enter on an empty line, and the key is
 rebuilt on your machine. Nothing touches the station.

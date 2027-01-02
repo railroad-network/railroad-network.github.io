@@ -7,13 +7,11 @@ station scans it in, checks it, and hands back a signed receipt for the return
 trip. This page is the operator's side of that loop: the desk where sheets
 arrive and receipts go out.
 
-> **Who this serves today.** The phone app cannot yet export its outbox or
-> accept a payment offline: it needs the station in reach to send or confirm.
-> The plumbing for it exists in the app's Rust core, but the screens do not.
-> The members whose records a courier carries are therefore those using the
+> **Who this serves.** The phone app cannot export an outbox or accept a
+> payment offline: it needs the station in reach to send or confirm. The
+> members whose records a courier carries are therefore those using the
 > [command-line wallet](../members/using-a-computer.md), which signs offline,
-> prints its own outbox, and applies receipts. The tools on this page work the
-> same way for either once the app catches up.
+> prints its own outbox, and applies receipts.
 
 ## What a courier carries
 

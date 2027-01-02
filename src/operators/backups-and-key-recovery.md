@@ -69,8 +69,7 @@ The archive does not hold the key-recovery package, so run
 7 December 2026 is unsigned. It still restores with the passphrase, with a
 warning.
 
-An app built before 1 January 2027 may stop receiving updates from a restored
-station. See
+Phones notice a restored station by themselves. See
 [After you restore the station](keeping-phones-in-sync.md#after-you-restore-the-station).
 
 ### After a restore
@@ -142,10 +141,6 @@ nobody can take a shard back. Ask anyone you remove to forget theirs.
 station recovery status              # the current roster
 station recovery show-shard <addr>   # re-display one holder's QR
 ```
-
-> **Phone holders need app version 1.1 or later.** The station shows a
-> 16-character code, and so does app 1.1. An older app shows a shorter code
-> that never matches, so a holder on it must decline until they update.
 
 **Use it** the day the passphrase is gone. Gather a threshold of holders in
 one room:

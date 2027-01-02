@@ -170,12 +170,10 @@ pairing and Wi-Fi in [Troubleshooting](troubleshooting.md).
 ## After you restore the station
 
 A station restored from an older backup has a shorter log than some phones have
-already read. An app built after 31 December 2026 notices this and reads from
-the end of the restored log. It can take one extra wake. Anything the
+already read. The app notices this and reads from the end of the restored
+log. It can take one extra wake. Anything the
 restored station added before that first request is not sent as a notification,
-so ask members to open the app and check their History. An older app stops
-receiving updates until the restored log passes the place where it was. Hand out
-a current app.
+so ask members to open the app and check their History.
 
 ## Setting member expectations
 

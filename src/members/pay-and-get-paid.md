@@ -39,8 +39,7 @@ the other person's address screen: they tap **Request** on their Home screen,
 or **Settings → Your address**. You see the whole address when you send, when
 you pay a payment request, and when you pay or set up a contract from a
 marketplace inquiry. If you saved a name for them, it appears with the address,
-marked **Name saved on this phone**. An app that shows only a short address
-there is older, so ask for a newer build.
+marked **Name saved on this phone**.
 
 A payment request reads as a request. The screen says "This is a request for
 you to pay", the confirm button reads **Pay** followed by the amount, and the
@@ -56,8 +55,7 @@ can still reject the proposal, which signs nothing.
 Sometimes the phone sends a payment or a confirmation and the reply never
 arrives. The app then says it may have gone through, and the button reads
 **Check again**. Pressing it presents the same signed record, which the station
-accepts at most once. An older app has no **Check again** for this. If yours
-does not show it, look in History before you press again.
+accepts at most once.
 
 The app also sends the same record when you press again after an unanswered
 vouch, listing, inquiry, or message with the same content. Those buttons keep
@@ -85,11 +83,8 @@ daily limit on what you send](index.md#a-daily-limit-on-what-you-send).
 
 The window is the community's chance to catch a mistake or a lie. During it,
 either party can [contest the payment](contest-a-payment.md), which freezes
-settlement while a jury is called. Do not count on it yet: the phone app does
-not show a called juror the case. Jurors with the [command-line
-wallet](using-a-computer.md#disputes-from-a-laptop) can rule. Where jurors use
-the phone app, expect the payment to stand. If nobody contests, the payment
-settles.
+settlement while a jury is called. If the jury does not decide in time, the
+payment stands. If nobody contests, the payment settles.
 
 The window starts when the station receives the confirmation. If you paid with a
 voucher, the seller can deliver your payment while you are offline, and your

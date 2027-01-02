@@ -15,13 +15,13 @@ Here is what the app lets you do today, in the order you will meet it:
 5. **Back up your identity** with a recovery circle and an export, so a lost
    phone need not be a lost identity. [Back up and recover your keys](keep-your-keys-safe.md).
 6. **Know what happens when the network is down**, and what a headroom
-   certificate is for. Today the phone app waits for the station; the
-   command-line wallet keeps signing. [When the network is down](when-the-network-is-down.md).
+   certificate is for. The phone app waits for the station; the command-line
+   wallet keeps signing. [When the network is down](when-the-network-is-down.md).
 7. **Offer and find things** in the marketplace, agree a price, and pay for
    what you agreed. [The marketplace](the-marketplace.md).
-8. **Contest a payment** that went wrong, and respond when someone contests
-   yours. The phone app cannot yet show a juror the case, so read the warning
-   first. [Contest a payment](contest-a-payment.md).
+8. **Contest a payment** that went wrong, respond when someone contests yours,
+   and judge or vote when you are asked. [Contest a
+   payment](contest-a-payment.md).
 9. **Take part in governance**: read the Charter, co-sign and vote on
    proposals. Members [cannot start a proposal
    today](../organizers/how-decisions-get-made.md#who-can-start-a-proposal-today).
@@ -79,8 +79,8 @@ These are **still taken**:
   service and ending a contract
 - co-signing and voting on proposals, and returning a certificate
 
-**The app does not keep what was refused.** It says that your station refused
-it. Where it shows a **Details** link, the text there says how long to wait.
+**The app does not keep what was refused.** It says that you have sent your
+station as much as it takes from one member for now, and when to try again.
 Send it again yourself after that. The [command-line
 wallet](using-a-computer.md#when-your-station-takes-no-more-for-now) keeps a
 waiting payment until you run `rrn wallet submit` again.

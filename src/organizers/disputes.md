@@ -4,26 +4,18 @@ A payment can be contested while it is confirmed but not yet settled. This
 page explains what happens next, so organizers can explain it to members and
 then stay out of the way.
 
-> **Members who use the phone app cannot rule on a contested payment yet.** The
-> app today shows a juror no case. The next version will, and it is not
-> published. A member with the command-line wallet is told about a case and can
-> rule, appeal and vote. A decision takes two rulings. So where the called
-> jurors use the phone app, expect a dispute to end with the payment standing.
-> Tell your members this before they trade.
+> **A case needs jurors who look.** A decision takes two rulings. The app lists
+> the case under **Waiting for you** and can notify a juror who has turned on
+> **Sync while the app is closed**, but phones often stop that. Tell your
+> members to open the app now and then, and to act when they are called.
 
 ## Who can do what
 
-| | Command-line wallet | Phone app today |
-| --- | --- | --- |
-| Raise a dispute, answer one | Yes | Yes, from its own payment |
-| Be told that a case needs you | Yes, at `sync` | No |
-| Rule as a juror | Yes | No |
-| Appeal | Yes | Yes, from its own payment |
-| Vote on a dispute | Yes | No |
-| Rule on an [equivocation case](#equivocation-cases) | Yes | Yes |
-
-"Today" means an app built before 2027-01-01. The next version adds the rest.
-The station wallet rules and votes with `rrn dispute`, for itself only.
+Members raise, answer, rule, appeal and vote in the phone app or with the
+command-line wallet, and both can rule on an [equivocation
+case](#equivocation-cases). Only the command line attaches a fingerprint of
+evidence. The station wallet rules and votes with `rrn dispute`, for itself
+only.
 
 ## Raising a dispute
 
@@ -57,9 +49,9 @@ juror's name, before or after. In a small community members can guess, and a
 unanimous count then says how each ruled.
 
 Once a case closes, the two parties can still read it with `rrn wallet dispute
-show`, with the count and no juror's name. No juror or voter can. The app does
-not show a closed case; the payment's own screen shows how it came out. The
-records stay in the station's history, and anyone who hosts a read-replica or
+show`, or in the app under **Your cases** on the Home screen, with the count
+and no juror's name. No juror or voter can. The records stay in the station's
+history, and anyone who hosts a read-replica or
 can open a backup reads them all.
 
 ## Who is called
@@ -135,10 +127,6 @@ refuses and records nothing, and either party can ask again until day 14.
 The cost: until two members can vote, neither party can end the dispute early,
 and the payment stays frozen until day 14.
 
-**A vote reaches only some members today.** The command-line wallet lists it for
-each member who can vote. The phone app does not, so where most members use it,
-expect the jury's ruling to stand.
-
 ## What the rules cannot stop
 
 - **The operator can shop for a jury.** Whoever can read the whole log, the
@@ -191,9 +179,9 @@ have seen the proof.
 
 A juror rules, and a member re-seats a lapsed case, in the app under
 **Community → Equivocation cases**, or from their own wallet on a computer with
-`rrn wallet equivocation`. Each signs with their own key. The command-line
-wallet tells a called juror at `sync`. The phone app today does not, so ask
-those members to look at the list when a case opens. The operator's `rrn dispute
+`rrn wallet equivocation`. Each signs with their own key. A called juror sees
+the case under **Waiting for you** in the app, and the command-line wallet tells
+them at `sync`. The operator's `rrn dispute
 equivocation` casts only the station wallet's ballot, and only if that wallet was called. It can be called only
 while there are fewer than three established members and the Charter names it a
 founder. After that, a ruling needs two members who rule with their own keys.
@@ -204,8 +192,8 @@ See
 
 - **Explain the window.** Most bad outcomes are a member who noticed a problem
   after settlement, when it was final.
-- **Help the two people settle it.** Where jurors cannot rule, an agreed
-  payment back is the remedy that works.
+- **Help the two people settle it.** Where no jury decides, an agreed payment
+  back is the remedy that works.
 - **Do not lobby jurors.** Who sits is drawn by lot, and the reasoning is
   theirs.
 

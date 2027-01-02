@@ -5,15 +5,12 @@ power is gone. The rule is simple: **keep signing.** A member's device does not
 need the station to sign a payment. It needs the station to *settle* one, and
 that can happen later.
 
-> **Where this stands today.** The design below is fully built on the station
+> **The phone app does none of this.** The design below is built on the station
 > side and in the [command-line wallet](using-a-computer.md), and it is what the
-> project's 72-hour outage simulation exercises. The **phone app does not do
-> it yet**: when the app cannot reach the station it refuses to send, confirm,
-> vote, or contest, tells you so, and you try again when connected. Nothing is
-> queued on the phone. It cannot make or accept a payment voucher either. The
-> Rust core behind the app already has the outbox, certificate, and bundle
-> functions; the screens are not written. It cannot read a payment note either.
-> Until they are, a phone member's
+> project's 72-hour outage simulation exercises. When the app cannot reach the
+> station it refuses to send, confirm, vote, or contest, tells you so, and you
+> try again when connected. Nothing is queued on the phone. It cannot make or
+> accept a payment voucher, and it cannot read a payment note. A phone member's
 > offline options are to wait, or to trade on paper through a member with a
 > laptop. The rest of this page describes the mechanism as it exists, so you
 > know what a receipt or a certificate is when you meet one.

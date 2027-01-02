@@ -48,10 +48,12 @@ You can **browse** the listings by surface, category, words, price cap, and the
 provider's minimum standing. Search takes plain words. A listing matches if its
 title, description, or category has any of them, and punctuation or words such
 as `OR` have no special meaning. A search holds at most 256 bytes and 32 words,
-and the app says when yours is too long. Or you can post a **need**: a
-category, a quantity, the most you will pay, and how long the need stands. The
-station then shows you the **matches**, the listings that answer it, and keeps
-matching as new listings appear.
+and the app says when yours is too long.
+
+The station also keeps **needs**: a category, a quantity, the most someone will
+pay, and how long the need stands, with the **matches**, the listings that
+answer it. Only the operator's console can post one. The app and the members'
+command-line wallet cannot.
 
 ## Agreeing a price
 
@@ -113,9 +115,9 @@ The seller's **yes lasts seven days**. The buyer sets up the contract in that
 time, or asks again. Until the buyer has set it up, the seller can take the yes
 back. So say yes only when you mean to hold the place for a week.
 
-**The phone app shows neither the date nor a button to take a yes back.** A
-buyer who tries after seven days is only told that it did not work; ask the
-seller again. A yes that was taken back shows in the app as declined.
+In the app, the buyer sees **Sign up by** with the date, and the seller sees by
+when the buyer can. The seller takes a yes back with **Take back my yes**, and
+the buyer then sees that it was taken back.
 
 ### If the other person has been removed
 
@@ -134,9 +136,9 @@ If you are the one who was removed, your phone may no longer reach the station,
 and then you cannot stop your own charges. Ask the other side to end the
 contract.
 
-**The phone app does not say this yet.** End the contract the usual way. The
-app still warns you about notice and a fee, and neither applies. It has no
-button on a contract that is already under notice.
+When you may, the app says **You may end this now, with no notice and no fee**
+on the contract, and why. Tap **End this contract**. The button is there on a
+contract that is already under notice too.
 
 ## Rules of the road
 
@@ -161,7 +163,7 @@ The operator has the marketplace at the station console, under `rrn`: `list`,
 wallet. For a regular service that wallet offers, `rrn show-inquiry
 <inquiry-id>` shows the sign-up deadline as `sign_up_by`, in Unix seconds, and
 `rrn inquiry-close <inquiry-id> --outcome declined` takes the yes back. The
-members' command-line wallet has no marketplace, and the app cannot yet post a
+members' command-line wallet has no marketplace, and the app cannot post a
 need. The [command reference](../reference/cli/rrn.md#rrn-list) has every
 option.
 

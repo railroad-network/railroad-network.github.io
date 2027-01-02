@@ -20,12 +20,13 @@ A declaration that never reaches the threshold expires after seven days.
 **Members cannot declare an emergency or co-sign one.** Neither the app nor the
 command-line wallet can. Only the operator can sign a declaration, at the
 station, with `rrn governance emergency-declare`, and the station's own
-signature is then the only one it can collect.
+signature is then the only one it can collect. The app does not show a
+declaration, or that an emergency is in force.
 
-So an emergency takes force in one setup only: the station is the sole founder
-([solo bootstrap](start-a-community.md#run-the-signing-ceremony)) and no member
-is established. Anywhere else the station refuses the declaration, or it stays
-pending until it expires.
+So an emergency takes force in one setup only: [solo
+bootstrap](start-a-community.md#run-the-signing-ceremony), where the station is
+the sole founder and nobody ever becomes established. Anywhere else the station
+refuses the declaration, or it stays pending until it expires.
 Do not count on emergency powers in your community. The rest of this page
 describes how they are designed to work.
 

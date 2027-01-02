@@ -140,11 +140,6 @@ day they need you.
    you the one you just scanned. If they did, tap **Use the new piece**.
    Otherwise tap **Keep my current piece**. Swap enough real pieces for fakes
    and they cannot recover.
-
-   > An app older than version 1.1 files a shard without checking whom it is
-   > for and replaces a held piece without asking. Update first, and until you
-   > do, never scan a "new piece" you did not watch the owner make. A build
-   > from before 1 January 2027 may also keep a first piece without asking.
 5. **Keep your phone and your wallet.** The shard lives inside your wallet's
    secure storage. If you change phones or reset, it is gone; tell your
    friend so they can re-run setup.
@@ -166,11 +161,9 @@ member's new phone or laptop, or the station console for the station's key or
 its encrypted volume. Whichever it is, it shows a **request QR** and a
 **ceremony fingerprint**.
 
-> **You need app version 1.1 or later.** The ceremony fingerprint is
-> sixteen characters (`XXXX-XXXX-XXXX-XXXX`) and the same on every screen:
-> the station console, `rrn wallet`, and app 1.1. An older app shows a
-> shorter code that cannot match a laptop or station ceremony. A shorter
-> code that does not match is a mismatch: stop, and update the app.
+> **The codes must match.** The ceremony fingerprint is sixteen characters
+> (`XXXX-XXXX-XXXX-XXXX`), the same on every screen: the station console,
+> `rrn wallet` and the app. A code that does not match means stop.
 
 If the app says your phone cannot use the piece you hold, or that the piece
 would not open although your passphrase was right, tell your friend. They can
@@ -208,7 +201,10 @@ help or hinder.
    stolen](#if-your-phone-or-laptop-is-lost-or-stolen). You may need a new key
    instead of this walkthrough.
 2. On the new phone, at the welcome screen, tap **Recover an existing
-   identity**, then **From my recovery circle**.
+   identity**. The app asks **Could somebody else open your old phone or
+   laptop?** If you answer yes, or you are not sure, it tells you not to bring
+   this identity back. If nobody can, tap **No, nobody else can open it**, then
+   **From my recovery circle**.
 3. **Type your address**, the `rrn1…` string. Read it off your credential
    card, a friend's contact list, or the community list on someone else's
    phone. The app checks it is an address.
@@ -233,9 +229,8 @@ help or hinder.
    **re-pair** with the station as on your first day. Your address, balance,
    standing, and history are exactly as they were.
 
-A build from before 1 January 2027 cannot work around a wrong piece. Use a
-current one. If some of the pieces you scanned were not used, the app says so
-once your key is rebuilt; tap **Continue**. That is nobody's fault. If you have
+If some of the pieces you scanned were not used, the app says so once your key
+is rebuilt; tap **Continue**. That is nobody's fault. If you have
 had more than one circle, give your current circle fresh pieces.
 
 Leaving the screen part way discards the gathered pieces, and your holders

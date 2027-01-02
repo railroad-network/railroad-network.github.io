@@ -1,8 +1,12 @@
 # Install the app
 
+> **No version of the app has been published yet.** Until one is, there is no
+> file to install, and only the [command-line wallet](using-a-computer.md) on a
+> laptop works. This page is for when your community has a published file.
+
 There is no app store listing. Your organizer or operator hands you a signed
 installer file for Android, and you install it directly. iPhones are not
-supported for pilots today.
+supported for pilots.
 
 ## What you need
 
@@ -28,40 +32,11 @@ station, can act as you.
 ## Updating
 
 When you are handed a newer `app-release.apk`, install it over the top. Your
-wallet and history are preserved. These pages describe the current app. If a
-screen or a button they name is missing on your phone, ask your operator for a
-newer build.
+wallet and history are preserved.
 
 > **Do not uninstall first.** Uninstalling erases the wallet on the phone. You
 > can get your identity back from a [wallet export or your recovery circle](keep-your-keys-safe.md),
 > but only if you set one of those up beforehand.
-
-## What the next version changes
-
-No version of the app has been published yet. The next one shows the cases that
-need you, such as a contested payment you are called to judge, lets you answer,
-rule, appeal and vote, and can send one notification that a case needs you. The
-rest of this site describes the app before that change, so until your app does
-these things, expect a dispute to end with the payment standing wherever the
-called jurors use the app. Jurors with the [command-line
-wallet](using-a-computer.md#disputes-from-a-laptop) can rule today.
-
-The next one also shows by when you must sign up for a regular service, lets a
-seller take that yes back, and tells you when you may end a contract at once,
-with no notice and no fee, because the other person was removed.
-
-It changes vouching too. It says whether each vouch you made counts, no longer
-asks for **Reputation to stake**, and says before you sign what vouching for a
-fake would cost you.
-
-When you choose **Recover an existing identity**, it first asks whether somebody
-else could open your old phone or laptop. If the answer is yes, or you are not
-sure, it tells you not to bring that identity back. And if you turned
-notifications on and your phone is blocking them, it says so.
-
-When your station [takes no more from you for
-now](index.md#a-daily-limit-on-what-you-send), it says that and when you can try
-again.
 
 ## If the app stops syncing in the background
 
@@ -74,9 +49,13 @@ Settings → Apps → **Railroad Network** → Battery → allow **Unrestricted*
 The wording varies by phone. Your operator has a per-vendor checklist if that
 does not fix it.
 
+If you asked for notifications and your phone is blocking them, the app says so
+under **Settings → Notifications**, and on the Home screen when something waits
+for you.
+
 ## Using a computer instead
 
 A member with a laptop and no Android phone can hold their own key with the
 command-line wallet instead. It is the same identity model, driven from a
-terminal, and unlike the app today it can sign while the station is out of
-reach. See [Using a computer instead of a phone](using-a-computer.md).
+terminal, and unlike the app it can sign while the station is out of reach.
+See [Using a computer instead of a phone](using-a-computer.md).
