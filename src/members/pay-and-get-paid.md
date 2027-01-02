@@ -97,14 +97,15 @@ nobody confirms it in time: **24 hours** after you signed it. Until then it
 counts against your debt floor. Some payments from `rrn wallet` wait longer:
 one sent with `--carrier slow` waits 14 days, `--expires-in` sets its own time,
 and one backed by a [certificate](when-the-network-is-down.md) can be confirmed
-for up to 21 days from the day the certificate was issued, by default. `rrn wallet transactions` may go on listing a payment that ran
-out as `pending`.
+for up to 21 days from the day the certificate was issued, by default. `rrn
+wallet transactions` may go on listing a payment that ran out as `pending`.
 
-**Reject does not cancel it.** When the receiver taps **Reject**, or **Decline**
-on a payment request, nothing is sent. Their phone marks the payment, and you
-are not told. The station still holds it, and it can still be confirmed until it
-runs out. If the app is closed and opened again, it asks them about it again.
-If you paid by mistake, ask them not to confirm it.
+**Reject does not cancel it.** When the receiver taps **Reject**, or
+**Decline** on a payment request, nothing is sent. Their phone marks the
+payment **Cancelled**, but it is not, and you are not told. The station still
+holds it, and it can still be confirmed until it runs out. If the app is closed
+and opened again, it asks them about it again. If you paid by mistake, ask them
+not to confirm it.
 
 **After the receiver confirms,** you can only [contest
 it](contest-a-payment.md), inside the settlement window. After that, only a new

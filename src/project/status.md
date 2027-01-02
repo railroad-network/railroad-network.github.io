@@ -82,9 +82,10 @@ Railroad Network is built in phases, each meant to be useful on its own.
   Voters have to read each one. See
   [Measures under an
   emergency](../organizers/emergencies.md#measures-under-an-emergency).
-- **A payment cannot be taken back** before the receiver confirms it, and
-  **Reject** only marks it on the receiver's phone. See [You cannot take a
-  payment back](../members/pay-and-get-paid.md#you-cannot-take-a-payment-back).
+- **A payment cannot be taken back.** Before the receiver confirms it, it can
+  only run out, and **Reject** only marks it on their phone. See
+  [You cannot take a payment
+  back](../members/pay-and-get-paid.md#you-cannot-take-a-payment-back).
 - **The phone app cannot sign while the station is out of reach.** Sending,
   confirming, voting, and contesting from the app need the station reachable;
   the app says so and you retry later. The offline outbox, headroom

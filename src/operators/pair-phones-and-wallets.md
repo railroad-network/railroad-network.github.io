@@ -198,7 +198,9 @@ still pay it out by paper.
 1. The member rebuilds the old wallet and runs `pair` from it. Their steps are
    under [Commons left on a retired
    key](../members/keep-your-keys-safe.md#commons-left-on-a-retired-key).
-2. Confirm the code. The command says what the pairing allows and asks:
+2. Confirm the code, with `--money-only`. Their wallet prints a command
+   without it: do not run that one. This command says what the pairing allows
+   and asks:
 
    ```sh
    station pair-mobile <old-rrn1-addr> --code <code> --money-only
@@ -216,10 +218,11 @@ spend a certificate or go below zero. The key stays retired, and `station
 list-mobiles` marks the pairing `money only`. It is refused for a key revoked as
 a fake: if that was a mistake, enroll the key again.
 
-If the key held an offline spending certificate, the station holds the unspent
-part back until it runs out, up to 21 days after it was issued by default. A
-payment of that part is refused as `not-enrolled`. They wait and pay again. Do
-not enroll the key to get round it.
+A payment for more than what is free is refused whole, as `not-enrolled`. A
+payment the key signed, which nobody has confirmed, holds money back until it
+runs out. An offline spending certificate holds its unspent part for 21 days
+from the day it was issued, by default, though it expires sooner. They pay less,
+or wait and pay again. Do not enroll the key to get round it.
 
 ### Contracts with someone you removed
 

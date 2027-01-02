@@ -222,6 +222,8 @@ their own first and then to ask you. `rrn wallet` gives both times, then says
 wallet cannot tell which is wrong`. It can blame one only when the station has
 told it the time before. Facing a station that has not been updated, it says
 only `this computer's clock is more than 300 seconds away from the station's`.
+While a wallet is pairing, it says only `requested_at outside allowed clock
+skew`, from any station.
 If the members' clocks are right, set the station's, from your own shell:
 
 ```sh

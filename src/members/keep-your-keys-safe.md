@@ -398,8 +398,9 @@ Do these in order.
    you again; it counts once they are established. Set up a new recovery circle
    in the phone app, or make a new `rrn wallet backup` on a laptop. Retiring
    costs nobody you vouched for their place. What the old key held or owed stays
-   on it. If you can rebuild the key later, you can [move what it
-   held](#commons-left-on-a-retired-key).
+   on it. If you can rebuild the key, [move what it
+   held](#commons-left-on-a-retired-key) as soon as it is retired: a thief with
+   a copy can take it.
 5. **If you took step 4, tell people to stop paying your old address.** The
    station still takes payments to it. Your old key's listings leave the market,
    so write them again under the new key. Tell the other side of each of your
@@ -424,6 +425,8 @@ again for this. They pair it **for its money only**.
 
 You need a computer with [`rrn`](using-a-computer.md#install). These steps have
 been tried with `rrn wallet`, not with the app. Go to your operator in person.
+While the old key is paired, anyone else who holds a copy of it can use the
+pairing too, so do all the steps in one visit.
 
 1. Rebuild the old wallet in a folder of its own, not the one that holds your
    new wallet. Use one of these:
@@ -437,9 +440,11 @@ been tried with `rrn wallet`, not with the app. Go to your operator in person.
    cp -R <backup-folder> <old-folder>    # <old-folder> must not exist yet
    ```
 
-   Do not add `--force`. It overwrites a wallet.
+   Do not add `--force`. It puts this wallet in place of the one in that
+   folder.
 2. Run `rrn wallet --home <old-folder> pair --url <host:port>` and read the code
-   to your operator, who pairs the old key for its money only.
+   to your operator. The wallet prints a command for them that lacks
+   `--money-only`. They must add it.
 3. Run `rrn wallet --home <old-folder> sync`. If it says the station has no
    record of your key's outbox, as it can for a key only ever used on a phone,
    run it again with `--start-new-chain`.
@@ -448,8 +453,11 @@ been tried with `rrn wallet`, not with the app. Go to your operator in person.
    ```sh
    rrn wallet --home <old-folder> pay <new-address> <amount>
    rrn wallet --home <old-folder> submit
+   rrn wallet --home <old-folder> show
    ```
 
+   `submit` prints the same line whether the station took the payment or not.
+   The payment's line under `show` must say `admitted`.
 5. Confirm the payment with your new key. It settles as any payment does.
 6. Ask your operator to unpair the old key.
 
@@ -459,10 +467,14 @@ established. It cannot confirm a payment of 5 Commons or more.
 
 Through this pairing the old key sees its balance and payments, and pays out
 what it holds. It cannot accept a payment, vouch, vote, dispute, use the market
-or go below zero. A debt stays on it. If it held a
-[certificate](when-the-network-is-down.md), the unspent part is held back until
-the certificate runs out, up to 21 days after it was issued by default. A
-payment of that part is refused as `not-enrolled`. Wait, then pay again.
+or go below zero. A debt stays on it.
+
+A payment for more than what is free is refused whole, as `not-enrolled`. Two
+things hold money back. A payment the old key signed, which nobody has
+confirmed, holds it until that payment runs out. A
+[certificate](when-the-network-is-down.md) holds its unspent part for 21 days
+from the day it was issued, by default, though it expires sooner. Pay less, or
+wait and pay again.
 
 ### What a thief with your key can still do
 
