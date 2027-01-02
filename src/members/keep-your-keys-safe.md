@@ -461,12 +461,12 @@ pairing too, so do all the steps in one visit.
    `submit` says what became of the payment. Its line must say `the station took
    it`, or `the station already had it`. Anything else means that it has not
    gone through.
-5. Confirm the payment with your new key. It settles as any payment does.
+5. Accept the payment with your new key. It settles as any payment does.
 6. Ask your operator to unpair the old key.
 
 **Pay in parts of less than 5 Commons** if your community is past [bootstrap
 grace](vouching-and-standing.md#established-members) and your new key is not yet
-established. It cannot confirm a payment of 5 Commons or more.
+established. It cannot accept a payment of 5 Commons or more.
 
 Through this pairing the old key sees its balance and payments, and pays out
 what it holds. It cannot accept a payment or say no to one, vouch, vote, dispute, use the market
@@ -474,7 +474,7 @@ or go below zero. A debt stays on it.
 
 A payment for more than what is free is refused whole, as `not-enrolled`. Two
 things hold money back. A payment the old key signed holds its amount until it
-settles or is cancelled, or runs out if nobody confirms it. The balance `sync`
+settles or is cancelled, or runs out if nobody accepts it. The balance `sync`
 shows still includes it. A [certificate](when-the-network-is-down.md) holds its
 unspent part for 21 days from the day it was issued, by default, though it
 expires sooner. Pay less, or wait and pay again. If you have to wait, ask your

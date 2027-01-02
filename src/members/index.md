@@ -69,15 +69,15 @@ case that asks something of you. Neither lists emergencies or proposals.
 Commons. When you are paid, your balance rises; when you pay, it falls. A
 newcomer with nothing to sell but time simply starts by going a little negative
 and works it back. There is a floor (20 Commons in debt by default) below which
-the software will not let you sign, so nobody can dig a hole the community
+your station refuses a payment you sign, so nobody can dig a hole the community
 cannot absorb.
 
 **Payments take a day or two to become final,** or longer if your community
-agreed on that. Confirming a payment starts a
-clock. While it runs, either side can contest. When it stops, balances move.
-This is on purpose: it is how the community catches mistakes and fraud without
-a central authority. Do not expect instant finality, and do not worry when a
-confirmed payment shows as pending.
+agreed on that. A payment starts a clock when
+its receiver accepts it. While the clock runs, either side can contest. When it
+stops, balances move. This is on purpose: it is how the community catches
+mistakes and fraud without a central authority. Do not expect instant finality,
+and do not worry when an accepted payment is still waiting.
 
 ## A daily limit on what you send
 
@@ -98,7 +98,7 @@ When your share is used up, these **wait** until some of it has come back:
 
 These are **still taken**:
 
-- confirming a payment, and a payment against a certificate you already hold
+- accepting a payment, and a payment against a certificate you already hold
 - raising or answering a dispute, ruling as a juror, appealing and voting
 - your ruling on an [equivocation
   case](../organizers/disputes.md#equivocation-cases), a case against a member,
@@ -115,7 +115,7 @@ Send it again yourself after that. The [command-line
 wallet](using-a-computer.md#when-your-station-takes-no-more-for-now) keeps a
 waiting payment until you run `rrn wallet submit` again.
 
-Trying too early does no harm and does not make the wait longer. Confirming or
+Trying too early does no harm and does not make the wait longer. Accepting or
 voting in the meantime does make it a little longer, because those count too. A
 conversation about a listing still closes after seven quiet days, even if your
 next message was waiting.

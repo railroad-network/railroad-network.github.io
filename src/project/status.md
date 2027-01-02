@@ -1,6 +1,6 @@
 # Status and roadmap
 
-*Last updated 2027-01-01.*
+*Last updated 2027-01-02.*
 
 Railroad Network is built in phases, each meant to be useful on its own.
 
@@ -21,8 +21,9 @@ Railroad Network is built in phases, each meant to be useful on its own.
 - One community: one writer station and the phones and laptops that pair with
   it, plus an optional read-only replica for audit.
 - Payments with settlement windows and a debt floor. Tiers 1 and 2.
-- A receiver can say no to a payment, and a member can take back their own
-  request for money, from the command-line wallet.
+- A receiver can say no to a payment, from the app or the command-line wallet. A
+  member can take back their own request for money from the command-line wallet
+  only.
 - Vouching, computed standing, established members, bootstrap grace.
 - A marketplace: listings, needs, inquiries, recurring contracts.
 - Charter founding ceremony, which can be begun again until the Charter is
@@ -85,18 +86,17 @@ Railroad Network is built in phases, each meant to be useful on its own.
   Voters have to read each one. See
   [Measures under an
   emergency](../organizers/emergencies.md#measures-under-an-emergency).
-- **A payment cannot be taken back** by the member who made it. The receiver
-  can say no to it [with the command-line wallet
-  only](../members/pay-and-get-paid.md#saying-no). The app cannot say no yet:
-  **Reject** sends nothing, and the payment stays pending.
+- **A payment cannot be taken back** by the member who made it. The receiver can
+  [say no](../members/pay-and-get-paid.md#saying-no) to it. The app cannot take
+  back a request for money.
 - **The phone app cannot sign while the station is out of reach.** Sending,
-  confirming, voting, and contesting from the app need the station reachable;
-  the app says so and you retry later. The offline outbox, headroom
+  accepting, saying no, voting, and contesting from the app need the station
+  reachable; the app says so and you retry later. The offline outbox, headroom
   certificates, and paper export described on
   [When the network is down](../members/when-the-network-is-down.md) exist in
   the app's Rust core and ship today in the
   [command-line wallet](../members/using-a-computer.md); the phone screens are
-  not written. The app also cannot make a payment voucher or confirm from one,
+  not written. The app also cannot make a payment voucher or accept from one,
   and cannot read a payment note.
 - **The app leaves some things out.** It sends no notification of a new
   proposal to vote on or an emergency: a member sees them on opening the app. It
@@ -105,9 +105,9 @@ Railroad Network is built in phases, each meant to be useful on its own.
   to a dispute.
 - **The app does not check everything it signs.** Asking for a new jury on a
   case whose proof you are not shown, and marketplace steps, sign what the
-  station describes. Confirming, disputing, answering, appealing, ruling,
-  ballots, votes, and co-signs are checked. See
-  [Security and audits](security.md#the-threat-model).
+  station describes. Accepting, saying no, disputing, answering, appealing,
+  ruling, ballots, votes, and co-signs are checked. See [Security and
+  audits](security.md#the-threat-model).
 - **No federation.** Communities cannot see or trade with each other.
 - **No Tier 3 or higher.** Payments of 50 Commons and up are refused.
 - **No SMS gateway.** The codec, sender registry, and relay are built and

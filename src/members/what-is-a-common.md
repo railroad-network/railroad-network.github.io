@@ -28,13 +28,12 @@ keep going with no internet.
 
 Because anyone can go negative, there has to be a limit. The **debt floor** is
 the lowest balance you may sign yourself down to. The default is **−20
-Commons**. A payment that would take you below it is refused by the software
-before it ever reaches anyone.
+Commons**. A payment that would take you below it is refused, and nothing is paid.
 
 The floor counts what has settled *and* what you have already signed but which
 has not settled yet, so you cannot get around it by sending several payments
-at once. It applies when you propose a payment and when you confirm a payment
-request someone sent you. A payment nobody confirms stops counting when it [runs
+at once. It applies when you propose a payment and when you accept a payment
+request someone sent you. A payment nobody accepts stops counting when it [runs
 out](pay-and-get-paid.md#you-cannot-take-a-payment-back), or when the receiver
 [says no](pay-and-get-paid.md#saying-no).
 
