@@ -170,7 +170,8 @@ tool writes one](how-decisions-get-made.md#changing-the-charter).
 
 From then on `rrn status` shows the name as `community:`, and the app shows it
 too. Before the Charter is adopted the app shows the placeholder `rrn-phase0`,
-and vouches and listings signed then keep it.
+except on the screen where founders sign, which shows the name. Vouches and
+listings signed before then keep the placeholder.
 
 ### Name the station or not
 

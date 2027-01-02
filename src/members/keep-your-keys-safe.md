@@ -215,8 +215,8 @@ help or hinder.
 2. On the new phone, at the welcome screen, tap **Recover an existing
    identity**. The app asks **Could somebody else open your old phone or
    laptop?** and gives three answers: **No, nobody can open it**, **Yes,
-   somebody may**, and **I’m not sure**. **What else counts as yes?** shows the
-   rest. With either of the last two it says **Don’t bring this identity
+   somebody may**, and **I’m not sure**. The screen says what counts as yes, and
+   **What else counts as yes?** shows more. With either of the last two it says **Don’t bring this identity
    back**. If nobody can, tap **No, nobody can open it**, then **From my
    recovery circle**.
 3. **Type your address**, the `rrn1…` string. Read it off your credential

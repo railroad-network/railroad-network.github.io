@@ -293,6 +293,7 @@ so a letter with an accent counts as more than one.
 | Payment memo | 2,048 |
 | Dispute reason or response | 2,048 |
 | Vouch statement | 1,024 |
+| Community name, when a Charter is founded | 64 |
 | Listing title | 200 |
 | Listing description | 8 KiB |
 | Inquiry message | 4 KiB |
