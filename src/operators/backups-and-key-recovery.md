@@ -209,7 +209,8 @@ directory), it marks the keys those files had shut out and prints the commands.
 every key you unpair, retire or revoke, with the date.
 
 With the encrypted profile on new hardware, follow [its own
-steps](encrypted-at-rest.md#recover-onto-new-hardware) instead of the ones below.
+steps](encrypted-at-rest.md#recover-onto-new-hardware) instead of steps 1 and 2.
+Steps 3 and 4 below still apply: shut the keys out before you confirm.
 
 1. [Restore](#restore). Then read `config.toml`, which the restore puts back from
    the archive. If an address or a [settlement

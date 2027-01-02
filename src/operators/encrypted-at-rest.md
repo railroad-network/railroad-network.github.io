@@ -166,7 +166,8 @@ unlocked, with `station vmk status`.
 files it moved, but secure erase is unreliable on SD cards and other flash: old
 blocks can survive wear levelling. For a real threat model, physically destroy
 the card the station ran on before the migration and start the encrypted
-station on a fresh one.
+station on a fresh one. Copy the data directory to the new card only while the
+volume is locked, as it is after `sudo reboot`, and to the same path.
 
 ## Every boot from now on: the unlock ceremony
 
@@ -261,7 +262,7 @@ Stop the station first, with `sudo systemctl stop rrn-station rrn-backup.timer`
 from your own shell, so that nothing arrives after the backup. Then:
 
 ```sh
-station status                                                      # if LOCKED, run station unlock
+station status      # if LOCKED, run station unlock. If a restore review is PENDING, finish it first
 station backup --out /mnt/stick/rotate.rrnbak
 station restore /mnt/stick/rotate.rrnbak --data-dir /path/to/fresh  # a fresh, plaintext dir
 station --data-dir /path/to/fresh restore-review --confirm          # nothing changed since the backup
@@ -270,9 +271,22 @@ station --data-dir /path/to/fresh encrypt-in-place \
 cp <old-boot-dir>/config.toml /path/to/fresh/            # backups omit the boot config
 ```
 
-Move the fresh directory into place and, again, physically destroy the old
-media: the restore step rewrote the plaintext ledger onto it. Then finish as
-[after any new container](#after-a-new-container).
+`/path/to/fresh` must be on a disk that keeps its files through a reboot.
+
+**Lock both volumes before you move anything: `sudo reboot`.** To move or copy a
+data directory while its volume is open can write the ledger to the disk
+unencrypted, or leave a station that will not start. Then, in the station shell,
+put the new directory at the old path:
+
+```sh
+mv <old-boot-dir> ~/station-old
+mv /path/to/fresh <old-boot-dir>
+```
+
+Run [the unlock ceremony](#every-boot-from-now-on-the-unlock-ceremony) with the
+**new** holders, but do not start the service yet. Finish as [after any new
+container](#after-a-new-container). Then physically destroy the old media: the
+restore step wrote the plaintext ledger onto it.
 
 ## After a new container
 
@@ -280,8 +294,10 @@ A rotation or a recovery leaves three things to set up again:
 
 1. Store the new passphrase inside the new volume, as in [Running under
    systemd](#running-under-systemd), and start the station.
-2. Turn the nightly backup back on: `sudo systemctl enable --now
-   rrn-backup.timer`.
+2. Turn the nightly backup back on. On new hardware, first [name a second
+   place](backups-and-key-recovery.md#name-a-second-place) again and make the
+   `rrn-backup` changes under [Running under systemd](#running-under-systemd).
+   Then run `sudo systemctl enable --now rrn-backup.timer`.
 3. Run `station recovery setup` again. A backup does not hold the station's
    key-recovery package.
 
@@ -317,14 +333,19 @@ This is a manual sequence. The archive holds no `config.toml`, and until the
 last step the ledger sits on the new disk unencrypted, where erasing flash is
 unreliable.
 
+First install the software, do everything under [Before you turn it
+on](#before-you-turn-it-on) except the backup, and [put the archive where
+`railroad` can read it](backups-and-key-recovery.md#restore).
+
 1. `station restore <archive>`, to get the ledger and wallet back.
 2. Copy your saved `config.toml` into the data directory **without its
    `[storage]` and `[storage.encrypted]` sections**. With them, the station looks
    for a locked volume that does not exist yet.
 3. Start the station by hand with `station run`. Do not store the passphrase on
-   this disk, and do not enable the services yet. In a second station shell,
-   [review who can act](backups-and-key-recovery.md#after-a-restore) and confirm.
-   Then stop the station with Ctrl-C.
+   this disk, and do not enable the services yet. In a second station shell, do
+   steps 3 and 4 of [After a restore](backups-and-key-recovery.md#after-a-restore):
+   shut out each key in your note, then confirm. Then stop the station with
+   Ctrl-C.
 4. `station encrypt-in-place`, to provision a new container and split its key to
    your holders.
 

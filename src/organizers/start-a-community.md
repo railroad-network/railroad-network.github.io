@@ -172,8 +172,8 @@ What it gives, while the community is in bootstrap grace:
 - With four people or more, it is one more key that can be lost before
   proposals stall. The station's key has backups and [key
   recovery](../operators/backups-and-key-recovery.md#key-recovery). With three
-  people it saves no lost key, and every proposal then needs the station's
-  co-signature.
+  people it saves no lost key, and a member's proposal then needs all three
+  others as co-signers, the station included.
 - The operator can start, co-sign, and vote on proposals at the station.
 
 What it costs: whoever runs the station holds a founder's seat. The seat counts

@@ -120,8 +120,11 @@ There is no repair command. Ignore `or a replica` in that message: use a backup.
 
    On Linux, put the archive where `railroad` can read it first, as [the
    restore steps](backups-and-key-recovery.md#restore) show. With the encrypted
-   profile, do not restore over the data directory: follow
-   [its own steps](encrypted-at-rest.md#backups-under-this-profile).
+   profile, keep the volume unlocked and the service stopped, and run the same
+   command with the archive on your USB stick. It restores into the encrypted
+   volume. Do not give another `--data-dir`: that copy would not be encrypted.
+   If the disk is failing, [recover onto new
+   hardware](encrypted-at-rest.md#recover-onto-new-hardware).
 4. Start the station and follow [After a
    restore](backups-and-key-recovery.md#after-a-restore). It holds members out
    until you confirm who can act.
