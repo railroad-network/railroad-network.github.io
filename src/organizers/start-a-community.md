@@ -89,7 +89,12 @@ says more.
 
 The Charter has three kinds of content:
 
-- **A community id.** A short, stable name like `maple-street-commons`.
+- **A name** (`--community-id`), such as `Maple Street Commons`. Members see
+  it, and **it can never be changed once the Charter is adopted**, not even by
+  an amendment. It may be at most 64 bytes, and may not be empty or hold a line
+  break or other control character. `rrn` refuses one that does, before anyone
+  signs. A mistake can be corrected only [while the Charter is still
+  pending](#begin-again-before-it-is-adopted).
 - **Principles.** What the community is for. "Mutual aid before profit."
   "Decisions in the open."
 - **Rights.** What no vote can take away from a member. "Any member may
@@ -114,7 +119,7 @@ use it for a real community.
 
 **The founding ceremony.** Founders keep their keys on their own phones and
 sign there. The operator opens the ceremony from the station, declaring the
-community id, principles, rights, and each founder's `rrn1…` address. Each
+community's name, principles, rights, and each founder's `rrn1…` address. Each
 founder then opens the app, **Community → Charter & proposals**, sees "Sign the founding
 charter", reads it, and taps **Sign the founding charter**. The Charter
 publishes by itself once **three quarters of the declared founders** (rounded
@@ -135,7 +140,7 @@ founder taps **Read the new version**.
 The Charter is adopted when it publishes. Until then you can drop it and begin
 again, for a typo, a wrong founder address, or a founder who declines.
 
-1. Agree the id, the principles and the rights beforehand, and check every
+1. Agree the name, the principles and the rights beforehand, and check every
    founder's address with its owner, character by character.
 2. Begin the ceremony. Read the Charter aloud before anyone signs. **If anyone
    finds a mistake, everyone stops signing:** it publishes once three quarters
@@ -145,7 +150,7 @@ again, for a typo, a wrong founder address, or a founder who declines.
 
    ```sh
    rrn governance charter-begin --replace \
-     --community-id maple-street-commons \
+     --community-id "Maple Street Commons" \
      --principle "Mutual aid before profit" \
      --right "Any member may contest a transaction" \
      --founder <rrn1-address> --founder <rrn1-address>   # and the rest
@@ -162,6 +167,10 @@ again, for a typo, a wrong founder address, or a founder who declines.
 `rrn governance charter-status` shows who has signed. Once the Charter is
 adopted, `--replace` is refused: a Charter changes only by amendment, and [no
 tool writes one](how-decisions-get-made.md#changing-the-charter).
+
+From then on `rrn status` shows the name as `community:`, and the app shows it
+too. Before the Charter is adopted the app shows the placeholder `rrn-phase0`,
+and vouches and listings signed then keep it.
 
 ### Name the station or not
 

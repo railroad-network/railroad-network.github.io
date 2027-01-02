@@ -51,7 +51,7 @@ no yet](#saying-no).
 If the app cannot check the proposal, it shows "This couldn’t be checked" and
 no button to confirm. The warning asks you to have your operator update the
 station, because a station that is too old cannot send the signed copy. You
-can still reject the proposal, which signs nothing.
+can still tap **Reject**, which asks first and signs nothing.
 
 ## What "Verified" means
 
@@ -103,11 +103,13 @@ for up to 21 days from the day the certificate was issued, by default. A few
 minutes after it runs out, `rrn wallet transactions` shows it as `expired`.
 
 **Reject does not cancel it.** When the receiver taps **Reject**, or
-**Decline** on a payment request, nothing is sent. Their phone marks the
-payment **Cancelled**, but it is not, and you are not told. The station still
-holds it, and it can still be confirmed until it runs out. If the app is closed
-and opened again, it asks them about it again. If you paid by mistake, ask them
-not to confirm it. The app cannot say no yet.
+**Decline** on a payment request, the app asks first: **Leave this payment
+unconfirmed?** or **Leave this request unpaid?** It says that nothing is sent,
+so you are not told, and that the payment ends by itself when it expires. If
+they tap **Yes, leave it**, the payment stays pending, and their phone stops
+asking them about it until the app restarts. It can still be confirmed until it
+runs out. If you paid by mistake, ask them not to confirm it. The app cannot say
+no to you yet.
 
 **After the receiver confirms,** you can only [contest
 it](contest-a-payment.md), inside the settlement window. After that, only a new

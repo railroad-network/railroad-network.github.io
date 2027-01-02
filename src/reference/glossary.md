@@ -27,7 +27,7 @@ on every holder's screen. Read aloud and matched between people before a
 holder contributes, because the request itself carries no proof of who is
 asking.
 
-**Charter.** A community's founding document: its id, principles, guaranteed
+**Charter.** A community's founding document: its name, principles, guaranteed
 rights, and founders, signed by the founders. Amendments chain to the version
 they replace.
 

@@ -8,6 +8,12 @@ sharpest capture lever in the system, so know what it does before you use it.
 > tried on a real phone. What follows describes the app as it is built from its
 > source code.
 
+**Asking for an emergency does not call for help.** If someone is in danger,
+call or go to people now. No phone rings: members see a request only if they
+open the app and go to Emergencies. The app says so under **This does not call
+for help.**, when you ask and on the Emergencies screen while a request
+waits.
+
 **Know this first.** Declaring an emergency decides nothing by itself. It
 freezes the Charter, warns members, and lets them propose
 [measures](#measures-under-an-emergency) that are decided in a day.
@@ -172,9 +178,20 @@ seconds:
 rrn governance emergency-status
 ```
 
-An operator who signs at the station is not told either:
-`rrn governance emergency-declare` and `emergency-cosign` answer `pending` for a
-request the limits have just stopped. Look at that list after you sign.
+An operator who signs at the station is told at once.
+`rrn governance emergency-declare` and `emergency-cosign` say what came of the
+signature:
+
+| It answers | Meaning |
+| --- | --- |
+| `in force` | The emergency has taken force. |
+| `waiting: 2 of 3 signed` | It still needs signatures. The numbers are yours. |
+| `ended` | A request to end has enough signatures. |
+| `stopped by the limits: too many renewals in a row` | Too many have followed each other. |
+| `stopped by the limits: over 14 days of emergencies declared in a row` | Their declared days would add up to more than 14. |
+
+A stopped request takes no more signatures. `emergency-lapse` says `the
+emergency has ended` when asking was already enough to end it.
 
 **A rehearsal is a real emergency.**
 
