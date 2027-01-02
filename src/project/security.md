@@ -36,14 +36,17 @@ each component and states plainly what is *not* mitigated:
 
 Some limitations worth knowing as a user:
 
-- **The phone checks what it signs, except for three dispute actions.**
+- **The phone does not check everything it signs.**
   Before you confirm a payment, rule as a juror, cast a ballot on an appeal or
   escalation, vote, or co-sign, the phone fetches the record's signed copy
   from the station and checks it, and the screen shows what that copy says. A
   founder signs the charter exactly as their screen shows it. Raising a
   dispute, responding to one, and opening an appeal or escalation still sign
-  over a payment as the station describes it, so for those three you trust
-  your station's operator. The command-line wallet checks the payment before it
+  over a payment as the station describes it, and so does asking for a new jury
+  on an equivocation case whose proof you are not shown. Marketplace steps,
+  such as asking about a listing, agreeing, and setting up or ending a contract,
+  are signed as the station describes them too. For all of these you trust your
+  station's operator. The command-line wallet checks the payment before it
   rules or votes; its `raise`, `respond`, `appeal` and `escalate` sign over the
   id you type without checking the payment. See the
   [mobile audit, 2026-10](https://github.com/railroad-network/mobile/blob/main/docs/security/audit-2026-10.md).

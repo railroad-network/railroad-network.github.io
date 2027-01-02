@@ -8,6 +8,10 @@ governance and disputes have nothing to stand on.
 This page is the organizer's half. The operator's half, standing up the
 station and pairing phones, is [Run a station](../operators/run-a-station.md).
 
+> **No version of the app is published yet.** Until one is, only the
+> [command-line wallet](../members/using-a-computer.md) works, and it cannot
+> sign a Charter. So the founding ceremony below cannot be held yet.
+
 ## Choose your founders
 
 Founders matter beyond ceremony. Standing is earned through vouches and trade,
@@ -37,9 +41,9 @@ you retire the key. With one founder's key gone:
 | Five | Yes. A second lost key stops it. | Three | Two, who must agree |
 
 A dispute needs two judges who rule the same way. Where only one is left, no
-community vote can be asked for either. **A founder who has only the app cannot
-judge at all today** (see [Disputes](disputes.md)), so if your founders all use
-the app, a disputed payment stands however many of them there are.
+community vote can be asked for either. A founder judges in the app like any
+member: a case waits for them on the Home screen. Nobody outside the case hears
+of it, so ask founders to open the app every few days.
 
 The table is for a young community, where only the founders can vote yet. A
 proposal needs three co-signers, or two where only three can vote, and its
@@ -105,8 +109,10 @@ There are two ways to found. Use the second.
 **Solo bootstrap.** One command at the station makes the station's own wallet
 the sole founder. Quick, and fine for a technical trial. It is also the only
 setup in which an [emergency](emergencies.md#what-works-today) can take force.
-But it makes the operator the whole grace-period electorate, which is not a
-founding story a real community should tell.
+But the station's wallet can never anchor anyone, so the community never leaves
+[bootstrap grace](how-decisions-get-made.md#bootstrap-grace): nobody in it
+becomes established, and the operator stays the only voter and juror. Do not
+use it for a real community.
 
 **The founding ceremony.** Founders keep their keys on their own phones and
 sign there. The operator opens the ceremony from the station, declaring the
@@ -143,7 +149,9 @@ sign, this founding cannot finish. So:
    signing.** One founder refusing is not enough: the Charter publishes once
    three quarters have signed.
 5. If something is wrong, have the operator stop the station, put the backup
-   back, start the station and begin again:
+   back, start the station and begin again. On Linux, stop it with `sudo
+   systemctl stop rrn-station`, and after the restore start it with `sudo
+   systemctl start rrn-station` instead of `station run`:
 
    ```sh
    station restore before-charter.rrnbak --force
@@ -168,7 +176,6 @@ nobody can start a proposal.
 
 The exact commands are in the operator's runbook under
 [Found the community](https://github.com/railroad-network/station/blob/main/docs/community-setup.md#part-3--found-the-community).
-Where the runbook and this site differ about what works today, go by this site.
 
 ## The first weeks
 

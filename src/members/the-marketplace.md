@@ -23,13 +23,13 @@ needs can be matched to offers without guessing at words.
 ## Offering something
 
 A **listing** is a signed offer: a surface, a category, a title, a
-description, a price in Commons, availability, and optionally an expiry and
-requirements. Requirements let you say that only members above a certain
+description, a price in Commons, availability, and optionally requirements. Requirements let you say that only members above a certain
 standing, or only members of this community, may take it up.
 
-After publishing you can change the price, description, availability, and
-expiry. You cannot change the surface, category, title, or requirements;
-those are what the listing *is*. Close a listing when it no longer applies. A
+After publishing you can change the price, description, and availability. You
+cannot change the surface, category, title, or requirements; those are what the
+listing *is*. The app publishes a listing with no expiry and cannot set one, so
+it stands until you close it, or until a counted stock sells out. Close a listing when it no longer applies. A
 change or a close applies to later inquiries only: see
 [What a change does not undo](#what-a-change-does-not-undo).
 
@@ -48,10 +48,12 @@ You can **browse** the listings by surface, category, words, price cap, and the
 provider's minimum standing. Search takes plain words. A listing matches if its
 title, description, or category has any of them, and punctuation or words such
 as `OR` have no special meaning. A search holds at most 256 bytes and 32 words,
-and the app says when yours is too long. Or you can post a **need**: a
-category, a quantity, the most you will pay, and how long the need stands. The
-station then shows you the **matches**, the listings that answer it, and keeps
-matching as new listings appear.
+and the app says when yours is too long.
+
+The station also keeps **needs**: a category, a quantity, the most someone will
+pay, and how long the need stands, with the **matches**, the listings that
+answer it. Only the operator's console can post one. The app and the members'
+command-line wallet cannot.
 
 ## Agreeing a price
 
@@ -62,7 +64,9 @@ closes it as **agreed**, at a price, or **declined**. A message holds at most
 4,096 bytes; the app says when yours is too long and does not send it.
 
 The inquiry is the place to sort out details: when, where, how many. Nothing
-moves until it is agreed.
+moves until it is agreed. **The app does not tell you about a new message.**
+Look under **Community → Inquiries**: a conversation closes after seven quiet
+days.
 
 ### What a change does not undo
 
@@ -97,6 +101,10 @@ payment. The contract records the terms, and the station charges the buyer each
 time a period falls due. Either party can end a contract early, with its notice
 and any early exit fee.
 
+**A member cannot offer a regular service.** The app has no way to write one,
+and the members' command-line wallet has no marketplace. Only the operator's
+console can, with `rrn list --every`. A member can sign up to one.
+
 **Look at the notice before you sign up.** The seller chooses it, and it can be
 as long as 366 days. The app shows it, with any early exit fee, on the listing
 and above **Set up recurring contract**.
@@ -111,11 +119,8 @@ and above **Set up recurring contract**.
 
 The seller's **yes lasts seven days**. The buyer sets up the contract in that
 time, or asks again. Until the buyer has set it up, the seller can take the yes
-back. So say yes only when you mean to hold the place for a week.
-
-**The phone app shows neither the date nor a button to take a yes back.** A
-buyer who tries after seven days is only told that it did not work; ask the
-seller again. A yes that was taken back shows in the app as declined.
+back. In the app you see **Sign up by** with the date, and the inquiry shows it
+if the seller took the yes back.
 
 ### If the other person has been removed
 
@@ -134,9 +139,9 @@ If you are the one who was removed, your phone may no longer reach the station,
 and then you cannot stop your own charges. Ask the other side to end the
 contract.
 
-**The phone app does not say this yet.** End the contract the usual way. The
-app still warns you about notice and a fee, and neither applies. It has no
-button on a contract that is already under notice.
+When you may, the app says **You may end this now, with no notice and no fee**
+on the contract, and why. Tap **End this contract**. The button is there on a
+contract that is already under notice too.
 
 ## Rules of the road
 
@@ -161,7 +166,7 @@ The operator has the marketplace at the station console, under `rrn`: `list`,
 wallet. For a regular service that wallet offers, `rrn show-inquiry
 <inquiry-id>` shows the sign-up deadline as `sign_up_by`, in Unix seconds, and
 `rrn inquiry-close <inquiry-id> --outcome declined` takes the yes back. The
-members' command-line wallet has no marketplace, and the app cannot yet post a
+members' command-line wallet has no marketplace, and the app cannot post a
 need. The [command reference](../reference/cli/rrn.md#rrn-list) has every
 option.
 

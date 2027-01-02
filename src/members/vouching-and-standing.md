@@ -41,10 +41,9 @@ who already has one. Vouching for that key then costs you.
 - **Nobody tells you, and there is no appeal in the app.** Ask your operator,
   who can enroll the key again if they were wrong.
 
-**The phone app does not warn you of this before you sign.** It still asks for
-**Reputation to stake** and shows your number when you review and sign. Nothing
-reads it: what you can lose is fixed. The command-line wallet says what a vouch
-could cost only once you have given it, so decide first.
+**Before you sign,** the app tells you to vouch only for a real, separate
+person, and what a fake would cost you. The command-line wallet says what a
+vouch could cost only once you have given it, so decide first there.
 
 The rule is
 [ADR-0051](https://github.com/railroad-network/station/blob/main/docs/adr/0051-vouching-for-a-fake-costs-standing.md).
@@ -77,8 +76,10 @@ then vouch. If you vouched too early, vouch again.
 
 Once a vouch counts, it goes on counting even if your standing later falls.
 
-The command-line wallet tells you when a vouch does not count yet, or never
-will. The phone app does not say.
+The app tells you after you vouch, and under **Community → Vouches I've made**:
+a vouch reads **Counts**, **Waiting to count**, **Not counting** or **Never
+counts**. The command-line wallet tells you when you give a vouch that does not
+count yet, or never will.
 
 To vouch, meet the person:
 

@@ -26,8 +26,8 @@ Railroad Network is built in phases, each meant to be useful on its own.
 - Charter founding ceremony, co-signing, voting, statutes. Starting a proposal
   is [limited](#what-does-not-work-yet).
 - Jury disputes by sortition, escalation, appeal, equivocation cases. A
-  dispute is shown only to the people in it. The
-  [limit below](#what-does-not-work-yet) on who can rule applies.
+  dispute is shown only to the people in it. Members rule, appeal and vote from
+  the app or the command-line wallet.
 - Every window and electorate anchored on the station's admission clock, so a
   device's clock cannot move a deadline.
 - Offline signing into a durable outbox, headroom certificates, delivery by
@@ -55,12 +55,17 @@ Railroad Network is built in phases, each meant to be useful on its own.
 
 ## What does not work yet
 
+- **No version of the app is published.** Until one is, there is no app to
+  install, and only the command-line wallet works. What these guides say about
+  the app describes it as it is built from its source code.
+- **Not every screen of the app has been tried on a real phone.**
 - **Members cannot start a proposal, and no tool changes a Charter.** Only the
   station can start a proposal, and only in some communities. See [Who can start
   a proposal
   today](../organizers/how-decisions-get-made.md#who-can-start-a-proposal-today).
 - **Emergency powers are out of reach for most communities.** Members cannot
-  declare or co-sign one. See
+  declare or co-sign one, and the app shows neither a declaration nor that an
+  emergency is in force. See
   [Emergencies](../organizers/emergencies.md#what-works-today).
 - **The phone app cannot sign while the station is out of reach.** Sending,
   confirming, voting, and contesting from the app need the station reachable;
@@ -71,29 +76,15 @@ Railroad Network is built in phases, each meant to be useful on its own.
   [command-line wallet](../members/using-a-computer.md); the phone screens are
   not written. The app also cannot make a payment voucher or confirm from one,
   and cannot read a payment note.
-- **The phone app cannot judge a contested payment.** Nothing in it tells a
-  member that they were called to a jury, and it opens a dispute only from your
-  own payments. The same holds for a vote on an appeal. The command-line wallet
-  can do both. Where the called jurors use the phone app, expect a dispute to end
-  with the payment standing. Equivocation cases can be ruled on from either.
-- **The next version of the app is not published.** No version of the app has
-  been published yet. The next one shows the cases that need you, lets you
-  answer, rule, appeal and vote, and can send one notification that a case needs
-  you. It also shows when a seller's yes to a regular service runs out, lets the
-  seller take it back, and says when you may leave a removed member's contract
-  at once. It says whether a vouch you made counts, asks for no stake and says
-  what vouching for a fake would cost. When you recover an identity from the
-  first screen, it asks whether somebody else could open the old phone. It says when your phone is blocking
-  the notifications you asked for. When your station takes no more from you for
-  now, it says so and when you can try again. The rest of this site describes the app
-  before these changes.
-- **The phone app does not show some newer rules about vouching.** It does not
-  say whether a vouch counts yet or what it could cost you, and it still asks
-  for a stake that nothing reads. The next version changes all three.
-- **Three dispute actions in the app trust the station's description.**
-  Raising a dispute, responding to one, and opening an appeal or escalation
-  sign over a payment the phone has not checked. Confirming, ruling, ballots,
-  votes, and co-signs are checked. See
+- **The app leaves some things out.** For a Charter amendment it shows the
+  proposal's text, not what would change. It does not tell a member about a new
+  proposal to vote on or a new marketplace message. It cannot post a marketplace need, offer a
+  regular service, set a listing's expiry, or attach a fingerprint of evidence
+  to a dispute. The balance it shows leaves out pending payments.
+- **The app does not check everything it signs.** Raising or answering a
+  dispute, opening an appeal or escalation, asking for a new jury on a case
+  whose proof you are not shown, and marketplace steps sign what the station
+  describes. Confirming, ruling, ballots, votes, and co-signs are checked. See
   [Security and audits](security.md#the-threat-model).
 - **No federation.** Communities cannot see or trade with each other.
 - **No Tier 3 or higher.** Payments of 50 Commons and up are refused.

@@ -22,25 +22,28 @@ shows a `radio adapter` line.
 Work in this order.
 
 **1. Read the log.** `station run` writes it to the terminal it runs in. Under
-the [systemd unit](run-a-station.md#surviving-reboots) it is in the journal:
+the Linux [service](run-a-station.md#surviving-reboots) it is in the journal:
 
 ```sh
 systemctl status rrn-station
-journalctl -u rrn-station -n 50
+sudo journalctl -u rrn-station -n 20
 ```
 
 A station that started well says `Listening for mobiles`. One that did not ends
-with `Error:` and, mostly below `Caused by:`, the reason. With the unit, it
-tries a few times and may then stop. After you have fixed the cause, run
-`sudo systemctl reset-failed rrn-station` and
-`sudo systemctl start rrn-station`.
-
-**2. Become the user the station runs as.** The commands and paths from here on
-are that user's. With the unit above:
+with `Error:` and, mostly below `Caused by:`, the reason. The service tries a
+few times and may then stop. After you have fixed the cause:
 
 ```sh
-sudo -u railroad -Hs
+sudo systemctl reset-failed rrn-station && sudo systemctl restart rrn-station
 ```
+
+**2. Become the user the station runs as.** On Linux:
+
+```sh
+sudo -iu railroad
+```
+
+The commands and paths from here on are that user's. On macOS, stay as yourself.
 
 **3. Ask the station.**
 
@@ -58,12 +61,14 @@ directory.
 out.
 
 **5. Before you repair anything, copy the data directory** to another disk, with
-the station stopped. With the unit, run `sudo systemctl stop rrn-station` from
-your own account first.
+the station stopped. On Linux, from your own shell:
 
 ```sh
-cp -a ~/.railroad/station <another-disk>/station-before-repair
+sudo systemctl stop rrn-station
+sudo cp -a /var/lib/railroad/.railroad/station <another-disk>/station-before-repair
 ```
+
+On macOS, `cp -a ~/.railroad/station <another-disk>/station-before-repair`.
 
 Skip this step if the disk is full. **Skip it too with the [encrypted
 profile](encrypted-at-rest.md):** the unlocked volume sits inside the data
@@ -73,9 +78,10 @@ directory, so the copy would not be encrypted.
 
 | The log ends with | Cause | What to do |
 | --- | --- | --- |
-| ``open wallet (wrong passphrase, or run `station init` first)`` | The passphrase is wrong. It is the one from `station init`, not the machine's login. | Try again. Lost it? [Key recovery](backups-and-key-recovery.md), today. |
-| `read passphrase` | A service started the station without `RRN_PASSPHRASE`, and there is no terminal to ask. | Check the file that `EnvironmentFile=` names. |
-| ``no wallet at …: run `station init` first`` | It is looking in the wrong data directory. | **Do not run `init`** if you already have a station. Check `--data-dir` and the user the service runs as. |
+| ``open wallet (wrong passphrase, or run `station init` first)`` | The passphrase, typed or in the file, is wrong. It is the one from `station init`, not the machine's login. | Try again. Lost it? [Key recovery](backups-and-key-recovery.md), today. |
+| `open the passphrase file …`, then `No such file or directory` or `Permission denied` | The service cannot read `/etc/railroad/passphrase`. | [Store the passphrase](run-a-station.md#surviving-reboots) again, and `chown` it to `railroad`. |
+| `passphrase file must be mode 0600` | Others can read the file. | `sudo chmod 600 /etc/railroad/passphrase` |
+| ``no wallet at …: run `station init` first`` | It is looking in the wrong data directory. | **Do not run `init`** if you already have a station. Check `--data-dir`, and that you are in the station shell. If the station was set up under another account, [use that account](run-a-station.md#update-the-station). |
 | `another station process is using …; stop it first` | A station is already running there. | Use that one, or stop it first. Never delete `station.lock`. |
 | `bind mobile listener` or `bind peer listener`, then `Address already in use` | Another program holds the port. | Stop it, or change the port in `config.toml`. |
 | `load config`, then `malformed config at …` | A mistake in `config.toml`. The message gives the line. | Correct that line. |
@@ -105,7 +111,9 @@ There is no repair command. Ignore `or a replica` in that message: use a backup.
    station restore <archive> --force
    ```
 
-   With the encrypted profile, do not restore over the data directory: follow
+   On Linux, put the archive where `railroad` can read it first, as [the
+   restore steps](backups-and-key-recovery.md#backups) show. With the encrypted
+   profile, do not restore over the data directory: follow
    [its own steps](encrypted-at-rest.md#backups-under-this-profile).
 4. **Do not start the station yet.** Follow [After a
    restore](backups-and-key-recovery.md#after-a-restore), which starts it with
@@ -143,7 +151,7 @@ The station's log says nothing about the clock.
 phone and laptop. The app says `This phone’s clock and the station’s are more
 than five minutes apart`, and `rrn wallet` says `this computer's clock is more
 than 300 seconds away from the station's`. If the members' clocks are right,
-set the station's:
+set the station's, from your own shell:
 
 ```sh
 sudo date -s "2027-03-14 08:30"   # Linux: the real date and time, now
@@ -180,12 +188,11 @@ restore](backups-and-key-recovery.md#after-a-restore).
 | | Wrong IP. | Check the router, or `ip addr` on the station. |
 | | The station is not running: it stops at start when it cannot open the phone port. | Read the start-up error. See [Station and daemon](#station-and-daemon). |
 | Pairing codes do not match | Something else answered in the station's place. | **Do not pair.** Identify the machine that owns that IP before pairing anyone. |
-| The app says the station "couldn't be verified" | Same as above: the endpoint cannot prove it holds the station key. | Refuse. |
+| The app says "Couldn’t verify that station" | Same as above: the endpoint cannot prove it holds the station key. | Refuse. |
 | `station pair-mobile` lists nothing | The phone has not sent its request yet, or sent it to a different machine. | Have the member tap Join again while you watch. |
 | | The request is more than 5 minutes old and expired, or the device has not finished the handshake yet. | Have the member pair again. Each attempt shows a new code. |
 | A member's phone or laptop was stolen | Someone may hold the key. | `station unpair` at once, then [decide whether to retire the key](pair-phones-and-wallets.md#when-a-phone-is-lost-or-a-member-leaves). |
 | A member lost their phone and cannot get the key back | The old key is still enrolled. | [Unpair it and retire it](pair-phones-and-wallets.md#when-a-phone-is-lost-or-a-member-leaves), then enroll the new one. |
-| The phone says "pairing protocol v1 is retired; update the app" | The app was built before 28 December 2026. | Give the member a current app and install it over the old one. |
 | `station pair-mobile` says "the code does not match the pending request" | A typo, the wrong address, or the code is from an older attempt. | Read the code off the device again and retype it. If it still does not match, treat it like codes that do not match: **do not pair.** |
 | A wallet on a laptop refuses a pairing reply, or says a receipt is not from its station | The address the wallet names is not this station's. | Compare `rrn whoami` with `rrn wallet station`. The member changes it with `rrn wallet station rrn1…`, then pairs and syncs. No new wallet is needed. |
 
@@ -196,14 +203,13 @@ See [Pair phones and wallets](pair-phones-and-wallets.md).
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
 | No notifications while the app is closed | Battery optimisation, or *Sync while the app is closed* is off. | The three-step setup in [Keeping phones in sync](keeping-phones-in-sync.md). |
-| Phone quiet for days, then a flood when opened | The vendor's app-killer is suppressing wakes. | The per-vendor table on that page. |
+| Phone quiet for days, and catches up only when opened | The vendor's app-killer is suppressing wakes. | The per-vendor table on that page. |
 | Phone quiet overnight on a shelf, current when picked up | Wi-Fi sleeps and the phone falls back to mobile data. | A "keep Wi-Fi on during sleep" setting. |
 | A previously fine phone goes quiet | An OS update or a "battery review" reset the exemption. | Re-walk the setup. |
-| A phone gets nothing new after you restored the station | Its app is older than the fix for a restored log. | Install a current app. See [After you restore the station](keeping-phones-in-sync.md#after-you-restore-the-station). |
 | A **Connecting…** pill on cold start | Normal: the app is re-establishing its subscription. | Wait a second. |
 | **Offline** that persists on the right Wi-Fi | The station is unreachable from the phone. | Work the pairing table above. |
 | The member force-stopped the app "to fix it" | Force-stop disables all background wakes until the app is opened. | Open the app. Tell them not to. |
-| Nothing appears even in the foreground | Not a background problem at all. | Pairing and Wi-Fi, above. |
+| Nothing updates even with the app open | Not a background problem at all. | Pairing and Wi-Fi, above. |
 
 ## Signing on the phone
 
@@ -241,7 +247,7 @@ link, ask the member for the code and text under it.
 | A payment of 50 Commons or more is refused | Tier 3 is not served. Refused, never shrunk. | Split it into smaller payments over time. |
 | A confirmed payment sits as pending for a day or two | The settlement window. Normal. | Nothing. Tier 1 settles after 24 hours, Tier 2 after 48. |
 | A payment never settles | Someone contested it. | `rrn dispute list`. Every path resolves or lapses on its own, within 21 days. |
-| A vouch has not made anyone established | Their own standing is not 2.0 yet, the vouch is waiting for its giver, or it was given before both had joined. | `station enroll --list` shows who is established. `rrn wallet vouch` says whether a vouch counts only as it is given. See [Vouch early](../members/vouching-and-standing.md#vouch-early). |
+| A vouch has not made anyone established | Their own standing is not 2.0 yet, the vouch is waiting for its giver, or it was given before both had joined. | `station enroll --list` shows who is established. In the app the giver sees each vouch's state under **Vouches I've made**; `rrn wallet vouch` says it only as the vouch is given. See [Vouch early](../members/vouching-and-standing.md#vouch-early). |
 | A buyer cannot set up a contract for a regular service | The seller's yes is more than seven days old, or was taken back. | The buyer asks again. |
 | `rrn wallet sync` says `Another copy of your key has signed` | A second copy, a restored wallet or a payment from the member's phone. If none of those was them, someone else has the key. | The member follows [Use one copy of your wallet](../members/using-a-computer.md#use-one-copy-of-your-wallet). If it was not them, [end the key](pair-phones-and-wallets.md#when-a-phone-is-lost-or-a-member-leaves). |
 | `rrn wallet` stops with `UNIQUE constraint failed` | An older `rrn`, with a copy that fell behind twice. | Update `rrn`, then `rrn wallet sync`. |
@@ -291,7 +297,7 @@ receipt. See [The courier desk](courier-desk.md) for the full table.
 | The sidecar reads `degraded` | Usually a version mismatch (only `1.5.x` is accepted), or `rnsd_path` does not point at `rnsd`. | Run `scripts/reticulum/install.sh` as the station's user, set the paths it prints, and restart. The station keeps running without it. |
 | The `radio adapter` line reads `restarting` | The adapter exited, or the station could no longer hear it. The station restarts it. | Read the reason on the line. Check `adapter_script` and `adapter_python`. |
 | The station runs but no radio interface appears | `[lora.rnode]` absent, or the generated Reticulum config predates it. | Set the section; delete the generated config so it is rewritten. See [Radio and text message](radio-and-sms.md). |
-| No serial port, or permission denied | The user is not in the serial group. | `sudo usermod -aG dialout $USER`, log out and in. |
+| No serial port, or permission denied | The user that runs the station is not in the serial group. | On Linux, from your own shell: `sudo usermod -aG dialout railroad`, then `sudo systemctl restart rrn-station`, and open a new station shell. |
 | Two radios see no path to each other | Frequency, bandwidth, or spreading factor differ. | They must match exactly on every node. |
 | SMS does nothing though `[sms]` is enabled | There is no modem gateway yet. | Expected. SMS cannot be switched on today. |
 
@@ -299,10 +305,9 @@ receipt. See [The courier desk](courier-desk.md) for the full table.
 
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
-| `station run` exits right after a reboot | The volume is locked. | `station status`, then `station unlock` with a quorum of holders. |
-| A systemd unit crash-loops after a reboot | Same. `Restart=always` retries before anyone can run the ceremony. | Use `Restart=on-failure` and start the unit after the ceremony. Expected behaviour. |
+| `station run` exits right after a reboot | The volume is locked. | In the station shell: `export PATH="$PATH:/usr/sbin"`, `station status`, then `station unlock` with a quorum of holders. |
+| The service gives up after a reboot | Same. It tries before anyone has run the ceremony. | Expected. Run the ceremony, then `sudo systemctl reset-failed rrn-station && sudo systemctl start rrn-station`. |
 | A holder's fingerprint does not match the console | Someone else is running a ceremony against your holders, or the holder scanned an old request. | **Stop.** Start a fresh `station unlock` and compare again. |
-| A holder's phone shows a shorter code than the console's 16 characters | The holder's app is older than version 1.1, which predates the current fingerprint. | The holder must not respond until they install version 1.1 or later; see [Encrypted at rest](encrypted-at-rest.md). |
 | A holder's phone says it is not holding a piece for this | They scanned a shard for a different key, or never scanned one. | `station vmk status` shows the real holder set. Re-issue with `station vmk refresh`. |
 | `encrypt-in-place` refuses to run | The station is already encrypted. | A rotation is a fresh migration; see [Encrypted at rest](encrypted-at-rest.md). |
 | `station status`, `station run`, or `encrypt-in-place` refuses, naming a half-built container | An earlier migration stopped before its key shares were confirmed. The plaintext station is intact. | If `encrypt-in-place` is still waiting in another terminal, answer it there or press Ctrl-D. Otherwise run the teardown that `station status` prints, then migrate again with every holder present. |

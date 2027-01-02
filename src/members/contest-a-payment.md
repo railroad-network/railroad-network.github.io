@@ -6,12 +6,10 @@ all. If the payment is still in its settlement window, you can **contest**
 it. This page is the member's side. The full rules are under
 [Disputes](../organizers/disputes.md).
 
-> **Do not count on a contest to get your money back yet.** A jury has to rule.
-> The [command-line wallet](using-a-computer.md#disputes-from-a-laptop) tells a
-> juror about the case and lets them rule. The phone app does not: the next
-> version will, and no version is published. So where jurors use the phone app,
-> expect a dispute to end with the payment standing. Check before you confirm,
-> and if something is wrong, agree a payment back with the other person.
+> **A jury has to act in time.** A case is decided only if two called jurors
+> give the same ruling within 14 days. Otherwise the payment stands. So check
+> before you confirm, and if no jury decides, agree a payment back with the
+> other person.
 
 ## When you can
 
@@ -60,9 +58,12 @@ ruling. Once the jury has ruled, the people in the dispute see the count, but
 no member is told who the jurors were or how each one ruled. In a small
 community people can still guess.
 
-Once the case closes, only the two of you can still read it, with `rrn wallet
-dispute show <tx-id>`. The app does not show a closed case; the payment's own
-screen shows how it came out. The records stay in the community's history.
+Once the case closes, only the two of you can still read it. The app lists it
+under **Your cases** on the Home screen for 14 days. After that the app has no
+way to open it: reading it then takes the [command-line
+wallet](using-a-computer.md) with your key on a computer, and `rrn wallet
+dispute show <tx-id>`. So note the result within those 14 days. The records
+stay in the community's history.
 
 **Whoever runs the station sees everything,** including how each juror voted.
 So does anyone who hosts a read-only copy of the station or can open a backup.
@@ -71,11 +72,17 @@ See
 
 ## If someone contests yours
 
-In the app, nothing notifies you. The payment shows as **Disputed** in your
-History. Open it and tap **View dispute**. The app shows what each side wrote
-only after it has checked on your phone that the person signed it for this
-payment. With the command-line wallet, `rrn wallet sync` ends with a line for
-each case that waits for you.
+The app lists the case on your Home screen under **Waiting for you**, with the
+date to answer by. With notifications and **Sync while the app is closed** on,
+it can also notify you, but phones often stop that, so open the app to check.
+That switch keeps a second copy of your key on the phone, which opens without
+your passphrase. Read [what it
+costs](../operators/keeping-phones-in-sync.md#the-per-phone-setup) before you
+turn it on.
+The payment shows as **Disputed** in your History too: open it and tap **View
+dispute**. The app shows what each side wrote only after it has checked on your
+phone that the person signed it for this payment. With the command-line wallet,
+`rrn wallet sync` ends with a line for each case that waits for you.
 
 You can file one **response**. You do not have to, but the jury is called as
 soon as you answer, or after two days if you do not. Keep it factual: it is
@@ -138,8 +145,7 @@ vote before your two days end.
 - You have **two days** from the ruling to appeal. In the app, use **Appeal to
   the community** on the dispute screen. From the command-line wallet, look at
   the case with `rrn wallet dispute show <tx-id>`, then run `rrn wallet dispute
-  appeal <tx-id>`, which signs without asking. The app may offer the button to
-  both of you, but the station takes an appeal only from the side that lost.
+  appeal <tx-id>`, which signs without asking. Only the side that lost can.
 - The vote runs **five days** from the appeal.
 - **The ruling stands** unless more members vote against it than for it, at
   least three vote against it (two where fewer than five can vote), and those
@@ -154,25 +160,26 @@ dispute escalate <tx-id>`. Cancelling the
 payment then takes the same votes, so it rarely happens. A dispute can go to
 the community only once, so the station does not open the vote while fewer than
 two members can vote. It refuses, and either of you can ask again before
-day 14. The app does not yet say that this is the reason.
+day 14.
 
 **The cost:** until two members can vote, neither of you can end the dispute
 early, and the payment stays frozen until day 14.
 
-**Who can vote on it today:** members with the command-line wallet, which lists
-the vote. The phone app does not. Where most members use the app, expect the
-jury's ruling to stand.
+Members who can vote find the case under **Waiting for you** in the app, or
+with `rrn wallet sync`.
 
 ## If you are called as a juror
 
 You may be called for a dispute you have nothing to do with.
 
+- **In the app,** the case appears on your Home screen under **Waiting for
+  you**, with the date to rule by. Open it, read what each side wrote, choose
+  **Cancel the payment** or **Let the payment stand**, and confirm your choice.
+  A ruling is final. A vote on an appeal works the same way.
 - **With the command-line wallet,** `rrn wallet sync` and `rrn wallet dispute
   list` tell you. Read the case with `rrn wallet dispute show <tx-id>`, then run
   `rrn wallet dispute rule <tx-id> cancel` or `stand`. A vote on an appeal works
   the same way, with `vote` in place of `rule`.
-- **With the phone app,** nothing tells you, and you cannot act on it: the app
-  opens a dispute only from your own payments.
 
 [Equivocation cases](../organizers/disputes.md#equivocation-cases), where
 someone spent past a certificate's limit, are different. You can rule on those
@@ -183,7 +190,7 @@ in the app and from the command-line wallet.
 - **Look at pending payments each day** while the community is new. The
   window is short by design.
 - **Contest, then talk.** Contesting costs you nothing, even if the dispute
-  does not succeed, and it puts your complaint on record. Where jurors cannot
-  rule, the fix that works is a payment back that the two of you agree.
+  does not succeed, and it puts your complaint on record. Where no jury
+  decides, the fix that works is a payment back that the two of you agree.
 - **Confirm carefully in the first place.** Confirming is the moment you put
   your standing behind the trade.

@@ -7,6 +7,9 @@ once. Each has a prepared exit, but only if you prepare it **before** the
 failure. Both preparations together take about fifteen minutes. Do them the
 day you found the community.
 
+On Linux, type the `station` commands here in the station shell, `sudo -iu
+railroad` (see [Run a station](run-a-station.md#1-build-the-software)).
+
 ## Backups
 
 ```sh
@@ -16,7 +19,12 @@ station backup
 Safe to run while the station is serving. It verifies your passphrase, then
 writes a single **encrypted** archive, `station-backup-<timestamp>.rrnbak`,
 bundling the wallet, the ledger, the paired-phones list, and the config. Use
-`--out` to choose where.
+`--out` to choose where. In the Linux station shell it lands in
+`/var/lib/railroad`. From your own shell, take it out to copy it elsewhere:
+
+```sh
+sudo install -o "$USER" -m 600 /var/lib/railroad/station-backup-<timestamp>.rrnbak .
+```
 
 Because the archive is encrypted it is safe to copy anywhere: a USB stick in a
 drawer, another machine, a cloud drive. What is not safe is keeping the only
@@ -35,8 +43,17 @@ A pilot-grade routine:
   rm -rf /tmp/restore-drill
   ```
 
-To restore for real after losing a machine: build the software on the new
-machine, then
+To restore for real after losing a machine: build and install the software on
+the new machine. On Linux, stop the service if it runs, and put the archive
+where `railroad` can read it, from your own shell:
+
+```sh
+sudo systemctl stop rrn-station
+sudo install -o railroad -g railroad -m 600 <archive> /var/lib/railroad/
+sudo -iu railroad
+```
+
+Then:
 
 ```sh
 station restore <archive>
@@ -69,8 +86,7 @@ The archive does not hold the key-recovery package, so run
 7 December 2026 is unsigned. It still restores with the passphrase, with a
 warning.
 
-An app built before 1 January 2027 may stop receiving updates from a restored
-station. See
+Phones notice a restored station by themselves. See
 [After you restore the station](keeping-phones-in-sync.md#after-you-restore-the-station).
 
 ### After a restore
@@ -85,20 +101,25 @@ revoke, with the date. The restored station does not remember them.
 End them again before members connect. These commands need the station running,
 so start it where members cannot reach it:
 
-1. Run `station restore` first. It can put back the `config.toml` from the
-   backup, so edit the file **after** it: set
+1. Restore first. `station restore` can put back the `config.toml` from the
+   backup, so edit the file **after** it: copy over anything you need, then set
    `[mobile] listen = "127.0.0.1:7500"`, and `[sidecar] enabled = false` if you
    use a radio. Take in no sheets yet.
-2. `station run`.
-3. For each key in your note, unpair it, then end it the same way as before:
+2. With the Linux service stopped, `station run` in the station shell.
+3. In a second station shell, for each key in your note, unpair it, then end it
+   the same way as before:
 
    ```sh
    station unpair <rrn1-addr>
    station enroll <rrn1-addr> --retire-key     # or --revoke-fake
    ```
 
-4. Put `listen` and the radio setting back, restart the station, and pair again
-   anyone who joined after the backup.
+4. Stop that `station run` (Ctrl-C) and put `listen` and the radio setting
+   back. Start the station again. On Linux that is `sudo systemctl start
+   rrn-station` from your own shell. On a new machine, or if the passphrase
+   changed, follow [Surviving reboots](run-a-station.md#surviving-reboots)
+   instead, which stores the passphrase and enables the service.
+   Pair again anyone who joined after the backup.
 
 **Regular services come back too.** A contract ended after the backup is running
 again, and the station charges the periods since. Tell members to check theirs
@@ -113,7 +134,11 @@ recovery**: its key is split into shards sealed to trusted members' phones. A
 threshold of them, cooperating in person, can reconstruct the key, which also
 unlocks any backup archive, passphrase or no passphrase.
 
-**Arm it** as soon as you have a few paired members you trust:
+**Only the app can hold a piece.** The command-line wallet cannot, and no
+version of the app is published yet. Until one is, this cannot be set up, so
+guard the passphrase.
+
+**Arm it** as soon as you have a few members with the app whom you trust:
 
 ```sh
 station recovery setup \
@@ -143,9 +168,16 @@ station recovery status              # the current roster
 station recovery show-shard <addr>   # re-display one holder's QR
 ```
 
-> **Phone holders need app version 1.1 or later.** The station shows a
-> 16-character code, and so does app 1.1. An older app shows a shorter code
-> that never matches, so a holder on it must decline until they update.
+On a Linux station, unless you use the encrypted profile, look first in
+`/etc/railroad/passphrase` (`sudo cat`) if the passphrase is only forgotten.
+Before you run either command below, stop the service. After the first, store
+the new passphrase and start the service, as in [Surviving
+reboots](run-a-station.md#surviving-reboots); with the encrypted profile, keep
+the passphrase off that disk. The second is a restore, so **do not start the
+station**: follow [After a restore](#after-a-restore). It does not adopt the old
+settings. It writes them to `config.toml.restored` in the data directory, and a
+new machine would start with the defaults, open to members. Before you start
+anything, `cp config.toml.restored config.toml` there and edit it.
 
 **Use it** the day the passphrase is gone. Gather a threshold of holders in
 one room:

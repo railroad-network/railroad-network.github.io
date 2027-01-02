@@ -18,9 +18,13 @@ Two things, and they are different:
 
 - **Your key.** Generated on your phone when you created the wallet. It is
   your identity. Lose every copy and the identity is gone.
-- **Your passphrase.** Encrypts the key on the phone. Fingerprint or face
-  unlock sits on top of it as a convenience; you still need the passphrase
-  after a restart, to export, and to help a friend recover.
+- **Your passphrase.** Encrypts the key on the phone. You enter it every time
+  you open the app. Fingerprint or face unlock, if you turn it on, is a second
+  lock in front of the wallet, not a replacement. **With it on, removing your
+  phone's screen lock leaves the app unable to open the wallet on that phone.**
+  You would have to [restore it](#if-your-phone-will-not-open-your-wallet) from
+  your circle or an export, so make one first. To remove the screen lock safely,
+  first turn off **Require biometrics to unlock** in the app's Settings.
 
 A backup here means a second way to get the **key** back. Nothing on this
 page backs up the passphrase. Write it down, on paper, and keep it somewhere
@@ -140,11 +144,6 @@ day they need you.
    you the one you just scanned. If they did, tap **Use the new piece**.
    Otherwise tap **Keep my current piece**. Swap enough real pieces for fakes
    and they cannot recover.
-
-   > An app older than version 1.1 files a shard without checking whom it is
-   > for and replaces a held piece without asking. Update first, and until you
-   > do, never scan a "new piece" you did not watch the owner make. A build
-   > from before 1 January 2027 may also keep a first piece without asking.
 5. **Keep your phone and your wallet.** The shard lives inside your wallet's
    secure storage. If you change phones or reset, it is gone; tell your
    friend so they can re-run setup.
@@ -166,11 +165,9 @@ member's new phone or laptop, or the station console for the station's key or
 its encrypted volume. Whichever it is, it shows a **request QR** and a
 **ceremony fingerprint**.
 
-> **You need app version 1.1 or later.** The ceremony fingerprint is
-> sixteen characters (`XXXX-XXXX-XXXX-XXXX`) and the same on every screen:
-> the station console, `rrn wallet`, and app 1.1. An older app shows a
-> shorter code that cannot match a laptop or station ceremony. A shorter
-> code that does not match is a mismatch: stop, and update the app.
+> **The codes must match.** The ceremony fingerprint is sixteen characters
+> (`XXXX-XXXX-XXXX-XXXX`), the same on every screen: the station console,
+> `rrn wallet` and the app. A code that does not match means stop.
 
 If the app says your phone cannot use the piece you hold, or that the piece
 would not open although your passphrase was right, tell your friend. They can
@@ -208,7 +205,10 @@ help or hinder.
    stolen](#if-your-phone-or-laptop-is-lost-or-stolen). You may need a new key
    instead of this walkthrough.
 2. On the new phone, at the welcome screen, tap **Recover an existing
-   identity**, then **From my recovery circle**.
+   identity**. The app asks **Could somebody else open your old phone or
+   laptop?** If you answer yes, or you are not sure, it tells you not to bring
+   this identity back. If nobody can, tap **No, nobody else can open it**, then
+   **From my recovery circle**.
 3. **Type your address**, the `rrn1…` string. Read it off your credential
    card, a friend's contact list, or the community list on someone else's
    phone. The app checks it is an address.
@@ -233,9 +233,11 @@ help or hinder.
    **re-pair** with the station as on your first day. Your address, balance,
    standing, and history are exactly as they were.
 
-A build from before 1 January 2027 cannot work around a wrong piece. Use a
-current one. If some of the pieces you scanned were not used, the app says so
-once your key is rebuilt; tap **Continue**. That is nobody's fault. If you have
+**If your old phone or laptop turns up later,** see [Erase the old
+one](#erase-the-old-one).
+
+If some of the pieces you scanned were not used, the app says so once your key
+is rebuilt; tap **Continue**. That is nobody's fault. If you have
 had more than one circle, give your current circle fresh pieces.
 
 Leaving the screen part way discards the gathered pieces, and your holders
@@ -255,6 +257,23 @@ fingerprint and reading the pasted responses. See
 **The station's own key** is protected the same way, with members as
 holders; the operator's side is
 [Backups and key recovery](../operators/backups-and-key-recovery.md).
+
+### Erase the old one
+
+After a recovery, your station knows your key, not the device, so it would
+accept the old phone or laptop again. If it turns up, erase the wallet on it.
+
+- **First** ask the people whose recovery pieces you hold there to set up their
+  circles again, and help anyone who is recovering now. Those pieces do not
+  come with you. From a laptop, also send anything it signed and never sent.
+- **On a phone,** open the app's Settings, then **Factory reset**. If you cannot
+  unlock the app, uninstall it. If you cannot unlock the phone, erase the whole
+  phone. On a laptop, delete the wallet's folder (`~/.railroad/wallet` unless
+  you chose another), and any backups and exports stored on that laptop. Keep the
+  ones you store elsewhere.
+- **Do not ask for the old phone to be unpaired** once your new one is paired.
+  The station unpairs by address, and both have yours, so it would cut off the
+  new one.
 
 ## Walkthrough: export your wallet
 
@@ -280,8 +299,11 @@ only to the old one.
 ### Restoring from an export
 
 **On a new phone:** at the welcome screen tap **Recover an existing
-identity**, then **From an exported wallet**, paste the exported text, enter
-the export's passphrase, then choose a new device passphrase and re-pair.
+identity**. Answer the question about who could open your old phone, as in the
+[recovery walkthrough](#walkthrough-rebuild-your-key-on-a-new-phone). Then tap
+**From an exported wallet**, paste the exported text, enter
+the export's passphrase, then choose a new device passphrase and re-pair. If
+your old phone turns up later, [erase it](#erase-the-old-one).
 
 **On a laptop**, into the command-line wallet:
 
@@ -398,8 +420,10 @@ founders at once: your seat stays while the founders hold the vote.
 - **Factory reset** in Settings erases everything the app stores on the phone:
   the wallet, every shard you hold for others, your station pairings, saved
   nicknames and preferences, and the background-sync copy of your key. It does
-  not tell the station, so ask your operator to unpair the phone. Factory reset
-  is for handing the phone on, not for troubleshooting.
+  not tell the station, so ask your operator to unpair the phone. **Except**
+  when you have already moved this identity to another phone: then [do not ask
+  for an unpair](#erase-the-old-one). Factory reset is for handing the phone on,
+  not for troubleshooting.
 - **Change passphrase** is in Settings. Re-export afterwards.
 
 ## If you use the command-line wallet

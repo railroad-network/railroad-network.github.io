@@ -66,8 +66,19 @@ in the `station` repo. This page is the map; that guide is the territory.
 You need **two** radios to test a link: one at the station, one at a peer. A
 board must carry a Semtech LoRa transceiver, be on the RNode firmware's
 supported list (LilyGO T-Beam and T3, Heltec LoRa32, RAK4631-class boards are
-common choices), and match your regional band on both ends. To flash a board,
-run these in a `station` checkout, as the user that runs the station:
+common choices), and match your regional band on both ends.
+
+On Linux, first give the account that runs the station the serial port, from
+your own shell:
+
+```sh
+sudo usermod -aG dialout railroad
+sudo systemctl restart rrn-station
+```
+
+To flash a board, run these in a `station` checkout, as the user that runs the
+station. On Linux that is the station shell, `sudo -iu railroad`, with its own
+clone of the repository in `/var/lib/railroad/station`:
 
 ```sh
 scripts/reticulum/install.sh
@@ -104,13 +115,13 @@ Then, in the station's `config.toml`:
 ```toml
 [sidecar]
 enabled = true                 # off by default
-rnsd_path = "/home/railroad/.local/share/rrn-reticulum/venv/bin/rnsd"
+rnsd_path = "/var/lib/railroad/.local/share/rrn-reticulum/venv/bin/rnsd"
 
 [lora]
 # An absolute path: the station resolves it against its working directory,
 # which is "/" under systemd.
-adapter_script = "/opt/railroad/station/scripts/reticulum/lxmf_adapter.py"
-adapter_python = "/home/railroad/.local/share/rrn-reticulum/venv/bin/python"
+adapter_script = "/var/lib/railroad/station/scripts/reticulum/lxmf_adapter.py"
+adapter_python = "/var/lib/railroad/.local/share/rrn-reticulum/venv/bin/python"
 
 [lora.rnode]
 port = "/dev/ttyACM0"          # the radio's serial port

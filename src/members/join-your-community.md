@@ -4,11 +4,6 @@ Joining is a short in-person ceremony between you and the community's
 operator. It proves to your phone that it is talking to the real station, and
 to the station that your phone is welcome. Do it face to face.
 
-> **Your app must be current to join.** An app built before 28 December 2026
-> cannot pair with an up-to-date station. It shows "pairing protocol v1 is
-> retired; update the app". Ask your operator for a newer
-> `app-release.apk` and [install it over the old one](install-the-app.md#updating).
-
 ## Before you start
 
 - You have [installed the app](install-the-app.md) and created a wallet.

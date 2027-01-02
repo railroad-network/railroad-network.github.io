@@ -5,8 +5,9 @@ holds a live connection to the station and everything is instant. The moment
 it goes to the background, and more so once Android kills the process, the
 phone is at the mercy of the operating system's power management. On many
 phones the factory settings quietly starve the app: no notifications, stale
-balances, members who miss vouches, payment confirmations, votes, and dispute
-deadlines.
+balances, members who miss vouches, payment confirmations, and dispute
+deadlines. Nothing here tells anyone about a proposal to vote on or a marketplace message:
+the app sends no notification for either.
 
 This page is for the operator onboarding members. It explains what the app
 does in the background, the two in-app switches and one system setting every
@@ -23,8 +24,10 @@ behaviour with unset expectations.
 **Foreground.** App open and unlocked. A live subscription to the station;
 new events arrive within seconds. Nothing on this page affects this.
 
-**Backgrounded.** App not on screen, process still alive. The app asks the
-system to wake it periodically, **at minimum every fifteen minutes**, and the
+**Backgrounded.** App not on screen, process still alive. **The app raises no
+notification from here on unless the member has turned on Sync while the app is
+closed**, whether the process is still alive or not. The app asks the system to
+wake it periodically, **at minimum every fifteen minutes**, and the
 system is free to space the wakes out further for an app it considers
 unimportant. Each wake runs one short pass: connect, pull whatever queued
 since the phone's last sync, raise a notification for each event the member
@@ -33,9 +36,8 @@ has asked about, sleep.
 **Killed or rebooted.** Android eventually kills every backgrounded process,
 and a reboot kills everything. The app registers a task that lets the system
 wake it even then, without it appearing on screen. But a freshly woken
-process has no unlocked wallet, and a sync request must be signed. So
-killed-app sync **only works if the member has opted in to background sync**,
-which provisions a special signing credential for the task.
+process has no unlocked wallet, and a sync request must be signed. The same
+switch, background sync, provisions a special signing credential for the task.
 
 Two things follow:
 
@@ -56,7 +58,7 @@ accepted. A declined prompt is fixed later under system Settings → Apps →
 Railroad Network → Notifications.
 
 **2. Turn on "Sync while the app is closed."** Same screen, under *Background
-sync*. This is the switch that makes killed-app and after-reboot sync possible
+sync*. This is the switch that makes notifications with the app closed possible
 at all. Flipping it does two things:
 
 - The app keeps a **second copy of the member's signing key**, encrypted under a
@@ -162,20 +164,19 @@ silence. It separates a misconfigured phone from normal cadence in one pass.
 
 If step 4 or 5 fails, work the vendor table and the network checks for that
 brand, then re-run. For a phone that still fails, have the member open the
-app. A backlog of missed notifications appearing at once means wakes are being
-suppressed: keep digging in the vendor's battery manager. Nothing appearing
-even in the foreground means it is not a background problem at all: check
-pairing and Wi-Fi in [Troubleshooting](troubleshooting.md).
+app. Opening it raises no notification, so look at History and the balance. If
+they catch up at once, wakes are being suppressed: keep digging in the vendor's
+battery manager. If nothing updates even with the app open, it is not a
+background problem at all: check pairing and Wi-Fi in
+[Troubleshooting](troubleshooting.md).
 
 ## After you restore the station
 
 A station restored from an older backup has a shorter log than some phones have
-already read. An app built after 31 December 2026 notices this and reads from
-the end of the restored log. It can take one extra wake. Anything the
+already read. The app notices this and reads from the end of the restored
+log. It can take one extra wake. Anything the
 restored station added before that first request is not sent as a notification,
-so ask members to open the app and check their History. An older app stops
-receiving updates until the restored log passes the place where it was. Hand out
-a current app.
+so ask members to open the app and check their History.
 
 ## Setting member expectations
 
