@@ -51,8 +51,9 @@ Railroad Network is built in phases, each meant to be useful on its own.
   station holds members out until the operator has checked who can act. Until
   then nothing settles, and then every waiting payment has its whole time again.
 - `rrn status` warns the operator of a pending restore review, a clock behind
-  the newest record, a nearly full disk, a failed write, and an overdue backup,
-  and on a replica of a writer that is a newer build.
+  the newest record, a nearly full disk, a failed write, an overdue backup, short
+  or crossed settlement windows, and on a replica of a writer that is a newer
+  build.
 - Encrypted station backups, station key recovery held by members, member key
   recovery from a recovery circle on a new phone or laptop, and an optional
   encrypted at-rest profile unlocked by a member quorum.

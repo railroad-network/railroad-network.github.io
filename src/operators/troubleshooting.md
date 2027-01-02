@@ -30,6 +30,7 @@ means that it saw none, not that all is well.
 | `station clock … is behind the newest record` | See [A wrong clock](#a-wrong-clock). |
 | `only … MiB free on the volume holding …` | Less than 256 MiB is left. [Make room](#a-full-disk) now. |
 | `a write failed for lack of disk space at …` | Make room, then restart the station. The line stays until you do. |
+| `the Tier-… settlement window …` is `shorter than the default`, or `longer than the Tier-2 window` | [Set the windows](run-a-station.md#longer-settlement-windows) no shorter than the defaults, with Tier 1 no longer than Tier 2. |
 | `the writer at … is a newer build` | A replica only. It has stopped copying the writer. Update the replica. |
 | `the nightly backup is overdue or wrongly dated` | See [The nightly backup is overdue](#the-nightly-backup-is-overdue). A station with no backup recorded at all gets no warning, so read the last line too. |
 
