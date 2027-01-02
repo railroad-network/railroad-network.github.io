@@ -10,12 +10,15 @@ who already has one. Vouching for that key then costs you.
   **attestation accuracy** besides. That is the part of your standing built from
   the vouches and confirmations you sign, and 0.50 is what one upheld dispute
   costs. You lose it once for each fake, however many times you vouched for it.
-- **What it can mean:** if you drop below an [established
-  member](#established-members), you lose your vote and your jury seat until you
-  are back. A vouch of yours that is still waiting does not start until then,
-  and outside [bootstrap grace](#established-members) you cannot confirm a
-  payment of 5 Commons or more. In a young community one ending can do this to
-  several members at once, usually for a week or two.
+- **What it can mean:** attestation accuracy is a quarter of your score, so
+  0.50 of it is about 0.13 of the score that has to reach 2.0. If you drop below
+  an [established member](#established-members), you are left out of votes and
+  juries that start before you are back, unless you are a founder and the
+  founders hold the vote. A vote already open, or a jury you were already called
+  to, still counts you. A vouch of yours that is still waiting does not start
+  until you are back, and outside [bootstrap grace](#established-members) you
+  cannot confirm a payment of 5 Commons or more. In a young community one ending
+  can do this to several members at once, usually for a week or two.
 - **Who pays:** only the members who vouched for the fake key. Whoever vouched
   for you does not. A vouch that was still waiting costs the same as one that
   counted. A vouch given before both of you had joined earns nothing and costs

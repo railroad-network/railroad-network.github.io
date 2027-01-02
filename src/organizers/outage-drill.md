@@ -92,13 +92,18 @@ whether the people notice.
       `rrn wallet pair --url <host:port>`. The operator confirms the pairing.
       Then run `rrn wallet sync`.
 
-   During the outage, sign one payment on each laptop and get both to the
-   station. Expect each to be judged on its own. Both used the same payment
+   During the outage, sign exactly one payment on each laptop and get both to
+   the station. Expect each to be judged on its own. Both used the same payment
    number, so the one that arrives second is refused `nonce-gap`. The
    throwaway's standing does not change and no case opens. `rrn wallet sync` on
-   that laptop then says another copy of the key has signed. Going over a
-   certificate's limit, which is still punished, cannot be drilled this way,
-   because `rrn wallet` refuses to sign it.
+   that laptop then says another copy of the key has signed, and it signs again
+   after a second `sync`. Going over a certificate's limit, which is still
+   punished, cannot be drilled this way, because `rrn wallet` refuses to sign
+   it.
+
+   The throwaway is a second key for whoever drills it, so nobody vouches for
+   it. Unpair it and retire it afterwards
+   (`station enroll <address> --retire-key`).
 2. **Lose one member's sheet on the way,** or drop one page of it. Expect the
    other sheets to land, that member's `rrn wallet status` still to list the
    sheet, and the member to export again.

@@ -17,9 +17,12 @@ you sign, and nobody can act as you without it.
 
 - A member without a smartphone, or with an iPhone (which the app does not
   support for pilots).
-- A member who wants a second, offline-capable identity on a laptop. Note that
-  this is a *separate* identity from a phone wallet; one key belongs on one
-  device at a time ([below](#use-one-copy-of-your-wallet)).
+- A member who wants to pay while offline. [Move your phone's wallet to the
+  laptop](keep-your-keys-safe.md#restoring-from-an-export) and stop paying from
+  the phone ([why](#use-one-copy-of-your-wallet)). Do not start a second
+  identity beside your first: a second key for one person counts as a
+  [fake](vouching-and-standing.md#if-you-vouch-for-a-fake-you-lose-standing),
+  and ending it costs everyone who vouched for it.
 - Anyone who wants to rehearse the paper path before the storm.
 
 You need to be comfortable typing commands and reading their output. Every
@@ -516,7 +519,8 @@ When `sync` warns you:
 
 About `abandon`:
 
-- It works on a payment you signed only after `sync` has found another copy.
+- You can abandon a payment you signed once `sync` has found another copy, and
+  not before.
 - It never works on a certificate payment.
 - A copy already handed to a courier or the station can still arrive. Until the
   station is done with it, your wallet signs that person only a payment that

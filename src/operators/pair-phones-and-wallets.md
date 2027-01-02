@@ -239,7 +239,7 @@ with what `station pair-mobile` lists, then run
 `station pair-mobile <their-rrn1-address> --code <the-code-the-wallet-printed>`. The member
 then runs `rrn wallet sync` to pull their nonce, balance, and receipts.
 
-Two things the member must understand:
+Three things the member must understand:
 
 - **Back up with `rrn wallet backup <folder>`**, not just the key file. The
   outbox and its cursors live beside the key. Restoring means copying that
