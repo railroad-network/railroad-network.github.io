@@ -102,9 +102,9 @@ Some limitations worth knowing as a user:
   operator confirms a list. The station cannot check that confirmation, and on a
   new machine it marks no key. See [After a
   restore](../operators/backups-and-key-recovery.md#after-a-restore).
-- **A backup copy is protected by the passphrase alone.** Whoever holds one can
-  keep guessing it, and the station's SSH key for a second machine can delete the
-  copies there. See [What protects a
+- **Whoever holds a backup copy can keep guessing its passphrase,** and a
+  threshold of the station's key-recovery holders can open it without one. The
+  station's SSH key for a second machine can delete the copies there. See [What protects a
   copy](../operators/backups-and-key-recovery.md#what-protects-a-copy).
 - **A member can store only so much, and can ask as often as they like.** Every
   input is size-bounded. By default the station stores 4 MiB at once for each

@@ -64,7 +64,9 @@ sudo mkdir -p /mnt/stick && sudo systemctl daemon-reload && sudo mount -a
 echo 'RRN_BACKUP_COPY_TO=/mnt/stick' | sudo tee /etc/railroad/backup.conf
 ```
 
-A folder on the same drive as the station is refused, and nothing is copied.
+A folder on the station's own filesystem is refused, and nothing is copied.
+Another partition of the same card or disk is **not** noticed, and it is lost
+with the machine. Use a separate drive.
 
 **Another machine you reach over SSH,** with `rsync` installed on it. The timer
 cannot type anything, so the key it logs in with has no passphrase:
@@ -98,7 +100,7 @@ Nothing tells you that a backup failed. `rrn status` does, when you look:
 | `… ago, copied to …` | The last backup finished and reached the second place. |
 | `… on this machine only` | No second place is named. |
 | `… — OVERDUE` | No backup has finished for more than 36 hours, or the record is dated in the future. |
-| `none recorded` | No nightly backup has finished. |
+| `none recorded` | No nightly backup has finished. That is normal right after a restore, and where no timer runs, as on macOS. |
 
 `sudo journalctl -u rrn-backup -n 20` says why a run failed. Only the nightly
 job changes the line: a `station backup` you run yourself does not.
@@ -109,9 +111,10 @@ The archive is encrypted under the station passphrase, and to the station key
 for [key recovery](#key-recovery). The second place needs no encryption of its
 own.
 
-- **The passphrase is the only thing between a copy and its holder.** Whoever
-  has a copy can try passphrases against it for as long as they like. Choose a
-  long one, and never keep it beside the copies.
+- **The passphrase protects each copy.** Whoever has one can try passphrases
+  against it for as long as they like. Choose a long one, and never keep it
+  beside the copies. A new passphrase does not change copies already made.
+- **A threshold of your key-recovery holders can open a copy too.**
 - **The SSH key on the station can change or delete the copies.** Use an account
   that holds nothing else, and now and then take a copy somewhere the station
   cannot reach.
@@ -135,7 +138,9 @@ rm -rf /tmp/restore-drill
 ```
 
 The rehearsal ends with the list that [After a restore](#after-a-restore)
-describes. Nothing serves the scratch directory, so delete it.
+describes. Nothing serves the scratch directory, so delete it. With the
+encrypted profile, do not use `/tmp`: [rehearse in
+memory](encrypted-at-rest.md#rehearse-a-restore-in-memory).
 
 ### Restore
 
@@ -202,6 +207,9 @@ directory), it marks the keys those files had shut out and prints the commands.
 
 **A new machine marks nothing.** So keep a note, **away from the station**, of
 every key you unpair, retire or revoke, with the date.
+
+With the encrypted profile on new hardware, follow [its own
+steps](encrypted-at-rest.md#recover-onto-new-hardware) instead of the ones below.
 
 1. [Restore](#restore). Then read `config.toml`, which the restore puts back from
    the archive. If an address or a [settlement

@@ -28,7 +28,7 @@ contested at all.
 
 The window starts when the station receives the confirmation, not when you hand
 something over. If you paid with a voucher, the seller can deliver the payment
-while you are offline, and your 24 or 48 hours run all the same.
+while you are offline, and your time to contest runs all the same.
 
 ## How
 
@@ -39,7 +39,9 @@ too long.
 
 The app offers this only once it has checked the payment's signed copy, and shows
 you what that copy says before you send. If it cannot check it, there is no
-button. Your station may be unreachable or too old: ask your operator.
+button. Your station may be unreachable or too old: ask your operator. If the
+app says that what your station lists doesn’t match the signed payment, take it
+to your operator and an organizer before the time runs out.
 
 From the command-line wallet it is
 `rrn wallet dispute raise <tx-id> "<what went wrong>"`, then

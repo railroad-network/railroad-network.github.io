@@ -137,7 +137,8 @@ departure or a death: the vouches that already count stand. Revoking a fake
 voids them, and costs standing to whoever vouched for the key.
 
 **Settlement window.** The delay between a payment being confirmed and the
-balances moving: 24 hours for Tier 1, 48 hours for Tier 2. Doubles as the
+balances moving: 24 hours for Tier 1 and 48 for Tier 2, or longer if the
+community agreed on that. Doubles as the
 window in which it can be contested.
 
 **Shamir's secret sharing.** The scheme behind every shard on this site: a

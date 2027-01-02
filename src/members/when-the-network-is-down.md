@@ -132,7 +132,7 @@ finds or photographs it can read who paid whom, how much and the memo.
   command-line wallet sends your signed payment to the station along with their
   own confirmation. That works even if you never connect again.
 - **Your time to dispute starts then.** You have 24 hours, or 48 for a larger
-  payment, from the moment the station receives the seller's confirmation. The
+  payment, or longer if your community agreed on that, from the moment the station receives the seller's confirmation. The
   time runs even while you are offline. When it runs out, the payment settles.
 - **If you lose your wallet, ask the seller before you pay again.** A new or
   restored wallet may not know about the voucher, so you could pay twice.

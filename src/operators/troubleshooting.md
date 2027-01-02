@@ -139,8 +139,9 @@ act](backups-and-key-recovery.md#after-a-restore), then confirm.
 
 ### The nightly backup is overdue
 
-`rrn status` marks the last backup `OVERDUE`, or says `none recorded`. Read why,
-from your own shell:
+`rrn status` marks the last backup `OVERDUE`, or says `none recorded` on a
+station that should have one. After a restore it says so until the next backup.
+Read why, from your own shell:
 
 ```sh
 sudo journalctl -u rrn-backup -n 20

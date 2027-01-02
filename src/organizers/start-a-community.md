@@ -116,7 +116,7 @@ use it for a real community.
 **The founding ceremony.** Founders keep their keys on their own phones and
 sign there. The operator opens the ceremony from the station, declaring the
 community id, principles, rights, and each founder's `rrn1…` address. Each
-founder then opens the app, Community → Governance, sees "Sign the founding
+founder then opens the app, **Community → Charter & proposals**, sees "Sign the founding
 charter", reads it, and taps **Sign the founding charter**. The Charter
 publishes by itself once **three quarters of the declared founders** (rounded
 up) have signed.
@@ -169,9 +169,11 @@ anyway, add its own address (`rrn whoami`) as one more `--founder`.
 What it gives, while the community is in bootstrap grace:
 
 - The station signs the Charter at once.
-- It is one more founder, so one more key that can be lost before proposals
-  stall. The station's key has backups and [key
-  recovery](../operators/backups-and-key-recovery.md#key-recovery).
+- With four people or more, it is one more key that can be lost before
+  proposals stall. The station's key has backups and [key
+  recovery](../operators/backups-and-key-recovery.md#key-recovery). With three
+  people it saves no lost key, and every proposal then needs the station's
+  co-signature.
 - The operator can start, co-sign, and vote on proposals at the station.
 
 What it costs: whoever runs the station holds a founder's seat. The seat counts

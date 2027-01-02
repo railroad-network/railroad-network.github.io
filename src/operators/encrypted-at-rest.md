@@ -117,8 +117,9 @@ a copy on this disk would open with the passphrase stored beside it.
 `encrypt-in-place` asks for a **new** passphrase, different from the old one.
 Write it down. Backups made before the switch still open only with the old one.
 A restore of one brings the old passphrase back. Once your first backup after the
-switch has restored in a rehearsal, destroy the old ones: this one,
-`/var/lib/railroad/backups`, and the nightly copies at the second place.
+switch has restored in a [rehearsal](#rehearse-a-restore-in-memory), destroy the
+old ones: this one, `/var/lib/railroad/backups`, and the nightly copies at the
+second place.
 
 `encrypt-in-place` is refused while a [restore waits to be
 reviewed](backups-and-key-recovery.md#after-a-restore).
@@ -260,7 +261,8 @@ Stop the station first, with `sudo systemctl stop rrn-station rrn-backup.timer`
 from your own shell, so that nothing arrives after the backup. Then:
 
 ```sh
-station unlock && station backup --out /mnt/stick/rotate.rrnbak     # while still unlocked
+station status                                                      # if LOCKED, run station unlock
+station backup --out /mnt/stick/rotate.rrnbak
 station restore /mnt/stick/rotate.rrnbak --data-dir /path/to/fresh  # a fresh, plaintext dir
 station --data-dir /path/to/fresh restore-review --confirm          # nothing changed since the backup
 station --data-dir /path/to/fresh encrypt-in-place \
@@ -269,7 +271,19 @@ cp <old-boot-dir>/config.toml /path/to/fresh/            # backups omit the boot
 ```
 
 Move the fresh directory into place and, again, physically destroy the old
-media: the restore step rewrote the plaintext ledger onto it.
+media: the restore step rewrote the plaintext ledger onto it. Then finish as
+[after any new container](#after-a-new-container).
+
+## After a new container
+
+A rotation or a recovery leaves three things to set up again:
+
+1. Store the new passphrase inside the new volume, as in [Running under
+   systemd](#running-under-systemd), and start the station.
+2. Turn the nightly backup back on: `sudo systemctl enable --now
+   rrn-backup.timer`.
+3. Run `station recovery setup` again. A backup does not hold the station's
+   key-recovery package.
 
 ## Backups under this profile
 
@@ -287,14 +301,34 @@ filesystem, but it does not detect another partition of the same card or disk
 (for example the FAT `/boot/firmware` partition), or a btrfs subvolume, which
 has a device number of its own.
 
-Recovering an encrypted station onto new hardware is a manual sequence:
+### Rehearse a restore in memory
 
-1. `station restore <archive>` to get the ledger and wallet back.
-2. [Review who can act](backups-and-key-recovery.md#after-a-restore), with the
-   station started, and confirm. Then stop the station.
-3. `station encrypt-in-place` to provision a new container and split its key to
+A restore into a new directory is not encrypted. Do not rehearse on this
+machine's disk, `/tmp` included. With swap off, use memory:
+
+```sh
+station restore <archive> --data-dir /dev/shm/restore-drill
+rm -rf /dev/shm/restore-drill
+```
+
+### Recover onto new hardware
+
+This is a manual sequence. The archive holds no `config.toml`, and until the
+last step the ledger sits on the new disk unencrypted, where erasing flash is
+unreliable.
+
+1. `station restore <archive>`, to get the ledger and wallet back.
+2. Copy your saved `config.toml` into the data directory **without its
+   `[storage]` and `[storage.encrypted]` sections**. With them, the station looks
+   for a locked volume that does not exist yet.
+3. Start the station by hand with `station run`. Do not store the passphrase on
+   this disk, and do not enable the services yet. In a second station shell,
+   [review who can act](backups-and-key-recovery.md#after-a-restore) and confirm.
+   Then stop the station with Ctrl-C.
+4. `station encrypt-in-place`, to provision a new container and split its key to
    your holders.
-4. The unlock ceremony.
+
+Then finish as [after any new container](#after-a-new-container).
 
 ## The drills
 
