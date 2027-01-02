@@ -316,8 +316,8 @@ run these steps.**
    place](backups-and-key-recovery.md#name-a-second-place) again, and make the
    backup changes, both as in [Running under systemd](#running-under-systemd).
    A new card has nothing enabled, so run
-   `sudo systemctl enable --now rrn-station rrn-backup.timer`, and check that
-   the station starts.
+   `sudo systemctl enable --now rrn-station rrn-backup.timer`, check that the
+   station starts, then run the backup once and look.
 6. Only then physically destroy the old disk.
 
 ## Backups under this profile
