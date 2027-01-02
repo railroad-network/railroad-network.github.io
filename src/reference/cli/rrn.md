@@ -1302,7 +1302,7 @@ Commands:
   emergency-declare      Declare an emergency (ADR-0023): compresses the emergency-proposal window once a supermajority of the electorate co-signs. Signed by the station wallet, whose signature counts toward the threshold
   emergency-cosign       Co-sign an emergency declaration (or a lapse), toward its supermajority
   emergency-lapse        Raise a lapse to end an active emergency early; it takes effect once its own co-signatures reach the supermajority. Prints the lapse hash to co-sign
-  emergency-status       Show the active emergency (if any) and the full derived timeline
+  emergency-status       Show the emergencies in force, what waits for signatures, and the full derived timeline
   emergency-report       The post-emergency report: every activation, its co-signers, and the measures passed under it (ADR-0023 §6)
   help                   Print this message or the help of the given subcommand(s)
 
@@ -1686,7 +1686,7 @@ Options:
           [default: never]
 
       --expires-at <EXPIRES_AT>
-          Unix seconds an `emergency` measure expires
+          Unix seconds an `emergency` measure expires. Such a measure is taken only while an emergency is in force, and must outlast its own vote
 
   -h, --help
           Print help (see a summary with '-h')
@@ -1925,7 +1925,7 @@ Options:
 #### `rrn governance emergency-status`
 
 ```text
-Show the active emergency (if any) and the full derived timeline
+Show the emergencies in force, what waits for signatures, and the full derived timeline
 
 Usage: rrn governance emergency-status [OPTIONS]
 
@@ -3102,7 +3102,7 @@ Options:
           [default: text]
 
       --restore <RESTORE>
-          Restore from a backed-up `member.rrnwallet` instead of a fresh key. The restored wallet refuses signing until one `sync` re-anchors it
+          Restore from a backed-up `member.rrnwallet`, or from a file holding the text the phone app shows when it exports a wallet, instead of a fresh key. The restored wallet refuses signing until one `sync` re-anchors it
 
       --color <COLOR>
           Colorize text output. Off unless asked for

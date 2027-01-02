@@ -174,7 +174,9 @@ background problem at all: check pairing and Wi-Fi in
 
 A restored station refuses phones until the operator has [reviewed who can
 act](backups-and-key-recovery.md#after-a-restore). Meanwhile a phone sees a busy
-station, keeps its pairing, and tries again.
+station, keeps its pairing, and tries again. Nothing settles in the meantime,
+and every waiting payment gets its whole window again afterwards. Members still
+have [things to check](../members/when-the-network-is-down.md#after-the-station-is-restored).
 
 A station restored from an older backup has a shorter log than some phones have
 already read. The app notices this and reads from the end of the restored

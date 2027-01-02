@@ -122,6 +122,17 @@ time, or asks again. Until the buyer has set it up, the seller can take the yes
 back. In the app you see **Sign up by** with the date, and the inquiry shows it
 if the seller took the yes back.
 
+### A removed member's listings
+
+When the operator ends a member's enrollment, that member's listings leave the
+market. Nobody can ask about them, agree to them or sign up to them, and the
+removed member cannot publish new ones. If the operator enrolls the same key
+again, the listings that have not closed or expired meanwhile come back.
+
+**A removed member can still be paid.** The station does not stop a payment to
+them, and they can still confirm one that is waiting. Ask your operator before
+you pay someone who was removed.
+
 ### If the other person has been removed
 
 You may end a contract **at once, with no notice and no fee**, when the other

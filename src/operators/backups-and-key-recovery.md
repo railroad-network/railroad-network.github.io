@@ -99,7 +99,7 @@ Nothing tells you that a backup failed. `rrn status` does, when you look:
 | --- | --- |
 | `… ago, copied to …` | The last backup finished and reached the second place. |
 | `… on this machine only` | No second place is named. |
-| `… — OVERDUE` | No backup has finished for more than 36 hours, or the record is dated in the future. |
+| `… — OVERDUE` | No backup has finished for more than 36 hours, or the record is dated in the future. A `WARNING:` line at the top says so too. |
 | `none recorded` | No nightly backup has finished. That is normal right after a restore, and where no timer runs, as on macOS. |
 
 `sudo journalctl -u rrn-backup -n 20` says why a run failed. Only the nightly
@@ -170,13 +170,8 @@ until you run the same restore again with `--force`.
 Restore refuses to overwrite an existing station unless you add `--force`. It
 restores everything, pairings included. The ledger resumes from the snapshot:
 anything transacted after your last backup is gone. **Then [review who can
-act](#after-a-restore).** Members are held out until you do.
-
-**A dispute raised after that backup is lost too, and the payment it froze can
-then settle**, about 30 seconds after the station starts if its window has
-passed. Tell members to check once you have let them in, and to raise the dispute
-again while the window is still open. Once the payment has settled, only a
-payment back undoes it.
+act](#after-a-restore).** Until you do, members are held out and nothing
+settles.
 
 The archive does not hold the key-recovery package, so run
 `station recovery setup` again after a restore. An archive made before
@@ -199,6 +194,15 @@ carried deliveries until you confirm. Meanwhile:
   sends. It can still sign, and keeps what it signed.
 - `rrn paper ingest` says `not ingested: this station was restored from a
   backup`. Keep the sheets, and take them in afterwards.
+- **No money moves.** No payment settles, no dispute closes and no regular
+  service is charged. No provider can end a service either.
+- `rrn status` opens with a warning, and `station status` says
+  `restore review:  PENDING, members are refused and nothing settles`.
+
+**Do not take longer than you need.** Votes, disputes already in the backup,
+and payments waiting for a yes keep their own time limits while members are held
+out and cannot act. A vote that closes meanwhile is counted, and a measure that
+passed takes effect.
 
 The restore prints the time of the newest record in the backup, and every key
 that is paired or enrolled, with its role and when it was last seen. If it
@@ -210,7 +214,10 @@ every key you unpair, retire or revoke, with the date.
 
 With the encrypted profile on new hardware, follow [its own
 steps](encrypted-at-rest.md#recover-onto-new-hardware) instead of steps 1 and 2.
-Steps 3 and 4 below still apply: shut the keys out before you confirm.
+Steps 3 and 4 below still apply: shut the keys out before you confirm. Have
+your key holders with you before you confirm, because the waiting payments' time
+runs from then, while you are still setting the station up. Then tell every
+member, as below.
 
 1. [Restore](#restore). Then read `config.toml`, which the restore puts back from
    the archive. If an address or a [settlement
@@ -229,17 +236,48 @@ Steps 3 and 4 below still apply: shut the keys out before you confirm.
    station restore-review --confirm           # shows the list, asks, lets members in
    ```
 
-4. A key with no mark may still be one you shut out. Check the list against your
-   note before you answer.
+4. **Before you answer, check two things.** A key with no mark may still be one
+   you shut out, so check the list against your note. And windows are counted
+   from the moment you confirm, by this machine's clock. Compare the time the
+   command prints with a watch or phone you trust, warning or not. If the machine
+   is wrong, [set the clock](run-a-station.md#keep-the-clock-right) first. If it
+   is right and the command still warns that the clock is behind the newest
+   record, that record was written while the clock was fast. Leave the clock
+   alone and confirm.
 
 A member who joined after the backup pairs again, and is let in once you confirm.
-Until then `station status` says `restore review:  PENDING`. **Confirm soon:**
-settlement and dispute windows keep running while members are held out.
 
-**Regular services come back too.** A contract ended after the backup is running
-again, and the station charges the periods since. Tell members to check theirs
-and end them again. A charge cannot be contested, so a wrong one is put right
-only by a payment back.
+#### What starts again when you confirm
+
+- **Every payment still waiting to settle gets its whole window again**, to
+  settle and to be contested: 24 hours, or 48 for a larger one, or your [longer
+  times](run-a-station.md#longer-settlement-windows).
+- **Regular services are charged again one Tier 1 window later**, which is 24
+  hours unless your community set longer. Until then no provider can end one.
+
+`station status` then says `restore review:  confirmed`, with the time.
+
+Some things do not start again:
+
+- **A dispute that was already in the backup keeps its own time limits.** The
+  list names those whose time has run out, and whether each payment goes through
+  or is cancelled. They close as soon as you confirm. Note them and tell those
+  members. The two can agree a payment back.
+- A payment that nobody had confirmed keeps its own expiry date.
+- A regular service ended after the backup runs again. It is charged for every
+  period up to the new ending, and the provider has to pay back those after the
+  first ending. The station does not do it.
+- A vote whose time ran out is counted on the ballots in the backup. An
+  emergency measure still expires on its date.
+
+#### Tell every member
+
+Nothing in the app says that the station was restored. Tell every member
+**before you confirm if you can, and the same day at the latest**: that you
+restored, when you confirm, and the date of the backup, which the list prints.
+Someone who has to contest a payment or end a service again may have only 24
+hours from the moment you confirm. Send them to [After the station is
+restored](../members/when-the-network-is-down.md#after-the-station-is-restored).
 
 ## Key recovery
 

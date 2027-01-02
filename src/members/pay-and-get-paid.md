@@ -105,8 +105,10 @@ either party can [contest the payment](contest-a-payment.md), which freezes
 settlement while a jury is called. If the jury does not decide in time, the
 payment stands. If nobody contests, the payment settles.
 
-The window starts when the station receives the confirmation. If you paid with a
-voucher, the seller can deliver your payment while you are offline, and your
+The window starts when the station receives the confirmation. It starts again
+for a payment that was waiting when the station was [restored from a
+backup](when-the-network-is-down.md#after-the-station-is-restored). If you paid
+with a voucher, the seller can deliver your payment while you are offline, and your
 time to contest starts then. See
 [Handing over a voucher is paying](when-the-network-is-down.md#handing-over-a-voucher-is-paying).
 
@@ -124,9 +126,13 @@ payments over time, or wait for a later phase.
 
 A payment is **pending** until it settles: confirmed but still in its window,
 or signed and not yet confirmed. **The balance on your Home screen counts only
-settled payments.** Pending ones are not taken off it, though they already count
-against your debt floor. Check History before you pay, or the station may refuse
-a payment that looked affordable.
+settled payments.** Under it, Home shows what is **Waiting to go out** and
+**Waiting to come in**, and your balance after what is waiting to go out.
+
+What is waiting to go out already counts against your debt floor. The screen
+where you send a payment takes it into account too. Neither figure includes
+what you have reserved with an offline spending certificate, so the station can
+still refuse a payment that looked affordable.
 
 In the app, a payment is not queued while the station is out of reach: the app
 tells you and you try again when connected. The command-line wallet keeps

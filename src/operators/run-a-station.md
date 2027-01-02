@@ -346,7 +346,8 @@ A second section stops the station from starting.
 
 - Never set a window shorter than the default.
 - Keep the Tier 1 window no longer than the Tier 2 window.
-- The station checks neither rule.
+- If a window breaks either rule, the station still runs, and warns in its log
+  each time it starts.
 - A change also reaches payments that are already waiting. That helps whoever may
   contest, and makes whoever is paid wait longer.
 
@@ -394,6 +395,33 @@ sudo reboot
 
 On macOS, run `sudo pmset -a sleep 0` and leave the lid open: a MacBook with its
 lid shut sleeps all the same.
+
+### Keep the clock right
+
+The station times every wait by its own clock, and refuses a phone or laptop
+whose clock is more than five minutes away from it. A machine with internet
+access keeps its clock right by itself. A Raspberry Pi 4 has no battery clock:
+after a power cut with no internet it starts from about the time it last saved,
+slow by as long as it was off. Fit a battery clock board, or set the time
+yourself after every such cut, before members use the station. Give it in UTC,
+from a watch or phone you trust:
+
+```sh
+date -u                               # what the station thinks
+sudo date -u -s "2027-01-31 18:05"    # Linux: the true time, in UTC
+```
+
+**Never set it ahead.** A record written while the clock is fast keeps that date.
+[A wrong clock](troubleshooting.md#a-wrong-clock) says what follows from each
+mistake.
+
+### Read the warnings
+
+`rrn status` opens with a `WARNING:` line for each thing it can see is wrong: a
+restore that still waits, a clock behind the newest record, little room on the
+disk, a write that failed for lack of room, and an overdue backup. Nothing sends
+them to you, so look. [Troubleshooting](troubleshooting.md#what-rrn-status-warns-about)
+says what to do about each.
 
 ### Surviving reboots
 

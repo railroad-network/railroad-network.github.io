@@ -33,9 +33,12 @@ From a laptop the commands are `rrn wallet dispute list`, `show`, `raise`,
 `respond`, `rule`, `appeal`, `escalate` and `vote`. See [Disputes from a
 laptop](../members/using-a-computer.md#disputes-from-a-laptop).
 
-If the station is restored from a backup made before the dispute, the dispute
-is lost and the payment can settle, so tell members to [check after a
-restore](../operators/backups-and-key-recovery.md#restore).
+If the station is restored from a backup made before a dispute, the dispute is
+lost. The payment it froze does not settle at once: when the operator lets
+members back in, every waiting payment gets its whole window again, so the
+dispute can be raised again. A dispute that the backup already holds keeps its
+own time limits. See [After the station is
+restored](../members/when-the-network-is-down.md#after-the-station-is-restored).
 
 ## Who sees a dispute
 

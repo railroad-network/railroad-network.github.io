@@ -44,7 +44,9 @@ advertise = true               # announce on the LAN so the app finds it by name
 An optional read-only **replica** of that writer, for audit or an off-site
 copy. It pulls the writer's log and admits nothing. The writer must listen on
 an address the replica can reach **and** list the replica's IP address, because
-it serves its log only to loopback and its listed replicas:
+it serves its log only to loopback and its listed replicas. `station init`
+already wrote `[network]` and `[peers]` on both machines, so change the lines in
+them. A section written twice stops the station from starting.
 
 ```toml
 # on the writer
@@ -116,8 +118,8 @@ The rule is [ADR-0011](https://github.com/railroad-network/station/blob/main/doc
 
 A community can [agree on longer
 windows](../operators/run-a-station.md#longer-settlement-windows). The defaults
-are the shortest it may use, and Tier 1 is no longer than Tier 2. The station
-checks neither rule.
+are the shortest it may use, and Tier 1 is no longer than Tier 2. A station that
+breaks either rule still runs, and warns in its log when it starts.
 
 ## `[credit]`
 
@@ -332,6 +334,7 @@ The `rrn` console finds the station's socket at
 | `station.lock` | Keeps a second station process off this directory. Never delete it. | No. |
 | `marketplace_index/` | The search index. | No. Rebuilt from the log. |
 | `restore_review.json` | Present from a restore until you [confirm who can act](../operators/backups-and-key-recovery.md#after-a-restore). Do not delete it by hand. | No. |
+| `restore_confirmed.json` | When you last confirmed a restore. Waiting payments and service charges are timed from it. Do not delete it: without it, a payment whose first time has passed settles at once. | No. |
 | `last-backup` | When the last nightly backup finished and where its copy went. `rrn status` reads it. | No. |
 | `reticulum/` | The generated Reticulum configuration and adapter identity, when the sidecar is on. | Optional. |
 

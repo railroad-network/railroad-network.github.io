@@ -19,12 +19,20 @@ Two things, and they are different:
 - **Your key.** Generated on your phone when you created the wallet. It is
   your identity. Lose every copy and the identity is gone.
 - **Your passphrase.** Encrypts the key on the phone. You enter it every time
-  you open the app. Fingerprint or face unlock, if you turn it on, is a second
+  you open the app, and the app locks again whenever you leave it. Fingerprint
+  or face unlock, if you turn it on, is a second
   lock in front of the wallet, not a replacement. **With it on, removing your
   phone's screen lock leaves the app unable to open the wallet on that phone.**
   You would have to [restore it](#if-your-phone-will-not-open-your-wallet) from
   your circle or an export, so make one first. To remove the screen lock safely,
   first turn off **Require biometrics to unlock** in the app's Settings.
+
+What you were typing when the app locked is kept. After you unlock, open the
+same screen again to find it: a payment, a question or message about a listing, a
+new listing, a vouch, a dispute or an answer to one, or a proposal. Changes to a
+listing you already published are not kept. Nothing typed is saved on the phone,
+so it is gone if you close the app or the phone closes it. A payment that may
+have gone through comes back with that warning. Check it before you send again.
 
 A backup here means a second way to get the **key** back. Nothing on this
 page backs up the passphrase. Write it down, on paper, and keep it somewhere
@@ -305,20 +313,23 @@ identity**. Answer the question about who could open your old phone, as in the
 the export's passphrase, then choose a new device passphrase and re-pair. If
 your old phone turns up later, [erase it](#erase-the-old-one).
 
-**On a laptop**, into the command-line wallet:
+**On a laptop**, into the command-line wallet. Save the exported text in a file,
+here `exported.txt`:
 
 ```sh
-# 1. Turn the exported text back into the wallet file.
-base64 -d exported.txt > member.rrnwallet
+# 1. Restore it, pinned to your community's station. Type the export's
+#    passphrase, and type it again to confirm. The copy keeps it.
+rrn wallet init --station rrn1<your-station-address> --restore exported.txt
 
-# 2. Restore it, pinned to your community's station. You will set a
-#    passphrase for this copy and be asked for the export's passphrase.
-rrn wallet init --station rrn1<your-station-address> --restore member.rrnwallet
-
-# 3. Re-anchor before signing anything. The restored wallet refuses to
+# 2. Re-anchor before signing anything. The restored wallet refuses to
 #    sign until it has synced once from the station's network.
 rrn wallet sync
 ```
+
+The command says whose wallet it restored. **Keep an identity on one device at a
+time:** stop using it on the other device before you sign on this one. If it says
+the file `is neither a wallet file nor the text of a phone export`, copy the
+whole exported text again.
 
 The re-anchor step is not optional. A restored wallet may not know what it
 signed since its backup, so it refuses to sign until it has synced. Ask the
@@ -350,9 +361,16 @@ Only the stored wallet is replaced. The pieces you hold for other people, your
 pairings, and your preferences stay. If the phone can tell that you are
 restoring a different identity from the one it was set up for, the app says
 **This is a different identity** and waits for you to keep the stored wallet or
-replace it. Replacing
-it removes the other identity's recovery setup and background sync, and you pair
-with your station again.
+replace it. Replacing it removes the other identity's recovery setup and
+background sync, and you pair with your station again.
+
+Before it replaces a wallet with another identity, the app asks **Could somebody
+else open your old phone or laptop?** It means the other device that may still
+hold the identity you are bringing here. If you answer that somebody could, or
+you are not sure, it tells you not to bring that identity back and offers **Keep
+the stored wallet**. The app also asks this when it cannot tell whose wallet it
+is replacing, which happens if you had set up neither a recovery circle nor
+**Sync while the app is closed**.
 
 ## If your phone or laptop is lost or stolen
 
@@ -381,9 +399,10 @@ Do these in order.
    in the phone app, or make a new `rrn wallet backup` on a laptop. Retiring
    costs nobody you vouched for their place. What the old key held or owed stays
    on it.
-5. **If you took step 4, tell people to stop paying your old address.** Tell
-   the other side of each of your recurring contracts too: they can [end it at
-   once, with no notice and no
+5. **If you took step 4, tell people to stop paying your old address.** The
+   station still takes payments to it. Your old key's listings leave the market,
+   so write them again under the new key. Tell the other side of each of your
+   recurring contracts too: they can [end it at once, with no notice and no
    fee](the-marketplace.md#if-the-other-person-has-been-removed). Nothing ends
    by itself, and your new key cannot end the old one's contracts.
 6. **If you held recovery pieces for others,** ask them to set up their circles
@@ -406,8 +425,9 @@ name [costs you standing](vouching-and-standing.md#if-you-vouch-for-a-fake-you-l
 if that key is later ended as a fake, so tell your operator about any vouch you
 did not give.
 
-After the key is retired, they still have what it holds, including anything paid
-to it later, and any certificate it already had. They can still vote where a
+After the key is retired, they cannot publish a listing or agree to one. They
+still have what it holds, including anything paid to it later, and any
+certificate it already had. They can still vote where a
 vote was already open, and confirm payments made to that address. They can also
 contest or answer a dispute over its payments. In an emergency already in force,
 they can vote on its emergency proposals. If you are a founder, tell the other

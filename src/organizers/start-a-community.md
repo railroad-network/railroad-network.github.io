@@ -123,7 +123,10 @@ up) have signed.
 
 The app signs the charter exactly as the founder's screen shows it. Founders
 appear by their full `rrn1…` addresses, so each founder can check every
-address before signing. If the station starts collecting signatures on a
+address before signing. At the top the screen shows when the charter was
+written and its hash, a fingerprint of the exact text. It is the same value as
+the `hash:` line of `rrn governance charter-status`, so the operator can read it
+aloud. If the station starts collecting signatures on a
 different charter while a founder is reading, the app says "The charter
 changed while you were reading it" and keeps the sign button off until the
 founder taps **Read the new version**.
@@ -153,9 +156,9 @@ again, for a typo, a wrong founder address, or a founder who declines.
 4. No signature carries over, except that a station named as a founder signs the
    new one at once. Tell every other founder to close the app's Charter screen,
    open it again, read the text, and sign. If the app says "The charter changed
-   while you were reading it", they tap **Read the new version**. The app does
-   not show when a text was written, so a founder whose words did not change sees
-   the same page and is asked to sign again.
+   while you were reading it", they tap **Read the new version**. A new charter
+   has a new hash and a new time, even when every word is the same, so founders
+   can tell it from the one they signed before.
 
 `rrn governance charter-status` shows who has signed. Once the Charter is
 adopted, `--replace` is refused: a Charter changes only by amendment.

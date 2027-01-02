@@ -225,11 +225,64 @@ contest a payment and the station went off, tell your operator, and agree a
 payment back with the other person if it settles.
 
 The command-line wallet keeps what has no receipt yet, and delivers it when the
-station comes back. A station restored from a backup has lost what it received
-after that backup, disputes included, and a record you already have a receipt
-for is not sent again. A restored station takes nothing from members until its
-operator has checked who can act. Check your payments after a restore, and raise a lost
-dispute again while its window is open (see
-[Backups](../operators/backups-and-key-recovery.md#restore)). How a community
-rehearses all this is
+station comes back. How a community rehearses all this is
 [Running an outage drill](../organizers/outage-drill.md).
+
+## After the station is restored
+
+If the station's computer fails, your operator may restore the station from a
+backup. **Everything that happened after that backup is gone from it.** Ask your
+operator for the date of the backup. The app does not tell you about a restore.
+
+The station takes nothing from you until the operator has checked who can act.
+Until then no payment settles, no dispute closes and no regular service is
+charged. When the operator confirms, every payment still waiting to settle gets
+its whole time again: 24 hours, or 48 for a larger one, or longer if your
+community agreed that. You can [contest](contest-a-payment.md) it during that
+time. Charges for regular services start again 24 hours after the operator
+confirms, or later if your community agreed longer times.
+
+Then do this:
+
+1. **If you joined or paired after the backup, pair again first.** Nothing below
+   works until you have.
+2. **On a laptop, sync before you sign anything.** Run `rrn wallet submit` if
+   anything still waits, then `rrn wallet sync`. Without the sync the station
+   refuses your next payment (`nonce-gap`), and your wallet then may not let you
+   pay that person again until the refused payment expires: usually a day, or two
+   weeks if you signed it with `--carrier slow`. A payment that was already
+   waiting can be refused the same way. If it is, sync again and do what the
+   wallet says.
+3. **Check your History.** What you did after the backup may have to be done
+   again. Before you pay anyone again, agree with them. The wallet does not send
+   again what it already has a receipt for.
+4. **If you paid with a voucher, look for that payment first**, with `rrn wallet
+   transactions`. If it is there, do not pay again. If it is still waiting, the
+   person you paid only has to confirm it. If it is not there, do not pay again
+   yet: they can still deliver it, by running `rrn wallet confirm --from` with
+   the voucher, then `rrn wallet submit`. Look again afterwards. Pay again only
+   if it is still not there, after they have tried or because they cannot: they
+   no longer have the voucher, or they have only a phone. Otherwise you can pay
+   twice.
+5. **Do not spend or accept a certificate issued after the backup.** The station
+   no longer knows it and refuses the payment (`cert-unknown`), although the
+   certificate still looks genuine and your wallet still lists it. The wallet
+   does not show when a certificate was issued, so if you are not sure, ask for a
+   new one.
+6. **If you contested a payment after the backup, contest it again** while the
+   new time runs. The dispute is gone, and the payment it froze is waiting.
+7. **If you ended a regular service after the backup, it is running again.** End
+   it again, best within that day, before anything is taken. You are still
+   charged for every period up to the new ending, the ones after your first
+   ending included. Ask the provider to pay those back with an ordinary payment.
+   The station does not do it, and you cannot contest a charge. A provider who
+   ended a service has to wait until charges start again.
+
+Some things do not start again:
+
+- A dispute that was already in the backup keeps its own time limits, and one
+  whose time has run out closes as soon as the operator confirms. If the result
+  is wrong, the two of you can agree a payment back.
+- A payment that nobody had confirmed keeps its own expiry date.
+- A vote keeps its closing time. A ballot you cast after the backup is gone, so
+  vote again if the vote is still open.

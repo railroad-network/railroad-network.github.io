@@ -6,7 +6,7 @@ station's console:
 
 ```sh
 rrn whoami      # the station is up and this is its address
-rrn status      # version, role, peers, the phone listener, queues, the sidecar, the last backup
+rrn status      # warnings first, then version, role, peers, listener, queues, sidecar, last backup
 rrn history     # the log; the last entries tell you what actually landed
 ```
 
@@ -18,6 +18,19 @@ with a reason, or `restarting`. When a radio adapter is configured, it also
 shows a `radio adapter` line. It also names the [version that
 runs](run-a-station.md#update-the-station) and the [last nightly
 backup](backups-and-key-recovery.md#look-every-week).
+
+## What `rrn status` warns about
+
+`rrn status` opens with one `WARNING:` line for each of these that holds. No line
+means that it saw none, not that all is well.
+
+| The line says | What to do |
+| --- | --- |
+| `restored from a backup and not yet reviewed` | [Review who can act](backups-and-key-recovery.md#after-a-restore). Nothing settles until you confirm. |
+| `station clock … is behind the newest record` | See [A wrong clock](#a-wrong-clock). |
+| `only … MiB free on the volume holding …` | Less than 256 MiB is left. [Make room](#a-full-disk) now. |
+| `a write failed for lack of disk space at …` | Make room, then restart the station. The line stays until you do. |
+| `the nightly backup is overdue or wrongly dated` | See [The nightly backup is overdue](#the-nightly-backup-is-overdue). A station with no backup recorded at all gets no warning, so read the last line too. |
 
 ## If the station broke in the night
 
@@ -63,8 +76,8 @@ and holds members out. Finish [the
 review](backups-and-key-recovery.md#after-a-restore).
 
 **4. Check the disk and the clock**, with `df -h ~/.railroad/station` and
-`date`. `rrn status` shows nothing wrong when the disk is full or the clock is
-out.
+`date`. A running station [warns about both](#what-rrn-status-warns-about), but
+not about every wrong clock.
 
 **5. Before you repair anything, copy the data directory** to another disk, with
 the station stopped. On Linux, from your own shell:
@@ -91,7 +104,7 @@ directory, so the copy would not be encrypted.
 | `another station process is using …; stop it first` | A station is already running there. | Use that one, or stop it first. Never delete `station.lock`. |
 | `bind mobile listener` or `bind peer listener`, then `Address already in use` | Another program holds the port. | Stop it, or change the port in `config.toml`. |
 | `load config`, then `malformed config at …` | A mistake in `config.toml`. The message gives the line. | Correct that line. |
-| `bind unix socket`, then `No space left on device` | The disk is full. | [A full disk](#a-full-disk). |
+| `Error: the disk is full, so the station cannot start`, or `Error: the disk is nearly full, which is the likely cause` | The disk is full. | [A full disk](#a-full-disk). |
 | `the log does not verify` | The history on disk is damaged or was changed. | [A damaged ledger](#a-damaged-ledger). |
 | `database disk image is malformed` or `file is not a database` | The database file is damaged. | [A damaged ledger](#a-damaged-ledger). |
 | `this database was written by a newer build (schema version …)` | You started an older build than the one that last ran. | Run the build that wrote it, or a later one. |
@@ -137,12 +150,14 @@ gone, compare with their receipts before you restore anything.
 
 Laptop members see `station returned HTTP 503: station unavailable`, phones say
 the station is busy, and `rrn paper ingest` says the station `was restored from a
-backup`. This is on purpose. [Review who can
-act](backups-and-key-recovery.md#after-a-restore), then confirm.
+backup`. No payment settles and no service is charged either. This is on
+purpose. [Review who can act](backups-and-key-recovery.md#after-a-restore), then
+confirm.
 
 ### The nightly backup is overdue
 
-`rrn status` marks the last backup `OVERDUE`, or says `none recorded` on a
+`rrn status` marks the last backup `OVERDUE`, with a warning at the top. It may
+instead say `none recorded`, with no warning, on a
 station that should have one. After a restore it says so until the next backup.
 Read why, from your own shell:
 
@@ -163,8 +178,15 @@ profile it fails while the volume is locked.
 ### A full disk
 
 Members with a laptop see `station returned HTTP 503: station unavailable`, and
-the app says the station is busy or restarting. The log repeats lines like
-this, while `rrn status` looks normal:
+the app says the station is busy or restarting. `rrn status` opens with how much
+room is left and, once a write has failed, says so:
+
+```text
+WARNING: only 2 MiB free on the volume holding /var/lib/railroad/.railroad/station. Free some room: when it runs out, members are refused and the station cannot start.
+WARNING: a write failed for lack of disk space at 2027-01-31 18:05 UTC, and what asked for it was refused. Free some room, then restart the station to clear this line.
+```
+
+The log repeats lines like this:
 
 ```text
 ERROR rrn_station::core: failed to persist mobile request nonce error=write …/paired_mobiles.json: No space left on device (os error 28)
@@ -176,13 +198,20 @@ ERROR rrn_station::core: failed to persist mobile request nonce error=write …/
 3. Restart the station. Members send again; a laptop wallet kept what it had
    signed.
 
-If you restart before there is room, the station stops at `bind unix socket`.
+If you restart before there is room, the station does not start, and says that
+the disk is full or nearly full. The station warns when less than 256 MiB is
+left, so act on that line before it comes to this.
 
 ### A wrong clock
 
-Check `date` after every power cut. A Raspberry Pi 4 has no battery for its
+Check `date -u` after every power cut. A Raspberry Pi 4 has no battery for its
 clock, so without the internet it can come back showing the time it lost power.
-The station's log says nothing about the clock.
+[Keep the clock right](run-a-station.md#keep-the-clock-right).
+
+`rrn status` and the log at start warn when the station's clock is more than five
+minutes behind the newest record. **No warning does not mean the clock is
+right.** A slow clock that is still later than the newest record, or a fast one,
+gets none.
 
 **The station is behind, or ahead, by more than five minutes.** It refuses every
 phone and laptop. The app says `This phone’s clock and the station’s are more
@@ -191,14 +220,16 @@ than 300 seconds away from the station's`. If the members' clocks are right,
 set the station's, from your own shell:
 
 ```sh
-sudo date -s "2027-03-14 08:30"   # Linux: the real date and time, now
+sudo date -u -s "2027-03-14 16:30"   # Linux: the real date and time now, in UTC
 ```
 
-**The station was running with a date in the future.** Payments can settle
+**The station was running with a date in the future.** Once you set the clock
+right, `rrn status` warns that it is behind the newest record. Payments can settle
 before their time to contest is up. After you put the clock right, the station
 stamps new records no earlier than the latest one it wrote while ahead. So
 payments confirmed from then on settle late: only once real time has caught up
-with that date, and their usual window has passed.
+with that date, and their usual window has passed. A vote or jury ruling that was
+due before that date is already closed.
 
 1. Stop the station.
 2. Set the clock.
@@ -282,7 +313,7 @@ link, ask the member for the code and text under it.
 | A record is refused as too long | A field or the whole record is over its size limit. | Shorten it. The limits are in [Configuration](../reference/configuration.md#fixed-size-limits). |
 | A payment is refused with a debt-floor message | It would take the payer below the floor, counting what they have already signed. | Wait for something to settle, or the payer sells something. The floor is a community setting, not a personal one. |
 | A payment of 50 Commons or more is refused | Tier 3 is not served. Refused, never shrunk. | Split it into smaller payments over time. |
-| A confirmed payment sits as pending for a day or two | The settlement window. Normal. | Nothing. Tier 1 settles after 24 hours, Tier 2 after 48, or after the [longer times](run-a-station.md#longer-settlement-windows) your community set. |
+| A confirmed payment sits as pending for a day or two | The settlement window. Normal. | Nothing. Tier 1 settles after 24 hours, Tier 2 after 48, or after the [longer times](run-a-station.md#longer-settlement-windows) your community set. After a restore, the time counts again from your confirmation. |
 | A payment never settles | Someone contested it. | `rrn dispute list`. Every path resolves or lapses on its own, within 21 days. |
 | A vouch has not made anyone established | Their own standing is not 2.0 yet, the vouch is waiting for its giver, or it was given before both had joined. | `station enroll --list` shows who is established. In the app the giver sees each vouch's state under **Vouches I've made**; `rrn wallet vouch` says it only as the vouch is given. See [Vouch early](../members/vouching-and-standing.md#vouch-early). |
 | A buyer cannot set up a contract for a regular service | The seller's yes is more than seven days old, or was taken back. | The buyer asks again. |
@@ -293,6 +324,7 @@ link, ask the member for the code and text under it.
 | Refused `outbox-fork` for a member's record | The station has not been updated. | [Update the station](run-a-station.md#update-the-station). The update also drops a case it opened that way, and its penalty. |
 | `pair-mobile` or `station enroll` says the key was retired or revoked, and asks | You, or an earlier operator, ended that key. | Say no unless you know why it ended and that nobody else holds it. |
 | A member's standing dropped and no dispute went against them | You ended as a fake a key they had vouched for. | Expected. If you were wrong about the key, enroll it again. |
+| A member's listings left the market, or a member is refused `station.member_ended` | The enrollment of one side was [retired or revoked](pair-phones-and-wallets.md#when-a-phone-is-lost-or-a-member-leaves). | Expected. If you were wrong about the key, enroll it again. |
 | `rrn wallet pair` says the station identifies as a different address | The wallet is pinned to an address that is wrong or old. | Read the right address to them in person. They run `rrn wallet station rrn1…`, then pair and sync. See [If the station address is wrong or changes](../members/using-a-computer.md#if-the-station-address-is-wrong-or-changes). |
 | A wallet says `could not reach the station at …` | The station is down or unreachable, or its IP address or port changed. | Check that the station runs and the member is on its network. If the address moved, they run `rrn wallet pair --url <host:port>`, you confirm the code, and they run `rrn wallet sync`. |
 | Refused `cert-overspent` | The same certificate was spent past its cap. | Recorded as equivocation. Costs the payer their whole standing and opens a jury case. |
@@ -315,7 +347,8 @@ receipt. See [The courier desk](courier-desk.md) for the full table.
 | Balances read zero on a replica | Expected: a replica cannot re-derive station-signed records under its own key. It holds the writer's records for audit and does not compute balances. | Read balances on the writer. |
 | Shutdown hangs when a peer is configured by hostname | Name resolution on a dead resolver cannot be cancelled. | Configure peers by IP. |
 | Sweeps seem late (settlement, contract charges, enactments) | The background timers run on coarse intervals: thirty seconds for settlement, minutes to an hour for the rest. | Normal. See the timers in the [configuration reference](../reference/configuration.md). |
-| Nothing settles | The station is the one writer. While it is off, nothing is admitted or settled, **and every time limit keeps running**. | Bring it back soon. A payment whose time to contest ran out meanwhile settles about 30 seconds after the start, and can no longer be contested. |
+| Nothing settles, with the station running | A restore still waits for your review. | [Review who can act](backups-and-key-recovery.md#after-a-restore), then confirm. |
+| Nothing settled while the station was off | The station is the one writer. While it is off, nothing is admitted or settled, **and every time limit keeps running**. | Bring it back soon. A payment whose time to contest ran out meanwhile settles about 30 seconds after the start, and can no longer be contested. |
 | A member's app crashed | Every error is recorded on the phone and survives restarts. | Ask for Settings → Advanced → **Diagnostics**, which has a copy button. The crash screen offers the same. |
 
 ## Offline carriers
@@ -342,7 +375,7 @@ receipt. See [The courier desk](courier-desk.md) for the full table.
 
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
-| `station run` exits right after a reboot | The volume is locked. | In the station shell: `export PATH="$PATH:/usr/sbin"`, `station status`, then `station unlock` with a quorum of holders. |
+| `station run` exits right after a reboot | The volume is locked. | In the station shell: `station status`, then `station unlock` with a quorum of holders. |
 | The service gives up after a reboot | Same. It tries before anyone has run the ceremony. | Expected. Run the ceremony, then `sudo systemctl reset-failed rrn-station && sudo systemctl start rrn-station`. |
 | A holder's fingerprint does not match the console | Someone else is running a ceremony against your holders, or the holder scanned an old request. | **Stop.** Start a fresh `station unlock` and compare again. |
 | A holder's phone says it is not holding a piece for this | They scanned a shard for a different key, or never scanned one. | `station vmk status` shows the real holder set. Re-issue with `station vmk refresh`. |
