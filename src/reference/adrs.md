@@ -69,6 +69,7 @@ code follows it regardless.
 | [0051](https://github.com/railroad-network/station/blob/main/docs/adr/0051-vouching-for-a-fake-costs-standing.md) | Vouching for a fake costs standing | Accepted |
 | [0052](https://github.com/railroad-network/station/blob/main/docs/adr/0052-an-outbox-position-is-not-a-promise.md) | An outbox position is not a promise | Accepted |
 | [0053](https://github.com/railroad-network/station/blob/main/docs/adr/0053-a-receipt-is-read-as-the-station-signed-it.md) | A receipt is read as the station signed it, and a refusal says why | Accepted |
+| [0054](https://github.com/railroad-network/station/blob/main/docs/adr/0054-a-members-daily-write-allowance.md) | A member's daily write allowance | Accepted |
 
 > **Generated page.** Built from `docs/adr/` in the `station` repo by
 > `scripts/gen-reference.sh`.
