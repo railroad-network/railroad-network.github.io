@@ -1303,7 +1303,7 @@ Commands:
   emergency-cosign       Co-sign an emergency declaration (or a lapse), toward its supermajority
   emergency-lapse        Raise a lapse to end an active emergency early; it takes effect once its own co-signatures reach the supermajority. Prints the lapse hash to co-sign
   emergency-status       Show the emergencies in force, what waits for signatures, and the full derived timeline
-  emergency-report       The post-emergency report: every activation, its co-signers, and the measures passed under it (ADR-0023 §6)
+  emergency-report       The post-emergency report: every activation, its co-signers, and the measures put forward under it with how each came out (ADR-0023 §6)
   help                   Print this message or the help of the given subcommand(s)
 
 Options:
@@ -1958,7 +1958,7 @@ Options:
 #### `rrn governance emergency-report`
 
 ```text
-The post-emergency report: every activation, its co-signers, and the measures passed under it (ADR-0023 §6)
+The post-emergency report: every activation, its co-signers, and the measures put forward under it with how each came out (ADR-0023 §6)
 
 Usage: rrn governance emergency-report [OPTIONS]
 

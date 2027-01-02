@@ -158,10 +158,23 @@ counted together:
 
 A request that would break a limit takes no effect when its last signature
 arrives. The app says **This can’t take effect. Emergencies have run too long
-lately.** It says so **only to the member who signed last**. For everyone else
-the request just disappears, so that member should tell the others. If the 14
-days stopped it, ask again for fewer days. Otherwise wait until 14 days after the
-last one was due to end.
+lately.** It says so **only to the member who signed last**. In the app, the
+request just disappears for everyone else, so that member should tell the
+others. If the 14 days stopped it, ask again for fewer days. Otherwise wait
+until 14 days after the last one was due to end.
+
+The station lists such a request for seven days, with who asked and when it was
+stopped, and not who signed. The phone app does not show this list. The operator
+reads it at the station, under `stopped by the limits`, with the times in Unix
+seconds:
+
+```sh
+rrn governance emergency-status
+```
+
+An operator who signs at the station is not told either:
+`rrn governance emergency-declare` and `emergency-cosign` answer `pending` for a
+request the limits have just stopped. Look at that list after you sign.
 
 **A rehearsal is a real emergency.**
 
@@ -184,9 +197,19 @@ rrn governance emergency-report
 ```
 
 It lists each emergency, how many signed, every measure put forward under it,
-and the requests that took no effect. **It does not say whether a measure
-passed.** Check each one with `rrn governance show <proposal-id>`, or in the app.
-Then read it out together. Nothing makes anyone do this, so make it a habit.
+and the requests that took no effect. Each measure has its result:
+
+| The report says | Meaning |
+| --- | --- |
+| `passed` | The vote carried it. |
+| `did not pass` | The vote did not carry it. |
+| `still open` | Co-signing or voting is not over. |
+| `never opened for a vote: too few co-signers` | It closed without the co-signers it needed. |
+
+A measure put forward while two or three emergencies were in force is listed
+under each of them. It is still one measure.
+
+Read the report out together. Nothing makes anyone do this, so make it a habit.
 
 ## Before you need it
 
