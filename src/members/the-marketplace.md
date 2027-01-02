@@ -95,7 +95,7 @@ accepted, it settles after the usual window and appears in both members' history
 naming the listing it paid for. See [Pay and get paid](pay-and-get-paid.md).
 
 Only the buyer can settle an inquiry, and not twice while a payment for it
-stands. If the provider says no in the app, the buyer is told and can send it
+stands. If the provider says no, the app tells the buyer, who can send it
 again.
 
 In the app, the provider's whole address appears above the button, both to pay

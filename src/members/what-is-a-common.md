@@ -28,8 +28,7 @@ keep going with no internet.
 
 Because anyone can go negative, there has to be a limit. The **debt floor** is
 the lowest balance you may sign yourself down to. The default is **−20
-Commons**. A payment that would take you below it is refused, and never reaches
-the other person.
+Commons**. A payment that would take you below it is refused, and nothing is paid.
 
 The floor counts what has settled *and* what you have already signed but which
 has not settled yet, so you cannot get around it by sending several payments
