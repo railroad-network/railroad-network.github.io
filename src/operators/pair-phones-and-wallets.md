@@ -11,8 +11,10 @@ station checks it against its own and refuses a mismatch.
 
 ## A phone
 
-Members install the app from the file on the `mobile` repo's releases page. The
-[sideload guide](https://github.com/railroad-network/mobile/blob/main/SIDELOAD.md#check-a-file-you-were-handed)
+No app file is published yet. Until one is, pair members with the [command-line
+wallet](#a-computer-instead-of-a-phone). A published file is on the `mobile`
+repo's releases page, and the [sideload
+guide](https://github.com/railroad-network/mobile/blob/main/SIDELOAD.md#check-a-file-you-were-handed)
 says how to check it before you hand it out.
 
 **On the phone.** After creating a wallet, the member taps **Join your

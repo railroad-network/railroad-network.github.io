@@ -26,9 +26,9 @@ supported for pilots.
 3. **Open the app.** It walks you through creating your wallet: choose a
    passphrase, optionally turn on fingerprint or face unlock, and the app
    generates your address, a long string that starts with `rrn1`. Fingerprint
-   unlock adds a second lock; you still type your passphrase each time. If you
-   turn it on and later remove your phone's screen lock, that phone can never
-   open the wallet again.
+   unlock adds a second lock; you still type your passphrase each time. Read [what
+   it means for your screen
+   lock](keep-your-keys-safe.md#what-you-are-protecting) before you turn it on.
 
 Your key is created on the phone and never leaves it. Nobody, including the
 station, can act as you.

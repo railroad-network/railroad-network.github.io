@@ -78,14 +78,13 @@ Railroad Network is built in phases, each meant to be useful on its own.
   and cannot read a payment note.
 - **The app leaves some things out.** For a Charter amendment it shows the
   proposal's text, not what would change. It does not tell a member about a new
-  proposal or marketplace message. It cannot post a marketplace need, offer a
+  proposal to vote on or a new marketplace message. It cannot post a marketplace need, offer a
   regular service, set a listing's expiry, or attach a fingerprint of evidence
   to a dispute. The balance it shows leaves out pending payments.
-- **Four actions in the app trust the station's description.** Raising a
-  dispute, responding to one, and opening an appeal or escalation sign over a
-  payment the phone has not checked. So does asking for a new jury on an
-  equivocation case whose proof you are not shown. Confirming, ruling, ballots,
-  votes, and co-signs are checked. See
+- **The app does not check everything it signs.** Raising or answering a
+  dispute, opening an appeal or escalation, asking for a new jury on a case
+  whose proof you are not shown, and marketplace steps sign what the station
+  describes. Confirming, ruling, ballots, votes, and co-signs are checked. See
   [Security and audits](security.md#the-threat-model).
 - **No federation.** Communities cannot see or trade with each other.
 - **No Tier 3 or higher.** Payments of 50 Commons and up are refused.

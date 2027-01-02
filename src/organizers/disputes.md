@@ -10,7 +10,8 @@ then stay out of the way.
 > keeps a [second copy of the member's
 > key](../operators/keeping-phones-in-sync.md#the-per-phone-setup) on the phone.
 > Tell your members to open the app every few days, and every day while they
-> have a case open.
+> have a payment pending or a case open: there are only two days to answer a
+> dispute before the jury is called.
 
 ## Who can do what
 

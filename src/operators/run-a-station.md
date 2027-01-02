@@ -5,9 +5,16 @@ operator runbook in the `station` repo, which has more detail on every step.
 
 ## 1. Build the software
 
+On Debian, Ubuntu or Raspberry Pi OS, first install the tools the build needs:
+
+```sh
+sudo apt-get update && sudo apt-get install -y build-essential curl git
+```
+
 Install the Rust toolchain from [rustup.rs](https://rustup.rs), then:
 
 ```sh
+. "$HOME/.cargo/env"    # so this shell finds cargo
 git clone https://github.com/railroad-network/station.git
 cd station
 cargo build --release -p rrn-station -p rrn-cli
@@ -20,8 +27,44 @@ This produces two programs in `target/release/`:
 - `rrn`, the **command-line client**. Your admin tool. It talks to the running
   daemon over a local socket and only works while the daemon is up.
 
-Put both on your `PATH`, for example with
-`sudo cp target/release/{station,rrn} /usr/local/bin/`.
+Install them.
+
+**On Linux with systemd** (Raspberry Pi OS, Debian, Ubuntu), from the checkout:
+
+```sh
+sudo deploy/linux/install.sh
+```
+
+[`deploy/linux/install.sh`](https://github.com/railroad-network/station/blob/main/deploy/linux/install.sh) copies both programs to
+`/usr/local/bin`, creates the account `railroad` that the station runs as, and
+installs the service that [Surviving reboots](#surviving-reboots) starts. It
+starts nothing by itself.
+
+**On Linux, type every `station` and `rrn` command on these pages in a shell of
+that account:**
+
+```sh
+sudo -iu railroad
+```
+
+`rrn wallet` is the exception: it is a member's own and runs on their computer.
+Commands that use `sudo`, `git` or `cargo` go in your own shell (`exit` returns
+to it). `railroad` cannot read your home folder. From your own shell, hand it a
+file or take one back like this:
+
+```sh
+sudo install -o railroad -g railroad -m 600 <file> /var/lib/railroad/   # in
+sudo install -o "$USER" -m 600 /var/lib/railroad/<file> .               # out
+```
+
+To let a command write straight to a FAT or exFAT USB stick, mount the stick for
+it: `sudo mkdir -p /mnt/stick && sudo mount -o uid=railroad /dev/<partition> /mnt/stick`.
+
+**On macOS:**
+
+```sh
+sudo install -m 755 target/release/station target/release/rrn /usr/local/bin/
+```
 
 ### Update the station
 
@@ -113,8 +156,22 @@ To update the station:
    cargo build --release -p rrn-station -p rrn-cli
    ```
 
-3. Stop the daemon, copy the two new programs over the old ones, and start it
-   again. Update a writer and its replicas together.
+3. On Linux, install the new programs, which also restarts the service, and
+   check that it came back:
+
+   ```sh
+   sudo deploy/linux/install.sh
+   systemctl status rrn-station    # should say "active (running)"
+   ```
+
+   If you run the station by hand, stop it first and start it again after. On
+   macOS, stop it, copy the programs as in [the build
+   steps](#1-build-the-software), and start it. Update a writer and its replicas
+   together.
+
+   If you wrote a service file of your own in `/etc/systemd/system`, it takes
+   the place of the one the script installs. Remove it, run `sudo systemctl
+   daemon-reload`, and follow [Surviving reboots](#surviving-reboots).
 4. Take a fresh backup. Station code from before 7 December 2026 made
    unsigned archives, and lost-passphrase recovery refuses them.
 
@@ -184,9 +241,9 @@ each time the station starts.
 > project's own history. [Key recovery](backups-and-key-recovery.md) builds a
 > net for a lost passphrase, but only if you set it up first.
 
-`init` creates the data directory, `~/.railroad/station` by default, and
-prints the station's `rrn1…` address. That address *is* the station's
-identity.
+`init` creates the data directory, `~/.railroad/station` by default, which in
+the Linux station shell is `/var/lib/railroad/.railroad/station`. It prints the
+station's `rrn1…` address. That address *is* the station's identity.
 
 | File | What it is |
 | --- | --- |
@@ -262,42 +319,46 @@ Only one station process can use a data directory at a time. While the station
 runs, a second `station run`, `station restore`, `station recovery restore`, and
 `station encrypt-in-place` are all refused. A command run with `sudo` leaves
 files that the station cannot open, so give the directory back to the user the
-station runs as: `sudo chown -R <user> <data-dir>`. The directory must be on a
-disk that supports file locks.
+station runs as: `sudo chown -R <user> <data-dir>` (on Linux, `railroad`). The
+directory must be on a disk that supports file locks.
 
 ### Surviving reboots
 
-`station run` also reads the passphrase from the `RRN_PASSPHRASE` environment
-variable. Never write the passphrase on a command line or in a script; it
-lands in shell history. On Linux, a minimal systemd unit reads it from a
-root-only file:
+`station run` also reads the passphrase from a file named by
+`RRN_PASSPHRASE_FILE`, which must be mode 0600, or from the `RRN_PASSPHRASE`
+environment variable. Never write the passphrase on a command line or in a
+script; it lands in shell history.
 
-```ini
-# /etc/systemd/system/rrn-station.service
-[Unit]
-Description=Railroad Network station
-After=network-online.target
-Wants=network-online.target
-
-[Service]
-User=railroad
-# One line, RRN_PASSPHRASE=…  Make the file chmod 600, owned by root.
-EnvironmentFile=/etc/railroad/station.env
-ExecStart=/usr/local/bin/station run
-Restart=on-failure
-
-[Install]
-WantedBy=multi-user.target
-```
+On Linux, the service that the install script put in place,
+[`deploy/linux/rrn-station.service`](https://github.com/railroad-network/station/blob/main/deploy/linux/rrn-station.service),
+runs `station run` as `railroad` and reads the passphrase from
+`/etc/railroad/passphrase`. Stop a `station run` you started by hand, leave the
+station shell (`exit`), then store the passphrase and start the service:
 
 ```sh
+sudo sh -c 'umask 077; systemd-ask-password "Station passphrase:" > /etc/railroad/passphrase'
+sudo chown railroad /etc/railroad/passphrase
 sudo systemctl enable --now rrn-station
+systemctl status rrn-station      # should say "active (running)"
 ```
 
-Keeping the passphrase on disk readable only by root is an accepted
-pilot-grade trade so the station comes back by itself after a power cut. If
-your community does not accept it, start the station by hand after each
-reboot.
+If it does not, `sudo journalctl -u rrn-station -n 20` says why. After you fix
+it:
+
+```sh
+sudo systemctl reset-failed rrn-station && sudo systemctl restart rrn-station
+```
+
+`station restore`, `station recovery restore` and `station encrypt-in-place` are
+refused while the station runs: `sudo systemctl stop rrn-station` first, and
+`sudo systemctl start rrn-station` afterwards. If the passphrase changed, store
+it again with the first two commands above before you start it.
+
+Keeping the passphrase on disk, readable by root and by `railroad`, is an
+accepted pilot-grade trade so the station comes back by itself after a power
+cut. If your community does not accept it, skip this and start it by hand after
+each reboot (`sudo -iu railroad station run`). Under the [encrypted
+profile](encrypted-at-rest.md) the passphrase must not be kept on this disk.
 
 On macOS, fetch it from the keychain at the moment of use:
 

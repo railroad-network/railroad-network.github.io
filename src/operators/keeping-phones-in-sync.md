@@ -6,7 +6,7 @@ it goes to the background, and more so once Android kills the process, the
 phone is at the mercy of the operating system's power management. On many
 phones the factory settings quietly starve the app: no notifications, stale
 balances, members who miss vouches, payment confirmations, and dispute
-deadlines. Nothing here tells anyone about a proposal or a marketplace message:
+deadlines. Nothing here tells anyone about a proposal to vote on or a marketplace message:
 the app sends no notification for either.
 
 This page is for the operator onboarding members. It explains what the app
@@ -164,10 +164,11 @@ silence. It separates a misconfigured phone from normal cadence in one pass.
 
 If step 4 or 5 fails, work the vendor table and the network checks for that
 brand, then re-run. For a phone that still fails, have the member open the
-app. A backlog of missed notifications appearing at once means wakes are being
-suppressed: keep digging in the vendor's battery manager. Nothing appearing
-even in the foreground means it is not a background problem at all: check
-pairing and Wi-Fi in [Troubleshooting](troubleshooting.md).
+app. Opening it raises no notification, so look at History and the balance. If
+they catch up at once, wakes are being suppressed: keep digging in the vendor's
+battery manager. If nothing updates even with the app open, it is not a
+background problem at all: check pairing and Wi-Fi in
+[Troubleshooting](troubleshooting.md).
 
 ## After you restore the station
 

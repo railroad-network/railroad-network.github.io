@@ -60,8 +60,10 @@ community people can still guess.
 
 Once the case closes, only the two of you can still read it. The app lists it
 under **Your cases** on the Home screen for 14 days. After that the app has no
-way to open it, and you read it with `rrn wallet dispute show <tx-id>`. The
-records stay in the community's history.
+way to open it: reading it then takes the [command-line
+wallet](using-a-computer.md) with your key on a computer, and `rrn wallet
+dispute show <tx-id>`. So note the result within those 14 days. The records
+stay in the community's history.
 
 **Whoever runs the station sees everything,** including how each juror voted.
 So does anyone who hosts a read-only copy of the station or can open a backup.

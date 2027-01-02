@@ -174,7 +174,6 @@ nobody can start a proposal.
 
 The exact commands are in the operator's runbook under
 [Found the community](https://github.com/railroad-network/station/blob/main/docs/community-setup.md#part-3--found-the-community).
-Where the runbook and this site differ about what works today, go by this site.
 
 ## The first weeks
 

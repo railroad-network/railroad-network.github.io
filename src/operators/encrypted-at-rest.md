@@ -71,14 +71,18 @@ echo 'kernel.core_pattern=|/bin/false' | sudo tee /etc/sysctl.d/50-no-cores.conf
 
 **Give the station user a scoped privilege.** Provisioning and unlocking drive
 the kernel's disk tools through `sudo` without a password. The daemon itself
-stays unprivileged. If the station runs as a dedicated user, grant that user
-exactly those tools and nothing else:
+stays unprivileged. The Linux install runs the station as `railroad`, so grant
+that user exactly those tools and nothing else:
 
 ```
-# /etc/sudoers.d/rrn-station  (edit with: visudo -f), for user "rrn":
-rrn ALL=(root) NOPASSWD: /usr/sbin/cryptsetup, /usr/sbin/losetup, /bin/mount, \
+# /etc/sudoers.d/rrn-station  (edit with: visudo -f), for user "railroad":
+railroad ALL=(root) NOPASSWD: /usr/sbin/cryptsetup, /usr/sbin/losetup, /bin/mount, \
     /bin/umount, /sbin/mkfs.ext4, /bin/chown
 ```
+
+Debian's login shells leave `/usr/sbin` off the `PATH`, and the station looks
+for `losetup` there. In the station shell (`sudo -iu railroad`), run
+`export PATH="$PATH:/usr/sbin"` before the commands on this page.
 
 > **Warning.** Granting `mount`, `chown`, and `cryptsetup` to a user is close to
 > root on that host. That is the price of a scripted, testable key ceremony. A
@@ -91,8 +95,10 @@ rrn ALL=(root) NOPASSWD: /usr/sbin/cryptsetup, /usr/sbin/losetup, /bin/mount, \
 ## Turn it on: the one-way migration
 
 Every holder needs the app on a phone: the command-line wallet cannot hold a
-piece. You need each key holder's `rrn1…` address. Holders read it from their
-own app under Settings → Your address. Three of five is the usual shape, for the
+piece. No version of the app is published yet, so until one is, you cannot turn
+this on. When you can, stop the Linux service first (`sudo systemctl stop
+rrn-station`). You need each key holder's `rrn1…` address. Holders read it from
+their own app under Settings → Your address. Three of five is the usual shape, for the
 same reasons as station key recovery: no single holder or pair can act alone,
 and losing one or two does not sink you. Every holder must be present, with
 their phone, for the whole command.
@@ -158,8 +164,11 @@ help.
 ```sh
 station status          # "state volume: LOCKED (not mounted)"
 station unlock          # prints a request QR and a 16-character fingerprint
-station run             # once the volume is mounted, the daemon starts normally
+exit                    # leave the station shell, then start the service:
+sudo systemctl reset-failed rrn-station && sudo systemctl start rrn-station
 ```
+
+If you run the station by hand, `station run` instead of the last two lines.
 
 The ceremony, step by step:
 
@@ -194,12 +203,15 @@ function that the app and the station share; the algorithm is pinned in the
 
 ### Running under systemd
 
-Under the encrypted profile `station run` exits until the volume is unlocked.
-A unit with `Restart=always` crash-loops after every reboot until someone runs
-the ceremony. That is expected: unlock is a deliberate human step. Use
-`Restart=on-failure`, as the sample unit in [Run a station](run-a-station.md)
-does, and either start the service after the ceremony or leave it enabled and
-accept the restart backoff until the holders have gathered.
+Under the encrypted profile `station run` exits until the volume is unlocked, so
+after a reboot the service tries a few times and gives up. That is expected:
+unlock is a deliberate human step, and the ceremony ends by starting the
+service.
+
+The service reads the passphrase from `/etc/railroad/passphrase`, which must not
+stay on this disk. The runbook's [encrypted
+profile](https://github.com/railroad-network/station/blob/main/docs/community-setup.md)
+section says how to move it inside the volume, or to type it after each unlock.
 
 ## Rotating holders
 

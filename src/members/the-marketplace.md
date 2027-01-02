@@ -29,7 +29,7 @@ standing, or only members of this community, may take it up.
 After publishing you can change the price, description, and availability. You
 cannot change the surface, category, title, or requirements; those are what the
 listing *is*. The app publishes a listing with no expiry and cannot set one, so
-it stands until you close it. Close a listing when it no longer applies. A
+it stands until you close it, or until a counted stock sells out. Close a listing when it no longer applies. A
 change or a close applies to later inquiries only: see
 [What a change does not undo](#what-a-change-does-not-undo).
 
@@ -119,8 +119,8 @@ and above **Set up recurring contract**.
 
 The seller's **yes lasts seven days**. The buyer sets up the contract in that
 time, or asks again. Until the buyer has set it up, the seller can take the yes
-back. In the app you see **Sign up by** with the date, and you are told if the
-seller took the yes back.
+back. In the app you see **Sign up by** with the date, and the inquiry shows it
+if the seller took the yes back.
 
 ### If the other person has been removed
 

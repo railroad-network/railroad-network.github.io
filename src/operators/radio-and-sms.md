@@ -67,7 +67,8 @@ You need **two** radios to test a link: one at the station, one at a peer. A
 board must carry a Semtech LoRa transceiver, be on the RNode firmware's
 supported list (LilyGO T-Beam and T3, Heltec LoRa32, RAK4631-class boards are
 common choices), and match your regional band on both ends. To flash a board,
-run these in a `station` checkout, as the user that runs the station:
+run these in a `station` checkout, as the user that runs the station (on Linux, in the
+station shell, `sudo -iu railroad`, with its own clone of the repository):
 
 ```sh
 scripts/reticulum/install.sh
