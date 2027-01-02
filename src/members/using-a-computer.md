@@ -247,6 +247,14 @@ listed until its records are finished. A receipt is proof; the absence of one is
 anything, so keep re-sending until it comes back. A refusal is not always the
 end: see [When a payment is refused](#when-a-payment-is-refused).
 
+For a dispute, an answer, a vote, a co-signature or a confirmation of your own,
+the wallet often says why it was refused and what to do, and `rrn wallet show`
+keeps the words. Where it says the record stays pending, it is sent again at the
+next `submit` or `export`. If it can never succeed, for example because the time
+to vote has passed, stop sending it with `rrn wallet abandon <record>`. Rebuild
+`rrn` when your station is updated: an older `rrn` rejects a whole receipt
+that holds one of these newer reasons, and says `malformed delivery receipt`.
+
 If you come back into Wi-Fi range before the courier does, just run
 `rrn wallet submit`: the station recognizes anything it already has.
 
@@ -374,6 +382,24 @@ day or a trip; return the remainder when you are back.
 > limit reaches the station anyway, the station refuses it and records provable
 > equivocation: your standing drops to nothing and a jury case opens. This
 > holds when two copies of one wallet spent the certificate between them.
+
+## When your station takes no more for now
+
+Your station takes only so much from each member in a day. When yours is used
+up, a new payment, a vouch or a certificate request waits, while confirmations,
+disputes and votes still go through. See [A daily limit on what you
+send](index.md#a-daily-limit-on-what-you-send).
+
+- `rrn wallet submit` says how many records wait and after what time to run it
+  again. Nothing is lost.
+- `rrn wallet vouch` and `rrn wallet cert request` give the time. Run the
+  command again after it.
+- A receipt carried to you by radio or text says `waiting (write-limit)`. It
+  cannot say when. Send the record again later.
+
+Do not pay a waiting payment another way: it stays queued and can still be
+admitted. It also still expires when it would have. A courier's sheet or file
+that your operator takes in at the station is not counted against the limit.
 
 ## When a payment is refused
 

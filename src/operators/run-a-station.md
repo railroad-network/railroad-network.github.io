@@ -126,6 +126,10 @@ keep a copy of a record signed by someone else in place of the genuine one.
 
 Paired phones reconnect by themselves. Members do not pair them again.
 
+**Each member now has a daily limit** on what the station stores for them.
+There is nothing to set. See [When a member's writes run
+out](#when-a-members-writes-run-out).
+
 **Vouching for a fake now costs standing.** If you ever ended a key with
 `--revoke-fake`, whoever vouched for it loses standing once the station is
 updated. Nothing tells them, so tell them yourself. Electorates and juries drawn
@@ -141,14 +145,16 @@ remove it from any script.
 **Update laptop wallets after the station.** Have each member who uses
 `rrn wallet` rebuild it the way they
 [installed it](../members/using-a-computer.md#install), once the station is
-updated. An older wallet rejects a whole receipt when the station answers
-with a refusal reason the wallet does not know, such as `tx-closed`. Update
-the station first, for two reasons. A restored or moved wallet re-anchors only
-on an answer that names the writer, and an older station does not give one. An
-older station also still treats two records at one position in a wallet's chain
-as equivocation, which costs the member their standing, and a newer wallet no
-longer steers around that. A case already opened that way stays until a jury
-overturns it.
+updated. Do it soon: an older wallet rejects a whole receipt when the station
+answers with a refusal reason the wallet does not know, such as `tx-closed`,
+`not-confirmed` or `write-limit`. Update the station first, for two reasons. A
+restored or moved wallet re-anchors only on an answer that names the writer,
+and an older station does not give one. An older station also still treats two
+records at one position in a wallet's chain as equivocation, which costs the
+member their standing, and a newer wallet no longer steers around that. A case
+already opened that way stays until a jury overturns it. Never go back to an
+older station afterwards: it cannot read a stored receipt that holds a reason it
+does not know.
 
 The first time the updated `rrn wallet` opens a wallet home that has already
 signed, it treats the home as restored. The member reaches the station and
@@ -296,6 +302,42 @@ On macOS, fetch it from the keychain at the moment of use:
 security add-generic-password -a "$USER" -s rrn-station-passphrase -w   # once
 RRN_PASSPHRASE=$(security find-generic-password -s rrn-station-passphrase -w) station run
 ```
+
+## When a member's writes run out
+
+Everything a member sends is kept for good, so the station takes only so much
+from each one: 4 MiB at once, and 1 MiB back each day. A seller who takes 200
+payments in a day uses about a sixth of one day's share. An ordinary member
+does not meet the limit. When one does, the station log says so, at most once
+a day for each member, with their address:
+
+```text
+WARN ... a member's write allowance is used up; their new records wait (ADR-0054) member=rrn1... retry_after_secs=...
+```
+
+The member is told when to send again. Until then they can still confirm,
+dispute, answer, judge, appeal, vote, co-sign, end a contract, take back a yes,
+return a certificate and send a certificate-backed payment. A new payment, a
+listing, a vouch and a question about a listing wait. The [members'
+list](../members/index.md#a-daily-limit-on-what-you-send) has the whole of it.
+
+1. Ask what the phone or wallet has been doing. The usual cause is a fault that
+   sends the same kind of record over and over.
+2. Look before you raise the limit. `rrn history` lists what the log holds.
+3. If it is a fault or abuse, disconnect the phone or laptop with
+   `station unpair <rrn1-addr>` until it is fixed. What is already on the log
+   stays there. Unpairing [does not end the
+   enrollment](pair-phones-and-wallets.md#when-a-phone-is-lost-or-a-member-leaves),
+   so records signed with that key are still taken from paper or radio.
+4. If the member has a good reason, raise the settings under
+   [`[limits]`](../reference/configuration.md#limits) in `config.toml` and
+   restart. A restart also gives every member a full allowance again.
+
+Records that you submit yourself, from paper or files, are not limited.
+Records that arrive by radio or text are charged to whoever signed them, and
+the courier pays nothing. A line about keys that are not members means that
+keys you have neither paired nor enrolled used up the one share they have
+between them.
 
 ## Next
 

@@ -157,6 +157,23 @@ arrive by courier, paper, radio, or text.
 | --- | --- | --- |
 | `receipt_retention_secs` | `2592000` (30 days) | How long a receipt the author has already picked up is kept. A receipt nobody has collected yet is kept four times as long, since a courier may take weeks to carry it home. |
 
+## `[limits]`
+
+How much one member can make the station store. Everything on the log is kept
+for good, so each member has an allowance that refills. A record with a
+deadline, such as a confirmation or a vote, is taken even when the allowance is
+used up. The operator's own socket is not limited. The allowance is held in
+memory, so every member starts full after a restart. The rule is
+[ADR-0054](https://github.com/railroad-network/station/blob/main/docs/adr/0054-a-members-daily-write-allowance.md),
+and [When a member's writes run
+out](../operators/run-a-station.md#when-a-members-writes-run-out) says what to
+do.
+
+| Key | Default | Meaning |
+| --- | --- | --- |
+| `member_write_burst_bytes` | `4194304` (4 MiB) | The full allowance. Must be greater than 0. |
+| `member_write_bytes_per_day` | `1048576` (1 MiB) | How much of it comes back in a day. Must be greater than 0. |
+
 ## `[sidecar]`
 
 The supervised Reticulum daemon, `rnsd`, which carries traffic over mesh and

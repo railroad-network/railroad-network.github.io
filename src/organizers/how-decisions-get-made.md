@@ -96,6 +96,10 @@ As organizers:
    from the history. A passed statute is in force; a passed amendment becomes
    the new Charter.
 
+A member who has reached their [daily limit on what they
+send](../members/index.md#a-daily-limit-on-what-you-send) cannot open a proposal
+until some of it has come back. They can still co-sign and vote.
+
 Every step is a signed record. Anyone with the history can recompute the
 result, and a station cannot fake a tally it did not derive.
 

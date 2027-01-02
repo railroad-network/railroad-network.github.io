@@ -15,6 +15,10 @@ compresses nothing.
 
 A declaration that never reaches the threshold expires after seven days.
 
+A member who has reached their [daily limit on what they
+send](../members/index.md#a-daily-limit-on-what-you-send) cannot declare until
+some of it has come back. They can still co-sign.
+
 ## What it changes
 
 Exactly one thing: the deliberation window for **emergency-kind proposals**

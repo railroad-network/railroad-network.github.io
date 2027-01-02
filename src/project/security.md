@@ -95,10 +95,14 @@ Some limitations worth knowing as a user:
   limit is recorded against the payer. Payments past the 15th on one
   certificate are refused without a record. See
   [What a seller can and cannot see](../members/when-the-network-is-down.md#what-a-seller-can-and-cannot-see).
-- **Nothing rate-limits a paired member.** Every input is size-bounded, and the
-  station bounds what one caller can hold open, but no surface limits how often
-  one identity may call it. At pilot scale the pairing gate is the accepted
-  bound.
+- **A member can store only so much, and can ask as often as they like.** Every
+  input is size-bounded. By default the station stores 4 MiB at once for each
+  member, and 1 MiB more each day.
+  Records with a deadline, such as confirmations and votes, are still taken
+  past that, each bounded by something else. The operator's own socket is not
+  limited, and a restart refills every allowance. Nothing limits how often one
+  identity may call the station, so a faulty phone can still keep it busy. At
+  pilot scale the pairing gate is the accepted bound on that.
 - **The encrypted at-rest profile defends a powered-off station only.** A
   station seized while running has its keys in memory. See
   [Encrypted at rest](../operators/encrypted-at-rest.md).

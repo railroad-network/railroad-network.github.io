@@ -143,6 +143,14 @@ transmits on a frequency or power that nobody chose.**
 > lines from that file, and `raw_bytes_per_sec` and `duty_cycle_percent` from
 > `config.toml`, unless you mean to keep a limit.
 
+### What a delivery counts against
+
+Records that arrive by radio count against the [daily
+limit](run-a-station.md#when-a-members-writes-run-out) of whoever signed them.
+The courier pays nothing. Someone who has reached it gets `write-limit` back at
+once for what has to wait, and the station keeps no copy of that answer, so they
+send the record again later.
+
 ### How fast the station sends
 
 The radio holds about 6 kB that it has not sent yet and drops what does not

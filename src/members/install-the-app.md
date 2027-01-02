@@ -48,9 +48,16 @@ wallet](using-a-computer.md#disputes-from-a-laptop) can rule today.
 
 The next one also shows by when you must sign up for a regular service, lets a
 seller take that yes back, and tells you when you may end a contract at once,
-with no notice and no fee, because the other person was removed. As it stands,
-it still does not say whether a vouch counts yet or what it could cost you, and
-still asks for **Reputation to stake**, which nothing reads.
+with no notice and no fee, because the other person was removed.
+
+It changes vouching too. It says whether each vouch you made counts, no longer
+asks for **Reputation to stake**, and says before you sign what vouching for a
+fake would cost you.
+
+When you choose **Recover an existing identity**, it first asks whether somebody
+else could open your old phone or laptop. If the answer is yes, or you are not
+sure, it tells you not to bring that identity back. And if you turned
+notifications on and your phone is blocking them, it says so.
 
 ## If the app stops syncing in the background
 
