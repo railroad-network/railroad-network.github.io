@@ -11,7 +11,8 @@ bottom.
 **The Charter.** The founding document: principles, rights, founders. Changing
 it is a formal amendment that chains to the version it replaces, so treaty
 partners in a future federation can verify they are still dealing with the
-same community. Amendments need a higher bar than ordinary rules.
+same community. Amendments need a higher bar than ordinary rules. See
+[Changing the Charter](#changing-the-charter).
 
 **Statutes.** The community's ordinary laws, passed through the normal proposal
 process. A statute cannot contradict the Charter.
@@ -108,8 +109,29 @@ proposal's signed copy. The title, body, and kind on the screen come from that
 copy. If the phone cannot check it, the app shows "This couldn’t be checked"
 and offers no button to co-sign or vote.
 
-The app also offers no button on a Charter amendment. It says "This app can’t
-show what this changes yet, so you can’t sign it here."
+### Changing the Charter
+
+**No tool writes a Charter amendment today**: not the app, and no command, the
+operator's included. So a community that uses these tools cannot change its
+Charter once it is adopted.
+
+The app can still co-sign and vote on an amendment that reaches the station. It
+shows **This changes the charter**, then each change in plain words, then the
+author's title and text, each marked **In the author’s words:**. The phone works
+the list out itself from the signed records, so read that and not only what the
+author says. Which Charter is in force is your station's word.
+
+The app offers to co-sign or vote only when it could list the changes, the
+amendment can take effect, and the Charter it was written to replace is still in
+force. While it is open and one of these fails, the app says so:
+
+| The app says | Meaning |
+| --- | --- |
+| `Working out what this changes…` | Wait. |
+| `This app couldn’t work out what this changes, so you can’t sign it here.` | It could not compare the two Charters. |
+| `This app couldn’t check which charter is in force, so you can’t sign it here.` | Your station has not said. |
+| `This can never take effect.` | No vote can put it in force. |
+| `The charter has changed since this was written, so it can no longer take effect, so you can’t sign it here.` | It was written to replace an earlier Charter. |
 
 ### Who can start a proposal
 
@@ -134,8 +156,7 @@ measure](emergencies.md#measures-under-an-emergency), which is decided in a day.
 
 **What members cannot start:**
 
-- A Charter amendment. No tool writes one, and the app lets nobody co-sign or
-  vote on one.
+- A Charter amendment. [No tool writes one](#changing-the-charter).
 - Anything from `rrn wallet`, which can vote and nothing more here.
 
 The operator can also propose at the station, with `rrn governance propose`, but
