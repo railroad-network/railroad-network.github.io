@@ -133,6 +133,7 @@ trip. The name on the **From:** line tells you whom to tell.
 | Not sealed: made by an older wallet | The member updates `rrn` and exports again. |
 | Damaged, or missing pages | Scan the sheet again, every page of it. If that does not help, the member prints or exports again. |
 | A form your station does not read | Update the station. If the sheet was damaged, the member exports again. |
+| This station was restored from a backup | Keep the sheets. Take them in once the operator has [reviewed who can act](backups-and-key-recovery.md#after-a-restore). |
 
 ### Reading a refusal
 

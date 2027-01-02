@@ -53,6 +53,18 @@ no button to confirm. The warning asks you to have your operator update the
 station, because a station that is too old cannot send the signed copy. You
 can still reject the proposal, which signs nothing.
 
+## What "Verified" means
+
+Open a payment in the app and look under **Signatures**.
+
+- **Verified**, on the sender's line, means that this phone checked the sender's
+  signature on the payment.
+- **Confirmed, says your station**, on the receiver's line, is your station's
+  word. The phone cannot check the receiver's confirmation.
+- **Not checked** means that the phone could not check the payment, or that the
+  station lists something different from what was signed. The app then offers no
+  way to dispute it from that screen.
+
 ## If the station does not answer
 
 Sometimes the phone sends a payment or a confirmation and the reply never
@@ -83,6 +95,10 @@ daily limit on what you send](index.md#a-daily-limit-on-what-you-send).
 | Small | Tier 1 | 24 hours |
 | Larger | Tier 2 | 48 hours |
 | 50 Commons and up | Tier 3 | Not available yet: the payment is refused, not shrunk |
+
+These are the shortest windows. Your community can [agree on longer
+ones](../organizers/how-decisions-get-made.md#longer-settlement-windows); the
+countdown in the app follows what your station uses.
 
 The window is the community's chance to catch a mistake or a lie. During it,
 either party can [contest the payment](contest-a-payment.md), which freezes

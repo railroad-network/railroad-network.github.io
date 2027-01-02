@@ -23,6 +23,7 @@ Commands:
   enroll            Enroll a member who never pairs — paper-first or radio-only — after the same in-person check as pairing (ADR-0038). Only an enrolled member may go into debt; any other key can spend only what it holds. Pairing a phone enrolls it automatically
   backup            Write an encrypted backup of this station (wallet + ledger + config)
   restore           Restore a station from an encrypted backup archive into the data dir
+  restore-review    After a restore, list the keys that can act and say how to shut out again what the backup has forgotten. Members' phones and carried deliveries are refused until you confirm the list
   recovery          Manage key recovery: split the station key across trusted holders so a threshold of them can restore it after a lost passphrase (ADR-0016)
   status            Report the at-rest storage profile, and (encrypted profile) whether the state volume is currently unlocked. Works with the daemon stopped
   encrypt-in-place  Migrate this plaintext station to the encrypted at-rest profile: provision a member-keyed LUKS container, move the wallet and ledger inside, and split the Volume Master Key across holders (ADR-0024). Linux only. One-way — keep a backup first, and destroy the old media afterward (secure erase is unreliable on flash/SD). The holders must be present: their shares are shown, and the operator must confirm every holder recorded theirs before the station switches to the encrypted profile
@@ -215,6 +216,20 @@ Options:
 
   -h, --help
           Print help (see a summary with '-h')
+```
+
+### `station restore-review`
+
+```text
+After a restore, list the keys that can act and say how to shut out again what the backup has forgotten. Members' phones and carried deliveries are refused until you confirm the list
+
+Usage: station restore-review [OPTIONS]
+
+Options:
+      --confirm              Let members in, after showing the list and asking
+      --data-dir <DATA_DIR>  Data directory (wallet, database, socket, config)
+      --yes                  Do not ask; for scripts
+  -h, --help                 Print help
 ```
 
 ### `station recovery`

@@ -26,26 +26,128 @@ bundling the wallet, the ledger, the paired-phones list, and the config. Use
 sudo install -o "$USER" -m 600 /var/lib/railroad/station-backup-<timestamp>.rrnbak .
 ```
 
-Because the archive is encrypted it is safe to copy anywhere: a USB stick in a
-drawer, another machine, a cloud drive. What is not safe is keeping the only
-copy on the station itself.
+A backup that is only on the station machine is lost with it. On Linux the
+station backs itself up every night, and you name a second place for the copies.
+Without that, copy one off by hand every week.
 
-A pilot-grade routine:
+### The nightly backup on Linux
 
-- **Weekly**, and before any software upgrade, run a backup and copy it off
-  the machine.
+A station set up the way [Run a station](run-a-station.md#surviving-reboots)
+describes backs itself up at 02:30 every night, while it serves. The timer is
+`rrn-backup.timer`, and it runs
+[`deploy/linux/backup.sh`](https://github.com/railroad-network/station/blob/main/deploy/linux/backup.sh).
+
+- The files go to `/var/lib/railroad/backups`, one for each day of the month,
+  such as `station-backup-1a2b3c4d-day-07.rrnbak`. The eight characters name the
+  machine, so two stations can share a second place.
+- Nothing is deleted. A file is replaced a month later, and only by a newer
+  complete one. Each is about the size of the ledger, so keep room for 31.
+- A machine that was off at 02:30 backs up when it next starts. A run that fails
+  is tried again every hour until one succeeds or the machine restarts.
+
+The timer backs up the station of the `railroad` account only. For a station set
+up another way, [back up by hand](#without-the-nightly-backup).
+
+#### Name a second place
+
+**Nothing leaves the station machine until you name a second place.** Use one
+of these, from your own shell.
+
+**A drive mounted on this machine,** such as a USB stick formatted FAT or exFAT.
+These lines mount it for `railroad`, now and after every reboot:
+
+```sh
+lsblk -f                        # find the stick's UUID
+sudo umount /dev/<partition>    # if the desktop opened it; "not mounted" is fine
+echo 'UUID=<uuid> /mnt/stick auto uid=railroad,nofail 0 0' | sudo tee -a /etc/fstab
+sudo mkdir -p /mnt/stick && sudo systemctl daemon-reload && sudo mount -a
+echo 'RRN_BACKUP_COPY_TO=/mnt/stick' | sudo tee /etc/railroad/backup.conf
+```
+
+A folder on the station's own filesystem is refused, and nothing is copied.
+Another partition of the same card or disk is **not** noticed, and it is lost
+with the machine. Use a separate drive.
+
+**Another machine you reach over SSH,** with `rsync` installed on it. The timer
+cannot type anything, so the key it logs in with has no passphrase:
+
+```sh
+sudo -u railroad -H ssh-keygen -t ed25519 -N ''        # press Enter at the file name
+sudo -u railroad -H ssh-copy-id <user>@<host>          # check the fingerprint; asks for that account's password
+sudo -u railroad -H ssh <user>@<host> mkdir -p rrn-backups
+echo 'RRN_BACKUP_COPY_TO=<user>@<host>:rrn-backups' | sudo tee /etc/railroad/backup.conf
+```
+
+Then run it once and look:
+
+```sh
+sudo systemctl restart rrn-backup
+sudo -iu railroad rrn status
+```
+
+The last line should read like this:
+
+```text
+last nightly backup: 0 h ago, copied to <user>@<host>:rrn-backups
+```
+
+#### Look every week
+
+Nothing tells you that a backup failed. `rrn status` does, when you look:
+
+| The line says | Meaning |
+| --- | --- |
+| `… ago, copied to …` | The last backup finished and reached the second place. |
+| `… on this machine only` | No second place is named. |
+| `… — OVERDUE` | No backup has finished for more than 36 hours, or the record is dated in the future. |
+| `none recorded` | No nightly backup has finished. That is normal right after a restore, and where no timer runs, as on macOS. |
+
+`sudo journalctl -u rrn-backup -n 20` says why a run failed. Only the nightly
+job changes the line: a `station backup` you run yourself does not.
+
+#### What protects a copy
+
+The archive is encrypted under the station passphrase, and to the station key
+for [key recovery](#key-recovery). The second place needs no encryption of its
+own.
+
+- **The passphrase protects each copy.** Whoever has one can try passphrases
+  against it for as long as they like. Choose a long one, and never keep it
+  beside the copies. A new passphrase does not change copies already made.
+- **A threshold of your key-recovery holders can open a copy too.**
+- **The SSH key on the station can change or delete the copies.** Use an account
+  that holds nothing else, and now and then take a copy somewhere the station
+  cannot reach.
+
+### Without the nightly backup
+
+On macOS, or on a Linux station set up another way:
+
+- **Weekly**, run `station backup` and copy it off the machine.
 - **Keep the last three or four**, not just the newest.
-- **Rehearse the restore once, early**, into a scratch directory, so you know
-  it works and the passphrase does too:
 
-  ```sh
-  station restore station-backup-<timestamp>.rrnbak --data-dir /tmp/restore-drill
-  rm -rf /tmp/restore-drill
-  ```
+### Before an upgrade, and once early
 
-To restore for real after losing a machine: build and install the software on
-the new machine. On Linux, stop the service if it runs, and put the archive
-where `railroad` can read it, from your own shell:
+Run `station backup` before any software upgrade. Once, early, rehearse a
+restore into a scratch directory, so you know it works and the passphrase does
+too:
+
+```sh
+station restore <archive> --data-dir /tmp/restore-drill
+rm -rf /tmp/restore-drill
+```
+
+The rehearsal ends with the list that [After a restore](#after-a-restore)
+describes. Nothing serves the scratch directory, so delete it. With the
+encrypted profile, do not use `/tmp`: [rehearse in
+memory](encrypted-at-rest.md#rehearse-a-restore-in-memory).
+
+### Restore
+
+To restore after losing a machine: build and install the software on the new
+machine. Take the newest archive from your second place (`ls -t` lists the newest
+first). On Linux, stop the service if it runs, and put the archive where
+`railroad` can read it, from your own shell:
 
 ```sh
 sudo systemctl stop rrn-station
@@ -59,10 +161,6 @@ Then:
 station restore <archive>
 ```
 
-**Do not start it yet.** A restore brings back keys that you have ended. Go to
-[After a restore](#after-a-restore), which starts the station with members shut
-out.
-
 Stop the station before you restore. Restore is refused while a station process
 is using the data directory. It checks that the archive was signed by this
 station's key and verifies every ledger entry before it replaces anything. If a
@@ -70,15 +168,14 @@ restore is cut short, by a power loss for example, the station refuses to start
 until you run the same restore again with `--force`.
 
 Restore refuses to overwrite an existing station unless you add `--force`. It
-restores everything, pairings included, so members' phones simply resume, and
-so do [phones and keys you have removed since](#after-a-restore). The ledger
-resumes from the snapshot: anything transacted after your last backup is gone.
-That is why the routine is weekly.
+restores everything, pairings included. The ledger resumes from the snapshot:
+anything transacted after your last backup is gone. **Then [review who can
+act](#after-a-restore).** Members are held out until you do.
 
 **A dispute raised after that backup is lost too, and the payment it froze can
 then settle**, about 30 seconds after the station starts if its window has
-passed. Tell members to check after a restore and to raise the dispute again
-while the window is still open, because once the payment has settled only a
+passed. Tell members to check once you have let them in, and to raise the dispute
+again while the window is still open. Once the payment has settled, only a
 payment back undoes it.
 
 The archive does not hold the key-recovery package, so run
@@ -91,35 +188,53 @@ Phones notice a restored station by themselves. See
 
 ### After a restore
 
-**A restore brings back keys that you ended after the backup was made.** Their
-phones are paired again and their keys enrolled again, a stolen one included,
-and it can pay at once. Pairings and enrollments made after the backup are gone.
+**A restored station takes nothing from members until you confirm who can act.**
+A backup holds nothing that happened after it was made. A phone you unpaired
+since then is paired again, and a key you retired or revoked is enrolled again, a
+stolen one included. So the station refuses phones, radio, text message, and
+carried deliveries until you confirm. Meanwhile:
 
-So keep a note, **away from the station**, of every key you unpair, retire or
-revoke, with the date. The restored station does not remember them.
+- A phone sees a busy station. It keeps its pairing and tries again.
+- `rrn wallet` says `station returned HTTP 503: station unavailable` when it
+  sends. It can still sign, and keeps what it signed.
+- `rrn paper ingest` says `not ingested: this station was restored from a
+  backup`. Keep the sheets, and take them in afterwards.
 
-End them again before members connect. These commands need the station running,
-so start it where members cannot reach it:
+The restore prints the time of the newest record in the backup, and every key
+that is paired or enrolled, with its role and when it was last seen. If it
+replaced station files that it could still read (`--force` over the old data
+directory), it marks the keys those files had shut out and prints the commands.
 
-1. Restore first. `station restore` can put back the `config.toml` from the
-   backup, so edit the file **after** it: copy over anything you need, then set
-   `[mobile] listen = "127.0.0.1:7500"`, and `[sidecar] enabled = false` if you
-   use a radio. Take in no sheets yet.
-2. With the Linux service stopped, `station run` in the station shell.
-3. In a second station shell, for each key in your note, unpair it, then end it
-   the same way as before:
+**A new machine marks nothing.** So keep a note, **away from the station**, of
+every key you unpair, retire or revoke, with the date.
+
+With the encrypted profile on new hardware, follow [its own
+steps](encrypted-at-rest.md#recover-onto-new-hardware) instead of steps 1 and 2.
+Steps 3 and 4 below still apply: shut the keys out before you confirm.
+
+1. [Restore](#restore). Then read `config.toml`, which the restore puts back from
+   the archive. If an address or a [settlement
+   window](run-a-station.md#longer-settlement-windows) changed since, set it now.
+2. Start the station. On Linux that is `sudo systemctl start rrn-station` from
+   your own shell. On a new machine, or if the passphrase changed, follow
+   [Surviving reboots](run-a-station.md#surviving-reboots) instead. Members stay
+   held out.
+3. In the station shell, for each key you had shut out, unpair it. If you had
+   ended it, end it the same way again. Then confirm:
 
    ```sh
+   station restore-review                     # the list again, at any time
    station unpair <rrn1-addr>
-   station enroll <rrn1-addr> --retire-key     # or --revoke-fake
+   station enroll <rrn1-addr> --retire-key    # or --revoke-fake
+   station restore-review --confirm           # shows the list, asks, lets members in
    ```
 
-4. Stop that `station run` (Ctrl-C) and put `listen` and the radio setting
-   back. Start the station again. On Linux that is `sudo systemctl start
-   rrn-station` from your own shell. On a new machine, or if the passphrase
-   changed, follow [Surviving reboots](run-a-station.md#surviving-reboots)
-   instead, which stores the passphrase and enables the service.
-   Pair again anyone who joined after the backup.
+4. A key with no mark may still be one you shut out. Check the list against your
+   note before you answer.
+
+A member who joined after the backup pairs again, and is let in once you confirm.
+Until then `station status` says `restore review:  PENDING`. **Confirm soon:**
+settlement and dispute windows keep running while members are held out.
 
 **Regular services come back too.** A contract ended after the backup is running
 again, and the station charges the periods since. Tell members to check theirs
@@ -173,11 +288,12 @@ On a Linux station, unless you use the encrypted profile, look first in
 Before you run either command below, stop the service. After the first, store
 the new passphrase and start the service, as in [Surviving
 reboots](run-a-station.md#surviving-reboots); with the encrypted profile, keep
-the passphrase off that disk. The second is a restore, so **do not start the
-station**: follow [After a restore](#after-a-restore). It does not adopt the old
+the passphrase off that disk. The second is a restore, so members are held out
+until you [review who can act](#after-a-restore). It does not adopt the old
 settings. It writes them to `config.toml.restored` in the data directory, and a
-new machine would start with the defaults, open to members. Before you start
-anything, `cp config.toml.restored config.toml` there and edit it.
+new machine would run with the defaults, the default settlement windows
+included. Before you start the station, `cp config.toml.restored config.toml`
+there and check it.
 
 **Use it** the day the passphrase is gone. Gather a threshold of holders in
 one room:
@@ -206,9 +322,9 @@ out of date or wrong, so run `station recovery setup` again.
 
 | What happened | What saves you | Prepared by |
 | --- | --- | --- |
-| Station machine dies | `station restore <archive>` on a new machine | Backups |
+| Station machine dies | `station restore <archive>` on a new machine, then [the review](#after-a-restore) | Backups |
 | Passphrase lost, machine fine | `station recovery restore` | Key recovery |
-| Machine dies **and** passphrase lost | `station recovery restore --from-backup <archive>` | Both |
+| Machine dies **and** passphrase lost | `station recovery restore --from-backup <archive>`, then the review | Both |
 | A member loses their phone | They rebuild their key on a new device from their recovery circle (**Recover an existing identity** in the app, or `rrn wallet recover` on a laptop), or restore their wallet export | Each member, in-app |
 | A member's phone or laptop is stolen | `station unpair <addr>` **first**. The member recovers and re-pairs only if [nobody else can open the stolen wallet](pair-phones-and-wallets.md#when-a-phone-is-lost-or-a-member-leaves). Otherwise, retire the key (next row). | Nothing to prepare |
 | A member cannot get their key back, or someone else can open it | `station unpair <addr>`, then [`station enroll <addr> --retire-key`](pair-phones-and-wallets.md#when-a-phone-is-lost-or-a-member-leaves), and pair the new key | Nothing to prepare |

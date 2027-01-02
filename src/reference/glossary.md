@@ -114,7 +114,7 @@ the station and the payer has the credit.
 **Proposal.** A signed motion to the electorate: an ordinary statute, a
 Charter amendment, or an emergency measure. Co-signed, then voted on, then
 tallied from the log. [Not every kind can be started
-today](../organizers/how-decisions-get-made.md#who-can-start-a-proposal-today).
+today](../organizers/how-decisions-get-made.md#who-can-start-a-proposal).
 
 **Receipt.** The station's signed answer to a delivered record, saying whether
 it was admitted, was already known, or was refused and why. It shows no names
@@ -137,7 +137,8 @@ departure or a death: the vouches that already count stand. Revoking a fake
 voids them, and costs standing to whoever vouched for the key.
 
 **Settlement window.** The delay between a payment being confirmed and the
-balances moving: 24 hours for Tier 1, 48 hours for Tier 2. Doubles as the
+balances moving: 24 hours for Tier 1 and 48 for Tier 2, or longer if the
+community agreed on that. Doubles as the
 window in which it can be contested.
 
 **Shamir's secret sharing.** The scheme behind every shard on this site: a

@@ -45,7 +45,11 @@ what surprised it.
 
 If you shorten the settlement window for the drill so settlements land the
 same afternoon, do it in the station's configuration beforehand and put it
-back afterwards; see [Configuration](../reference/configuration.md).
+back afterwards; see [Configuration](../reference/configuration.md). A shorter
+window reaches every payment that is waiting, and every payment made until you
+put it back. Outside a drill a community never goes below the defaults. Do this
+only while no real payment is waiting, tell everyone that only drill payments may
+be made, and put it back the same day.
 
 ## Roles
 

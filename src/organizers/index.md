@@ -17,9 +17,10 @@ that is slow, visible, and reversible.
    and rights, and run the signing ceremony. [Start a community](start-a-community.md).
 2. **Get the first members established.** Vouch for people you know and trade
    with them, so the community grows out of [bootstrap grace](how-decisions-get-made.md#bootstrap-grace).
-   Know that leaving it also ends the only way to [start a
-   proposal](how-decisions-get-made.md#who-can-start-a-proposal-today) today.
-3. **Run decisions in the open.** Proposals, co-signing, voting, statutes.
+   From then on the established members vote and start proposals.
+3. **Run decisions in the open.** Members [start
+   proposals](how-decisions-get-made.md#who-can-start-a-proposal), co-sign, and
+   vote.
    [How decisions get made](how-decisions-get-made.md).
 4. **Let disputes work.** Understand the jury, escalation, and appeal so you
    can explain them and stay out of the way. [Disputes](disputes.md).

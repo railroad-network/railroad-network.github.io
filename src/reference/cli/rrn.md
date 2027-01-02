@@ -1380,7 +1380,9 @@ Options:
 #### `rrn governance charter-begin`
 
 ```text
-Open a distributed founding ceremony: declare the founders **by address** so a founder who holds their key on a phone can sign later, on-device, without ever handing over the secret. The Charter publishes automatically once `ceil(founders × 0.75)` have signed
+Open a distributed founding ceremony: declare the founders **by address** so a founder who holds their key on a phone can sign later, on-device, without ever handing over the secret. The Charter publishes automatically once `ceil(founders × 0.75)` have signed.
+
+Until it does, `--replace` drops it and begins again, for a mistake or a founder who declines. Every signature is over one charter, so each founder signs the new one. A published charter is changed only by amendment.
 
 Usage: rrn governance charter-begin [OPTIONS] --community-id <COMMUNITY_ID>
 
@@ -1417,6 +1419,9 @@ Options:
 
       --founder <FOUNDERS>
           A founder's bech32 `rrn1…` address; repeatable. Include the station's own address to have it co-sign at once
+
+      --replace
+          Drop the pending charter and begin again with this one
 
   -h, --help
           Print help (see a summary with '-h')

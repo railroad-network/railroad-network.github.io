@@ -37,13 +37,12 @@ each component and states plainly what is *not* mitigated:
 Some limitations worth knowing as a user:
 
 - **The phone does not check everything it signs.**
-  Before you confirm a payment, rule as a juror, cast a ballot on an appeal or
-  escalation, vote, or co-sign, the phone fetches the record's signed copy
-  from the station and checks it, and the screen shows what that copy says. A
-  founder signs the charter exactly as their screen shows it. Raising a
-  dispute, responding to one, and opening an appeal or escalation still sign
-  over a payment as the station describes it, and so does asking for a new jury
-  on an equivocation case whose proof you are not shown. Marketplace steps,
+  Before you confirm a payment, raise or answer a dispute, open an appeal or
+  escalation, rule as a juror, cast a ballot, vote, or co-sign, the phone fetches
+  the record's signed copy from the station and checks it, and the screen shows
+  what that copy says. A founder signs the charter exactly as their screen shows
+  it. Asking for a new jury on an equivocation case whose proof you are not shown
+  still signs what the station describes. Marketplace steps,
   such as asking about a listing, agreeing, and setting up or ending a contract,
   are signed as the station describes them too. For all of these you trust your
   station's operator. The command-line wallet checks the payment before it
@@ -98,6 +97,15 @@ Some limitations worth knowing as a user:
   limit is recorded against the payer. Payments past the 15th on one
   certificate are refused without a record. See
   [What a seller can and cannot see](../members/when-the-network-is-down.md#what-a-seller-can-and-cannot-see).
+- **A restore cannot remember what happened after the backup.** A key shut out
+  since then can act again, so a restored station holds members out until the
+  operator confirms a list. The station cannot check that confirmation, and on a
+  new machine it marks no key. See [After a
+  restore](../operators/backups-and-key-recovery.md#after-a-restore).
+- **Whoever holds a backup copy can keep guessing its passphrase,** and a
+  threshold of the station's key-recovery holders can open it without one. The
+  station's SSH key for a second machine can delete the copies there. See [What protects a
+  copy](../operators/backups-and-key-recovery.md#what-protects-a-copy).
 - **A member can store only so much, and can ask as often as they like.** Every
   input is size-bounded. By default the station stores 4 MiB at once for each
   member, and 1 MiB more each day.

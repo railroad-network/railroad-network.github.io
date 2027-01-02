@@ -114,6 +114,11 @@ The rule is [ADR-0011](https://github.com/railroad-network/station/blob/main/doc
 | `tier1_window_seconds` | `86400` (24 hours) | The settlement window for a Tier 1 payment. |
 | `tier2_window_seconds` | `172800` (48 hours) | The settlement window for a Tier 2 payment. |
 
+A community can [agree on longer
+windows](../operators/run-a-station.md#longer-settlement-windows). The defaults
+are the shortest it may use, and Tier 1 is no longer than Tier 2. The station
+checks neither rule.
+
 ## `[credit]`
 
 How far into debt a member may sign themselves, and the headroom certificates
@@ -293,6 +298,7 @@ so a letter with an accent counts as more than one.
 | Replacement Charter | 32 principles and 32 rights, each new one 1,024 bytes |
 | Emergency declaration reason | 1,024 |
 | Emergency declaration scope, administrative rule scope | 200 |
+| Open proposals by one member | 5 at a time |
 | Contract metric name and value | 64 and 256 |
 | Search text | 256 bytes and 32 words |
 
@@ -300,6 +306,8 @@ so a letter with an accent counts as more than one.
 
 | Variable | Read by | Meaning |
 | --- | --- | --- |
+| `RRN_BACKUP_COPY_TO` | The nightly backup | The second place for each copy: a folder on another drive, or `user@host:folder`. Set in `/etc/railroad/backup.conf`. |
+| `RRN_BACKUP_DIR` | The nightly backup | Where the local copies go. Default: `backups` in the home of the account the station runs as. Set in the same file. |
 | `RRN_PASSPHRASE` | `station` | The station's wallet passphrase, for `init`, `run`, and the other daemon commands. When unset you are prompted. Never put it on a command line; a root-only environment file for a service manager is the accepted trade. |
 | `RRN_NEW_PASSPHRASE` | `station` | The *new* passphrase chosen at the end of a key-recovery ceremony. Prompted for when unset. |
 | `RRN_LOG` | `station` | The log filter, in `tracing` syntax. Default `info,tantivy=warn`. |
@@ -323,6 +331,8 @@ The `rrn` console finds the station's socket at
 | `station.sock` | The console socket. | No. Runtime scratch. |
 | `station.lock` | Keeps a second station process off this directory. Never delete it. | No. |
 | `marketplace_index/` | The search index. | No. Rebuilt from the log. |
+| `restore_review.json` | Present from a restore until you [confirm who can act](../operators/backups-and-key-recovery.md#after-a-restore). Do not delete it by hand. | No. |
+| `last-backup` | When the last nightly backup finished and where its copy went. `rrn status` reads it. | No. |
 | `reticulum/` | The generated Reticulum configuration and adapter identity, when the sidecar is on. | Optional. |
 
 `station backup` bundles the right ones into a single encrypted archive.

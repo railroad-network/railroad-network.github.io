@@ -132,7 +132,7 @@ finds or photographs it can read who paid whom, how much and the memo.
   command-line wallet sends your signed payment to the station along with their
   own confirmation. That works even if you never connect again.
 - **Your time to dispute starts then.** You have 24 hours, or 48 for a larger
-  payment, from the moment the station receives the seller's confirmation. The
+  payment, or longer if your community agreed on that, from the moment the station receives the seller's confirmation. The
   time runs even while you are offline. When it runs out, the payment settles.
 - **If you lose your wallet, ask the seller before you pay again.** A new or
   restored wallet may not know about the voucher, so you could pay twice.
@@ -227,8 +227,9 @@ payment back with the other person if it settles.
 The command-line wallet keeps what has no receipt yet, and delivers it when the
 station comes back. A station restored from a backup has lost what it received
 after that backup, disputes included, and a record you already have a receipt
-for is not sent again. Check your payments after a restore, and raise a lost
+for is not sent again. A restored station takes nothing from members until its
+operator has checked who can act. Check your payments after a restore, and raise a lost
 dispute again while its window is open (see
-[Backups](../operators/backups-and-key-recovery.md#backups)). How a community
+[Backups](../operators/backups-and-key-recovery.md#restore)). How a community
 rehearses all this is
 [Running an outage drill](../organizers/outage-drill.md).

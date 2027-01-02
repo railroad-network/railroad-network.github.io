@@ -96,8 +96,8 @@ for `losetup` there. In the station shell (`sudo -iu railroad`), run
 
 Every holder needs the app on a phone: the command-line wallet cannot hold a
 piece. No version of the app is published yet, so until one is, you cannot turn
-this on. When you can, stop the Linux service first (`sudo systemctl stop
-rrn-station`). You need each key holder's `rrn1…` address. Holders read it from
+this on. When you can, stop the Linux service and the nightly backup first
+(`sudo systemctl stop rrn-station rrn-backup.timer rrn-backup.service`). You need each key holder's `rrn1…` address. Holders read it from
 their own app under Settings → Your address. Three of five is the usual shape, for the
 same reasons as station key recovery: no single holder or pair can act alone,
 and losing one or two does not sink you. Every holder must be present, with
@@ -116,6 +116,13 @@ Put the backup on a [mounted USB stick](run-a-station.md#1-build-the-software):
 a copy on this disk would open with the passphrase stored beside it.
 `encrypt-in-place` asks for a **new** passphrase, different from the old one.
 Write it down. Backups made before the switch still open only with the old one.
+A restore of one brings the old passphrase back. Once your first backup after the
+switch has restored in a [rehearsal](#rehearse-a-restore-in-memory), destroy the
+old ones: this one, `/var/lib/railroad/backups`, and the nightly copies at the
+second place.
+
+`encrypt-in-place` is refused while a [restore waits to be
+reviewed](backups-and-key-recovery.md#after-a-restore).
 
 The command provisions the container, moves the wallet and ledger inside,
 splits the volume key three-of-five, prints **one QR code per holder** and the
@@ -158,8 +165,8 @@ unlocked, with `station vmk status`.
 **Then destroy the old media.** The migration securely erases the plaintext
 files it moved, but secure erase is unreliable on SD cards and other flash: old
 blocks can survive wear levelling. For a real threat model, physically destroy
-the card the station ran on before the migration and start the encrypted
-station on a fresh one.
+the card the station ran on before the migration, but only after you have
+[moved the station to a new card](#move-to-a-new-card).
 
 ## Every boot from now on: the unlock ceremony
 
@@ -221,6 +228,16 @@ stay on this disk. The runbook's [encrypted
 profile](https://github.com/railroad-network/station/blob/main/docs/community-setup.md#44-seizure-resistance--the-encrypted-profile-optional-linux)
 section says how to move it inside the volume, or to type it after each unlock.
 
+The [nightly backup](backups-and-key-recovery.md#the-nightly-backup-on-linux)
+needs the same change, with `sudo systemctl edit rrn-backup`. Its local copies
+cannot go on the root filesystem, and should not share the volume with the
+ledger: add a line `RRN_BACKUP_DIR=/mnt/stick/backups` to
+`/etc/railroad/backup.conf`, naming a separate drive. `RRN_BACKUP_COPY_TO` must
+then name a different drive or another machine, or be removed. Then run
+`sudo systemctl start rrn-backup.timer`. The backup fails while the volume is
+locked. The SSH key for a second machine stays outside the volume, so whoever
+takes the station can read or delete the copies in that account.
+
 ## Rotating holders
 
 When a relationship changes, re-split the key to a new set. The volume must be
@@ -240,16 +257,67 @@ To lock former holders out completely, rotate onto a **new** container. The
 migration command refuses to run on a station that is already encrypted, so a
 rotation is a fresh migration:
 
+Stop the station first, with `sudo systemctl stop rrn-station rrn-backup.timer`
+from your own shell, so that nothing arrives after the backup. Then:
+
 ```sh
-station unlock && station backup --out /mnt/stick/rotate.rrnbak     # while still unlocked
+station status      # if LOCKED, run station unlock, then this again. If a restore review is PENDING, finish it first
+station backup --out /mnt/stick/rotate.rrnbak
 station restore /mnt/stick/rotate.rrnbak --data-dir /path/to/fresh  # a fresh, plaintext dir
+station --data-dir /path/to/fresh restore-review --confirm          # nothing changed since the backup
 station --data-dir /path/to/fresh encrypt-in-place \
     --holder … --holder … --threshold 3                  # new holders, new key
 cp <old-boot-dir>/config.toml /path/to/fresh/            # backups omit the boot config
 ```
 
-Move the fresh directory into place and, again, physically destroy the old
-media: the restore step rewrote the plaintext ledger onto it.
+`/path/to/fresh` must be on a disk that keeps its files through a reboot.
+
+**Lock both volumes before you move anything: `sudo reboot`.** To move or copy a
+data directory while its volume is open can write the ledger to the disk
+unencrypted, or leave a station that will not start. Then, in the station shell,
+put the new directory at the old path:
+
+```sh
+mv <old-boot-dir> ~/station-old
+mv /path/to/fresh <old-boot-dir>
+```
+
+Run [the unlock ceremony](#every-boot-from-now-on-the-unlock-ceremony) with the
+**new** holders, but do not start the service yet. Finish as [after any new
+container](#after-a-new-container).
+
+The restore step wrote the plaintext ledger onto this disk. **Do not destroy the
+disk while the station is on it.** [Move the station to a new
+card](#move-to-a-new-card) first.
+
+## After a new container
+
+A rotation or a recovery leaves three things to set up again:
+
+1. Store the new passphrase inside the new volume, as in [Running under
+   systemd](#running-under-systemd), and start the station.
+2. Turn the nightly backup back on. On new hardware, first [name a second
+   place](backups-and-key-recovery.md#name-a-second-place) again and make the
+   `rrn-backup` changes under [Running under systemd](#running-under-systemd).
+   Then run `sudo systemctl enable --now rrn-backup.timer`.
+3. Run `station recovery setup` again. A backup does not hold the station's
+   key-recovery package.
+
+## Move to a new card
+
+Do this to be rid of a disk that once held the ledger unencrypted.
+
+1. Install the software on the new card, and do everything under [Before you turn
+   it on](#before-you-turn-it-on) except the backup.
+2. On the old card, lock the volume with `sudo reboot`.
+3. Copy the data directory to the same path on the new card with `sudo cp -a`.
+   Copy it only while the volume is locked.
+4. On the new card, give the copy to the station's account: `sudo chown -R
+   railroad <data-dir>`.
+5. Run [the unlock ceremony](#every-boot-from-now-on-the-unlock-ceremony) there.
+   Then do steps 1 and 2 of [After a new container](#after-a-new-container), and
+   check that the station starts.
+6. Only then physically destroy the old disk.
 
 ## Backups under this profile
 
@@ -267,10 +335,39 @@ filesystem, but it does not detect another partition of the same card or disk
 (for example the FAT `/boot/firmware` partition), or a btrfs subvolume, which
 has a device number of its own.
 
-Recovering an encrypted station onto new hardware is a manual sequence:
-`station restore <archive>` to get the ledger and wallet back, then
-`station encrypt-in-place` to provision a new container and re-arm the volume
-key to your holders, then the unlock ceremony.
+### Rehearse a restore in memory
+
+A restore into a new directory is not encrypted. Do not rehearse on this
+machine's disk, `/tmp` included. With swap off, use memory:
+
+```sh
+station restore <archive> --data-dir /dev/shm/restore-drill
+rm -rf /dev/shm/restore-drill
+```
+
+### Recover onto new hardware
+
+This is a manual sequence. The archive holds no `config.toml`, and until the
+last step the ledger sits on the new disk unencrypted, where erasing flash is
+unreliable.
+
+First install the software, do everything under [Before you turn it
+on](#before-you-turn-it-on) except the backup, and [put the archive where
+`railroad` can read it](backups-and-key-recovery.md#restore).
+
+1. `station restore <archive>`, to get the ledger and wallet back.
+2. Copy your saved `config.toml` into the data directory **without its
+   `[storage]` and `[storage.encrypted]` sections**. With them, the station looks
+   for a locked volume that does not exist yet.
+3. Start the station by hand with `station run`. Do not store the passphrase on
+   this disk, and do not enable the services yet. In a second station shell, do
+   steps 3 and 4 of [After a restore](backups-and-key-recovery.md#after-a-restore):
+   shut out each key in your note, then confirm. Then stop the station with
+   Ctrl-C.
+4. `station encrypt-in-place`, to provision a new container and split its key to
+   your holders.
+
+Then finish as [after any new container](#after-a-new-container).
 
 ## The drills
 

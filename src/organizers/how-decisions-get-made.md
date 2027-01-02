@@ -86,9 +86,9 @@ As organizers:
 
 ## The life of a proposal
 
-1. **Propose.** Someone writes a proposal: a title, a body, and a kind (an
-   ordinary statute, a Charter amendment, or an emergency measure). Today that
-   is harder than it sounds: see [below](#who-can-start-a-proposal-today).
+1. **Propose.** A member who can vote writes a proposal in the app: a title and
+   a text, for everyone or for one area. See [Who can start a
+   proposal](#who-can-start-a-proposal).
 2. **Co-sign.** Other members endorse it. A proposal needs enough co-signers
    before it goes to a vote; this filters noise without letting anyone veto.
 3. **Vote.** Established members cast ballots during a deliberation window,
@@ -108,29 +108,47 @@ proposal's signed copy. The title, body, and kind on the screen come from that
 copy. If the phone cannot check it, the app shows "This couldn’t be checked"
 and offers no button to co-sign or vote.
 
-### Who can start a proposal today
+The app also offers no button on a Charter amendment. It says "This app can’t
+show what this changes yet, so you can’t sign it here."
 
-**No member can.** The app has no screen for it, and neither does the
-command-line wallet.
+### Who can start a proposal
 
-**Nobody can propose a Charter amendment**, the operator included. No tool
-writes one.
+**Any member who can vote,** in the app: **Community → Charter & proposals →
+Start a proposal**. During bootstrap grace that is the founders and the
+established members. After it, the established members. The Charter must be
+adopted first.
 
-The operator can propose a statute, an administrative rule or an emergency
-measure, at the station, and only while the station's own wallet is a voter:
+1. Write a title and the text. Leave **Applies to** empty for a rule for the
+   whole community, or name the area it is for.
+2. Read it as the others will see it. The app says how many co-signers it needs,
+   how long it stays open, and when it starts if it passes.
+3. Tap **Sign and send**. You cannot take it back, and you cannot co-sign your
+   own.
 
-```sh
-rrn governance propose "Quiet hours" "No power tools after 9pm."
-```
+A title holds 200 bytes, the text 16 KiB, and **Applies to** 200 bytes. A member
+can have five proposals open at a time. A new proposal waits when the member's
+[daily limit](../members/index.md#a-daily-limit-on-what-you-send) is used up.
 
-That needs two things: the Charter [names the station as a
-founder](start-a-community.md#name-the-station-or-not), and the community is in
-bootstrap grace. Founders and established members then co-sign in the app, and
-vote in the app or with the command-line wallet.
+**What members cannot start:**
 
-So a community whose Charter does not name the station cannot start a proposal
-at all. A community that does can, until three members are established, and
-again whenever grace comes back.
+- A Charter amendment. No tool writes one, and the app lets nobody co-sign or
+  vote on one.
+- An emergency measure.
+- Anything from `rrn wallet`, which can vote and nothing more here.
+
+The operator can also propose at the station, with `rrn governance propose`, but
+only while the station's own wallet is a voter: the Charter [names it as a
+founder](start-a-community.md#name-the-station-or-not) and the community is in
+bootstrap grace.
+
+## Longer settlement windows
+
+A community can agree to give everyone longer than 24 or 48 hours to contest a
+payment, for example where power is unreliable. The community decides first: by a
+statute where one can be voted, and otherwise by the founders together before
+members start trading. Tell members the new times, then have the operator [set
+them](../operators/run-a-station.md#longer-settlement-windows). A statute changes
+nothing by itself. The defaults are the shortest a community may use.
 
 ## Which clock counts
 

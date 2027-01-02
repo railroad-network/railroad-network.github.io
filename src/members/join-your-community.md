@@ -46,7 +46,7 @@ that the first handshake was with the right machine.
   vouch, even if they are new too: their vouch [waits and starts by
   itself](vouching-and-standing.md#vouch-early). Until you have some standing,
   larger payments and governance are closed to you.
-- **Read the Charter.** Community → Governance shows the founding document
+- **Read the Charter.** **Community → Charter & proposals** shows the founding document
   everyone signed up to.
 
 If you see a banner about **bootstrap grace**, the community has fewer than
