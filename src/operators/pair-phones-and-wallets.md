@@ -219,10 +219,12 @@ list-mobiles` marks the pairing `money only`. It is refused for a key revoked as
 a fake: if that was a mistake, enroll the key again.
 
 A payment for more than what is free is refused whole, as `not-enrolled`. A
-payment the key signed, which nobody has confirmed, holds money back until it
-runs out. An offline spending certificate holds its unspent part for 21 days
-from the day it was issued, by default, though it expires sooner. They pay less,
-or wait and pay again. Do not enroll the key to get round it.
+payment the key signed holds its amount until it settles or is cancelled, or
+runs out if nobody confirms it. An offline spending certificate holds its
+unspent part for 21 days from the day it was issued, by default, though it
+expires sooner. They pay less, or wait and pay again. If they have to wait,
+unpair the key meanwhile and pair it again later. Do not enroll the key to get
+round it.
 
 ### Contracts with someone you removed
 

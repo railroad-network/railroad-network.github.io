@@ -457,7 +457,8 @@ pairing too, so do all the steps in one visit.
    ```
 
    `submit` prints the same line whether the station took the payment or not.
-   The payment's line under `show` must say `admitted`.
+   The payment's line under `show` must say `admitted`, or `known` if you sent
+   it twice.
 5. Confirm the payment with your new key. It settles as any payment does.
 6. Ask your operator to unpair the old key.
 
@@ -470,11 +471,12 @@ what it holds. It cannot accept a payment, vouch, vote, dispute, use the market
 or go below zero. A debt stays on it.
 
 A payment for more than what is free is refused whole, as `not-enrolled`. Two
-things hold money back. A payment the old key signed, which nobody has
-confirmed, holds it until that payment runs out. A
-[certificate](when-the-network-is-down.md) holds its unspent part for 21 days
-from the day it was issued, by default, though it expires sooner. Pay less, or
-wait and pay again.
+things hold money back. A payment the old key signed holds its amount until it
+settles or is cancelled, or runs out if nobody confirms it. The balance `sync`
+shows still includes it. A [certificate](when-the-network-is-down.md) holds its
+unspent part for 21 days from the day it was issued, by default, though it
+expires sooner. Pay less, or wait and pay again. If you have to wait, ask your
+operator to unpair the old key meanwhile, then pair it again the same way.
 
 ### What a thief with your key can still do
 
