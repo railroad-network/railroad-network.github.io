@@ -59,16 +59,18 @@ So:
 
 The project's automated tests type the
 [runbook](https://github.com/railroad-network/station/blob/main/docs/community-setup.md#44-seizure-resistance--the-encrypted-profile-optional-linux)'s
-commands on a real encrypted volume on Linux. They turn the profile on, unlock,
-rotate onto a new container, and recover from an archive. A program answers in
-place of the holders' phones, and stopping the services and closing every volume
-stands in for a reboot. The recovery was run into an emptied directory on the
-same machine, not on new hardware.
+main commands on a real encrypted volume on Linux. They turn the profile on,
+unlock, rotate onto a new container, and recover from an archive. A program
+answers in place of the holders' phones, and stopping the services and closing
+every volume stands in for a reboot. The recovery was run into an emptied
+directory on the same machine, not on new hardware.
 
 **Not run:** a real reboot, a real phone, a USB stick, a Raspberry Pi, [moving
-to a new card](#move-to-a-new-card), `station vmk refresh`, the nightly
-backup's changes under this profile, and a rotation with a custom
-`container_path`, with a changed threshold, or stopped part way.
+to a new card](#move-to-a-new-card), the host hardening, `station vmk refresh`,
+`station recovery setup`, shutting out a key during a recovery, the nightly
+backup's changes under this profile, starting the backup again afterwards, a
+custom `state_dir`, and a rotation with a custom `container_path`, with a
+changed threshold, or stopped part way.
 
 ## Before you turn it on
 
@@ -275,6 +277,8 @@ Type the commands from the runbook, under **Rotating who holds keys** in its
 section. Hold on to these while you do:
 
 - Stop the station, the backup timer and the backup service first.
+- Do not start the station between the copy and the move. If you stop, remove
+  the copy as the runbook shows, and begin again from the top.
 - Copy with the runbook's `find` line and nothing wider. A copy of the whole
   folder would put the passphrase file on the unencrypted disk.
 - Lock both volumes with `sudo reboot` before you move a directory. Moving one
@@ -283,6 +287,13 @@ section. Hold on to these while you do:
   then the former holders can still open it.
 - The commands assume the default paths and the same threshold. The runbook
   says what to change otherwise.
+- The new container asks for a new passphrase. Earlier archives open only with
+  the old one, so keep it until a backup made after the rotation has restored
+  in a [rehearsal](#rehearse-a-restore-in-memory).
+
+This changes the volume's key only. Former holders who also hold [key
+recovery](backups-and-key-recovery.md#key-recovery) pieces can still open a
+backup.
 
 The copy wrote the ledger to this disk in the clear before it was encrypted.
 **Do not destroy the disk while the station is on it.** [Move the station to a
@@ -301,9 +312,12 @@ run these steps.**
 4. On the new card, give the copy to the station's account: `sudo chown -R
    railroad <data-dir>`.
 5. Run [the unlock ceremony](#every-boot-from-now-on-the-unlock-ceremony) there.
-   Then point the service at the passphrase inside the volume and make the
-   backup changes again, as in [Running under systemd](#running-under-systemd),
-   and check that the station starts.
+   Then point the service at the passphrase inside the volume, [name a second
+   place](backups-and-key-recovery.md#name-a-second-place) again, and make the
+   backup changes, both as in [Running under systemd](#running-under-systemd).
+   A new card has nothing enabled, so run
+   `sudo systemctl enable --now rrn-station rrn-backup.timer`, and check that
+   the station starts.
 6. Only then physically destroy the old disk.
 
 ## Backups under this profile
@@ -338,12 +352,14 @@ This is a manual sequence. The archive holds no `config.toml`, and until
 `encrypt-in-place` the ledger sits on the new disk unencrypted, where erasing
 flash is unreliable.
 
-First install the software, do everything under [Before you turn it
-on](#before-you-turn-it-on) except the backup, and [put the archive where
-`railroad` can read it](backups-and-key-recovery.md#restore), with your saved
-`config.toml`. Then type the commands from the runbook, under **Recovering onto
-new hardware** in its [encrypted
-profile](https://github.com/railroad-network/station/blob/main/docs/community-setup.md#44-seizure-resistance--the-encrypted-profile-optional-linux)
+Have every holder with you, with their phone, before you restore. Install the
+software and do everything under
+[Before you turn it on](#before-you-turn-it-on) except the backup. Then
+[mount the stick](run-a-station.md#1-build-the-software) that holds the archive
+and your saved `config.toml`, and restore from it. Do not copy the archive to
+this disk. Type the commands from the runbook, under
+**Recovering onto new hardware** in its
+[encrypted profile](https://github.com/railroad-network/station/blob/main/docs/community-setup.md#44-seizure-resistance--the-encrypted-profile-optional-linux)
 section. The order is:
 
 1. Restore the archive.
@@ -351,10 +367,14 @@ section. The order is:
    the `[storage]` sections. With them, the station looks for a locked volume
    that does not exist yet.
 3. Run `station encrypt-in-place` with your holders. The restore's review moves
-   into the new volume, so members stay held out.
-4. Store the passphrase inside the volume, set the nightly backup up again, and
-   start both services. On new hardware, [name a second
-   place](backups-and-key-recovery.md#name-a-second-place) again.
+   into the new volume, so members stay held out. It asks for a new passphrase:
+   keep the old one for your earlier archives.
+4. Store the passphrase inside the volume and point the service at it. [Name a
+   second place](backups-and-key-recovery.md#name-a-second-place) again, and
+   only then make the backup changes under [Running under
+   systemd](#running-under-systemd): naming it rewrites `backup.conf`. Run
+   `sudo systemctl enable --now rrn-station rrn-backup.timer`, then run the
+   backup once and look.
 5. Only now do steps 3 and 4 of [After a
    restore](backups-and-key-recovery.md#after-a-restore): shut out each key in
    your note, then confirm. Members' time to contest a payment runs from this
@@ -372,7 +392,7 @@ request before.
 | --- | --- | --- |
 | The unlock ceremony, with the real holders | After arming, after every holder change, at least twice a year | `station unlock` |
 | The community-continues path: restore from backup on fresh storage | Quarterly, and before any upgrade | `scripts/drill-seizure-recovery.sh --profile plaintext` |
-| The brick property: a closed container leaks nothing | After arming and after every re-key | `scripts/drill-seizure-recovery.sh --profile encrypted` |
+| The brick property: a closed container leaks nothing | Before arming, and after each software update | `scripts/drill-seizure-recovery.sh --profile encrypted` |
 | The UPS | Monthly: pull the mains, confirm a clean shutdown on low battery | none |
 
 The `encrypted` drill plants a marker inside the volume, closes it, and proves

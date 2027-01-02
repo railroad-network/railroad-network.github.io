@@ -119,7 +119,8 @@ The rule is [ADR-0011](https://github.com/railroad-network/station/blob/main/doc
 A community can [agree on longer
 windows](../operators/run-a-station.md#longer-settlement-windows). The defaults
 are the shortest it may use, and Tier 1 is no longer than Tier 2. A station that
-breaks either rule still runs, and warns in its log when it starts.
+breaks either rule still runs, and warns in its log when it starts and at the
+top of `rrn status`.
 
 ## `[credit]`
 
