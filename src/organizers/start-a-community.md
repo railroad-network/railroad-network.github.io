@@ -42,8 +42,8 @@ you retire the key. With one founder's key gone:
 
 A dispute needs two judges who rule the same way. Where only one is left, no
 community vote can be asked for either. A founder judges in the app like any
-member: a case waits for them on the Home screen, so ask founders to open the
-app when one comes up.
+member: a case waits for them on the Home screen. Nobody outside the case hears
+of it, so ask founders to open the app every few days.
 
 The table is for a young community, where only the founders can vote yet. A
 proposal needs three co-signers, or two where only three can vote, and its

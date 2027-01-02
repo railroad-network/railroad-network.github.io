@@ -17,8 +17,11 @@ A proposal that is never confirmed simply expires. You cannot cancel a payment.
 Once it is confirmed, you can only
 [contest it](contest-a-payment.md).
 
-You can also **request** a payment: you sign a request, the payer confirms it.
-The debt-floor check then runs against the payer at confirmation time.
+**Request** on the Home screen shows your address, so that the other person can
+pay you. A member cannot ask for an amount. The one payment request there is
+comes from a marketplace listing with a price below zero, which pays you to take
+part: when you settle it, you sign a request and the provider confirms it. The
+debt-floor check then runs against the provider.
 
 ## What you see before you confirm
 
@@ -103,10 +106,11 @@ payments over time, or wait for a later phase.
 
 ## What "pending" means
 
-Your balance screen shows two numbers: what has **settled**, and what is
-**pending** (confirmed but still in its window, or signed but not yet
-delivered to the station). Pending amounts already count against your debt
-floor, so you cannot spend the same headroom twice.
+A payment is **pending** until it settles: confirmed but still in its window,
+or signed and not yet confirmed. **The balance on your Home screen counts only
+settled payments.** Pending ones are not taken off it, though they already count
+against your debt floor. Check History before you pay, or the station may refuse
+a payment that looked affordable.
 
 In the app, a payment is not queued while the station is out of reach: the app
 tells you and you try again when connected. The command-line wallet keeps

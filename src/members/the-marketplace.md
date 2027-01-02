@@ -23,13 +23,13 @@ needs can be matched to offers without guessing at words.
 ## Offering something
 
 A **listing** is a signed offer: a surface, a category, a title, a
-description, a price in Commons, availability, and optionally an expiry and
-requirements. Requirements let you say that only members above a certain
+description, a price in Commons, availability, and optionally requirements. Requirements let you say that only members above a certain
 standing, or only members of this community, may take it up.
 
-After publishing you can change the price, description, availability, and
-expiry. You cannot change the surface, category, title, or requirements;
-those are what the listing *is*. Close a listing when it no longer applies. A
+After publishing you can change the price, description, and availability. You
+cannot change the surface, category, title, or requirements; those are what the
+listing *is*. The app publishes a listing with no expiry and cannot set one, so
+it stands until you close it. Close a listing when it no longer applies. A
 change or a close applies to later inquiries only: see
 [What a change does not undo](#what-a-change-does-not-undo).
 
@@ -64,7 +64,9 @@ closes it as **agreed**, at a price, or **declined**. A message holds at most
 4,096 bytes; the app says when yours is too long and does not send it.
 
 The inquiry is the place to sort out details: when, where, how many. Nothing
-moves until it is agreed.
+moves until it is agreed. **The app does not tell you about a new message.**
+Look under **Community → Inquiries**: a conversation closes after seven quiet
+days.
 
 ### What a change does not undo
 
@@ -99,6 +101,10 @@ payment. The contract records the terms, and the station charges the buyer each
 time a period falls due. Either party can end a contract early, with its notice
 and any early exit fee.
 
+**A member cannot offer a regular service.** The app has no way to write one,
+and the members' command-line wallet has no marketplace. Only the operator's
+console can, with `rrn list --every`. A member can sign up to one.
+
 **Look at the notice before you sign up.** The seller chooses it, and it can be
 as long as 366 days. The app shows it, with any early exit fee, on the listing
 and above **Set up recurring contract**.
@@ -113,11 +119,8 @@ and above **Set up recurring contract**.
 
 The seller's **yes lasts seven days**. The buyer sets up the contract in that
 time, or asks again. Until the buyer has set it up, the seller can take the yes
-back. So say yes only when you mean to hold the place for a week.
-
-In the app, the buyer sees **Sign up by** with the date, and the seller sees by
-when the buyer can. The seller takes a yes back with **Take back my yes**, and
-the buyer then sees that it was taken back.
+back. In the app you see **Sign up by** with the date, and you are told if the
+seller took the yes back.
 
 ### If the other person has been removed
 

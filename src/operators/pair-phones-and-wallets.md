@@ -11,6 +11,10 @@ station checks it against its own and refuses a mismatch.
 
 ## A phone
 
+Members install the app from the file on the `mobile` repo's releases page. The
+[sideload guide](https://github.com/railroad-network/mobile/blob/main/SIDELOAD.md#check-a-file-you-were-handed)
+says how to check it before you hand it out.
+
 **On the phone.** After creating a wallet, the member taps **Join your
 community**. The station appears by name, or they tap *Add by address* and
 type the station's IP and port 7500. They unlock; the phone shows a

@@ -58,9 +58,10 @@ ruling. Once the jury has ruled, the people in the dispute see the count, but
 no member is told who the jurors were or how each one ruled. In a small
 community people can still guess.
 
-Once the case closes, only the two of you can still read it: in the app under
-**Your cases** on the Home screen, or with `rrn wallet dispute show <tx-id>`.
-The records stay in the community's history.
+Once the case closes, only the two of you can still read it. The app lists it
+under **Your cases** on the Home screen for 14 days. After that the app has no
+way to open it, and you read it with `rrn wallet dispute show <tx-id>`. The
+records stay in the community's history.
 
 **Whoever runs the station sees everything,** including how each juror voted.
 So does anyone who hosts a read-only copy of the station or can open a backup.
@@ -72,6 +73,10 @@ See
 The app lists the case on your Home screen under **Waiting for you**, with the
 date to answer by. With notifications and **Sync while the app is closed** on,
 it can also notify you, but phones often stop that, so open the app to check.
+That switch keeps a second copy of your key on the phone, which opens without
+your passphrase. Read [what it
+costs](../operators/keeping-phones-in-sync.md#the-per-phone-setup) before you
+turn it on.
 The payment shows as **Disputed** in your History too: open it and tap **View
 dispute**. The app shows what each side wrote only after it has checked on your
 phone that the person signed it for this payment. With the command-line wallet,

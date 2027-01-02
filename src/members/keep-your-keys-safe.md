@@ -18,9 +18,11 @@ Two things, and they are different:
 
 - **Your key.** Generated on your phone when you created the wallet. It is
   your identity. Lose every copy and the identity is gone.
-- **Your passphrase.** Encrypts the key on the phone. Fingerprint or face
-  unlock sits on top of it as a convenience; you still need the passphrase
-  after a restart, to export, and to help a friend recover.
+- **Your passphrase.** Encrypts the key on the phone. You enter it every time
+  you open the app. Fingerprint or face unlock, if you turn it on, is a second
+  lock in front of the wallet, not a replacement. **If you later remove your
+  phone's screen lock, that phone can never open the wallet again**, so make a
+  backup or a recovery circle first.
 
 A backup here means a second way to get the **key** back. Nothing on this
 page backs up the passphrase. Write it down, on paper, and keep it somewhere
@@ -229,6 +231,10 @@ help or hinder.
    **re-pair** with the station as on your first day. Your address, balance,
    standing, and history are exactly as they were.
 
+**If your old phone turns up later, erase the wallet on it.** Your station knows
+your key, not the device, so it would accept the old one again. First ask the
+people whose pieces you hold on it to set up their circles again.
+
 If some of the pieces you scanned were not used, the app says so once your key
 is rebuilt; tap **Continue**. That is nobody's fault. If you have
 had more than one circle, give your current circle fresh pieces.
@@ -275,7 +281,9 @@ only to the old one.
 ### Restoring from an export
 
 **On a new phone:** at the welcome screen tap **Recover an existing
-identity**, then **From an exported wallet**, paste the exported text, enter
+identity**. Answer the question about who could open your old phone, as in the
+[recovery walkthrough](#walkthrough-rebuild-your-key-on-a-new-phone). Then tap
+**From an exported wallet**, paste the exported text, enter
 the export's passphrase, then choose a new device passphrase and re-pair.
 
 **On a laptop**, into the command-line wallet:

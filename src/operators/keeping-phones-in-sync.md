@@ -5,8 +5,9 @@ holds a live connection to the station and everything is instant. The moment
 it goes to the background, and more so once Android kills the process, the
 phone is at the mercy of the operating system's power management. On many
 phones the factory settings quietly starve the app: no notifications, stale
-balances, members who miss vouches, payment confirmations, votes, and dispute
-deadlines.
+balances, members who miss vouches, payment confirmations, and dispute
+deadlines. Nothing here tells anyone about a proposal or a marketplace message:
+the app sends no notification for either.
 
 This page is for the operator onboarding members. It explains what the app
 does in the background, the two in-app switches and one system setting every
@@ -23,8 +24,10 @@ behaviour with unset expectations.
 **Foreground.** App open and unlocked. A live subscription to the station;
 new events arrive within seconds. Nothing on this page affects this.
 
-**Backgrounded.** App not on screen, process still alive. The app asks the
-system to wake it periodically, **at minimum every fifteen minutes**, and the
+**Backgrounded.** App not on screen, process still alive. **The app raises no
+notification from here on unless the member has turned on Sync while the app is
+closed**, whether the process is still alive or not. The app asks the system to
+wake it periodically, **at minimum every fifteen minutes**, and the
 system is free to space the wakes out further for an app it considers
 unimportant. Each wake runs one short pass: connect, pull whatever queued
 since the phone's last sync, raise a notification for each event the member
@@ -33,9 +36,8 @@ has asked about, sleep.
 **Killed or rebooted.** Android eventually kills every backgrounded process,
 and a reboot kills everything. The app registers a task that lets the system
 wake it even then, without it appearing on screen. But a freshly woken
-process has no unlocked wallet, and a sync request must be signed. So
-killed-app sync **only works if the member has opted in to background sync**,
-which provisions a special signing credential for the task.
+process has no unlocked wallet, and a sync request must be signed. The same
+switch, background sync, provisions a special signing credential for the task.
 
 Two things follow:
 
@@ -56,7 +58,7 @@ accepted. A declined prompt is fixed later under system Settings → Apps →
 Railroad Network → Notifications.
 
 **2. Turn on "Sync while the app is closed."** Same screen, under *Background
-sync*. This is the switch that makes killed-app and after-reboot sync possible
+sync*. This is the switch that makes notifications with the app closed possible
 at all. Flipping it does two things:
 
 - The app keeps a **second copy of the member's signing key**, encrypted under a

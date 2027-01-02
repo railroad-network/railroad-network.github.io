@@ -112,6 +112,10 @@ recovery**: its key is split into shards sealed to trusted members' phones. A
 threshold of them, cooperating in person, can reconstruct the key, which also
 unlocks any backup archive, passphrase or no passphrase.
 
+**Only the app can hold a piece.** The command-line wallet cannot, so every
+holder needs the app on a phone. Without that there is no way back from a lost
+passphrase.
+
 **Arm it** as soon as you have a few paired members you trust:
 
 ```sh

@@ -90,8 +90,9 @@ rrn ALL=(root) NOPASSWD: /usr/sbin/cryptsetup, /usr/sbin/losetup, /bin/mount, \
 
 ## Turn it on: the one-way migration
 
-You need each key holder's `rrn1…` address. Holders read it from their own
-app under Settings → Your address. Three of five is the usual shape, for the
+Every holder needs the app on a phone: the command-line wallet cannot hold a
+piece. You need each key holder's `rrn1…` address. Holders read it from their
+own app under Settings → Your address. Three of five is the usual shape, for the
 same reasons as station key recovery: no single holder or pair can act alone,
 and losing one or two does not sink you. Every holder must be present, with
 their phone, for the whole command.

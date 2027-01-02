@@ -77,11 +77,14 @@ Railroad Network is built in phases, each meant to be useful on its own.
   not written. The app also cannot make a payment voucher or confirm from one,
   and cannot read a payment note.
 - **The app leaves some things out.** For a Charter amendment it shows the
-  proposal's text, not what would change. It cannot post a marketplace need, or
-  attach a fingerprint of evidence to a dispute.
-- **Three dispute actions in the app trust the station's description.**
-  Raising a dispute, responding to one, and opening an appeal or escalation
-  sign over a payment the phone has not checked. Confirming, ruling, ballots,
+  proposal's text, not what would change. It does not tell a member about a new
+  proposal or marketplace message. It cannot post a marketplace need, offer a
+  regular service, set a listing's expiry, or attach a fingerprint of evidence
+  to a dispute. The balance it shows leaves out pending payments.
+- **Four actions in the app trust the station's description.** Raising a
+  dispute, responding to one, and opening an appeal or escalation sign over a
+  payment the phone has not checked. So does asking for a new jury on an
+  equivocation case whose proof you are not shown. Confirming, ruling, ballots,
   votes, and co-signs are checked. See
   [Security and audits](security.md#the-threat-model).
 - **No federation.** Communities cannot see or trade with each other.

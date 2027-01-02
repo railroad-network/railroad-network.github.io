@@ -6,8 +6,11 @@ then stay out of the way.
 
 > **A case needs jurors who look.** A decision takes two rulings. The app lists
 > the case under **Waiting for you** and can notify a juror who has turned on
-> **Sync while the app is closed**, but phones often stop that. Tell your
-> members to open the app now and then, and to act when they are called.
+> **Sync while the app is closed**, but phones often stop that. That switch also
+> keeps a [second copy of the member's
+> key](../operators/keeping-phones-in-sync.md#the-per-phone-setup) on the phone.
+> Tell your members to open the app every few days, and every day while they
+> have a case open.
 
 ## Who can do what
 
@@ -49,9 +52,9 @@ juror's name, before or after. In a small community members can guess, and a
 unanimous count then says how each ruled.
 
 Once a case closes, the two parties can still read it with `rrn wallet dispute
-show`, or in the app under **Your cases** on the Home screen, with the count
-and no juror's name. No juror or voter can. The records stay in the station's
-history, and anyone who hosts a read-replica or
+show`, with the count and no juror's name. In the app they find it under **Your
+cases** on the Home screen for 14 days, and not after. No juror or voter can
+read it. The records stay in the station's history, and anyone who hosts a read-replica or
 can open a backup reads them all.
 
 ## Who is called

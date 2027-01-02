@@ -180,7 +180,7 @@ restore](backups-and-key-recovery.md#after-a-restore).
 | | Wrong IP. | Check the router, or `ip addr` on the station. |
 | | The station is not running: it stops at start when it cannot open the phone port. | Read the start-up error. See [Station and daemon](#station-and-daemon). |
 | Pairing codes do not match | Something else answered in the station's place. | **Do not pair.** Identify the machine that owns that IP before pairing anyone. |
-| The app says the station "couldn't be verified" | Same as above: the endpoint cannot prove it holds the station key. | Refuse. |
+| The app says "Couldn’t verify that station" | Same as above: the endpoint cannot prove it holds the station key. | Refuse. |
 | `station pair-mobile` lists nothing | The phone has not sent its request yet, or sent it to a different machine. | Have the member tap Join again while you watch. |
 | | The request is more than 5 minutes old and expired, or the device has not finished the handshake yet. | Have the member pair again. Each attempt shows a new code. |
 | A member's phone or laptop was stolen | Someone may hold the key. | `station unpair` at once, then [decide whether to retire the key](pair-phones-and-wallets.md#when-a-phone-is-lost-or-a-member-leaves). |
