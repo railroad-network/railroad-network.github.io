@@ -76,9 +76,9 @@ Railroad Network is built in phases, each meant to be useful on its own.
   install, and only the command-line wallet works. What these guides say about
   the app describes it as it is built from its source code.
 - **Not every screen of the app has been tried on a real phone.**
-- **No tool changes a Charter.** No tool writes an amendment, and the app lets
-  nobody co-sign or vote on one. The command-line wallet cannot start a proposal
-  of any kind.
+- **No tool changes a Charter.** [No tool writes an
+  amendment](../organizers/how-decisions-get-made.md#changing-the-charter). The
+  command-line wallet cannot start a proposal of any kind.
 - **Nothing checks that a measure under an emergency is about the emergency.**
   Voters have to read each one. See
   [Measures under an

@@ -97,8 +97,9 @@ The Charter has three kinds of content:
 
 Keep it short. A Charter is hard to change on purpose: amendments chain to the
 version they replace, need a higher bar than ordinary rules, and are frozen
-entirely during an emergency. And today no tool writes an amendment, and the app
-lets nobody co-sign or vote on one, so found with a Charter you can live with. Put durable values here and leave details to
+entirely during an emergency. And today [no tool writes an
+amendment](how-decisions-get-made.md#changing-the-charter), so found with a
+Charter you can live with. Put durable values here and leave details to
 statutes.
 
 ## Run the signing ceremony
@@ -159,7 +160,8 @@ again, for a typo, a wrong founder address, or a founder who declines.
    can tell it from the one they signed before.
 
 `rrn governance charter-status` shows who has signed. Once the Charter is
-adopted, `--replace` is refused: a Charter changes only by amendment.
+adopted, `--replace` is refused: a Charter changes only by amendment, and [no
+tool writes one](how-decisions-get-made.md#changing-the-charter).
 
 ### Name the station or not
 
