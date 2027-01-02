@@ -102,7 +102,8 @@ Arguments:
 Options:
       --code <CODE>          The confirmation code shown on the device (`XXXXX-XXXXX`), typed from the device's screen
       --data-dir <DATA_DIR>  Data directory (wallet, database, socket, config)
-      --yes                  Do not ask before enrolling a key whose enrollment was ended; for scripts
+      --yes                  Do not ask before enrolling a key whose enrollment was ended, or before pairing one for its money only; for scripts
+      --money-only           Pair a retired key without enrolling it, so that its owner can pay out what it holds and nothing else (ADR-0049). Unpair it afterwards
   -h, --help                 Print help
 ```
 

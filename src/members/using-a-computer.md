@@ -138,6 +138,11 @@ signs nothing until it has synced. `sync` also warns you when [another copy of
 your key has signed](#use-one-copy-of-your-wallet), and ends with a line for
 each case that asks something of you.
 
+**If the clocks disagree** by more than five minutes, the station refuses your
+wallet. The message gives both times, and says which clock looks wrong or that
+it cannot tell. Unless it says the station's looks wrong, check your computer's
+date, time and time zone first. If they are right, tell your operator.
+
 ## Everyday use
 
 | You want to | Command |
@@ -594,6 +599,10 @@ Paste more than three responses if you can. One wrong or outdated piece does
 not stop the recovery when at least three good ones are in. The wallet names
 each response it did not use. Set up recovery again afterwards, because one of
 those pieces is out of date or wrong.
+
+If the key was retired, recovering it does not let it pair as before. See
+[Commons left on a retired
+key](keep-your-keys-safe.md#commons-left-on-a-retired-key).
 
 The recovered wallet is treated as restored: it refuses to sign until
 `rrn wallet sync` re-anchors it. If you recover over an existing wallet

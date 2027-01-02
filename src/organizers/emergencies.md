@@ -8,18 +8,16 @@ sharpest capture lever in the system, so know what it does before you use it.
 > tried on a real phone. What follows describes the app as it is built from its
 > source code.
 
-**Know this first.** A measure under an emergency cannot be proposed from the
-app yet. [Measures](#measures-under-an-emergency) says when the operator can
-propose one instead. Once three members are established, or if your Charter does
-not name the station as a founder, nothing that ships can propose one. There an
-emergency freezes the Charter and shows a warning to members, and decides
-nothing faster.
+**Know this first.** Declaring an emergency decides nothing by itself. It
+freezes the Charter, warns members, and lets them propose
+[measures](#measures-under-an-emergency) that are decided in a day.
 
 ## Who can
 
 **A member who can vote**: an established member, or during [bootstrap
 grace](how-decisions-get-made.md#bootstrap-grace) a founder or an established
-member. You can ask for an emergency, sign one, and ask to end one in the app.
+member. You can ask for an emergency, sign one, propose a measure under it, and
+ask to end it in the app.
 
 The phone must **reach the station**, on the station's own network. Nothing is
 signed offline, and `rrn wallet` can do none of this. The operator can sign at
@@ -95,25 +93,39 @@ names at any time.
 
 ## Measures under an emergency
 
-**The app cannot propose one yet.** The operator can, at the station, but only
-while the station's own key is a voter: the Charter [names it as a
-founder](start-a-community.md#name-the-station-or-not) and the community is in
-bootstrap grace.
+A **measure** is a proposal with a short vote and an end date. The station takes
+one only while an emergency is in force. Any member who can vote can propose one
+in the app.
 
-The station takes one only while an emergency is in force. This example ends the
-measure three days from now:
+1. Open **Community → Charter & proposals → Emergencies** and tap **Propose a
+   measure**.
+2. Write a title and the text. Under **Ends**, choose when the measure stops.
+   The app offers the end of each day after the vote can close, and no later
+   than 7 days after the emergency is due to end. With [two in
+   force](#two-at-once), that means the one that took force first.
+3. Tap **Review** and read the screen. It says how many co-signers the measure
+   needs, that co-signing and voting close at least a day after you send it,
+   until when it is in force if it passes, and what it takes to pass.
+4. Tap **Sign and send**. You cannot take it back, and you cannot co-sign your
+   own.
+5. **Tell the other voters at once.** Nothing on their phones does, and they
+   have one day to co-sign and vote.
+
+They find it under **Community → Charter & proposals**, marked **Emergency**,
+and co-sign and vote as on any proposal. It passes with two thirds of the yes
+and no votes, if at least half of the voters voted; your Charter can ask for
+more of either. It takes effect when its vote closes, with no delay, and **ends
+on its own date**. To make it last, pass it again the ordinary way.
+
+The operator can also propose one at the station, while the station's own key is
+a voter: the Charter [names it as a
+founder](start-a-community.md#name-the-station-or-not) and the community is in
+bootstrap grace. This example ends the measure three days from now:
 
 ```sh
 rrn governance propose "Open the shared pump" "Anyone may draw water from it." \
     --kind emergency --expires-at $(( $(date +%s) + 3*86400 ))
 ```
-
-Members then co-sign and vote on it as on any proposal, and they have 24 hours
-for both. It passes with two thirds of the yes and no votes, if at least half of
-the voters voted. It takes effect when its vote closes, with no delay, and **ends
-on its own date**, which is after that and no more than 7 days after the
-emergency is due to end.
-To make it last, pass it again the ordinary way.
 
 ## End one
 

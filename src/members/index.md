@@ -24,8 +24,8 @@ Here is what the app lets you do today, in the order you will meet it:
    payment](contest-a-payment.md).
 9. **Take part in governance**: read the Charter and, once you can vote,
    [start a proposal](../organizers/how-decisions-get-made.md#who-can-start-a-proposal),
-   co-sign, vote, and ask for or sign an
-   [emergency](../organizers/emergencies.md).
+   co-sign, vote, ask for or sign an
+   [emergency](../organizers/emergencies.md), and propose a measure under one.
    See the organizers' section for how it works: [How decisions get
    made](../organizers/how-decisions-get-made.md).
 10. **Use a laptop instead of a phone** if you have no Android phone, with the

@@ -398,7 +398,8 @@ Do these in order.
    you again; it counts once they are established. Set up a new recovery circle
    in the phone app, or make a new `rrn wallet backup` on a laptop. Retiring
    costs nobody you vouched for their place. What the old key held or owed stays
-   on it.
+   on it. If you can rebuild the key later, you can [move what it
+   held](#commons-left-on-a-retired-key).
 5. **If you took step 4, tell people to stop paying your old address.** The
    station still takes payments to it. Your old key's listings leave the market,
    so write them again under the new key. Tell the other side of each of your
@@ -414,6 +415,54 @@ the key then.
 Do not create a fresh wallet while you can still safely rebuild this one. A
 fresh wallet is a new identity that starts from zero, and the two cannot be
 merged.
+
+### Commons left on a retired key
+
+If you rebuild a retired key, from your circle, an export or a backup, you can
+pay what it holds to your new key. Your operator does not enroll the old key
+again for this. They pair it **for its money only**.
+
+You need a computer with [`rrn`](using-a-computer.md#install). These steps have
+been tried with `rrn wallet`, not with the app. Go to your operator in person.
+
+1. Rebuild the old wallet in a folder of its own, not the one that holds your
+   new wallet. Use one of these:
+
+   ```sh
+   # from your recovery circle
+   rrn wallet --home <old-folder> recover --station <station-rrn1> --address <old-address>
+   # from an export
+   rrn wallet --home <old-folder> init --station <station-rrn1> --restore <file>
+   # from an `rrn wallet backup` folder
+   cp -R <backup-folder> <old-folder>    # <old-folder> must not exist yet
+   ```
+
+   Do not add `--force`. It overwrites a wallet.
+2. Run `rrn wallet --home <old-folder> pair --url <host:port>` and read the code
+   to your operator, who pairs the old key for its money only.
+3. Run `rrn wallet --home <old-folder> sync`. If it says the station has no
+   record of your key's outbox, as it can for a key only ever used on a phone,
+   run it again with `--start-new-chain`.
+4. Pay your new address, then send it:
+
+   ```sh
+   rrn wallet --home <old-folder> pay <new-address> <amount>
+   rrn wallet --home <old-folder> submit
+   ```
+
+5. Confirm the payment with your new key. It settles as any payment does.
+6. Ask your operator to unpair the old key.
+
+**Pay in parts of less than 5 Commons** if your community is past [bootstrap
+grace](vouching-and-standing.md#established-members) and your new key is not yet
+established. It cannot confirm a payment of 5 Commons or more.
+
+Through this pairing the old key sees its balance and payments, and pays out
+what it holds. It cannot accept a payment, vouch, vote, dispute, use the market
+or go below zero. A debt stays on it. If it held a
+[certificate](when-the-network-is-down.md), the unspent part is held back until
+the certificate runs out, up to 21 days after it was issued by default. A
+payment of that part is refused as `not-enrolled`. Wait, then pay again.
 
 ### What a thief with your key can still do
 

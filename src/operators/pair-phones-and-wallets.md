@@ -55,6 +55,8 @@ and `pair-mobile` says how and when and asks before it enrolls the key again.
 `station enroll` asks the same. **Say no unless you know why it ended and that
 nobody else holds the key.** Enrolling it again lets every copy back in. The
 member can start a new key instead. In a script, `--yes` answers the question.
+For a retired key with Commons still on it, there is [a pairing for its money
+only](#commons-left-on-a-retired-key).
 
 Housekeeping over the community's life:
 
@@ -180,6 +182,44 @@ The rule is
 - A recurring contract is not ended. Where the ended key pays, a charge is
   taken only while it holds enough. Where it is paid, the other member keeps
   paying until they end the contract.
+
+### Commons left on a retired key
+
+What a retired key held stays on it, and only a holder of the key can move it.
+If the member later rebuilds the key, let them pay it out without enrolling it
+again. Enrolling it would give every copy its credit and its vouches back.
+
+**Check first.** Do this only for the person the key belonged to, known to you,
+in front of you, with the code on their own device. Having the key proves
+nothing. A thief with a copy has it too, and would see the balance and payments
+and could take the money. If a thief may have a copy, do not wait: they can
+still pay it out by paper.
+
+1. The member rebuilds the old wallet and runs `pair` from it. Their steps are
+   under [Commons left on a retired
+   key](../members/keep-your-keys-safe.md#commons-left-on-a-retired-key).
+2. Confirm the code. The command says what the pairing allows and asks:
+
+   ```sh
+   station pair-mobile <old-rrn1-addr> --code <code> --money-only
+   ```
+
+3. When they have paid their new key and confirmed it, end the pairing:
+
+   ```sh
+   station unpair <old-rrn1-addr>
+   ```
+
+The paired device sees the key's balance and payments and can send payments of
+what it holds. It cannot accept a payment, vouch, vote, dispute, use the market,
+spend a certificate or go below zero. The key stays retired, and `station
+list-mobiles` marks the pairing `money only`. It is refused for a key revoked as
+a fake: if that was a mistake, enroll the key again.
+
+If the key held an offline spending certificate, the station holds the unspent
+part back until it runs out, up to 21 days after it was issued by default. A
+payment of that part is refused as `not-enrolled`. They wait and pay again. Do
+not enroll the key to get round it.
 
 ### Contracts with someone you removed
 

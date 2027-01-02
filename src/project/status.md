@@ -28,7 +28,8 @@ Railroad Network is built in phases, each meant to be useful on its own.
   rule](../organizers/how-decisions-get-made.md#who-can-start-a-proposal) in the
   app, co-sign, and vote.
 - Members who can vote ask for, sign and end an
-  [emergency](../organizers/emergencies.md) in the app.
+  [emergency](../organizers/emergencies.md) in the app, and propose a [measure
+  under it](../organizers/emergencies.md#measures-under-an-emergency).
 - Jury disputes by sortition, escalation, appeal, equivocation cases. A
   dispute is shown only to the people in it. Members rule, appeal and vote from
   the app or the command-line wallet.
@@ -50,7 +51,8 @@ Railroad Network is built in phases, each meant to be useful on its own.
   station holds members out until the operator has checked who can act. Until
   then nothing settles, and then every waiting payment has its whole time again.
 - `rrn status` warns the operator of a pending restore review, a clock behind
-  the newest record, a nearly full disk, a failed write, and an overdue backup.
+  the newest record, a nearly full disk, a failed write, and an overdue backup,
+  and on a replica of a writer that is a newer build.
 - Encrypted station backups, station key recovery held by members, member key
   recovery from a recovery circle on a new phone or laptop, and an optional
   encrypted at-rest profile unlocked by a member quorum.
@@ -59,7 +61,9 @@ Railroad Network is built in phases, each meant to be useful on its own.
   member's key, which costs nobody else their vote, or revoke a fake, which
   costs standing to whoever vouched for it. Either takes that member's listings
   off the market and lets the other side of their recurring contracts leave at
-  once with no fee. The key can still be paid.
+  once with no fee. The key can still be paid. The operator can pair a retired
+  key [for its money only](../operators/pair-phones-and-wallets.md#commons-left-on-a-retired-key),
+  so its owner can pay out what it holds.
 - A daily limit on what one member can make the station store, with records
   that have a deadline still taken.
 - A 72-hour outage simulation that runs in seconds and checks conservation,
@@ -74,12 +78,13 @@ Railroad Network is built in phases, each meant to be useful on its own.
 - **No tool changes a Charter.** No tool writes an amendment, and the app lets
   nobody co-sign or vote on one. The command-line wallet cannot start a proposal
   of any kind.
-- **An emergency decides little today.** The app cannot propose a measure under
-  one. Once three members are established, or if the Charter does not name the
-  station as a founder, nothing that ships can, so an emergency only freezes the
-  Charter and warns members. See
+- **Nothing checks that a measure under an emergency is about the emergency.**
+  Voters have to read each one. See
   [Measures under an
   emergency](../organizers/emergencies.md#measures-under-an-emergency).
+- **A payment cannot be taken back** before the receiver confirms it, and
+  **Reject** only marks it on the receiver's phone. See [You cannot take a
+  payment back](../members/pay-and-get-paid.md#you-cannot-take-a-payment-back).
 - **The phone app cannot sign while the station is out of reach.** Sending,
   confirming, voting, and contesting from the app need the station reachable;
   the app says so and you retry later. The offline outbox, headroom

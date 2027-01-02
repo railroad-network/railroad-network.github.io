@@ -208,6 +208,9 @@ The restore prints the time of the newest record in the backup, and every key
 that is paired or enrolled, with its role and when it was last seen. If it
 replaced station files that it could still read (`--force` over the old data
 directory), it marks the keys those files had shut out and prints the commands.
+It also marks a key you had paired [for its money
+only](pair-phones-and-wallets.md#commons-left-on-a-retired-key) that the restore
+would bring back with a full pairing.
 
 **A new machine marks nothing.** So keep a note, **away from the station**, of
 every key you unpair, retire or revoke, with the date.
