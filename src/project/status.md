@@ -75,8 +75,9 @@ Railroad Network is built in phases, each meant to be useful on its own.
   nobody co-sign or vote on one. The command-line wallet cannot start a proposal
   of any kind.
 - **An emergency decides little today.** The app cannot propose a measure under
-  one. Once three members are established, nothing that ships can, so an
-  emergency freezes the Charter and warns members. See
+  one. Once three members are established, or if the Charter does not name the
+  station as a founder, nothing that ships can, so an emergency only freezes the
+  Charter and warns members. See
   [Measures under an
   emergency](../organizers/emergencies.md#measures-under-an-emergency).
 - **The phone app cannot sign while the station is out of reach.** Sending,

@@ -33,7 +33,8 @@ that is slow, visible, and reversible.
 
 Have somebody go through the app on real phones, with the [first test on real
 phones](https://github.com/railroad-network/mobile/blob/main/docs/first-phone-test.md).
-**Nobody has done it yet.** It takes about three hours and needs:
+**Nobody has done it yet.** It takes about three hours, after setting up a test
+station beforehand, and needs:
 
 - three Android phones (arm64, about 2017 or newer), one of them a Samsung or a
   Motorola with a screen lock and a fingerprint set up (two phones will do,

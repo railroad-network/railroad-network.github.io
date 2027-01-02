@@ -10,9 +10,10 @@ sharpest capture lever in the system, so know what it does before you use it.
 
 **Know this first.** A measure under an emergency cannot be proposed from the
 app yet. [Measures](#measures-under-an-emergency) says when the operator can
-propose one instead. In a community with three or more established members,
-nothing that ships can propose one. There an emergency freezes the Charter and
-shows a warning to members, and decides nothing faster.
+propose one instead. Once three members are established, or if your Charter does
+not name the station as a founder, nothing that ships can propose one. There an
+emergency freezes the Charter and shows a warning to members, and decides
+nothing faster.
 
 ## Who can
 
@@ -30,15 +31,19 @@ voter.
 1. Open **Community → Charter & proposals → Emergencies**.
 2. **Look at what is already there.** If somebody has asked about the same
    thing, sign that request instead.
-3. Tap **Ask for an emergency**. Say what is happening and what it is about,
-   and choose how long it should last: 1 to 7 days.
+3. Tap **Ask for an emergency**. If something is already waiting or in force,
+   the app shows it first, and you tap **Ask for a different one** to go on. Say
+   what is happening and what it is about, and choose how long it should last: 1
+   to 7 days.
 4. Tap **Review**, read the screen, and tap **Sign and ask**. Your signature
    counts as the first. You cannot take the request back.
 5. **Tell the other voters, out loud or by message.** Nothing on their phones
    does.
 
 A member can have two requests waiting. The words are kept for good, so write
-them plainly and honestly.
+them plainly and honestly. If the app says you have [sent as much as your
+station takes](../members/index.md#a-daily-limit-on-what-you-send) for now, ask
+another voter to make the request. You can still sign it.
 
 ## Sign one
 
@@ -63,7 +68,7 @@ station. A request that has not got there **7 days** after it was made expires.
 **While it waits**, every paired member can see what is happening, who asked,
 for how many days, how many have signed out of how many needed, and until when
 others can sign. **Not who signed.** The Home screen says nothing about a
-request, so members have to open the Emergencies screen.
+request. **Charter & proposals** says how many are waiting.
 
 **Once it is in force**, the Home and Governance screens show **Emergency in
 force**, what it is about, and when it ends. The Emergencies screen shows **who
@@ -76,8 +81,9 @@ names at any time.
 
 - **The Charter is frozen.** No change to it can be proposed or take effect
   while the emergency lasts.
-- **A measure about it can be decided in 24 hours** instead of the usual week.
-  **A decision still takes at least a day.**
+- **An emergency measure can be decided in 24 hours** instead of the usual week.
+  Nothing checks that it is about the emergency, so read each one, and vote no if
+  it is not. **A decision still takes at least a day.**
 - Votes on such a measure use the voters as they were when the emergency took
   force. Nobody can be added in the middle of the crisis.
 
@@ -94,9 +100,12 @@ while the station's own key is a voter: the Charter [names it as a
 founder](start-a-community.md#name-the-station-or-not) and the community is in
 bootstrap grace.
 
+The station takes one only while an emergency is in force. This example ends the
+measure three days from now:
+
 ```sh
 rrn governance propose "Open the shared pump" "Anyone may draw water from it." \
-    --kind emergency --expires-at <unix-time>
+    --kind emergency --expires-at $(( $(date +%s) + 3*86400 ))
 ```
 
 Members then co-sign and vote on it as on any proposal, and they have 24 hours
@@ -110,8 +119,10 @@ To make it last, pass it again the ordinary way.
 
 An emergency ends by itself at the time shown. To end it sooner:
 
-1. On the Emergencies screen, tap **Ask to end it**. That is your signature.
-2. The others who can vote tap **Sign to end it**.
+1. On the Emergencies screen, tap **Ask to end it**. That is your signature, and
+   **every member sees that you asked.**
+2. The others who can vote tap **Sign to end it**. Members see how many have, not
+   who.
 
 It ends as soon as two thirds of those who could vote when it took force have
 signed. A measure already passed keeps its own end date.
@@ -135,8 +146,10 @@ counted together:
 
 A request that would break a limit takes no effect when its last signature
 arrives. The app says **This can’t take effect. Emergencies have run too long
-lately.** If the 14 days stopped it, ask again for fewer days. Otherwise wait
-until 14 days after the last one was due to end.
+lately.** It says so **only to the member who signed last**. For everyone else
+the request just disappears, so that member should tell the others. If the 14
+days stopped it, ask again for fewer days. Otherwise wait until 14 days after the
+last one was due to end.
 
 **A rehearsal is a real emergency.**
 
@@ -158,15 +171,18 @@ the station:
 rrn governance emergency-report
 ```
 
-It lists each emergency, how many signed, what was passed under it, and the
-requests that took no effect. Read it out together. Nothing makes anyone do
-this, so make it a habit.
+It lists each emergency, how many signed, every measure put forward under it,
+and the requests that took no effect. **It does not say whether a measure
+passed.** Check each one with `rrn governance show <proposal-id>`, or in the app.
+Then read it out together. Nothing makes anyone do this, so make it a habit.
 
 ## Before you need it
 
 - **Show members the screen** before there is a crisis, and agree how you will
   tell each other that a request is waiting.
-- **Keep the station's clock right.** Every time limit is read from it. See
+- **Keep the station's clock right.** Every time limit is read from it, and a
+  station more than five minutes out refuses every phone, so nobody can ask or
+  sign. See
   [Keep the clock right](../operators/run-a-station.md#keep-the-clock-right).
 - **Update the station.** An app newer than its station says the station has to
   be updated before emergencies work.

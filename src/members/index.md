@@ -69,6 +69,7 @@ When your share is used up, these **wait** until some of it has come back:
 - a vouch
 - publishing, changing or closing a listing
 - starting a proposal
+- asking for an emergency
 - asking about a listing, and messages about it
 
 These are **still taken**:
@@ -81,6 +82,7 @@ These are **still taken**:
 - saying yes or no to a buyer, taking a yes back, signing up to a regular
   service and ending a contract
 - co-signing and voting on proposals, and returning a certificate
+- signing an emergency, and asking or signing to end one
 
 **The app does not keep what was refused.** It says that you have sent your
 station as much as it takes from one member for now, and when to try again.
@@ -117,7 +119,7 @@ private:
   point.
 - **An emergency you ask for or sign.** Every member can see who asked. While it
   waits they see how many have signed, not who. Once it is in force they see who
-  signed.
+  signed. If you ask to end one, every member sees that you asked.
 - **Your listings.** Every member sees the price, the requirements and how many
   vouches you have received. For goods with a stock count they see the units
   left, so a fall shows a sale and, at the listed price, about what it paid. For
