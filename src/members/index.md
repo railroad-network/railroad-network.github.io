@@ -53,10 +53,9 @@ confirmed payment shows as pending.
 ## A daily limit on what you send
 
 The community's history keeps everything for good, so your station takes only
-so much from each member: by default 4 MiB at once, and 1 MiB back each day.
-Ordinary use stays far below it. A seller who takes 200 payments in a day uses
-about a sixth of one day's share. A faulty phone or laptop that sends the same
-thing over and over can reach it.
+so much from each member in a day. Ordinary use stays far below it: a seller
+who takes 200 payments in a day uses about a sixth of one day's share. A faulty
+phone or laptop that sends the same thing over and over can reach it.
 
 When your share is used up, these **wait** until some of it has come back:
 
@@ -71,16 +70,22 @@ These are **still taken**:
 
 - confirming a payment, and a payment against a certificate you already hold
 - raising or answering a dispute, ruling as a juror, appealing and voting
-- your ruling on an equivocation case, and asking for a new jury on one
+- your ruling on an [equivocation
+  case](../organizers/disputes.md#equivocation-cases), a case against a member,
+  and asking for a new jury on one
 - saying yes or no to a buyer, taking a yes back, signing up to a regular
   service and ending a contract
 - co-signing and voting on proposals and emergencies, and returning a
   certificate
 
-The app says that your station refused what you sent. Where it shows a
-**Details** link, the text there says how long to wait. The
-[command-line wallet](using-a-computer.md#when-your-station-takes-no-more-for-now)
-gives the time. Trying again does no harm and does not make the wait longer. A
+**The app does not keep what was refused.** It says that your station refused
+it. Where it shows a **Details** link, the text there says how long to wait.
+Send it again yourself after that. The [command-line
+wallet](using-a-computer.md#when-your-station-takes-no-more-for-now) keeps a
+waiting payment until you run `rrn wallet submit` again.
+
+Trying too early does no harm and does not make the wait longer. Confirming or
+voting in the meantime does make it a little longer, because those count too. A
 conversation about a listing still closes after seven quiet days, even if your
 next message was waiting.
 

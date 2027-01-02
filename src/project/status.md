@@ -75,8 +75,8 @@ Railroad Network is built in phases, each meant to be useful on its own.
   you. It also shows when a seller's yes to a regular service runs out, lets the
   seller take it back, and says when you may leave a removed member's contract
   at once. It says whether a vouch you made counts, asks for no stake and says
-  what vouching for a fake would cost. Before it rebuilds a key, it asks whether
-  somebody else could open the old phone. It says when your phone is blocking
+  what vouching for a fake would cost. When you recover an identity from the
+  first screen, it asks whether somebody else could open the old phone. It says when your phone is blocking
   the notifications you asked for. The rest of this site describes the app
   before these changes.
 - **The phone app does not show some newer rules about vouching.** It does not

@@ -315,18 +315,22 @@ a day for each member, with their address:
 WARN ... a member's write allowance is used up; their new records wait (ADR-0054) member=rrn1... retry_after_secs=...
 ```
 
-The member is told when to send again. Until then they can still confirm,
+A member who sends over the network is told when to send again. The time moves
+later if they go on confirming or voting, because those count too. A receipt
+carried back by radio gives no time. Until then they can still confirm,
 dispute, answer, judge, appeal, vote, co-sign, end a contract, take back a yes,
 return a certificate and send a certificate-backed payment. A new payment, a
 listing, a vouch and a question about a listing wait. The [members'
-list](../members/index.md#a-daily-limit-on-what-you-send) has the whole of it.
+list](../members/index.md#a-daily-limit-on-what-you-send) says more.
 
 1. Ask what the phone or wallet has been doing. The usual cause is a fault that
    sends the same kind of record over and over.
 2. Look before you raise the limit. `rrn history` lists what the log holds.
 3. If it is a fault or abuse, disconnect the phone or laptop with
    `station unpair <rrn1-addr>` until it is fixed. What is already on the log
-   stays there. Unpairing [does not end the
+   stays there. While unpaired, someone who uses the app cannot confirm,
+   dispute or vote, so try to stop the fault first: the limit already caps how
+   much it can store. Unpairing [does not end the
    enrollment](pair-phones-and-wallets.md#when-a-phone-is-lost-or-a-member-leaves),
    so records signed with that key are still taken from paper or radio.
 4. If the member has a good reason, raise the settings under
@@ -334,8 +338,8 @@ list](../members/index.md#a-daily-limit-on-what-you-send) has the whole of it.
    restart. A restart also gives every member a full allowance again.
 
 Records that you submit yourself, from paper or files, are not limited.
-Records that arrive by radio or text are charged to whoever signed them, and
-the courier pays nothing. A line about keys that are not members means that
+Records that arrive by radio are charged to the member whose delivery it is,
+and the courier pays nothing. A line about keys that are not members means that
 keys you have neither paired nor enrolled used up the one share they have
 between them.
 

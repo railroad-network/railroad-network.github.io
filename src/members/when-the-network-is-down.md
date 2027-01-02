@@ -168,17 +168,17 @@ paying the same person twice.
 | A payment against a certificate | Nothing, until the station accepts it or refuses it for good. This can take up to 21 days by default. |
 | Your confirmation of their payment request | Only that same confirmation again. |
 
-A payment can also **wait** because you have sent your station a lot lately.
-The receipt says `write-limit`, or `rejected` if someone else delivered your
-payment. The station has not examined it. Your wallet keeps it and sends it
-again later, so do not pay it another way. The payment still expires when you
-set it to. See [A daily limit on what you
-send](index.md#a-daily-limit-on-what-you-send).
-
 There is no way to override this. You can still pay other people. Some
 refusals are final, such as an expired payment, and then nothing is blocked.
 [Using a computer](using-a-computer.md#when-a-payment-is-refused) gives the
 commands that settle a refused payment.
+
+A payment without a certificate can also **wait** because you have sent your
+station a lot lately. The receipt says `write-limit`, and the station has not
+examined the payment. Your wallet keeps it. Run `rrn wallet submit`, or export
+and carry it again, before the payment expires. **Do not sign it again:** the
+wallet does not stop you, and then both payments can go through. See [A daily
+limit on what you send](index.md#a-daily-limit-on-what-you-send).
 
 The wallet can only protect you from what it remembers. Ask the person you paid
 before you pay again if you have lost or restored your wallet, if you keep a

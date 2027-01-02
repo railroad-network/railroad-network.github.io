@@ -156,12 +156,11 @@ The commonest reasons, and what to tell the courier to tell the member:
 | `not-a-voter`, `not-a-cosigner` | The member could not vote or co-sign when the proposal's voters were decided. | Nothing more to send. |
 | `tx-confirmed` | The payment had already been confirmed. | Tell them not to confirm it again. `rrn wallet sync` then `rrn wallet transactions` shows where it stands. |
 | `text-too-long` | A reason or answer is over 2,048 bytes. | They send a shorter one. |
-| `write-limit` | The member has reached their [daily limit](run-a-station.md#when-a-members-writes-run-out). Sheets you take in are not limited, so you see this only for radio or text. | Nothing is lost. They send it again later. They do not pay again another way. |
+| `write-limit` | The member has reached their [daily limit](run-a-station.md#when-a-members-writes-run-out). Sheets you take in are not limited, so you do not see this at the desk for paper. It comes by radio. | Nothing is lost. Later they run `rrn wallet submit` or export again. They do not run `pay` again. |
 
 The station gives the reasons from `not-confirmed` to `write-limit` only for a
 record signed by the member whose delivery it is. For another member's record
-in the same delivery, such as the payment a seller delivers for a buyer, it
-answers `rejected`, or `tx-closed` for a confirmation.
+in the same delivery, it answers `rejected`, or `tx-closed` for a confirmation.
 
 **A refusal is not always final.** For reasons such as `nonce-gap`,
 `debt-floor`, `not-enrolled`, or `write-limit`, the station can still accept the
@@ -171,8 +170,8 @@ member's wallet tracks it and says what they can sign next.
 ## Receipts go back
 
 The station holds a signed receipt for the records it has processed until the
-author's own device confirms it has seen it. The exception is a radio or text
-delivery whose author had reached their [daily
+author's own device confirms it has seen it. The exception is a radio delivery
+whose author had reached their [daily
 limit](run-a-station.md#when-a-members-writes-run-out): that answer goes back at
 once and is not kept. Sending receipts home:
 

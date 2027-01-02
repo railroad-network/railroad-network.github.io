@@ -146,8 +146,8 @@ transmits on a frequency or power that nobody chose.**
 ### What a delivery counts against
 
 Records that arrive by radio count against the [daily
-limit](run-a-station.md#when-a-members-writes-run-out) of whoever signed them.
-The courier pays nothing. Someone who has reached it gets `write-limit` back at
+limit](run-a-station.md#when-a-members-writes-run-out) of the member whose
+delivery it is. The courier pays nothing. Someone who has reached it gets `write-limit` back at
 once for what has to wait, and the station keeps no copy of that answer, so they
 send the record again later.
 

@@ -247,7 +247,7 @@ listed until its records are finished. A receipt is proof; the absence of one is
 anything, so keep re-sending until it comes back. A refusal is not always the
 end: see [When a payment is refused](#when-a-payment-is-refused).
 
-For a dispute, an answer, a vote, a co-signature or a confirmation of your own,
+For a dispute, an answer, a vote or a confirmation of your own,
 the wallet often says why it was refused and what to do, and `rrn wallet show`
 keeps the words. Where it says the record stays pending, it is sent again at the
 next `submit` or `export`. If it can never succeed, for example because the time
@@ -394,12 +394,15 @@ send](index.md#a-daily-limit-on-what-you-send).
   again. Nothing is lost.
 - `rrn wallet vouch` and `rrn wallet cert request` give the time. Run the
   command again after it.
-- A receipt carried to you by radio or text says `waiting (write-limit)`. It
-  cannot say when. Send the record again later.
+- A receipt carried back to you, such as one that came by radio, says
+  `waiting (write-limit)`. It cannot say when. Later, run `rrn wallet submit`
+  or export again.
 
-Do not pay a waiting payment another way: it stays queued and can still be
-admitted. It also still expires when it would have. A courier's sheet or file
-that your operator takes in at the station is not counted against the limit.
+**Do not run `pay` again for a waiting payment, and do not pay it another
+way.** It stays queued and can still be admitted. The wallet signs a second
+payment with only a warning, and then both can go through. A waiting payment
+still expires when it would have. A courier's sheet or file that your operator
+takes in at the station is not counted against the limit.
 
 ## When a payment is refused
 
