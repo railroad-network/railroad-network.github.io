@@ -172,11 +172,12 @@ On a Linux station, unless you use the encrypted profile, look first in
 `/etc/railroad/passphrase` (`sudo cat`) if the passphrase is only forgotten.
 Before you run either command below, stop the service. After the first, store
 the new passphrase and start the service, as in [Surviving
-reboots](run-a-station.md#surviving-reboots). The second is a restore, so **do
-not start the station**: follow [After a restore](#after-a-restore). It does not
-adopt the old settings. They are written to `config.toml.restored`, and a new
-machine starts with the defaults, open to members, until you edit
-`config.toml`.
+reboots](run-a-station.md#surviving-reboots); with the encrypted profile, keep
+the passphrase off that disk. The second is a restore, so **do not start the
+station**: follow [After a restore](#after-a-restore). It does not adopt the old
+settings. It writes them to `config.toml.restored` in the data directory, and a
+new machine would start with the defaults, open to members. Before you start
+anything, `cp config.toml.restored config.toml` there and edit it.
 
 **Use it** the day the passphrase is gone. Gather a threshold of holders in
 one room:

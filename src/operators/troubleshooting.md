@@ -81,7 +81,7 @@ directory, so the copy would not be encrypted.
 | ``open wallet (wrong passphrase, or run `station init` first)`` | The passphrase, typed or in the file, is wrong. It is the one from `station init`, not the machine's login. | Try again. Lost it? [Key recovery](backups-and-key-recovery.md), today. |
 | `open the passphrase file …`, then `No such file or directory` or `Permission denied` | The service cannot read `/etc/railroad/passphrase`. | [Store the passphrase](run-a-station.md#surviving-reboots) again, and `chown` it to `railroad`. |
 | `passphrase file must be mode 0600` | Others can read the file. | `sudo chmod 600 /etc/railroad/passphrase` |
-| ``no wallet at …: run `station init` first`` | It is looking in the wrong data directory. | **Do not run `init`** if you already have a station. Check `--data-dir`, and that you are in the station shell. If the station used to run as another account, [move its files](run-a-station.md#update-the-station). |
+| ``no wallet at …: run `station init` first`` | It is looking in the wrong data directory. | **Do not run `init`** if you already have a station. Check `--data-dir`, and that you are in the station shell. If the station was set up under another account, [use that account](run-a-station.md#update-the-station). |
 | `another station process is using …; stop it first` | A station is already running there. | Use that one, or stop it first. Never delete `station.lock`. |
 | `bind mobile listener` or `bind peer listener`, then `Address already in use` | Another program holds the port. | Stop it, or change the port in `config.toml`. |
 | `load config`, then `malformed config at …` | A mistake in `config.toml`. The message gives the line. | Correct that line. |

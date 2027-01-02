@@ -149,24 +149,12 @@ skips the retirement and treats the key as enrolled.
 `[network] listen` or `[mobile] listen` address. An older station started anyway
 when the phone port was taken.
 
-**On Linux, if your station ran as another account**, its files are not where
-the `railroad` account looks. Move them once, before you follow the steps
-below. Stop the station first; with the encrypted profile, reboot so that the
-volume is locked. Move, do not copy: two copies that both run would split the
-community's history.
-
-```sh
-sudo deploy/linux/install.sh
-getent passwd railroad     # the sixth field is the account's home
-sudo mkdir -p /var/lib/railroad/.railroad
-sudo mv <old-home>/.railroad/station /var/lib/railroad/.railroad/station
-sudo chown -R railroad:railroad /var/lib/railroad/.railroad
-```
-
-If `railroad` already existed with another home, use that home wherever these
-pages say `/var/lib/railroad`. Delete `/etc/railroad/station.env` if you made
-one: it holds the passphrase. Then follow [Surviving
-reboots](#surviving-reboots).
+**A Linux station set up another way keeps working as it is.** If it runs under
+another account, or with a service file you wrote in `/etc/systemd/system`,
+keep all of that: your file takes the place of the one the script installs.
+Wherever these pages say `railroad` or `/var/lib/railroad`, use your own
+account and its home. Moving such a station to the new layout is not covered
+here.
 
 To update the station:
 
@@ -191,9 +179,6 @@ To update the station:
    steps](#1-build-the-software), and start it. Update a writer and its replicas
    together.
 
-   If you wrote a service file of your own in `/etc/systemd/system`, it takes
-   the place of the one the script installs. Remove it, run `sudo systemctl
-   daemon-reload`, and follow [Surviving reboots](#surviving-reboots).
 4. Take a fresh backup. Station code from before 7 December 2026 made
    unsigned archives, and lost-passphrase recovery refuses them.
 
