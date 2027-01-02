@@ -215,9 +215,18 @@ and
 
 ## What the station does meanwhile
 
-Nothing settles, no window runs, and no vote closes while the station is
-unreachable; it is the one thing that writes the community's history, by
-design ([ADR-0020](https://github.com/railroad-network/station/blob/main/docs/adr/0020-single-writer-log-dtn-submission.md)).
+While the station is off, nothing is recorded or settled: it is the one thing
+that writes the community's history, by design
+([ADR-0020](https://github.com/railroad-network/station/blob/main/docs/adr/0020-single-writer-log-dtn-submission.md)).
+
+**Time limits do not stop.** The time to [contest a
+payment](contest-a-payment.md), to appeal, to judge and to vote goes on
+running. A payment whose time to contest ran out while the station was off
+settles about half a minute after it starts again, and can no longer be
+contested. A payment nobody confirmed in time expires. If you were about to
+contest a payment and the station went off, tell your operator, and agree a
+payment back with the other person if it settles.
+
 The command-line wallet keeps what has no receipt yet, and delivers it when the
 station comes back. A station restored from a backup has lost what it received
 after that backup, disputes included, and a record you already have a receipt

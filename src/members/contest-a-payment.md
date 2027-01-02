@@ -22,6 +22,10 @@ other way, agreed between you.
 
 Either party can contest: the payer or the receiver.
 
+The time goes on running while the station is off. A charge from a [regular
+service](the-marketplace.md#recurring-services) is not a payment, and cannot be
+contested at all.
+
 The window starts when the station receives the confirmation, not when you hand
 something over. If you paid with a voucher, the seller can deliver the payment
 while you are offline, and your 24 or 48 hours run all the same.

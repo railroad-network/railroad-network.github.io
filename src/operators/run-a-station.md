@@ -152,8 +152,10 @@ restored or moved wallet re-anchors only on an answer that names the writer,
 and an older station does not give one. An older station also still treats two
 records at one position in a wallet's chain as equivocation, which costs the
 member their standing, and a newer wallet no longer steers around that. A case
-already opened that way stays until a jury overturns it. Never go back to an
-older station afterwards: it cannot read a stored receipt that holds a reason it
+already opened that way is gone after the update, and its penalty with it. A
+contract the other side left at once because of it is then treated as ended the
+usual way, with its notice and fee. Never go back to an older station
+afterwards: it cannot read a stored receipt that holds a reason it
 does not know.
 
 The first time the updated `rrn wallet` opens a wallet home that has already
@@ -279,7 +281,8 @@ Wants=network-online.target
 
 [Service]
 User=railroad
-EnvironmentFile=/etc/railroad/station.env   # RRN_PASSPHRASE=…; chmod 600, owned by root
+# One line, RRN_PASSPHRASE=…  Make the file chmod 600, owned by root.
+EnvironmentFile=/etc/railroad/station.env
 ExecStart=/usr/local/bin/station run
 Restart=on-failure
 

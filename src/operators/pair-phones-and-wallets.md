@@ -192,6 +192,10 @@ debt floor. You cannot end a contract between two other members.
 Unpairing alone changes nothing here. A contract someone left this way stays
 ended if you enroll the person again, or if a jury later overturns the case.
 
+**Write down each key you unpair or end, with the date, somewhere off the
+station.** [A restore brings them
+back](backups-and-key-recovery.md#after-a-restore).
+
 **After ending an enrollment, tell people.** Members should stop paying the old
 address, and the other side of each of its contracts can [leave at
 once](#contracts-with-someone-you-removed). If the member held recovery pieces for

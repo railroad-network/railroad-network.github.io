@@ -38,8 +38,9 @@ Every loss of power makes the station a locked brick until enough key holders
 gather to run an unlock ceremony. A blackout, a tripped breaker, an unplugged
 cable, a reboot for an update: each one needs a ceremony. Where holders share a
 building that is minutes. Where they are dispersed it can mean a scheduled
-meetup, and days of downtime. During that time members keep signing, but
-nothing settles.
+meetup, and days of downtime. During that time only members with a laptop
+wallet can keep signing, nothing settles, and every time limit keeps running: a
+payment can lose its chance to be contested.
 
 So:
 

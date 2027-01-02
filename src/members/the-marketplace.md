@@ -93,9 +93,21 @@ and to set up a contract. Check it with them before you tap.
 
 For a service that repeats, such as weekly deliveries or a standing patrol,
 the buyer signs a **contract** from an agreed inquiry instead of a one-off
-payment. The contract records the terms; charges against it are payments
-linked to the contract as they fall due. Either party can end a contract
-early, with its notice and any early exit fee.
+payment. The contract records the terms, and the station charges the buyer each
+time a period falls due. Either party can end a contract early, with its notice
+and any early exit fee.
+
+**Look at the notice before you sign up.** The seller chooses it, and it can be
+as long as 366 days. The app shows it, with any early exit fee, on the listing
+and above **Set up recurring contract**.
+
+- **A charge is not a payment.** You do not confirm it, and you cannot contest
+  it. If the service is not delivered, your way out is to end the contract.
+- **You are charged through the notice**, or to the end of the contract if that
+  comes first.
+- **Your debt floor does not stop the charges.** It limits how far below zero
+  they take you. A charge that does not fit stays owed, and is taken as you
+  earn again.
 
 The seller's **yes lasts seven days**. The buyer sets up the contract in that
 time, or asks again. Until the buyer has set it up, the seller can take the yes

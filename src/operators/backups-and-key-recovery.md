@@ -40,8 +40,11 @@ machine, then
 
 ```sh
 station restore <archive>
-station run
 ```
+
+**Do not start it yet.** A restore brings back keys that you have ended. Go to
+[After a restore](#after-a-restore), which starts the station with members shut
+out.
 
 Stop the station before you restore. Restore is refused while a station process
 is using the data directory. It checks that the archive was signed by this
@@ -50,9 +53,10 @@ restore is cut short, by a power loss for example, the station refuses to start
 until you run the same restore again with `--force`.
 
 Restore refuses to overwrite an existing station unless you add `--force`. It
-restores everything, pairings included, so members' phones simply resume. The
-ledger resumes from the snapshot: anything transacted after your last backup
-is gone. That is why the routine is weekly.
+restores everything, pairings included, so members' phones simply resume, and
+so do [phones and keys you have removed since](#after-a-restore). The ledger
+resumes from the snapshot: anything transacted after your last backup is gone.
+That is why the routine is weekly.
 
 **A dispute raised after that backup is lost too, and the payment it froze can
 then settle**, about 30 seconds after the station starts if its window has
@@ -68,6 +72,38 @@ warning.
 An app built before 1 January 2027 may stop receiving updates from a restored
 station. See
 [After you restore the station](keeping-phones-in-sync.md#after-you-restore-the-station).
+
+### After a restore
+
+**A restore brings back keys that you ended after the backup was made.** Their
+phones are paired again and their keys enrolled again, a stolen one included,
+and it can pay at once. Pairings and enrollments made after the backup are gone.
+
+So keep a note, **away from the station**, of every key you unpair, retire or
+revoke, with the date. The restored station does not remember them.
+
+End them again before members connect. These commands need the station running,
+so start it where members cannot reach it:
+
+1. Run `station restore` first. It can put back the `config.toml` from the
+   backup, so edit the file **after** it: set
+   `[mobile] listen = "127.0.0.1:7500"`, and `[sidecar] enabled = false` if you
+   use a radio. Take in no sheets yet.
+2. `station run`.
+3. For each key in your note, unpair it, then end it the same way as before:
+
+   ```sh
+   station unpair <rrn1-addr>
+   station enroll <rrn1-addr> --retire-key     # or --revoke-fake
+   ```
+
+4. Put `listen` and the radio setting back, restart the station, and pair again
+   anyone who joined after the backup.
+
+**Regular services come back too.** A contract ended after the backup is running
+again, and the station charges the periods since. Tell members to check theirs
+and end them again. A charge cannot be contested, so a wrong one is put right
+only by a payment back.
 
 ## Key recovery
 

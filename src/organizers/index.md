@@ -16,8 +16,9 @@ that is slow, visible, and reversible.
 1. **Found the community.** Choose founders, write the Charter's principles
    and rights, and run the signing ceremony. [Start a community](start-a-community.md).
 2. **Get the first members established.** Vouch for people you know and trade
-   with them, so the community grows out of [bootstrap grace](how-decisions-get-made.md#bootstrap-grace)
-   and governs itself.
+   with them, so the community grows out of [bootstrap grace](how-decisions-get-made.md#bootstrap-grace).
+   Know that leaving it also ends the only way to [start a
+   proposal](how-decisions-get-made.md#who-can-start-a-proposal-today) today.
 3. **Run decisions in the open.** Proposals, co-signing, voting, statutes.
    [How decisions get made](how-decisions-get-made.md).
 4. **Let disputes work.** Understand the jury, escalation, and appeal so you
