@@ -64,13 +64,15 @@ Assign before the day:
 
 ## Timeline
 
+The drill has no emergency step: members [cannot declare or co-sign
+one](emergencies.md#what-works-today) today.
+
 | Time | Phase | What happens |
 | --- | --- | --- |
 | Day before | Prepare | Laptop members reserve a headroom certificate (`rrn wallet cert request`) while online. The steward prints credential cards for anyone who wants one and a certificate card for the station's own wallet. The facilitator briefs the adversary. |
 | 0:00 | Normal | Fifteen minutes of ordinary trade on Wi-Fi, phones included. The steward notes a few balances and the length of the log. |
 | 0:15 | **Cut** | Turn off the Wi-Fi access point. Announce it. Phones now show offline; their members note what they *would* have done and stop. |
 | 0:15 to 2:15 | Outage | Laptop members trade offline: a certificate-backed payment to the merchant, a plain payment or two, a confirmation. They export to QR sheets and write their name on each **From:** line. Couriers carry sheets to the steward, who ingests them and hands back receipt sheets. The slow courier holds one sheet back deliberately. One laptop "dies" (close the lid) after signing. If you have radios, push at least one delivery over LoRa. |
-| 1:15 | **Emergency** (optional) | Declare a drill emergency from the console and co-sign it in person with the electorate present; pass one temporary measure through the compressed window. Watch the banner appear on phones when they reconnect. See [Emergencies](emergencies.md). |
 | 2:15 | Power loss (encrypted profile only) | Pull the station's power. Convene the holders and run the unlock ceremony; read the fingerprint aloud. Time it. See [Encrypted at rest](../operators/encrypted-at-rest.md). |
 | 2:45 | **Reconnect** | Wi-Fi back on. Phones sync and their members make the payments they were holding. Laptop members run `rrn wallet submit`. The slow courier finally delivers. |
 | 3:00 | Reconcile | The steward tells each member their receipt outcomes: admitted, known, or refused and why. The adversary reveals what they tried. |
@@ -112,8 +114,6 @@ whether the people notice.
 4. **Edit one character near the end of a QR payload line** in one sheet before
    ingest. Expect that sheet to be called damaged and not taken, and the others
    to be.
-5. **Try to co-sign the emergency declaration** from an identity that is not
-   in the electorate. Expect it refused.
 
 ## The log sheet
 
@@ -144,8 +144,8 @@ you and fix the people-side before the storm.
 
 Sit down together while it is fresh:
 
-- Count up the refusals and read the emergency report aloud. Keep each
-  member's own outcomes private unless they offer them.
+- Count up the refusals. Keep each member's own outcomes private unless they
+  offer them.
 - For every refusal, ask whether the person understood why at the time.
 - For every delay, ask who was waiting and what they did in the meantime.
 - Decide one thing to change: a second courier, a printed "how to reserve"

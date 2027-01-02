@@ -3,7 +3,8 @@
 The **operator** keeps the community's station running. The station is an
 ordinary computer, often a Raspberry Pi, that holds the community's ledger and
 is the one thing that writes to it. Phones talk to it over the local network.
-If it is down, members keep signing but nothing settles until it is back.
+If it is down, members keep signing but nothing settles until it is back, and
+every time limit keeps running.
 
 The job in one sentence: **keep it running, keep it backed up, and keep the
 pairing ceremony honest.**

@@ -86,8 +86,9 @@ As organizers:
 
 ## The life of a proposal
 
-1. **Propose.** Any member authors a proposal: a title, a body, and a kind
-   (an ordinary statute, a Charter amendment, or an emergency measure).
+1. **Propose.** Someone writes a proposal: a title, a body, and a kind (an
+   ordinary statute, a Charter amendment, or an emergency measure). Today that
+   is harder than it sounds: see [below](#who-can-start-a-proposal-today).
 2. **Co-sign.** Other members endorse it. A proposal needs enough co-signers
    before it goes to a vote; this filters noise without letting anyone veto.
 3. **Vote.** Established members cast ballots during a deliberation window,
@@ -96,10 +97,6 @@ As organizers:
    from the history. A passed statute is in force; a passed amendment becomes
    the new Charter.
 
-A member who has reached their [daily limit on what they
-send](../members/index.md#a-daily-limit-on-what-you-send) cannot open a proposal
-until some of it has come back. They can still co-sign and vote.
-
 Every step is a signed record. Anyone with the history can recompute the
 result, and a station cannot fake a tally it did not derive.
 
@@ -107,6 +104,30 @@ In the app, a member co-signs or votes only after the phone has checked the
 proposal's signed copy. The title, body, and kind on the screen come from that
 copy. If the phone cannot check it, the app shows "This couldn’t be checked"
 and offers no button to co-sign or vote.
+
+### Who can start a proposal today
+
+**No member can.** The app has no screen for it, and neither does the
+command-line wallet.
+
+**Nobody can propose a Charter amendment**, the operator included. No tool
+writes one.
+
+The operator can propose a statute, an administrative rule or an emergency
+measure, at the station, and only while the station's own wallet is a voter:
+
+```sh
+rrn governance propose "Quiet hours" "No power tools after 9pm."
+```
+
+That needs two things: the Charter [names the station as a
+founder](start-a-community.md#name-the-station-or-not), and the community is in
+bootstrap grace. Members then co-sign in the app, and vote in the app or with
+the command-line wallet.
+
+So a community whose Charter does not name the station cannot start a proposal
+at all. A community that does can, until three members are established, and
+again whenever grace comes back.
 
 ## Which clock counts
 

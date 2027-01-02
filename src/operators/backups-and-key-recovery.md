@@ -50,9 +50,10 @@ restore is cut short, by a power loss for example, the station refuses to start
 until you run the same restore again with `--force`.
 
 Restore refuses to overwrite an existing station unless you add `--force`. It
-restores everything, pairings included, so members' phones simply resume. The
-ledger resumes from the snapshot: anything transacted after your last backup
-is gone. That is why the routine is weekly.
+restores everything, pairings included, so members' phones simply resume, and
+so do [phones and keys you have removed since](#after-a-restore). The ledger
+resumes from the snapshot: anything transacted after your last backup is gone.
+That is why the routine is weekly.
 
 **A dispute raised after that backup is lost too, and the payment it froze can
 then settle**, about 30 seconds after the station starts if its window has
@@ -68,6 +69,31 @@ warning.
 An app built before 1 January 2027 may stop receiving updates from a restored
 station. See
 [After you restore the station](keeping-phones-in-sync.md#after-you-restore-the-station).
+
+### After a restore
+
+**A restore brings back keys that you ended after the backup was made.** Their
+phones are paired again and their keys enrolled again, a stolen one included,
+and it can pay at once. Pairings and enrollments made after the backup are gone.
+
+So keep a note, **away from the station**, of every key you unpair, retire or
+revoke, with the date. The restored station does not remember them.
+
+End them again before members connect. These commands need the station running,
+so start it where members cannot reach it:
+
+1. In `config.toml`, set `[mobile] listen = "127.0.0.1:7500"`. Leave any radio
+   unplugged, and take in no sheets yet.
+2. `station run`.
+3. For each key in your note, unpair it, then end it the same way as before:
+
+   ```sh
+   station unpair <rrn1-addr>
+   station enroll <rrn1-addr> --retire-key     # or --revoke-fake
+   ```
+
+4. Put `listen` back, restart the station, and pair again anyone who joined
+   after the backup.
 
 ## Key recovery
 

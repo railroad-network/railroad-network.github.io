@@ -59,6 +59,10 @@ else could open your old phone or laptop. If the answer is yes, or you are not
 sure, it tells you not to bring that identity back. And if you turned
 notifications on and your phone is blocking them, it says so.
 
+When your station [takes no more from you for
+now](index.md#a-daily-limit-on-what-you-send), it says that and when you can try
+again.
+
 ## If the app stops syncing in the background
 
 Some phones, Motorola in particular, cut off a backgrounded app's network

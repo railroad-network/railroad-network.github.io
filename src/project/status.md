@@ -23,11 +23,11 @@ Railroad Network is built in phases, each meant to be useful on its own.
 - Payments with settlement windows and a debt floor. Tiers 1 and 2.
 - Vouching, computed standing, established members, bootstrap grace.
 - A marketplace: listings, needs, inquiries, recurring contracts.
-- Charter founding ceremony, proposals, co-signing, voting, statutes.
+- Charter founding ceremony, co-signing, voting, statutes. Starting a proposal
+  is [limited](#what-does-not-work-yet).
 - Jury disputes by sortition, escalation, appeal, equivocation cases. A
   dispute is shown only to the people in it. The
   [limit below](#what-does-not-work-yet) on who can rule applies.
-- Emergency governance with a two-thirds declaration and hard expiry.
 - Every window and electorate anchored on the station's admission clock, so a
   device's clock cannot move a deadline.
 - Offline signing into a durable outbox, headroom certificates, delivery by
@@ -55,6 +55,13 @@ Railroad Network is built in phases, each meant to be useful on its own.
 
 ## What does not work yet
 
+- **Members cannot start a proposal, and no tool changes a Charter.** Only the
+  station can start a proposal, and only in some communities. See [Who can start
+  a proposal
+  today](../organizers/how-decisions-get-made.md#who-can-start-a-proposal-today).
+- **Emergency powers are out of reach for most communities.** Members cannot
+  declare or co-sign one. See
+  [Emergencies](../organizers/emergencies.md#what-works-today).
 - **The phone app cannot sign while the station is out of reach.** Sending,
   confirming, voting, and contesting from the app need the station reachable;
   the app says so and you retry later. The offline outbox, headroom
@@ -77,7 +84,8 @@ Railroad Network is built in phases, each meant to be useful on its own.
   at once. It says whether a vouch you made counts, asks for no stake and says
   what vouching for a fake would cost. When you recover an identity from the
   first screen, it asks whether somebody else could open the old phone. It says when your phone is blocking
-  the notifications you asked for. The rest of this site describes the app
+  the notifications you asked for. When your station takes no more from you for
+  now, it says so and when you can try again. The rest of this site describes the app
   before these changes.
 - **The phone app does not show some newer rules about vouching.** It does not
   say whether a vouch counts yet or what it could cost you, and it still asks

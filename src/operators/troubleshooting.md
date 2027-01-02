@@ -17,6 +17,144 @@ the radio sidecar's state: `disabled`, `running` with its version, `degraded`
 with a reason, or `restarting`. When a radio adapter is configured, it also
 shows a `radio adapter` line.
 
+## If the station broke in the night
+
+Work in this order.
+
+**1. Read the log.** `station run` writes it to the terminal it runs in. Under
+the [systemd unit](run-a-station.md#surviving-reboots) it is in the journal:
+
+```sh
+systemctl status rrn-station
+journalctl -u rrn-station -n 50
+```
+
+A station that started well says `Listening for mobiles`. One that did not ends
+with `Error:` and, mostly below `Caused by:`, the reason. With the unit, it
+keeps restarting and repeating them.
+
+**2. Become the user the station runs as.** The commands and paths from here on
+are that user's. With the unit above:
+
+```sh
+sudo -u railroad -Hs
+```
+
+**3. Ask the station.**
+
+```sh
+rrn status
+rrn history --limit 5
+```
+
+`connect to station socket … No such file or directory` means that no station
+is running for that user and data directory.
+
+**4. Check the disk and the clock**, with `df -h ~/.railroad/station` and
+`date`. `rrn status` shows nothing wrong when the disk is full or the clock is
+out.
+
+**5. Before you repair anything, copy the data directory**, with the station
+stopped. With the unit, run `sudo systemctl stop rrn-station` from your own
+account first.
+
+```sh
+cp -a ~/.railroad/station ~/station-before-repair
+```
+
+### The station will not start
+
+| The log ends with | Cause | What to do |
+| --- | --- | --- |
+| `open wallet (wrong passphrase, or run `station init` first)` | The passphrase is wrong. It is the one from `station init`, not the machine's login. | Try again. Lost it? [Key recovery](backups-and-key-recovery.md), today. |
+| `read passphrase` | A service started the station without `RRN_PASSPHRASE`, and there is no terminal to ask. | Check the file that `EnvironmentFile=` names. |
+| `no wallet at …: run `station init` first` | It is looking in the wrong data directory. | **Do not run `init`** if you already have a station. Check `--data-dir` and the user the service runs as. |
+| `another station process is using …; stop it first` | A station is already running there. | Use that one, or stop it first. Never delete `station.lock`. |
+| `bind mobile listener` or `bind peer listener`, then `Address already in use` | Another program holds the port. | Stop it, or change the port in `config.toml`. |
+| `load config`, then `malformed config at …` | A mistake in `config.toml`. The message gives the line. | Correct that line. |
+| `bind unix socket`, then `No space left on device` | The disk is full. | [A full disk](#a-full-disk). |
+| `the log does not verify` | The history on disk is damaged or was changed. | [A damaged ledger](#a-damaged-ledger). |
+| `database disk image is malformed` or `file is not a database` | The database file is damaged. | [A damaged ledger](#a-damaged-ledger). |
+
+### A damaged ledger
+
+The station refuses to serve a history it cannot check, and says:
+
+```text
+Error: the log does not verify; refusing to serve a ledger that may be tampered or corrupted — restore from a backup or a replica
+
+Caused by:
+    log chain broken at seq 5: content_hash does not match payload
+```
+
+There is no repair command.
+
+1. Stop the station and copy the data directory, as above. Keep the copy.
+2. Find out why. A power cut during a write or a failing SD card can damage a
+   file. If the card or disk is suspect, replace it.
+3. Restore your newest backup, then start the station:
+
+   ```sh
+   station restore <archive> --force
+   ```
+
+   Everything after that backup is gone.
+4. Do [the steps after a
+   restore](backups-and-key-recovery.md#after-a-restore) before members
+   connect.
+
+The check at start does not notice records missing from the **end** of the
+history. The station starts as usual. If members say that recent payments are
+gone, compare with their receipts before you restore anything.
+
+### A full disk
+
+Members with a laptop see `station returned HTTP 503: station unavailable`, and
+the app says the station is busy or restarting. The log repeats lines like
+this, while `rrn status` looks normal:
+
+```text
+ERROR rrn_station::core: failed to persist mobile request nonce error=write …/paired_mobiles.json: No space left on device (os error 28)
+```
+
+1. Run `df -h ~/.railroad/station`.
+2. Make room. Move old backup archives to another machine, or remove old system
+   logs. **Delete nothing in the data directory.**
+3. Restart the station. Members send again; a laptop wallet kept what it had
+   signed.
+
+If you restart before there is room, the station stops at `bind unix socket`.
+
+### A wrong clock
+
+Check `date` after every power cut. A Raspberry Pi 4 has no battery for its
+clock, so without the internet it can come back showing the time it lost power.
+The station's log says nothing about the clock.
+
+**The station is behind, or ahead, by more than five minutes.** It refuses every
+phone and laptop. The app says `This phone’s clock and the station’s are more
+than five minutes apart`, and `rrn wallet` says `this computer's clock is more
+than 300 seconds away from the station's`. If the members' clocks are right,
+set the station's:
+
+```sh
+sudo date -s "2027-03-14 08:30"   # Linux: the real date and time, now
+```
+
+**The station was running with a date in the future.** This is worse. Payments
+can settle before their time to contest is up. After you put the clock right,
+payments confirmed from then on do not settle until real time has caught up
+with that date.
+
+1. Stop the station.
+2. Set the clock.
+3. Start it [so that no member can reach
+   it](backups-and-key-recovery.md#after-a-restore), and run
+   `rrn history --format json --limit 20`. Each record has a `created_at`, in
+   seconds. Compare it with `date +%s`.
+4. If any record is later than now, restore the newest backup made before the
+   clock went wrong. Everything since then is lost.
+
 ## Pairing and discovery
 
 | Symptom | Likely cause | Fix |
@@ -111,18 +249,16 @@ receipt. See [The courier desk](courier-desk.md) for the full table.
 
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
-| `station run` rejects the passphrase | It wants the *wallet* passphrase from `station init`, not the machine login. | Lost it? [Key recovery](backups-and-key-recovery.md), today. |
 | The daemon refuses to start with peers configured | A writer never pulls, so a writer with a non-empty `[peers]` list refuses to run. | Remove the peers, or set `role = "replica"` if this really is a read-only copy. |
-| `station run` stops with `bind mobile listener` or `bind peer listener` | Another program holds that port, or the LAN address in `listen` is not on the machine yet. | Free the port or change it in `config.toml`. |
-| `another station process is using …; stop it first` | A station is already running on this data directory. | Stop it first. Never delete `station.lock`. |
+| `station run` stops with `bind mobile listener` or `bind peer listener` after a reboot | The LAN address in `listen` is not on the machine yet. | Start it again once the network is up, or listen on `0.0.0.0`. |
 | The station cannot open its files after a `sudo` command | The command left files owned by root. | `sudo chown -R <user> <data-dir>`. |
-| `rrn` says it cannot connect | The daemon is not running, or `--socket` points elsewhere. | Start the daemon; check the data directory. |
+| `rrn` says it cannot connect | The daemon is not running, `--socket` points elsewhere, or you are not the user it runs as. | See [If the station broke in the night](#if-the-station-broke-in-the-night). |
 | A replica never catches up; the writer logs "refusing a peer-port read from an address that is not a configured replica" (the replica logs "the peer refused this station as a replica") | The writer does not list the replica's IP address. | Add it to the writer's `[network] replicas` and restart the writer. Through an SSH tunnel, tunnel to `127.0.0.1:7400` on the writer so the replica arrives from loopback. |
 | A replica shows the writer unreachable right after an upgrade | The writer and the replica run different versions; the copy protocol changed. | Upgrade both to the same version. |
 | Balances read zero on a replica | Expected: a replica cannot re-derive station-signed records under its own key. It holds the writer's records for audit and does not compute balances. | Read balances on the writer. |
 | Shutdown hangs when a peer is configured by hostname | Name resolution on a dead resolver cannot be cancelled. | Configure peers by IP. |
 | Sweeps seem late (settlement, contract charges, enactments) | The background timers run on coarse intervals: thirty seconds for settlement, minutes to an hour for the rest. | Normal. See the timers in the [configuration reference](../reference/configuration.md). |
-| Nothing settles, no window runs | The station is the one writer. While it is down, nothing moves. | Bring it back. Members' signed records are preserved in their outboxes. |
+| Nothing settles | The station is the one writer. While it is off, nothing is admitted or settled, **and every time limit keeps running**. | Bring it back soon. A payment whose time to contest ran out meanwhile settles about 30 seconds after the start, and can no longer be contested. |
 | A member's app crashed | Every error is recorded on the phone and survives restarts. | Ask for Settings → Advanced → **Diagnostics**, which has a copy button. The crash screen offers the same. |
 
 ## Offline carriers

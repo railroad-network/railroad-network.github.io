@@ -279,7 +279,8 @@ Wants=network-online.target
 
 [Service]
 User=railroad
-EnvironmentFile=/etc/railroad/station.env   # RRN_PASSPHRASE=…; chmod 600, owned by root
+# One line, RRN_PASSPHRASE=…  Make the file chmod 600, owned by root.
+EnvironmentFile=/etc/railroad/station.env
 ExecStart=/usr/local/bin/station run
 Restart=on-failure
 

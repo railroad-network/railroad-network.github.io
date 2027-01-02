@@ -673,10 +673,13 @@ explains the case itself.
   hand out shards. Until it can, keep a current `rrn wallet backup`; that is
   this wallet's only self-made safety net. The decision record that scoped the
   wallet lists this as follow-on work.
-- **No marketplace, and no proposal authoring.** The member verbs are pay,
-  confirm, vote, dispute, vouch, and the equivocation-case commands. Listings, inquiries, contracts, and
-  authoring or co-signing proposals are in the app, or in the operator's
-  console commands for the station's own wallet.
+- **No marketplace, and no co-signing.** The member verbs are pay, confirm,
+  vote, dispute, vouch, and the equivocation-case commands. Listings, inquiries,
+  contracts and co-signing a proposal are in the app, or in the operator's
+  console commands for the station's own wallet. It cannot sign a founding
+  Charter either, and members [cannot start a
+  proposal](../organizers/how-decisions-get-made.md#who-can-start-a-proposal-today)
+  from any tool.
 - **One device per key** is the safe way to use it, as above.
 
 The wallet is specified by

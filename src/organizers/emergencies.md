@@ -15,9 +15,18 @@ compresses nothing.
 
 A declaration that never reaches the threshold expires after seven days.
 
-A member who has reached their [daily limit on what they
-send](../members/index.md#a-daily-limit-on-what-you-send) cannot declare until
-some of it has come back. They can still co-sign.
+### What works today
+
+**Members cannot declare an emergency or co-sign one.** Neither the app nor the
+command-line wallet can. Only the operator can sign a declaration, at the
+station, with `rrn governance emergency-declare`, and the station's own
+signature is then the only one it can collect.
+
+So an emergency takes force in one setup only: the station is the sole founder
+([solo bootstrap](start-a-community.md#run-the-signing-ceremony)) and no member
+is established. Anywhere else the declaration stays pending until it expires.
+Do not count on emergency powers in your community. The rest of this page
+describes how they are designed to work.
 
 ## What it changes
 

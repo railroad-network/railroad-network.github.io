@@ -23,7 +23,10 @@ Here is what the app lets you do today, in the order you will meet it:
    yours. The phone app cannot yet show a juror the case, so read the warning
    first. [Contest a payment](contest-a-payment.md).
 9. **Take part in governance**: read the Charter, co-sign and vote on
-   proposals. See the organizers' section for how it works: [How decisions get made](../organizers/how-decisions-get-made.md).
+   proposals. Members [cannot start a proposal
+   today](../organizers/how-decisions-get-made.md#who-can-start-a-proposal-today).
+   See the organizers' section for how it works: [How decisions get
+   made](../organizers/how-decisions-get-made.md).
 10. **Use a laptop instead of a phone** if you have no Android phone, with the
     same identity model from a terminal. [Using a computer instead of a phone](using-a-computer.md).
 
@@ -64,7 +67,6 @@ When your share is used up, these **wait** until some of it has come back:
 - a vouch
 - publishing, changing or closing a listing
 - asking about a listing, and messages about it
-- a new proposal, or declaring an emergency
 
 These are **still taken**:
 
@@ -75,8 +77,7 @@ These are **still taken**:
   and asking for a new jury on one
 - saying yes or no to a buyer, taking a yes back, signing up to a regular
   service and ending a contract
-- co-signing and voting on proposals and emergencies, and returning a
-  certificate
+- co-signing and voting on proposals, and returning a certificate
 
 **The app does not keep what was refused.** It says that your station refused
 it. Where it shows a **Details** link, the text there says how long to wait.

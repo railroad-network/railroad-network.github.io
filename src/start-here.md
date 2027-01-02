@@ -40,7 +40,9 @@ confirmed. It waits a day or two, during which either side can contest it.
 Then it settles. [More](members/pay-and-get-paid.md).
 
 **The Charter and the log.** The founders sign a charter. Every rule since is
-a proposal, co-signed and voted on, recorded in the same history as payments.
+a proposal, co-signed and voted on, recorded in the same history as payments
+(today [only the station can start
+one](organizers/how-decisions-get-made.md#who-can-start-a-proposal-today)).
 Disputes go to a jury of three drawn by lot. [More](organizers/how-decisions-get-made.md).
 
 **Offline is normal mode, running late.** The station is the only thing that
