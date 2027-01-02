@@ -8,12 +8,12 @@ it. This page is the member's side. The full rules are under
 
 > **A jury has to act in time.** A case is decided only if two called jurors
 > give the same ruling within 14 days. Otherwise the payment stands. So check
-> before you confirm, and if no jury decides, agree a payment back with the
+> before you accept, and if no jury decides, agree a payment back with the
 > other person.
 
 ## When you can
 
-Only while the payment is **confirmed but not yet settled**: inside the
+Only while the payment is **accepted but not yet settled**: inside the
 24-hour window for a Tier 1 payment or the 48-hour window for Tier 2, or inside
 the [longer times](../organizers/how-decisions-get-made.md#longer-settlement-windows)
 your community agreed on. After
@@ -26,7 +26,7 @@ The time goes on running while the station is off. A charge from a [regular
 service](the-marketplace.md#recurring-services) is not a payment, and cannot be
 contested at all.
 
-The window starts when the station receives the confirmation, not when you hand
+The window starts when the station receives the receiver's yes, not when you hand
 something over. If you paid with a voucher, the seller can deliver the payment
 while you are offline, and your time to contest runs all the same.
 
@@ -202,5 +202,5 @@ in the app and from the command-line wallet.
 - **Contest, then talk.** Contesting costs you nothing, even if the dispute
   does not succeed, and it puts your complaint on record. Where no jury
   decides, the fix that works is a payment back that the two of you agree.
-- **Confirm carefully in the first place.** Confirming is the moment you put
-  your standing behind the trade.
+- **Accept carefully in the first place.** Accepting is the moment you put your
+  standing behind the trade.

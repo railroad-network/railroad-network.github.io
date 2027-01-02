@@ -130,13 +130,14 @@ finds or photographs it can read who paid whom, how much and the memo.
 
 - **The seller can finish the payment without you.** A seller who uses the
   command-line wallet sends your signed payment to the station along with their
-  own confirmation. That works even if you never connect again.
+  own yes. That works even if you never connect again.
 - **Your time to dispute starts then.** You have 24 hours, or 48 for a larger
   payment, or longer if your community agreed on that, from the moment the station receives the seller's confirmation. The
   time runs even while you are offline. When it runs out, the payment settles.
 - **If you lose your wallet, ask the seller before you pay again.** A new or
   restored wallet may not know about the voucher, so you could pay twice.
-- **The seller can say no instead,** with the command-line wallet. Their no
+- **The seller can say no instead,** from the voucher with the command-line
+  wallet. Their no
   reaches the station only after your payment does, and that part of your
   certificate stays used. Deliver your payment too, and do not pay another way
   until `rrn wallet sync` says that they said no. See [Say no to a
@@ -153,9 +154,9 @@ the station says so.
 the laptop can spend a certificate, and [two copies of one
 wallet](using-a-computer.md#use-one-copy-of-your-wallet) can pay one bill twice.
 
-The phone app can do none of this. It cannot make a voucher, confirm from one,
-or say no to one. A seller who has only a phone is paid only when the buyer delivers the
-payment.
+The phone app can do none of this. It cannot make a voucher, or accept or
+refuse a payment from one. A seller who has only a phone is paid only when the
+buyer delivers the payment. The app can then accept it, or say no.
 
 ## When the station refuses a payment
 
@@ -259,24 +260,29 @@ Then do this:
    waiting can be refused the same way. If it is, sync again and do what the
    wallet says.
 3. **Check your History.** What you did after the backup may have to be done
-   again. Before you pay anyone again, agree with them. The wallet does not send
-   again what it already has a receipt for.
-4. **If you paid with a voucher, look for that payment first**, with `rrn wallet
+   again. Before you pay anyone again, agree with them. `rrn wallet submit` does
+   not send again what it already has a receipt for.
+4. **Answer again what waits again.** A payment or a request that you answered
+   after the backup can be waiting for you once more. Accept it, say no, or take
+   it back again. On a laptop, `confirm`, `decline`, and `take-back` send your
+   answer again. The wallet asks first before a yes to what it said no to. The
+   app does not ask, so check what you answered before you tap **Accept**.
+5. **If you paid with a voucher, look for that payment first**, with `rrn wallet
    transactions`. If it is there, do not pay again. If it is still waiting, the
-   person you paid only has to confirm it. If it is not there, do not pay again
+   person you paid only has to accept it. If it is not there, do not pay again
    yet: they can still deliver it, by running `rrn wallet confirm --from` with
    the voucher, then `rrn wallet submit`. Look again afterwards. Pay again only
    if it is still not there, after they have tried or because they cannot: they
    no longer have the voucher, or they have only a phone. Otherwise you can pay
    twice.
-5. **Do not spend or accept a certificate issued after the backup.** The station
+6. **Do not spend or accept a certificate issued after the backup.** The station
    no longer knows it and refuses the payment (`cert-unknown`), although the
    certificate still looks genuine and your wallet still lists it. The wallet
    does not show when a certificate was issued, so if you are not sure, ask for a
    new one.
-6. **If you contested a payment after the backup, contest it again** while the
+7. **If you contested a payment after the backup, contest it again** while the
    new time runs. The dispute is gone, and the payment it froze is waiting.
-7. **If you ended a regular service after the backup, it is running again.** End
+8. **If you ended a regular service after the backup, it is running again.** End
    it again, best within that day, before anything is taken. You are still
    charged for every period up to the new ending, the ones after your first
    ending included. Ask the provider to pay those back with an ordinary payment.
@@ -288,6 +294,6 @@ Some things do not start again:
 - A dispute that was already in the backup keeps its own time limits, and one
   whose time has run out closes as soon as the operator confirms. If the result
   is wrong, the two of you can agree a payment back.
-- A payment that nobody had confirmed keeps its own expiry date.
+- A payment that nobody had accepted keeps its own expiry date.
 - A vote keeps its closing time. A ballot you cast after the backup is gone, so
   vote again if the vote is still open.

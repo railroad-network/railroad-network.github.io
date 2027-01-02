@@ -92,8 +92,9 @@ The Charter has three kinds of content:
 - **A name** (`--community-id`), such as `Maple Street Commons`. Members see
   it, and **it can never be changed once the Charter is adopted**, not even by
   an amendment. It may be at most 64 bytes, and may not be empty or hold a line
-  break or other control character. `rrn` refuses one that does, before anyone
-  signs. A mistake can be corrected only [while the Charter is still
+  break or other control character, or be `rrn-phase0`, which stands for a
+  community with no name. `rrn` refuses a name that breaks one of these rules,
+  before anyone signs. A mistake can be corrected only [while the Charter is still
   pending](#begin-again-before-it-is-adopted).
 - **Principles.** What the community is for. "Mutual aid before profit."
   "Decisions in the open."

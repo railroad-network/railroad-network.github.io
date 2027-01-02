@@ -10,7 +10,7 @@ you sign, and nobody can act as you without it.
 > command-line wallet can sign payments with no station in reach,
 > keep them in an outbox, print them as QR sheets for a courier, and spend
 > against a headroom certificate. The phone app cannot do any of that: it
-> needs the station reachable to send or confirm a payment. See
+> needs the station reachable to send a payment or answer one. See
 > [When the network is down](when-the-network-is-down.md).
 
 ## Who this is for
@@ -152,7 +152,7 @@ seconds apart, and what time your computer has.
 | --- | --- |
 | See your address, pairing, how many records are pending, and which sheets have no answer yet | `rrn wallet status` (never unlocks the key) |
 | Pay someone | `rrn wallet pay rrn1<receiver> 3.50 --memo "eggs"` |
-| Confirm a payment addressed to you | `rrn wallet confirm <tx-id>` (offline: `--from <voucher or note file>`) |
+| Accept a payment addressed to you | `rrn wallet confirm <tx-id>` (offline: `--from <voucher or note file>`) |
 | [Say no](#say-no-to-a-payment) to a payment or a request made to you | `rrn wallet decline <tx-id>` (offline: `--from <voucher or note file>`), then `submit` |
 | Take back a request for money you made | `rrn wallet take-back <tx-id>`, then `submit` |
 | Hand one offline payment to its receiver | `rrn wallet note <tx-id> --out note.txt` |
@@ -173,6 +173,11 @@ record of the payer and which only their station can open. It then shows who
 pays whom. A **payment
 request**, where *you* would pay, is refused unless you add `--accept-debit`,
 so "confirm this id, I paid you" cannot trick you into signing a debit.
+
+When you give `confirm` the payment's id, it also says until when the payment
+could be contested, before it signs: `if your station takes your yes now: yours
+on … unless contested`, or `paid on …` for a request. With `--from`, it names no
+time.
 
 Vouch only for someone you know to be a real, separate person. If the operator
 ends that key as a fake, [you lose
@@ -227,9 +232,9 @@ has an `outcome`: `taken`, `already_had`, `waiting`, `refused_for_now`,
 
 `rrn wallet transactions` lists, under **waiting for your answer**, each payment
 and request that waits for you, with the whole id that `confirm` and `decline`
-need. **Confirm and `submit` before you hand anything over,** and see that the
-line says `the station took it`: a payment is yours only once your station has
-your yes. Offline, a seller relies on a
+need. **Accept before you hand anything over:** run `confirm`, then `submit`,
+and see that the line says `the station took it`. A payment is yours only once
+your station has your yes. Offline, a seller relies on a
 [voucher](when-the-network-is-down.md#handing-over-a-voucher-is-paying) instead.
 
 ```sh
@@ -241,9 +246,8 @@ rrn wallet submit
 request that you pay. Your no is queued. Nothing changes until the station has
 it, by `submit` or by courier.
 
-- **What they see:** with `rrn wallet`, their next `sync` says once that you
-  said no, and `transactions` shows `said no`. In the app they see only
-  **Cancelled**.
+- **What they see:** the app says that you said no. With `rrn wallet`, their
+  next `sync` says it once, and `transactions` shows `said no`.
 - **It is final.** They would have to send it again.
 - **A certificate payment:** that part of their certificate stays used.
 - **Yes and no:** the first to reach the station stands. While one is queued,
@@ -254,19 +258,21 @@ it, by `submit` or by courier.
   Your no can reach the station only after the payment has. Until then `submit`
   says the station has not received that payment, and keeps your no. Run
   `submit` again later. If nobody delivers the payment, nothing is paid.
-- **After the station is restored** from a backup taken before your no, the
-  payment can wait again. Run `decline` and `submit` again. If the wallet
-  answers `already said no`, it sends nothing: do not confirm the payment on any
-  device, and it runs out.
+- **After the station is restored** from a backup taken before your answer, the
+  payment or request can wait again. With the station in reach, give your answer
+  again with `confirm`, `decline`, or `take-back`, then run `submit`. If this
+  wallet sent a no and you now run `confirm`, it first asks `You said no to this
+  before`, and signs only if you type `say yes`.
 
 **Taking back a request.** `rrn wallet take-back <tx-id>` takes back a request
-for money that you made and nobody has confirmed. It needs the station in
+for money that you made and nobody has accepted. It needs the station in
 reach, asks you to type `take back`, and is sent with `submit`. `rrn wallet`
 cannot make a request: this is for one that the app signed with your key, when
 you settled a listing that pays you to take part. **A payment cannot be taken
 back** by the member who made it. The wallet says so, and when it runs out.
 
-The phone app can do neither yet.
+The phone app can [say no](pay-and-get-paid.md#saying-no), but it cannot take
+back a request.
 
 ## The offline loop
 

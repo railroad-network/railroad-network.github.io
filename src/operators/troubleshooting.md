@@ -217,9 +217,11 @@ right.** A slow clock that is still later than the newest record, or a fast one,
 gets none.
 
 **The station is behind, or ahead, by more than five minutes.** It refuses every
-phone and laptop. The app says `One of the two clocks is wrong: this phone’s and
-the station’s are more than five minutes apart`, and asks the member to check
-their own first and then to ask you. `rrn wallet` gives both times, then says
+phone and laptop. The app gives both times. It says `This phone’s clock is
+slow`, or `Your station’s clock looks wrong`, or asks the member to check their
+own first and then to ask you. It can blame one only when the station has told
+it the time before. If it cannot read the station's time, it says only `One of
+the two clocks is wrong`. `rrn wallet` gives both times, then says
 `The station's clock looks wrong`, `This computer's clock looks wrong`, or `This
 wallet cannot tell which is wrong`. It can blame one only when the station has
 told it the time before. Facing a station that has not been updated, it says
@@ -321,7 +323,7 @@ link, ask the member for the code and text under it.
 | A vouch or a listing is refused `station.community_mismatch`, or `rrn wallet vouch` says `this was signed under a name your community does not use` | It was signed under a name the community does not use: a vouch from an `rrn wallet` older than the station once the Charter is adopted, or from a device that has not learned the name. | Update `rrn`. Try again with the station in reach. |
 | Refused `not-enrolled` | The signer is not enrolled, so they can spend only what they hold. | Pair them, or run `station enroll <address>` after the same in-person check. |
 | A record is refused as too long | A field or the whole record is over its size limit. | Shorten it. The limits are in [Configuration](../reference/configuration.md#fixed-size-limits). |
-| A payment is refused with a debt-floor message | It would take the payer below the floor, counting what they have already signed. | Wait for something to settle, or for a payment nobody confirmed to [run out](../members/pay-and-get-paid.md#you-cannot-take-a-payment-back) or be [said no to](../members/pay-and-get-paid.md#saying-no), or the payer sells something. The floor is a community setting, not a personal one. |
+| A payment is refused with a debt-floor message | It would take the payer below the floor, counting what they have already signed. | Wait for something to settle, or for a payment nobody accepted to [run out](../members/pay-and-get-paid.md#you-cannot-take-a-payment-back) or be [said no to](../members/pay-and-get-paid.md#saying-no), or the payer sells something. The floor is a community setting, not a personal one. |
 | A payment of 50 Commons or more is refused | Tier 3 is not served. Refused, never shrunk. | Split it into smaller payments over time. |
 | A confirmed payment sits as pending for a day or two | The settlement window. Normal. | Nothing. Tier 1 settles after 24 hours, Tier 2 after 48, or after the [longer times](run-a-station.md#longer-settlement-windows) your community set. After a restore, the time counts again from your confirmation. |
 | A payment never settles | Someone contested it. | `rrn dispute list`. Every path resolves or lapses on its own, within 21 days. |

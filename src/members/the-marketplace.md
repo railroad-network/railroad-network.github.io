@@ -88,10 +88,11 @@ provider can still agree with a buyer whose standing has fallen since.
 ## Paying for what you agreed
 
 Once an inquiry is agreed, the buyer **settles** it. That signs a payment at
-the agreed price, linked to the listing, which the provider then confirms
-like any other payment. It settles after the usual window and appears in
-both members' history naming the listing it paid for. See
-[Pay and get paid](pay-and-get-paid.md).
+the agreed price, linked to the listing, which the provider then accepts
+like any other payment. The provider can [say
+no](pay-and-get-paid.md#saying-no) instead, and then nothing is paid. Once
+accepted, it settles after the usual window and appears in both members' history
+naming the listing it paid for. See [Pay and get paid](pay-and-get-paid.md).
 
 Only the buyer can settle an inquiry, and settling it twice returns the same
 payment rather than paying twice.
