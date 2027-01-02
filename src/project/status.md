@@ -45,15 +45,19 @@ Railroad Network is built in phases, each meant to be useful on its own.
 - On Linux, a [nightly
   backup](../operators/backups-and-key-recovery.md#the-nightly-backup-on-linux)
   with a second place you name, and `rrn status` says how old it is. A restored
-  station holds members out until the operator has checked who can act.
+  station holds members out until the operator has checked who can act. Until
+  then nothing settles, and then every waiting payment has its whole time again.
+- `rrn status` warns the operator of a pending restore review, a clock behind
+  the newest record, a nearly full disk, a failed write, and an overdue backup.
 - Encrypted station backups, station key recovery held by members, member key
   recovery from a recovery circle on a new phone or laptop, and an optional
   encrypted at-rest profile unlocked by a member quorum.
 - A self-custody command-line wallet for members without a phone.
 - Two ways for an operator to end an enrollment: retire a lost or departed
   member's key, which costs nobody else their vote, or revoke a fake, which
-  costs standing to whoever vouched for it. Either lets the other side of that
-  member's recurring contracts leave at once with no fee.
+  costs standing to whoever vouched for it. Either takes that member's listings
+  off the market and lets the other side of their recurring contracts leave at
+  once with no fee. The key can still be paid.
 - A daily limit on what one member can make the station store, with records
   that have a deadline still taken.
 - A 72-hour outage simulation that runs in seconds and checks conservation,
@@ -84,7 +88,7 @@ Railroad Network is built in phases, each meant to be useful on its own.
 - **The app leaves some things out.** It does not tell a member about a new
   proposal to vote on or a new marketplace message. It cannot post a marketplace need, offer a
   regular service, set a listing's expiry, or attach a fingerprint of evidence
-  to a dispute. The balance it shows leaves out pending payments.
+  to a dispute.
 - **The app does not check everything it signs.** Asking for a new jury on a
   case whose proof you are not shown, and marketplace steps, sign what the
   station describes. Confirming, disputing, answering, appealing, ruling,

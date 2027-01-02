@@ -225,11 +225,39 @@ contest a payment and the station went off, tell your operator, and agree a
 payment back with the other person if it settles.
 
 The command-line wallet keeps what has no receipt yet, and delivers it when the
-station comes back. A station restored from a backup has lost what it received
-after that backup, disputes included, and a record you already have a receipt
-for is not sent again. A restored station takes nothing from members until its
-operator has checked who can act. Check your payments after a restore, and raise a lost
-dispute again while its window is open (see
-[Backups](../operators/backups-and-key-recovery.md#restore)). How a community
-rehearses all this is
+station comes back. How a community rehearses all this is
 [Running an outage drill](../organizers/outage-drill.md).
+
+## After the station is restored
+
+If the station's computer fails, your operator may restore the station from a
+backup. **Everything that happened after that backup is gone from it.** Ask your
+operator for the date of the backup. The app does not tell you about a restore.
+
+The station takes nothing from you until the operator has checked who can act.
+Until then no payment settles, no dispute closes and no regular service is
+charged. When the operator confirms, every payment still waiting to settle gets
+its whole time again: 24 hours, or 48 for a larger one, or longer if your
+community agreed that. You can [contest](contest-a-payment.md) it during that
+time. Charges for regular services start again 24 hours after the operator
+confirms, or later if your community agreed longer times.
+
+Then do this:
+
+1. **Check your History.** What you did after the backup has to be done again.
+   If you joined or paired after it, pair again. Before you pay again, agree with
+   the other person. The command-line wallet still sends what it has no receipt
+   for when you next run `rrn wallet submit`, and does not send again what it
+   has a receipt for.
+2. **If you contested a payment after the backup, contest it again** while the
+   new time runs. The dispute is gone, and the payment it froze is waiting.
+3. **If you ended a regular service after the backup, it is running again.** End
+   it again, best within that day, before anything is taken. You are still
+   charged for every period up to the new ending, the ones after your first
+   ending included. The provider pays those back to you with an ordinary payment.
+   A provider who ended a service has to wait until charges start again.
+
+Two things do not start again. A dispute that was already in the backup keeps
+its own time limits, and one whose time has run out closes as soon as the
+operator confirms. If the result is wrong, the two of you can agree a payment
+back. And a payment that nobody had confirmed keeps its own expiry date.

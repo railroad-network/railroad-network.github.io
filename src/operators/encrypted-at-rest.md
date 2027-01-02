@@ -80,10 +80,6 @@ railroad ALL=(root) NOPASSWD: /usr/sbin/cryptsetup, /usr/sbin/losetup, /bin/moun
     /bin/umount, /sbin/mkfs.ext4, /bin/chown
 ```
 
-Debian's login shells leave `/usr/sbin` off the `PATH`, and the station looks
-for `losetup` there. In the station shell (`sudo -iu railroad`), run
-`export PATH="$PATH:/usr/sbin"` before the commands on this page.
-
 > **Warning.** Granting `mount`, `chown`, and `cryptsetup` to a user is close to
 > root on that host. That is the price of a scripted, testable key ceremony. A
 > community that wants a smaller privileged surface can run the ceremonies as
@@ -174,7 +170,6 @@ After any power loss the station will not start until a quorum of holders
 help.
 
 ```sh
-export PATH="$PATH:/usr/sbin"   # Debian: unlock needs losetup
 station status          # "state volume: LOCKED (not mounted)"
 station unlock          # prints a request QR and a 16-character fingerprint
 exit                    # leave the station shell, then start the service:

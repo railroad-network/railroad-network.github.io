@@ -109,7 +109,7 @@ station enroll <rrn1-addr> --revoke-fake    # not a real, separate person
 | | `--retire-key` | `--revoke-fake` |
 | --- | --- | --- |
 | Use it for | A lost phone that cannot be recovered, a stolen one someone else can open, someone who left, someone who died | A fake, or a second key for one person |
-| The ended key | Spends only what it holds, vouches for nobody, and joins no electorate or jury pool drawn afterwards | The same |
+| The ended key | Spends only what it holds, vouches for nobody, joins no electorate or jury pool drawn afterwards, and has nothing on offer in the marketplace | The same |
 | The people it vouched for | **Keep their place** | Lose it, unless another vouch holds them |
 | The people who vouched for it | Lose nothing | **Lose standing** |
 
@@ -120,6 +120,15 @@ members remain, whether the founders would hold the vote again, and which open
 proposals the key can still vote on. Read the list of vouches. A retirement
 leaves those that count standing, including one a thief made; only
 `--revoke-fake` voids it, and it voids all the others too.
+
+**The ending takes the key off the market.** Its listings leave browse and
+search. Nobody can start an inquiry or a regular service with it, say yes to one,
+or publish under it. Enrolling the key again brings back every listing that has
+not closed or expired meanwhile.
+
+Before it asks, the command also names the listings, the members with a payment
+to the key still waiting for a yes, and the other side of each running service.
+**The station tells none of them.** Note the names and tell them yourself.
 
 A vouch that has **not started to count** does not start after either ending,
 unless you enroll a retired key again. Have someone else vouch for those people.
@@ -156,6 +165,8 @@ The rule is
 
 **What neither ending takes away:**
 
+- **The key can still be paid.** The station still takes a new payment to it, and
+  the key can still confirm a payment that waits for it.
 - A vote already open keeps its voters, so the key can still vote on it, and a
   ballot already cast counts.
 - A dispute already open keeps its jury order, so the key can still be called.
@@ -165,8 +176,7 @@ The rule is
 - The key keeps what it holds, including anything paid to it later, and
   certificates already issued to it are still honored. A thief who has the key
   can still spend both.
-- A thief can still confirm payments to it, and contest or answer a dispute
-  over its payments.
+- A thief can still contest or answer a dispute over its payments.
 - A recurring contract is not ended. Where the ended key pays, a charge is
   taken only while it holds enough. Where it is paid, the other member keeps
   paying until they end the contract.
@@ -176,7 +186,7 @@ The rule is
 When you end a member's enrollment, or a proven equivocation stands against
 them, the other side of each of their recurring contracts may end it **at once,
 with no notice and no fee**. Nothing ends by itself, and the station tells
-nobody, so tell the other side.
+nobody, so tell the other side. The command that ends an enrollment names them.
 
 They end it the usual way: the end button on the phone, or, for a contract the
 station's own wallet is in, `rrn terminate-contract <contract-id>`.
@@ -198,7 +208,8 @@ back](backups-and-key-recovery.md#after-a-restore), and on a new machine the
 station cannot tell you which they were.
 
 **After ending an enrollment, tell people.** Members should stop paying the old
-address, and the other side of each of its contracts can [leave at
+address, because the station does not stop them. The other side of each of its
+contracts can [leave at
 once](#contracts-with-someone-you-removed). If the member held recovery pieces for
 others (a member's key, the station key, the encrypted volume), tell those
 owners to set up their circles again: the member no longer has the piece, and a

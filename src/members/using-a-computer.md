@@ -508,8 +508,9 @@ being carried, run `rrn wallet sync --start-new-chain`. The same applies to a
 key that has only ever been used on a phone. The chain then continues above the
 positions this copy already used.
 
-A wallet exported from the phone app restores the same way; see
-[Back up and recover your keys](keep-your-keys-safe.md#restoring-from-an-export).
+`rrn wallet init --restore` also takes a file holding the text that the phone
+app shows when you export your wallet. See [Back up and recover your
+keys](keep-your-keys-safe.md#restoring-from-an-export).
 
 ### Use one copy of your wallet
 

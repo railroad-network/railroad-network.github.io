@@ -19,9 +19,9 @@ A declaration that never reaches the threshold expires after seven days.
 
 **Members cannot declare an emergency or co-sign one.** Neither the app nor the
 command-line wallet can. Only the operator can sign a declaration, at the
-station, with `rrn governance emergency-declare`, and the station's own
-signature is then the only one it can collect. The app does not show a
-declaration, or that an emergency is in force.
+station, with `rrn governance emergency-declare`, and with the tools that ship
+the station's own signature is then the only one it can collect. The app does not
+show a declaration, or that an emergency is in force.
 
 So an emergency takes force in one setup only: [solo
 bootstrap](start-a-community.md#run-the-signing-ceremony), where the station is
@@ -35,7 +35,8 @@ describes how they are designed to work.
 Exactly one thing: the deliberation window for **emergency-kind proposals**
 admitted while the declaration is active, compressed to **24 hours**. That is
 the floor; a Charter cannot set it lower. Ordinary proposals keep their normal
-window.
+window. The station takes an emergency-kind proposal only while an emergency is
+in force, and only if its expiry is after its own vote closes.
 
 Emergency-kind proposals also have a higher approval bar than ordinary ones,
 and that bar does not drop.
@@ -79,7 +80,10 @@ make it a habit.
 ## What organizers should do
 
 - **Rehearse once, if you can declare one at all.** See [What works
-  today](#what-works-today).
+  today](#what-works-today). A rehearsal is a real emergency: it counts toward
+  the renewals and the 14-day limit.
+- **Check the station's clock first.** Every time limit is read from it. See
+  [Keep the clock right](../operators/run-a-station.md#keep-the-clock-right).
 - **Name the reason honestly** in the declaration. It is permanent.
 - **Watch the renewals.** Two renewals back to back is a pattern, not a
   crisis.

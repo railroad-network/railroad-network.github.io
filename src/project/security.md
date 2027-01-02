@@ -100,8 +100,15 @@ Some limitations worth knowing as a user:
 - **A restore cannot remember what happened after the backup.** A key shut out
   since then can act again, so a restored station holds members out until the
   operator confirms a list. The station cannot check that confirmation, and on a
-  new machine it marks no key. See [After a
+  new machine it marks no key. A payment dispute raised after the backup is gone
+  too. That is why nothing settles while the station waits, and every waiting
+  payment then gets its whole window again. An operator could delay payments by
+  restoring again and again, and the history keeps no record of it. A dispute
+  already in the backup keeps its own time limits. See [After a
   restore](../operators/backups-and-key-recovery.md#after-a-restore).
+- **Ending a key does not stop payments to it.** It takes the key's listings off
+  the market, but the key can still be paid and can still confirm a payment that
+  waits for it.
 - **Whoever holds a backup copy can keep guessing its passphrase,** and a
   threshold of the station's key-recovery holders can open it without one. The
   station's SSH key for a second machine can delete the copies there. See [What protects a

@@ -110,7 +110,10 @@ event, never a reason the station exits. Two things before you enable it:
   separate program. If that is a problem for your community, leave it off.
   Nothing else depends on it.
 
-Then, in the station's `config.toml`:
+Then, in the station's `config.toml`, change these lines. `station init` already
+wrote the `[sidecar]` and `[lora]` sections, so do not add a second one: a
+section written twice stops the station from starting. Only `[lora.rnode]` and
+`adapter_script` are new.
 
 ```toml
 [sidecar]
