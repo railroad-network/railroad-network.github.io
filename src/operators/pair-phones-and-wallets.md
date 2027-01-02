@@ -213,7 +213,7 @@ still pay it out by paper.
    ```
 
 The paired device sees the key's balance and payments and can send payments of
-what it holds. It cannot accept a payment, vouch, vote, dispute, use the market,
+what it holds. It cannot accept a payment or say no to one, vouch, vote, dispute, use the market,
 spend a certificate or go below zero. The key stays retired, and `station
 list-mobiles` marks the pairing `money only`. It is refused for a key revoked as
 a fake: if that was a mistake, enroll the key again.

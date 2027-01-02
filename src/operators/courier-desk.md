@@ -148,12 +148,14 @@ The commonest reasons, and what to tell the courier to tell the member:
 | `read-replica` | You are at a replica, not the community's writer. It takes no delivery. | Carry the sheet to the writer. If the writer cannot open it, the member's wallet names the wrong station: see the table above. |
 | `not-enrolled` | The signer is not enrolled here, so they can spend only what they hold. | Have them pair, or, for a member who never pairs, run `station enroll <address>` after the same in-person check. The same record can then be carried again. |
 | `expired` | The record arrived after its expiry. | The member signs a new one. |
+| `not-proposed` | A confirmation or a no for a payment the station has not received yet. | Nothing is lost. Carry it again after the payment has arrived. |
+| `tx-closed` | The payment or request is no longer waiting: someone said no to it, took it back, or it was cancelled. | Nothing more to send. |
 | `not-confirmed` | A dispute of a payment the station has nothing to dispute: it is not confirmed yet, is already disputed, or has settled or been cancelled. | If it is not confirmed yet, carry the dispute again after it is. Otherwise the member stops sending it with `rrn wallet abandon`. |
 | `not-disputed` | An answer to a dispute that is not open at the station. | If the dispute is still on its way, carry the answer again after it. If the dispute is over, the member abandons the answer. |
 | `dispute-closed`, `voting-closed`, `cosign-closed` | The time to dispute, vote or co-sign has passed. | Nothing is left to send, and the member abandons it. If the time should not have passed, check the station's clock. |
 | `already-answered`, `already-voted`, `already-cosigned` | The member's first answer, vote or co-signature stands. | Nothing more to send. |
 | `not-a-voter`, `not-a-cosigner` | The member could not vote or co-sign when the proposal's voters were decided. | Nothing more to send. |
-| `tx-confirmed` | The payment had already been confirmed. | Tell them not to confirm it again. `rrn wallet sync` then `rrn wallet transactions` shows where it stands. |
+| `tx-confirmed` | The payment had already been confirmed, so a second yes, or a no, was not taken. | `rrn wallet sync` then `rrn wallet transactions` shows where it stands. If the yes was a mistake, they dispute it before it settles. |
 | `text-too-long` | A reason or answer is over 2,048 bytes. | They send a shorter one. |
 | `write-limit` | The member has reached their [daily limit](run-a-station.md#when-a-members-writes-run-out). Sheets you take in are not limited, so you do not see this at the desk for paper. It comes by radio. | Nothing is lost. Later they run `rrn wallet submit` or export again. They do not run `pay` again. |
 

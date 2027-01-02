@@ -467,7 +467,7 @@ grace](vouching-and-standing.md#established-members) and your new key is not yet
 established. It cannot confirm a payment of 5 Commons or more.
 
 Through this pairing the old key sees its balance and payments, and pays out
-what it holds. It cannot accept a payment, vouch, vote, dispute, use the market
+what it holds. It cannot accept a payment or say no to one, vouch, vote, dispute, use the market
 or go below zero. A debt stays on it.
 
 A payment for more than what is free is refused whole, as `not-enrolled`. Two

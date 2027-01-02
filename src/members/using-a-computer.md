@@ -136,7 +136,8 @@ are back in range. **It is mandatory after any restore or recovery** (see
 below): a restored wallet may not know what it signed since its backup, so it
 signs nothing until it has synced. `sync` also warns you when [another copy of
 your key has signed](#use-one-copy-of-your-wallet), and ends with a line for
-each case that asks something of you.
+each case that asks something of you. It also says, once, how a payment or a
+request ended with nothing paid, when it was not you who ended it.
 
 **If the clocks disagree** by more than five minutes, the station refuses your
 wallet. The message gives both times, and says which clock looks wrong or that
@@ -151,6 +152,8 @@ pair, it says only `requested_at outside allowed clock skew`: check both clocks.
 | See your address, pairing, how many records are pending, and which sheets have no answer yet | `rrn wallet status` (never unlocks the key) |
 | Pay someone | `rrn wallet pay rrn1<receiver> 3.50 --memo "eggs"` |
 | Confirm a payment addressed to you | `rrn wallet confirm <tx-id>` (offline: `--from <voucher or note file>`) |
+| [Say no](#say-no-to-a-payment) to a payment or a request made to you | `rrn wallet decline <tx-id>` (offline: `--from <voucher or note file>`), then `submit` |
+| Take back a request for money you made | `rrn wallet take-back <tx-id>`, then `submit` |
 | Hand one offline payment to its receiver | `rrn wallet note <tx-id> --out note.txt` |
 | Vote on a proposal | `rrn wallet vote <proposal-id> yes` (or `no`, `abstain`) |
 | Contest a confirmed payment | `rrn wallet dispute raise <tx-id> "…"`, then `submit` |
@@ -196,6 +199,47 @@ only**. You cannot queue them up offline.
 Amounts are written in Commons (`3`, `3.5`, `3.50`). The debt floor, settlement
 windows, and tiers work exactly as they do for a phone; see
 [Pay and get paid](pay-and-get-paid.md).
+
+### Say no to a payment
+
+`rrn wallet transactions` lists, under **waiting for your answer**, each payment
+and request that waits for you, with the whole id that `confirm` and `decline`
+need. **Accept before you hand anything over:** a payment is yours only once you
+confirm it.
+
+```sh
+rrn wallet decline <tx-id>
+rrn wallet submit
+```
+
+`decline` shows who pays whom and asks you to type `say no`, or `decline` for a
+request that you pay. Your no is queued. Nothing changes until the station has
+it, by `submit` or by courier.
+
+- **What they see:** their next `sync` says once that you said no, and
+  `transactions` shows `said no`.
+- **It is final.** They would have to send it again.
+- **A certificate payment:** that part of their certificate stays used.
+- **Yes and no:** the first to reach the station stands. While one is queued,
+  the wallet will not sign the other. Once the station has your yes, a no is
+  not taken: if the yes was a mistake, [dispute the
+  payment](contest-a-payment.md) before it settles.
+- **From a voucher or a payment note:** use `rrn wallet decline --from <file>`.
+  Your no can reach the station only after the payment has. Until then `submit`
+  says the station has not received that payment, and keeps your no. Run
+  `submit` again later. If nobody delivers the payment, nothing is paid.
+- **After the station is restored** from a backup taken before your no, the
+  payment can wait again. The wallet then answers `already said no` and sends
+  nothing. Do not confirm it on any device, and it runs out.
+
+**Taking back a request.** `rrn wallet take-back <tx-id>` takes back a request
+for money that you made and nobody has confirmed. It needs the station in
+reach, asks you to type `take back`, and is sent with `submit`. `rrn wallet`
+cannot make a request: this is for one that the app signed with your key, when
+you settled a listing that pays you to take part. **A payment cannot be taken
+back** by the member who made it. The wallet says so, and when it runs out.
+
+The phone app can do neither yet.
 
 ## The offline loop
 
@@ -298,8 +342,10 @@ then runs `submit` again, or carries it again, after the payer has delivered.
 > hands over goods against a note is trusting the payer.
 
 - **Agree how you will pay before you sign.** A signed payment stays signed even
-  if the receiver turns the note down. If you then pay another way, you can pay
-  twice.
+  if the receiver turns the note down. Ask them to [say
+  no](#say-no-to-a-payment) from the note, and still deliver your payment: their
+  no takes effect once the station has both. Until then, if you pay another way,
+  you can pay twice.
 - **Whoever holds the note can deliver the payment.** It is not sealed, so
   they can also read who pays whom, the amount, and the memo.
 - **If you lose your wallet, ask the receiver before you pay again.**
@@ -351,6 +397,8 @@ rrn wallet submit
 ```
 
 With no station in reach, export it for a courier instead of the last command.
+A receiver who does not want the payment can [say
+no](#say-no-to-a-payment) with `rrn wallet decline --from voucher.txt`.
 
 Both `show` and `confirm` tell the receiver the certificate's limit, and that
 you may have spent from it already. A receiver who accepts no more than the
@@ -683,6 +731,7 @@ explains the case itself.
   this wallet's only self-made safety net. The decision record that scoped the
   wallet lists this as follow-on work.
 - **No marketplace, and no co-signing.** The member verbs are pay, confirm,
+  decline, take-back,
   vote, dispute, vouch, and the equivocation-case commands. Listings, inquiries,
   contracts and co-signing a proposal are in the app, or in the operator's
   console commands for the station's own wallet. It cannot sign a founding
