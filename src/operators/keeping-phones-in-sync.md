@@ -6,8 +6,12 @@ it goes to the background, and more so once Android kills the process, the
 phone is at the mercy of the operating system's power management. On many
 phones the factory settings quietly starve the app: no notifications, stale
 balances, members who miss vouches, payment confirmations, and dispute
-deadlines. Nothing here tells anyone about a proposal to vote on or a marketplace message:
-the app sends no notification for either.
+deadlines. Nothing here tells anyone about a proposal to vote on or an
+emergency: the app sends no notification for either.
+
+With the two switches below on, the app also tells a member about a new message
+about a listing, and a day before a conversation closes for quiet. These two
+have no line of their own under *Notify me about*.
 
 This page is for the operator onboarding members. It explains what the app
 does in the background, the two in-app switches and one system setting every

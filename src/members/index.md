@@ -24,7 +24,8 @@ Here is what the app lets you do today, in the order you will meet it:
    payment](contest-a-payment.md).
 9. **Take part in governance**: read the Charter and, once you can vote,
    [start a proposal](../organizers/how-decisions-get-made.md#who-can-start-a-proposal),
-   co-sign, and vote.
+   co-sign, vote, and ask for or sign an
+   [emergency](../organizers/emergencies.md).
    See the organizers' section for how it works: [How decisions get
    made](../organizers/how-decisions-get-made.md).
 10. **Use a laptop instead of a phone** if you have no Android phone, with the
@@ -68,6 +69,7 @@ When your share is used up, these **wait** until some of it has come back:
 - a vouch
 - publishing, changing or closing a listing
 - starting a proposal
+- asking for an emergency
 - asking about a listing, and messages about it
 
 These are **still taken**:
@@ -80,6 +82,7 @@ These are **still taken**:
 - saying yes or no to a buyer, taking a yes back, signing up to a regular
   service and ending a contract
 - co-signing and voting on proposals, and returning a certificate
+- signing an emergency, and asking or signing to end one
 
 **The app does not keep what was refused.** It says that you have sent your
 station as much as it takes from one member for now, and when to try again.
@@ -114,6 +117,9 @@ private:
   usually payments with their amounts and notes.
 - **Your standing.** Others see your band, and your score rounded down to a half
   point.
+- **An emergency you ask for or sign.** Every member can see who asked. While it
+  waits they see how many have signed, not who. Once it is in force they see who
+  signed. If you ask to end one, every member sees that you asked.
 - **Your listings.** Every member sees the price, the requirements and how many
   vouches you have received. For goods with a stock count they see the units
   left, so a fall shows a sale and, at the listed price, about what it paid. For

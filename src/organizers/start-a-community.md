@@ -106,9 +106,7 @@ statutes.
 There are two ways to found. Use the second.
 
 **Solo bootstrap.** One command at the station makes the station's own wallet
-the sole founder. Quick, and fine for a technical trial. It is also the only
-setup in which an [emergency](emergencies.md#what-works-today) can take force.
-But the station's wallet can never anchor anyone, so the community never leaves
+the sole founder. Quick, and fine for a technical trial. But the station's wallet can never anchor anyone, so the community never leaves
 [bootstrap grace](how-decisions-get-made.md#bootstrap-grace): nobody in it
 becomes established, and the operator stays the only voter and juror. Do not
 use it for a real community.
@@ -166,8 +164,10 @@ adopted, `--replace` is refused: a Charter changes only by amendment.
 ### Name the station or not
 
 Members [start proposals](how-decisions-get-made.md#who-can-start-a-proposal) in
-the app, so the station does not need to be a founder for that. To name it
-anyway, add its own address (`rrn whoami`) as one more `--founder`.
+the app, so the station does not need to be a founder for that. It does need to
+be one for anybody to propose a [measure under an
+emergency](emergencies.md#measures-under-an-emergency). To name it, add its own
+address (`rrn whoami`) as one more `--founder`.
 
 What it gives, while the community is in bootstrap grace:
 
@@ -178,6 +178,7 @@ What it gives, while the community is in bootstrap grace:
   people it saves no lost key, and a member's proposal then needs all three
   others as co-signers, the station included.
 - The operator can start, co-sign, and vote on proposals at the station.
+- The operator can propose a measure under an emergency. Today nothing else can.
 
 What it costs: whoever runs the station holds a founder's seat. The seat counts
 toward the quorum whether or not they vote, and they can be called to judge a

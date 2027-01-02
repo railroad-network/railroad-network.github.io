@@ -214,10 +214,11 @@ right.** A slow clock that is still later than the newest record, or a fast one,
 gets none.
 
 **The station is behind, or ahead, by more than five minutes.** It refuses every
-phone and laptop. The app says `This phone’s clock and the station’s are more
-than five minutes apart`, and `rrn wallet` says `this computer's clock is more
-than 300 seconds away from the station's`. If the members' clocks are right,
-set the station's, from your own shell:
+phone and laptop. The app says `One of the two clocks is wrong: this phone’s and
+the station’s are more than five minutes apart`, and asks the member to check
+their own first and then to ask you. `rrn wallet` says `this computer's clock is
+more than 300 seconds away from the station's`. If the members' clocks are
+right, set the station's, from your own shell:
 
 ```sh
 sudo date -u -s "2027-03-14 16:30"   # Linux: the real date and time now, in UTC
