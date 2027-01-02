@@ -214,9 +214,11 @@ help or hinder.
    instead of this walkthrough.
 2. On the new phone, at the welcome screen, tap **Recover an existing
    identity**. The app asks **Could somebody else open your old phone or
-   laptop?** If you answer yes, or you are not sure, it tells you not to bring
-   this identity back. If nobody can, tap **No, nobody else can open it**, then
-   **From my recovery circle**.
+   laptop?** and gives three answers: **No, nobody can open it**, **Yes,
+   somebody may**, and **I’m not sure**. The screen says what counts as yes, and
+   **What else counts as yes?** shows more. With either of the last two it says **Don’t bring this identity
+   back**. If nobody can, tap **No, nobody can open it**, then **From my
+   recovery circle**.
 3. **Type your address**, the `rrn1…` string. Read it off your credential
    card, a friend's contact list, or the community list on someone else's
    phone. The app checks it is an address.
@@ -365,10 +367,10 @@ replace it. Replacing it removes the other identity's recovery setup and
 background sync, and you pair with your station again.
 
 Before it replaces a wallet with another identity, the app asks **Could somebody
-else open your old phone or laptop?** It means the other device that may still
-hold the identity you are bringing here. If you answer that somebody could, or
-you are not sure, it tells you not to bring that identity back and offers **Keep
-the stored wallet**. The app also asks this when it cannot tell whose wallet it
+else open your old phone or laptop?** with the same three answers. It means the
+other device that may still hold the identity you are bringing here. If you
+answer **Yes, somebody may** or **I’m not sure**, it tells you not to bring that
+identity back and offers **Keep the stored wallet**. The app also asks this when it cannot tell whose wallet it
 is replacing, which happens if you had set up neither a recovery circle nor
 **Sync while the app is closed**.
 

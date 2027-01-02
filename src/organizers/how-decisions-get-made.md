@@ -113,7 +113,8 @@ and offers no button to co-sign or vote.
 
 **No tool writes a Charter amendment today**: not the app, and no command, the
 operator's included. So a community that uses these tools cannot change its
-Charter once it is adopted.
+Charter once it is adopted. The community's [name](start-a-community.md#write-the-charter)
+could not be changed even by an amendment.
 
 The app can still co-sign and vote on an amendment that reaches the station. It
 shows **This changes the charter**, then each change in plain words, then the

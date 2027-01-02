@@ -88,7 +88,7 @@ Railroad Network is built in phases, each meant to be useful on its own.
 - **A payment cannot be taken back** by the member who made it. The receiver
   can say no to it [with the command-line wallet
   only](../members/pay-and-get-paid.md#saying-no). The app cannot say no yet:
-  **Reject** only marks it on their phone.
+  **Reject** sends nothing, and the payment stays pending.
 - **The phone app cannot sign while the station is out of reach.** Sending,
   confirming, voting, and contesting from the app need the station reachable;
   the app says so and you retry later. The offline outbox, headroom

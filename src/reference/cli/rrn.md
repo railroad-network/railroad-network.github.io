@@ -1341,7 +1341,7 @@ Usage: rrn governance charter-init [OPTIONS] --community-id <COMMUNITY_ID>
 
 Options:
       --community-id <COMMUNITY_ID>
-          A stable identifier for the community
+          The community's name, as members see it, at most 64 bytes. Once the charter is adopted it can never be changed
 
       --socket <SOCKET>
           Path to the station's Unix socket
@@ -1388,7 +1388,7 @@ Usage: rrn governance charter-begin [OPTIONS] --community-id <COMMUNITY_ID>
 
 Options:
       --community-id <COMMUNITY_ID>
-          A stable identifier for the community
+          The community's name, as members see it, at most 64 bytes. Once the charter is adopted it can never be changed
 
       --socket <SOCKET>
           Path to the station's Unix socket
