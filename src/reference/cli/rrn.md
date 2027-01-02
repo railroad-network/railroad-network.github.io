@@ -22,7 +22,7 @@ Commands:
   confirm             Confirm a proposed payment addressed to you
   history             Print recent log history
   transactions        Show settled and pending transactions, naming the listing each marketplace payment settled
-  vouch               Vouch for another identity
+  vouch               Vouch for another identity with the station's own key
   backup              Export a social-recovery package sealed to a set of holders
   recover             Reconstruct an identity from a recovery package and decrypted shards
   list                Publish a listing offering something to the marketplace
@@ -375,7 +375,9 @@ Options:
 ### `rrn vouch`
 
 ```text
-Vouch for another identity
+Vouch for another identity with the station's own key.
+
+The station's vouch never counts and costs nothing. Members vouch from their phone or with `rrn wallet vouch`, and lose standing if the operator ends a key they vouched for as a fake (ADR-0051).
 
 Usage: rrn vouch [OPTIONS] <SUBJECT>
 
@@ -398,9 +400,6 @@ Options:
           - json: One-line JSON for piping
           
           [default: text]
-
-      --stake <STAKE>
-          Reputation to stake, in points, e.g. `1.50`
 
       --color <COLOR>
           Colorize text output. Off unless asked for
@@ -3036,8 +3035,8 @@ Commands:
   vouch         Vouch for another member (online only — needs the station reachable)
   cert          Headroom certificates (ADR-0021): request, import, list, return
   equivocation  Equivocation cases, online only (ADR-0025): list them, show one, rule as a seated juror, or re-seat a lapsed one
-  export        Export pending outbox entries as QR sheets or a raw file, sealed to the station so that whoever carries them cannot read them (offline path). A payment you carry for its payer is left out once a `submit` is told `outbox-fork`
-  submit        Submit pending entries online: bundle → channel → apply receipts. A payment you carry for its payer is left out once a `submit` is told `outbox-fork`
+  export        Export pending outbox entries as QR sheets or a raw file, sealed to the station so that whoever carries them cannot read them (offline path)
+  submit        Submit pending entries online: bundle → channel → apply receipts
   receipts      Delivery receipts
   abandon       Stop carrying a pending record that can never succeed
   show          Show local outbox rows and their dispositions
@@ -3198,7 +3197,9 @@ Options:
 #### `rrn wallet sync`
 
 ```text
-Re-anchor and sync: nonce, outbox head, balance, and delivery receipts
+Re-anchor and sync: nonce, outbox head, balance, and delivery receipts.
+
+It warns when it finds that another copy of your key has signed, and lists the payments still queued here. It may then ask you to run it again before this wallet signs. It does not always find another copy, and a wallet that only uses paper is not warned.
 
 Usage: rrn wallet sync [OPTIONS]
 
@@ -3592,9 +3593,11 @@ Options:
 #### `rrn wallet vouch`
 
 ```text
-Vouch for another member (online only — needs the station reachable)
+Vouch for another member (online only — needs the station reachable).
 
-Usage: rrn wallet vouch [OPTIONS] --statement <STATEMENT> --stake <STAKE> <ADDRESS>
+Vouch only for someone you know to be a real, separate person. If the operator ends the key as a fake, you lose standing for having vouched, and the reply says what this vouch could cost you (ADR-0051).
+
+Usage: rrn wallet vouch [OPTIONS] --statement <STATEMENT> <ADDRESS>
 
 Arguments:
   <ADDRESS>
@@ -3615,9 +3618,6 @@ Options:
           - json: One-line JSON for piping
           
           [default: text]
-
-      --stake <STAKE>
-          The reputation stake, in Commons
 
       --color <COLOR>
           Colorize text output. Off unless asked for
@@ -3717,7 +3717,7 @@ Options:
 #### `rrn wallet export`
 
 ```text
-Export pending outbox entries as QR sheets or a raw file, sealed to the station so that whoever carries them cannot read them (offline path). A payment you carry for its payer is left out once a `submit` is told `outbox-fork`.
+Export pending outbox entries as QR sheets or a raw file, sealed to the station so that whoever carries them cannot read them (offline path).
 
 The encoding is a positional argument (`qr` or `bundle`): the global `--format json|text` already owns `--format`, so this cannot reuse it.
 
@@ -3769,7 +3769,7 @@ Options:
 #### `rrn wallet submit`
 
 ```text
-Submit pending entries online: bundle → channel → apply receipts. A payment you carry for its payer is left out once a `submit` is told `outbox-fork`
+Submit pending entries online: bundle → channel → apply receipts
 
 Usage: rrn wallet submit [OPTIONS]
 
@@ -3844,7 +3844,7 @@ Options:
 ```text
 Stop carrying a pending record that can never succeed.
 
-For example, a confirmation of a payment whose sender never delivers it, so it no longer holds up the outbox. Not a revocation: a copy already carried can still be admitted. A record the station never received leaves its chain position empty there for good, which `sync` reports. A proposal you signed cannot be abandoned; a payer's, which `confirm --from` put in your outbox, can. Local only: no passphrase, no station.
+For example, a confirmation of a payment whose sender never delivers it, so it no longer holds up the outbox. Not a revocation: a copy already carried can still be admitted. A record the station never received leaves its chain position empty there for good, which `sync` reports. A proposal you signed cannot be abandoned until `sync` has found another copy of your key, and then only without `--cert`; until the station is done with it, you can sign its receiver only a payment that excludes it. Payments you queued after it can be refused for it; the command names them. A payer's proposal, which `confirm --from` put in your outbox, can always be abandoned. Local only: no passphrase, no station.
 
 Usage: rrn wallet abandon [OPTIONS] <RECORD_HASH>
 
