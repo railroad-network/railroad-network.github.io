@@ -244,20 +244,35 @@ confirms, or later if your community agreed longer times.
 
 Then do this:
 
-1. **Check your History.** What you did after the backup has to be done again.
+1. **On a laptop, sync before you sign anything.** Run `rrn wallet submit` if
+   anything still waits, then `rrn wallet sync`. Without the sync the station
+   refuses your next payment (`nonce-gap`), and your wallet then may not let you
+   pay that person again until the refused payment expires, usually a day. A
+   payment that was already waiting can be refused the same way. If it is, sync
+   again and do what the wallet says.
+2. **Check your History.** What you did after the backup has to be done again.
    If you joined or paired after it, pair again. Before you pay again, agree with
-   the other person. The command-line wallet still sends what it has no receipt
-   for when you next run `rrn wallet submit`, and does not send again what it
-   has a receipt for.
-2. **If you contested a payment after the backup, contest it again** while the
+   the other person. The wallet does not send again what it already has a receipt
+   for.
+3. **Do not spend or accept a certificate issued after the backup.** The station
+   no longer knows it and refuses the payment (`cert-unknown`), although the
+   certificate still looks genuine and your wallet still lists it. Ask for a new
+   one. If you hold a voucher from such a certificate, agree another payment with
+   the buyer.
+4. **If you contested a payment after the backup, contest it again** while the
    new time runs. The dispute is gone, and the payment it froze is waiting.
-3. **If you ended a regular service after the backup, it is running again.** End
+5. **If you ended a regular service after the backup, it is running again.** End
    it again, best within that day, before anything is taken. You are still
    charged for every period up to the new ending, the ones after your first
-   ending included. The provider pays those back to you with an ordinary payment.
-   A provider who ended a service has to wait until charges start again.
+   ending included. Ask the provider to pay those back with an ordinary payment.
+   The station does not do it, and you cannot contest a charge. A provider who
+   ended a service has to wait until charges start again.
 
-Two things do not start again. A dispute that was already in the backup keeps
-its own time limits, and one whose time has run out closes as soon as the
-operator confirms. If the result is wrong, the two of you can agree a payment
-back. And a payment that nobody had confirmed keeps its own expiry date.
+Some things do not start again:
+
+- A dispute that was already in the backup keeps its own time limits, and one
+  whose time has run out closes as soon as the operator confirms. If the result
+  is wrong, the two of you can agree a payment back.
+- A payment that nobody had confirmed keeps its own expiry date.
+- A vote keeps its closing time. A ballot you cast after the backup is gone, so
+  vote again if the vote is still open.

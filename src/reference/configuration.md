@@ -334,6 +334,7 @@ The `rrn` console finds the station's socket at
 | `station.lock` | Keeps a second station process off this directory. Never delete it. | No. |
 | `marketplace_index/` | The search index. | No. Rebuilt from the log. |
 | `restore_review.json` | Present from a restore until you [confirm who can act](../operators/backups-and-key-recovery.md#after-a-restore). Do not delete it by hand. | No. |
+| `restore_confirmed.json` | When you last confirmed a restore. Waiting payments and service charges are timed from it. Do not delete it: without it, a payment whose first time has passed settles at once. | No. |
 | `last-backup` | When the last nightly backup finished and where its copy went. `rrn status` reads it. | No. |
 | `reticulum/` | The generated Reticulum configuration and adapter identity, when the sidecar is on. | Optional. |
 

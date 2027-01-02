@@ -27,11 +27,12 @@ Two things, and they are different:
   your circle or an export, so make one first. To remove the screen lock safely,
   first turn off **Require biometrics to unlock** in the app's Settings.
 
-What you were typing when the app locked is still there after you unlock: a
-payment, a question or message about a listing, a new listing, a vouch, a
-dispute or an answer to one, or a proposal. It is not saved on the phone, so it
-is gone if you close the app or the phone closes it. A payment that may have
-gone through comes back with that warning. Check it before you send again.
+What you were typing when the app locked is kept. After you unlock, open the
+same screen again to find it: a payment, a question or message about a listing, a
+new listing, a vouch, a dispute or an answer to one, or a proposal. Changes to a
+listing you already published are not kept. Nothing typed is saved on the phone,
+so it is gone if you close the app or the phone closes it. A payment that may
+have gone through comes back with that warning. Check it before you send again.
 
 A backup here means a second way to get the **key** back. Nothing on this
 page backs up the passphrase. Write it down, on paper, and keep it somewhere
