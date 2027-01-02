@@ -55,10 +55,13 @@ file or take one back like this:
 ```sh
 sudo install -o railroad -g railroad -m 600 <file> /var/lib/railroad/   # in
 sudo install -o "$USER" -m 600 /var/lib/railroad/<file> .               # out
+sudo cp -r /var/lib/railroad/<folder> . && sudo chown -R "$USER" <folder> # out, a folder
 ```
 
 To let a command write straight to a FAT or exFAT USB stick, mount the stick for
 it: `sudo mkdir -p /mnt/stick && sudo mount -o uid=railroad /dev/<partition> /mnt/stick`.
+Run `sudo umount /mnt/stick` before you pull it out, or a file can be left
+incomplete.
 
 **On macOS:**
 
@@ -145,6 +148,25 @@ skips the retirement and treats the key as enrolled.
 **Check the ports.** A station now stops at start if it cannot open its
 `[network] listen` or `[mobile] listen` address. An older station started anyway
 when the phone port was taken.
+
+**On Linux, if your station ran as another account**, its files are not where
+the `railroad` account looks. Move them once, before you follow the steps
+below. Stop the station first; with the encrypted profile, reboot so that the
+volume is locked. Move, do not copy: two copies that both run would split the
+community's history.
+
+```sh
+sudo deploy/linux/install.sh
+getent passwd railroad     # the sixth field is the account's home
+sudo mkdir -p /var/lib/railroad/.railroad
+sudo mv <old-home>/.railroad/station /var/lib/railroad/.railroad/station
+sudo chown -R railroad:railroad /var/lib/railroad/.railroad
+```
+
+If `railroad` already existed with another home, use that home wherever these
+pages say `/var/lib/railroad`. Delete `/etc/railroad/station.env` if you made
+one: it holds the passphrase. Then follow [Surviving
+reboots](#surviving-reboots).
 
 To update the station:
 

@@ -81,7 +81,7 @@ directory, so the copy would not be encrypted.
 | ``open wallet (wrong passphrase, or run `station init` first)`` | The passphrase, typed or in the file, is wrong. It is the one from `station init`, not the machine's login. | Try again. Lost it? [Key recovery](backups-and-key-recovery.md), today. |
 | `open the passphrase file …`, then `No such file or directory` or `Permission denied` | The service cannot read `/etc/railroad/passphrase`. | [Store the passphrase](run-a-station.md#surviving-reboots) again, and `chown` it to `railroad`. |
 | `passphrase file must be mode 0600` | Others can read the file. | `sudo chmod 600 /etc/railroad/passphrase` |
-| ``no wallet at …: run `station init` first`` | It is looking in the wrong data directory. | **Do not run `init`** if you already have a station. Check `--data-dir`, and that you are in the station shell. |
+| ``no wallet at …: run `station init` first`` | It is looking in the wrong data directory. | **Do not run `init`** if you already have a station. Check `--data-dir`, and that you are in the station shell. If the station used to run as another account, [move its files](run-a-station.md#update-the-station). |
 | `another station process is using …; stop it first` | A station is already running there. | Use that one, or stop it first. Never delete `station.lock`. |
 | `bind mobile listener` or `bind peer listener`, then `Address already in use` | Another program holds the port. | Stop it, or change the port in `config.toml`. |
 | `load config`, then `malformed config at …` | A mistake in `config.toml`. The message gives the line. | Correct that line. |
@@ -297,7 +297,7 @@ receipt. See [The courier desk](courier-desk.md) for the full table.
 | The sidecar reads `degraded` | Usually a version mismatch (only `1.5.x` is accepted), or `rnsd_path` does not point at `rnsd`. | Run `scripts/reticulum/install.sh` as the station's user, set the paths it prints, and restart. The station keeps running without it. |
 | The `radio adapter` line reads `restarting` | The adapter exited, or the station could no longer hear it. The station restarts it. | Read the reason on the line. Check `adapter_script` and `adapter_python`. |
 | The station runs but no radio interface appears | `[lora.rnode]` absent, or the generated Reticulum config predates it. | Set the section; delete the generated config so it is rewritten. See [Radio and text message](radio-and-sms.md). |
-| No serial port, or permission denied | The user is not in the serial group. | `sudo usermod -aG dialout $USER`, log out and in. |
+| No serial port, or permission denied | The user that runs the station is not in the serial group. | On Linux, from your own shell: `sudo usermod -aG dialout railroad`, then `sudo systemctl restart rrn-station`, and open a new station shell. |
 | Two radios see no path to each other | Frequency, bandwidth, or spreading factor differ. | They must match exactly on every node. |
 | SMS does nothing though `[sms]` is enabled | There is no modem gateway yet. | Expected. SMS cannot be switched on today. |
 
@@ -305,7 +305,7 @@ receipt. See [The courier desk](courier-desk.md) for the full table.
 
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
-| `station run` exits right after a reboot | The volume is locked. | `station status`, then `station unlock` with a quorum of holders. |
+| `station run` exits right after a reboot | The volume is locked. | In the station shell: `export PATH="$PATH:/usr/sbin"`, `station status`, then `station unlock` with a quorum of holders. |
 | The service gives up after a reboot | Same. It tries before anyone has run the ceremony. | Expected. Run the ceremony, then `sudo systemctl reset-failed rrn-station && sudo systemctl start rrn-station`. |
 | A holder's fingerprint does not match the console | Someone else is running a ceremony against your holders, or the holder scanned an old request. | **Stop.** Start a fresh `station unlock` and compare again. |
 | A holder's phone says it is not holding a piece for this | They scanned a shard for a different key, or never scanned one. | `station vmk status` shows the real holder set. Re-issue with `station vmk refresh`. |

@@ -104,13 +104,18 @@ and losing one or two does not sink you. Every holder must be present, with
 their phone, for the whole command.
 
 ```sh
-station backup --out ~/before-encrypt.rrnbak        # keep this somewhere safe
+station backup --out /mnt/stick/before-encrypt.rrnbak   # removable media, never this disk
 
 station encrypt-in-place \
     --holder rrn1<alice> --holder rrn1<bob> --holder rrn1<carol> \
     --holder rrn1<dave>  --holder rrn1<erin> \
     --threshold 3
 ```
+
+Put the backup on a [mounted USB stick](run-a-station.md#1-build-the-software):
+a copy on this disk would open with the passphrase stored beside it.
+`encrypt-in-place` asks for a **new** passphrase, different from the old one.
+Write it down. Backups made before the switch still open only with the old one.
 
 The command provisions the container, moves the wallet and ledger inside,
 splits the volume key three-of-five, prints **one QR code per holder** and the
@@ -162,6 +167,7 @@ After any power loss the station will not start until a quorum of holders
 help.
 
 ```sh
+export PATH="$PATH:/usr/sbin"   # Debian: unlock needs losetup
 station status          # "state volume: LOCKED (not mounted)"
 station unlock          # prints a request QR and a 16-character fingerprint
 exit                    # leave the station shell, then start the service:
@@ -169,6 +175,8 @@ sudo systemctl reset-failed rrn-station && sudo systemctl start rrn-station
 ```
 
 If you run the station by hand, `station run` instead of the last two lines.
+The service can start only once its passphrase has moved inside the volume: see
+[Running under systemd](#running-under-systemd) before you rely on it.
 
 The ceremony, step by step:
 
@@ -210,7 +218,7 @@ service.
 
 The service reads the passphrase from `/etc/railroad/passphrase`, which must not
 stay on this disk. The runbook's [encrypted
-profile](https://github.com/railroad-network/station/blob/main/docs/community-setup.md)
+profile](https://github.com/railroad-network/station/blob/main/docs/community-setup.md#44-seizure-resistance--the-encrypted-profile-optional-linux)
 section says how to move it inside the volume, or to type it after each unlock.
 
 ## Rotating holders
@@ -233,8 +241,8 @@ migration command refuses to run on a station that is already encrypted, so a
 rotation is a fresh migration:
 
 ```sh
-station unlock && station backup --out rotate.rrnbak     # while still unlocked
-station restore rotate.rrnbak --data-dir /path/to/fresh  # a fresh, plaintext dir
+station unlock && station backup --out /mnt/stick/rotate.rrnbak     # while still unlocked
+station restore /mnt/stick/rotate.rrnbak --data-dir /path/to/fresh  # a fresh, plaintext dir
 station --data-dir /path/to/fresh encrypt-in-place \
     --holder … --holder … --threshold 3                  # new holders, new key
 cp <old-boot-dir>/config.toml /path/to/fresh/            # backups omit the boot config

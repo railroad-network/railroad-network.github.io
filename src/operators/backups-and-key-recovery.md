@@ -101,8 +101,8 @@ revoke, with the date. The restored station does not remember them.
 End them again before members connect. These commands need the station running,
 so start it where members cannot reach it:
 
-1. Run `station restore` first. It can put back the `config.toml` from the
-   backup, so edit the file **after** it: set
+1. Restore first. `station restore` can put back the `config.toml` from the
+   backup, so edit the file **after** it: copy over anything you need, then set
    `[mobile] listen = "127.0.0.1:7500"`, and `[sidecar] enabled = false` if you
    use a radio. Take in no sheets yet.
 2. With the Linux service stopped, `station run` in the station shell.
@@ -116,8 +116,9 @@ so start it where members cannot reach it:
 
 4. Stop that `station run` (Ctrl-C) and put `listen` and the radio setting
    back. Start the station again. On Linux that is `sudo systemctl start
-   rrn-station` from your own shell; on a new machine, or if the passphrase
-   changed, [store the passphrase](run-a-station.md#surviving-reboots) first.
+   rrn-station` from your own shell. On a new machine, or if the passphrase
+   changed, follow [Surviving reboots](run-a-station.md#surviving-reboots)
+   instead, which stores the passphrase and enables the service.
    Pair again anyone who joined after the backup.
 
 **Regular services come back too.** A contract ended after the backup is running
@@ -169,9 +170,13 @@ station recovery show-shard <addr>   # re-display one holder's QR
 
 On a Linux station, unless you use the encrypted profile, look first in
 `/etc/railroad/passphrase` (`sudo cat`) if the passphrase is only forgotten.
-Before you run either command below, stop the service; afterwards store the new
-passphrase and start it, as in [Surviving
-reboots](run-a-station.md#surviving-reboots).
+Before you run either command below, stop the service. After the first, store
+the new passphrase and start the service, as in [Surviving
+reboots](run-a-station.md#surviving-reboots). The second is a restore, so **do
+not start the station**: follow [After a restore](#after-a-restore). It does not
+adopt the old settings. They are written to `config.toml.restored`, and a new
+machine starts with the defaults, open to members, until you edit
+`config.toml`.
 
 **Use it** the day the passphrase is gone. Gather a threshold of holders in
 one room:

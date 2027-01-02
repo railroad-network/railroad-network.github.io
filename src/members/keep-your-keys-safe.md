@@ -268,7 +268,8 @@ accept the old phone or laptop again. If it turns up, erase the wallet on it.
   come with you. From a laptop, also send anything it signed and never sent.
 - **On a phone,** open the app's Settings, then **Factory reset**. If you cannot
   unlock the app, uninstall it. If you cannot unlock the phone, erase the whole
-  phone. For a laptop, ask your operator.
+  phone. On a laptop, delete the wallet's folder (`~/.railroad/wallet` unless
+  you chose another), and any backups and exports of it.
 - **Do not ask for the old phone to be unpaired** once your new one is paired.
   The station unpairs by address, and both have yours, so it would cut off the
   new one.

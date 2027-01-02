@@ -149,7 +149,9 @@ sign, this founding cannot finish. So:
    signing.** One founder refusing is not enough: the Charter publishes once
    three quarters have signed.
 5. If something is wrong, have the operator stop the station, put the backup
-   back, start the station and begin again:
+   back, start the station and begin again. On Linux, stop it with `sudo
+   systemctl stop rrn-station`, and after the restore start it with `sudo
+   systemctl start rrn-station` instead of `station run`:
 
    ```sh
    station restore before-charter.rrnbak --force
