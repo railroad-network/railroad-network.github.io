@@ -268,7 +268,10 @@ Some things do not start again:
   list names those whose time has run out, and whether each payment goes through
   or is cancelled. They close as soon as you confirm. Note them and tell those
   members. The two can agree a payment back.
-- A payment that nobody had confirmed keeps its own expiry date.
+- A payment that nobody had accepted keeps its own expiry date.
+- A payment or request that a member answered after the backup waits for an
+  answer again, until its own expiry date. They answer it again: yes, no, or
+  take-back.
 - A regular service ended after the backup runs again. It is charged for every
   period up to the new ending, and the provider has to pay back those after the
   first ending. The station does not do it.
@@ -280,8 +283,8 @@ Some things do not start again:
 Nothing in the app says that the station was restored. Tell every member
 **before you confirm if you can, and the same day at the latest**: that you
 restored, when you confirm, and the date of the backup, which the list prints.
-Someone who has to contest a payment or end a service again may have only 24
-hours from the moment you confirm. Send them to [After the station is
+Someone who has to answer or contest a payment, or end a service again, may
+have 24 hours or less. Send them to [After the station is
 restored](../members/when-the-network-is-down.md#after-the-station-is-restored).
 
 ## Key recovery

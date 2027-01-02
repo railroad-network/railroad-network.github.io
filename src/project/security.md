@@ -36,19 +36,19 @@ each component and states plainly what is *not* mitigated:
 
 Some limitations worth knowing as a user:
 
-- **The phone does not check everything it signs.**
-  Before you confirm a payment, raise or answer a dispute, open an appeal or
-  escalation, rule as a juror, cast a ballot, vote, or co-sign, the phone fetches
-  the record's signed copy from the station and checks it, and the screen shows
-  what that copy says. A founder signs the charter exactly as their screen shows
-  it. Asking for a new jury on an equivocation case whose proof you are not shown
-  still signs what the station describes. Marketplace steps,
-  such as asking about a listing, agreeing, and setting up or ending a contract,
-  are signed as the station describes them too. For all of these you trust your
+- **The phone does not check everything it signs.** Before you accept a payment
+  or say no to one, raise or answer a dispute, open an appeal or escalation,
+  rule as a juror, cast a ballot, vote, or co-sign, the phone fetches the
+  record's signed copy from the station and checks it, and the screen shows
+  what that copy says. A founder signs the charter exactly as their screen
+  shows it. Asking for a new jury on an equivocation case whose proof you are
+  not shown still signs what the station describes. Marketplace steps, such as
+  asking about a listing, agreeing, and setting up or ending a contract, are
+  signed as the station describes them too. For all of these you trust your
   station's operator. The command-line wallet checks the payment before it
   rules or votes; its `raise`, `respond`, `appeal` and `escalate` sign over the
-  id you type without checking the payment. See the
-  [mobile audit, 2026-10](https://github.com/railroad-network/mobile/blob/main/docs/security/audit-2026-10.md).
+  id you type without checking the payment. See the [mobile audit,
+  2026-10](https://github.com/railroad-network/mobile/blob/main/docs/security/audit-2026-10.md).
 - **A compromised phone or station OS is out of scope.** The software
   defends the wire and the disk; it cannot defend against a machine that is
   already someone else's.

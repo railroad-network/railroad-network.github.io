@@ -197,8 +197,8 @@ in the app and from the command-line wallet.
 
 ## Good habits
 
-- **Look at pending payments each day** while the community is new. The
-  window is short by design.
+- **Look each day at the payments that have not settled** while the community is
+  new. In History, they are under **All**. The window is short by design.
 - **Contest, then talk.** Contesting costs you nothing, even if the dispute
   does not succeed, and it puts your complaint on record. Where no jury
   decides, the fix that works is a payment back that the two of you agree.

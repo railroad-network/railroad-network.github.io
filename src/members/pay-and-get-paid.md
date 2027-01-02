@@ -75,7 +75,10 @@ take the payment back, and until when the other person can answer.
 
 ## What "Verified" means
 
-Open a payment in the app and look under **Signatures**.
+Open a payment that you sent, or one that you have answered, and look under
+**Signatures**. A payment that still waits for your answer has no such list:
+the app shows the two answers only after it has checked the sender's
+signature.
 
 - **Verified**, on the sender's line, means that this phone checked the sender's
   signature on the payment.

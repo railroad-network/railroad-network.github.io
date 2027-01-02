@@ -69,7 +69,7 @@ case that asks something of you. Neither lists emergencies or proposals.
 Commons. When you are paid, your balance rises; when you pay, it falls. A
 newcomer with nothing to sell but time simply starts by going a little negative
 and works it back. There is a floor (20 Commons in debt by default) below which
-the software will not let you sign, so nobody can dig a hole the community
+your station refuses a payment you sign, so nobody can dig a hole the community
 cannot absorb.
 
 **Payments take a day or two to become final,** or longer if your community

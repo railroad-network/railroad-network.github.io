@@ -259,10 +259,13 @@ it, by `submit` or by courier.
   says the station has not received that payment, and keeps your no. Run
   `submit` again later. If nobody delivers the payment, nothing is paid.
 - **After the station is restored** from a backup taken before your answer, the
-  payment or request can wait again. With the station in reach, give your answer
-  again with `confirm`, `decline`, or `take-back`, then run `submit`. If this
-  wallet sent a no and you now run `confirm`, it first asks `You said no to this
-  before`, and signs only if you type `say yes`.
+  payment or request can wait again. With the station in reach, give your
+  answer again by the payment's id, with `confirm <tx-id>`, `decline <tx-id>`,
+  or `take-back <tx-id>`, then run `submit`. Do not use `--from` here: the
+  wallet then does not ask the station, and can say that the station has your
+  answer and send nothing. If this wallet sent a no and you now run `confirm`,
+  it first asks `You said no to this before`, and signs only if you type
+  `say yes`.
 
 **Taking back a request.** `rrn wallet take-back <tx-id>` takes back a request
 for money that you made and nobody has accepted. It needs the station in

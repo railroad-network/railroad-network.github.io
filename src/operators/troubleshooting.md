@@ -292,14 +292,14 @@ See [Pair phones and wallets](pair-phones-and-wallets.md).
 
 ## Signing on the phone
 
-Before a member confirms a payment, raises or answers a dispute, opens an appeal
-or escalation, rules as a juror, casts a ballot, votes, or co-signs, the app
-fetches the record's signed copy from the station and checks it on the phone. It signs nothing it could
-not check.
+Before a member accepts a payment or says no to one, raises or answers a
+dispute, opens an appeal or escalation, rules as a juror, casts a ballot,
+votes, or co-signs, the app fetches the record's signed copy from the station
+and checks it on the phone. It signs nothing it could not check.
 
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
-| The phone shows "This couldn’t be checked" and no button to confirm, dispute, rule, vote, or co-sign | The station is too old to send signed copies. Station code from before 15 October 2026 cannot. | [Update the station](run-a-station.md#update-the-station). The member reopens the screen afterwards. |
+| The phone shows "This couldn’t be checked" and no button to accept, say no, dispute, rule, vote, or co-sign | The station is too old to send signed copies. Station code from before 15 October 2026 cannot. | [Update the station](run-a-station.md#update-the-station). The member reopens the screen afterwards. |
 | | The phone lost the station while checking. | Reconnect, then reopen the screen. |
 | | It persists on an updated station that the phone reaches. The station did not send a signed copy that matches the record it listed. | Report it privately under the [security policy](../project/security.md#reporting-a-vulnerability). |
 
@@ -310,6 +310,7 @@ link, ask the member for the code and text under it.
 
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
+| The app says `Your station is too old to take a no` | The station has not been updated. | [Update the station](run-a-station.md#update-the-station). The member then says no again. |
 | The app says a payment may have gone through | The station's reply never arrived. | Press **Check again**, which cannot send it twice while the app stays open. If the app was closed since, check History first. |
 | `rrn wallet` says `not signed … so this could pay them twice` | An earlier payment to that person was refused and may still go through. | Follow the message. Usually `rrn wallet submit`, then `rrn wallet sync`. There is no override. See [When a payment is refused](../members/using-a-computer.md#when-a-payment-is-refused). |
 | A seller's wallet says they have not been paid | The station refused the buyer's certificate payment for good. | Ask for the voucher. Check the station's clock and what it answered for that payment. |
@@ -325,7 +326,7 @@ link, ask the member for the code and text under it.
 | A record is refused as too long | A field or the whole record is over its size limit. | Shorten it. The limits are in [Configuration](../reference/configuration.md#fixed-size-limits). |
 | A payment is refused with a debt-floor message | It would take the payer below the floor, counting what they have already signed. | Wait for something to settle, or for a payment nobody accepted to [run out](../members/pay-and-get-paid.md#you-cannot-take-a-payment-back) or be [said no to](../members/pay-and-get-paid.md#saying-no), or the payer sells something. The floor is a community setting, not a personal one. |
 | A payment of 50 Commons or more is refused | Tier 3 is not served. Refused, never shrunk. | Split it into smaller payments over time. |
-| A confirmed payment sits as pending for a day or two | The settlement window. Normal. | Nothing. Tier 1 settles after 24 hours, Tier 2 after 48, or after the [longer times](run-a-station.md#longer-settlement-windows) your community set. After a restore, the time counts again from your confirmation. |
+| An accepted payment has not settled after a day or two | The settlement window. Normal. | Nothing. Tier 1 settles after 24 hours, Tier 2 after 48, or after the [longer times](run-a-station.md#longer-settlement-windows) your community set. After a restore, the time counts again from your confirmation. |
 | A payment never settles | Someone contested it. | `rrn dispute list`. Every path resolves or lapses on its own, within 21 days. |
 | A vouch has not made anyone established | Their own standing is not 2.0 yet, the vouch is waiting for its giver, or it was given before both had joined. | `station enroll --list` shows who is established. In the app the giver sees each vouch's state under **Vouches I've made**; `rrn wallet vouch` says it only as the vouch is given. See [Vouch early](../members/vouching-and-standing.md#vouch-early). |
 | A buyer cannot set up a contract for a regular service | The seller's yes is more than seven days old, or was taken back. | The buyer asks again. |

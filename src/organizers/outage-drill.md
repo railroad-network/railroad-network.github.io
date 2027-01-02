@@ -11,7 +11,7 @@ it. This page is for the person facilitating.
 
 > **What the phones can and cannot do.** The runbook this drill comes from
 > assumes members sign offline on their phones. The phone app cannot do that:
-> it needs the station reachable to send or confirm a payment, and it
+> it needs the station reachable to send a payment or answer one, and it
 > has no outbox, no certificates, and no paper export. The only member device
 > that does all of that is the
 > [command-line wallet](../members/using-a-computer.md) on a laptop. So during
@@ -20,7 +20,7 @@ it. This page is for the person facilitating.
 > part of the people who were out of range and come back when the network
 > does. That is still most of the drill, and it is an honest picture of a
 > pilot. A merchant who takes a payment voucher needs the command-line
-> wallet too: the phone app cannot confirm from one.
+> wallet too: the phone app cannot accept from one.
 
 ## Why drill
 

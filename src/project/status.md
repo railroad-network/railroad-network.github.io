@@ -1,6 +1,6 @@
 # Status and roadmap
 
-*Last updated 2027-01-01.*
+*Last updated 2027-01-02.*
 
 Railroad Network is built in phases, each meant to be useful on its own.
 
@@ -105,9 +105,9 @@ Railroad Network is built in phases, each meant to be useful on its own.
   to a dispute.
 - **The app does not check everything it signs.** Asking for a new jury on a
   case whose proof you are not shown, and marketplace steps, sign what the
-  station describes. Confirming, disputing, answering, appealing, ruling,
-  ballots, votes, and co-signs are checked. See
-  [Security and audits](security.md#the-threat-model).
+  station describes. Accepting, saying no, disputing, answering, appealing,
+  ruling, ballots, votes, and co-signs are checked. See [Security and
+  audits](security.md#the-threat-model).
 - **No federation.** Communities cannot see or trade with each other.
 - **No Tier 3 or higher.** Payments of 50 Commons and up are refused.
 - **No SMS gateway.** The codec, sender registry, and relay are built and

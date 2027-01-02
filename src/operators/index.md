@@ -63,6 +63,6 @@ page.
   matters is the pairing-code comparison. Take it seriously.
 - **Android only, sideloaded.** You hand members a signed installer file.
 - **The phone app is online-only for signing.** Members with the app need the
-  station reachable to send, confirm, vote, or contest. The offline outbox,
-  certificates, and paper export ship today in the command-line wallet; plan
-  your outage drill around laptops and paper.
+  station reachable to send, accept, say no, vote, or contest. The offline
+  outbox, certificates, and paper export ship today in the command-line wallet;
+  plan your outage drill around laptops and paper.

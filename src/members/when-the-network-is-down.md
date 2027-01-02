@@ -6,14 +6,14 @@ need the station to sign a payment. It needs the station to *settle* one, and
 that can happen later.
 
 > **The phone app does none of this.** The design below is built on the station
-> side and in the [command-line wallet](using-a-computer.md), and it is what the
-> project's 72-hour outage simulation exercises. When the app cannot reach the
-> station it refuses to send, confirm, vote, or contest, tells you so, and you
-> try again when connected. Nothing is queued on the phone. It cannot make or
-> accept a payment voucher, and it cannot read a payment note. A phone member's
-> offline options are to wait, or to trade on paper through a member with a
-> laptop. The rest of this page describes the mechanism as it exists, so you
-> know what a receipt or a certificate is when you meet one.
+> side and in the [command-line wallet](using-a-computer.md), and it is what
+> the project's 72-hour outage simulation exercises. When the app cannot reach
+> the station it refuses to send, accept, say no, vote, or contest, tells you
+> so, and you try again when connected. Nothing is queued on the phone. It
+> cannot make or accept a payment voucher, and it cannot read a payment note. A
+> phone member's offline options are to wait, or to trade on paper through a
+> member with a laptop. The rest of this page describes the mechanism as it
+> exists, so you know what a receipt or a certificate is when you meet one.
 
 ## What actually happens
 
@@ -263,10 +263,11 @@ Then do this:
    again. Before you pay anyone again, agree with them. `rrn wallet submit` does
    not send again what it already has a receipt for.
 4. **Answer again what waits again.** A payment or a request that you answered
-   after the backup can be waiting for you once more. Accept it, say no, or take
-   it back again. On a laptop, `confirm`, `decline`, and `take-back` send your
-   answer again. The wallet asks first before a yes to what it said no to. The
-   app does not ask, so check what you answered before you tap **Accept**.
+   after the backup can be waiting for you once more. Accept it, say no, or
+   take it back again. On a laptop, run `confirm`, `decline`, or `take-back`
+   again with the payment's id, then `rrn wallet submit`. The wallet asks first
+   before a yes to what it said no to. The app does not ask, so check what you
+   answered before you tap **Accept**.
 5. **If you paid with a voucher, look for that payment first**, with `rrn wallet
    transactions`. If it is there, do not pay again. If it is still waiting, the
    person you paid only has to accept it. If it is not there, do not pay again

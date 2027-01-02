@@ -8,10 +8,10 @@ trip. This page is the operator's side of that loop: the desk where sheets
 arrive and receipts go out.
 
 > **Who this serves.** The phone app cannot export an outbox or accept a
-> payment offline: it needs the station in reach to send or confirm. The
-> members whose records a courier carries are therefore those using the
-> [command-line wallet](../members/using-a-computer.md), which signs offline,
-> prints its own outbox, and applies receipts.
+> payment offline: it needs the station in reach to send a payment or answer
+> one. The members whose records a courier carries are therefore those using
+> the [command-line wallet](../members/using-a-computer.md), which signs
+> offline, prints its own outbox, and applies receipts.
 
 ## What a courier carries
 
