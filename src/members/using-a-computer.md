@@ -211,14 +211,15 @@ Each record gets a line that names it and says what became of it:
 | `the station took it` | Done. |
 | `the station already had it` | Done, by an earlier delivery. |
 | `waiting: your station has no room for more from you for now` | It stays queued, and a later `submit` sends it. Do not pay it again. |
-| `refused for now (…)`, then `It stays in your outbox` | `submit` sends it again. |
+| `refused for now (…)`, then `It stays in your outbox` | `submit` sends it again, except after `outbox-fork`, where another copy of your key signed in its place: follow what the line says. |
 | `refused (…)` | `submit` does not send it again. A payment may still not be dead: see [When a payment is refused](#when-a-payment-is-refused). |
 | `the station did not answer for it` | It stays in your outbox. |
 
 **For a script:** `submit` fails when a record was refused and will not be sent
 again. It also fails when there is nothing to send, or the station cannot be
 reached. **Success does not mean that everything was taken:** a record that
-waits, or is refused for now, ends in success. With `--format json`, each record
+waits, is refused for now, or gets no answer ends in success. One run sends at
+most 512 records. With `--format json`, each record
 has an `outcome`: `taken`, `already_had`, `waiting`, `refused_for_now`,
 `refused` or `unanswered`.
 
@@ -323,9 +324,8 @@ listed until its records are finished. A receipt is proof; the absence of one is
 anything, so keep re-sending until it comes back. A refusal is not always the
 end: see [When a payment is refused](#when-a-payment-is-refused).
 
-For a dispute, an answer, a vote or a confirmation of your own,
-the wallet often says why it was refused and what to do, and `rrn wallet show`
-keeps the words. Where it says the record stays pending, it is sent again at the
+The wallet says why a record was refused, and often what to do, and `rrn wallet
+show` keeps the words. Where it says the record stays pending, it is sent again at the
 next `submit` or `export`. If it can never succeed, for example because the time
 to vote has passed, stop sending it with `rrn wallet abandon <record>`. Rebuild
 `rrn` when your station is updated: an older `rrn` rejects a whole receipt

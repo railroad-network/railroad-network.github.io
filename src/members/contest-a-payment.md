@@ -175,7 +175,7 @@ day 14.
 **The cost:** until two members can vote, neither of you can end the dispute
 early, and the payment stays frozen until day 14.
 
-Members who can vote find the case under **Waiting for you** in the app, or
+Members who can vote find the case under **Needs you** in the app, or
 with `rrn wallet sync`.
 
 ## If you are called as a juror

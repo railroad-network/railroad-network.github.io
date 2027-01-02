@@ -51,9 +51,8 @@ steps](keep-your-keys-safe.md#if-your-phone-or-laptop-is-lost-or-stolen).
 
 Emergencies and proposals are listed only for a member who can vote. A
 proposal open for voting reads **Vote on a proposal, if you have not yet**. The
-station does not tell the app whether you have voted. The app remembers only
-the votes cast on this phone, until it restarts, so one you voted on can be
-listed again.
+app cannot tell whether you have voted. It remembers only the votes cast on
+this phone, until it restarts, so one you voted on can be listed again.
 
 With nothing to list, Home says **Nothing needs you**, with the time it checked
 with your station. **Not everything could be checked** means that a read
