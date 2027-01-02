@@ -198,9 +198,9 @@ still pay it out by paper.
 1. The member rebuilds the old wallet and runs `pair` from it. Their steps are
    under [Commons left on a retired
    key](../members/keep-your-keys-safe.md#commons-left-on-a-retired-key).
-2. Confirm the code, with `--money-only`. Their wallet prints a command
-   without it: do not run that one. This command says what the pairing allows
-   and asks:
+2. Confirm the code, with `--money-only`. Their wallet prints the command
+   without it, and says under it to add it. This command says what the pairing
+   allows and asks:
 
    ```sh
    station pair-mobile <old-rrn1-addr> --code <code> --money-only

@@ -82,7 +82,7 @@ See
 
 ## If someone contests yours
 
-The app lists the case on your Home screen under **Waiting for you**, with the
+The app lists the case on your Home screen under **Needs you**, with the
 date to answer by. With notifications and **Sync while the app is closed** on,
 it can also notify you, but phones often stop that, so open the app to check.
 That switch keeps a second copy of your key on the phone, which opens without
@@ -182,8 +182,8 @@ with `rrn wallet sync`.
 
 You may be called for a dispute you have nothing to do with.
 
-- **In the app,** the case appears on your Home screen under **Waiting for
-  you**, with the date to rule by. Open it, read what each side wrote, choose
+- **In the app,** the case appears on your Home screen under **Needs you**,
+  with the date to rule by. Open it, read what each side wrote, choose
   **Cancel the payment** or **Let the payment stand**, and confirm your choice.
   A ruling is final. A vote on an appeal works the same way.
 - **With the command-line wallet,** `rrn wallet sync` and `rrn wallet dispute

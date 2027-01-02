@@ -371,8 +371,8 @@ section. The order is:
    keep the old one for your earlier archives.
 4. Store the passphrase inside the volume and point the service at it. [Name a
    second place](backups-and-key-recovery.md#name-a-second-place) again, and
-   only then make the backup changes under [Running under
-   systemd](#running-under-systemd): naming it rewrites `backup.conf`. Run
+   make the backup changes under [Running under
+   systemd](#running-under-systemd). Run
    `sudo systemctl enable --now rrn-station rrn-backup.timer`, then run the
    backup once and look.
 5. Only now do steps 3 and 4 of [After a
@@ -401,10 +401,10 @@ the holder set is absent from the boot directory, and that the container has
 zero key slots. The `plaintext` drill runs on any machine and rehearses the
 restore path end to end. Both scripts ship in the `station` repo.
 
-Run the two scripts from a copy of the `station` repository, on a machine set up
-to build it. The encrypted one needs Linux and `sudo` without a password for any
-command, which the station account's narrow rule does not give. Both test the
-software on a throwaway station of their own, not your container.
+Run the two scripts from your own shell, in your copy of the `station`
+repository, because they build the programs first. The encrypted one needs
+Linux, and stops if `sudo` would ask for a password: run `sudo -v` first. Both
+test the software on a throwaway station of their own, not your container.
 
 Practising the ceremony is part of the community's
 [outage drill](../organizers/outage-drill.md).

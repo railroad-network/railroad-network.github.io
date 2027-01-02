@@ -24,6 +24,10 @@ debt-floor check then runs against the provider.
 
 ## What you see before you confirm
 
+A payment that waits for your answer is on the Home screen under **Needs you**,
+marked **Confirm**, or **Pay?** for a request. See [What waits for
+you](index.md#what-waits-for-you).
+
 The app does not take the station's word for what you are confirming. It
 fetches the proposal's signed copy from the station, checks the signature on
 your phone, and shows the amount, who it is from, and what it is for from that
@@ -190,7 +194,8 @@ paper. See [When the network is down](when-the-network-is-down.md).
 
 - **Being paid? Confirm before you hand anything over.** The payment is yours
   only once your station has your confirmation: with `rrn wallet`, run `submit`
-  first. The app's “I received this” is about the payment.
+  first, and see that it says the station took it. The app's “I received this”
+  is about the payment.
 - **Confirm only a trade you mean to go through with.** Confirming is the moment
   you put your standing behind it.
 - **Contest inside the window.** After settlement the payment is final; the

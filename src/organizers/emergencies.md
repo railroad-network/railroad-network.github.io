@@ -9,10 +9,9 @@ sharpest capture lever in the system, so know what it does before you use it.
 > source code.
 
 **Asking for an emergency does not call for help.** If someone is in danger,
-call or go to people now. No phone rings: members see a request only if they
-open the app and go to Emergencies. The app says so under **This does not call
-for help.**, when you ask and on the Emergencies screen while a request
-waits.
+call or go to people now. No phone rings: a member sees a request only on
+opening the app. The app warns **This does not call for help.** when you ask,
+and on the Emergencies screen while a request waits.
 
 **Know this first.** Declaring an emergency decides nothing by itself. It
 freezes the Charter, warns members, and lets them propose
@@ -41,8 +40,8 @@ voter.
    to 7 days.
 4. Tap **Review**, read the screen, and tap **Sign and ask**. Your signature
    counts as the first. You cannot take the request back.
-5. **Tell the other voters, out loud or by message.** Nothing on their phones
-   does.
+5. **Tell the other voters, out loud or by message.** No phone rings: they see
+   it only when they open the app.
 
 A member can have two requests waiting. The words are kept for good, so write
 them plainly and honestly. If the app says you have [sent as much as your
@@ -71,8 +70,10 @@ station. A request that has not got there **7 days** after it was made expires.
 
 **While it waits**, every paired member can see what is happening, who asked,
 for how many days, how many have signed out of how many needed, and until when
-others can sign. **Not who signed.** The Home screen says nothing about a
-request. **Charter & proposals** says how many are waiting.
+others can sign. **Not who signed.** For a voter who has not signed, the Home
+screen lists it under **Needs you**, as **An emergency is asked for** or
+**Asked to end an emergency**. **Charter & proposals** says how many requests
+are waiting.
 
 **Once it is in force**, the Home and Governance screens show **Emergency in
 force**, what it is about, and when it ends. The Emergencies screen shows **who
@@ -114,8 +115,8 @@ in the app.
    until when it is in force if it passes, and what it takes to pass.
 4. Tap **Sign and send**. You cannot take it back, and you cannot co-sign your
    own.
-5. **Tell the other voters at once.** Nothing on their phones does, and they
-   have one day to co-sign and vote.
+5. **Tell the other voters at once.** No phone rings, and they have one day to
+   co-sign and vote.
 
 They find it under **Community → Charter & proposals**, marked **Emergency**,
 and co-sign and vote as on any proposal. It passes with two thirds of the yes

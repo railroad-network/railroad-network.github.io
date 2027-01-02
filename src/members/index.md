@@ -39,6 +39,31 @@ Here is what the app lets you do today, in the order you will meet it:
 rebuild your key until you have read [these
 steps](keep-your-keys-safe.md#if-your-phone-or-laptop-is-lost-or-stolen).
 
+## What waits for you
+
+**In the app,** the Home screen shows your balance first, then **Needs you**:
+
+- a request for an emergency, or to end one, that you have not signed;
+- the founding Charter, if you are a founder who has not signed it;
+- each payment, and each request that you pay, waiting for your answer;
+- each case that asks something of you;
+- each proposal to co-sign or vote on.
+
+Emergencies and proposals are listed only for a member who can vote. A
+proposal open for voting reads **Vote on a proposal, if you have not yet**. The
+station does not tell the app whether you have voted. The app remembers only
+the votes cast on this phone, until it restarts, so one you voted on can be
+listed again.
+
+With nothing to list, Home says **Nothing needs you**, with the time it checked
+with your station. **Not everything could be checked** means that a read
+failed: pull down to try again. You see all this when you open the app. An
+emergency or a proposal sends no notification.
+
+**On a laptop,** `rrn wallet transactions` lists payments and requests under
+**waiting for your answer**, and `rrn wallet sync` ends with a line for each
+case that asks something of you. Neither lists emergencies or proposals.
+
 ## Two things that are different here
 
 **Your balance can be negative, and that is fine.** There is no bank issuing

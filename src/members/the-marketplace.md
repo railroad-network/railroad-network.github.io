@@ -38,6 +38,11 @@ vouches you have received. A stock count is not private either: members see the
 units left, so a fall shows a sale. See [What others can
 see](index.md#what-others-can-see).
 
+When you edit a listing of goods, the number you give is the units you have left
+now. Only sales recorded after that come off it. If a sale settled while you
+were editing, check the number afterwards. A sale that settles after a listing
+closed or expired still comes off its stock, and does not reopen the listing.
+
 A listing's track record is not something you write. The count of completed
 trades against it is computed from settled payments that reference it, so
 nobody can claim a history they do not have.
