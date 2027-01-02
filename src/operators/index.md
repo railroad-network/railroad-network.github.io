@@ -13,10 +13,11 @@ pairing ceremony honest.**
 
 | Thing | Details |
 | --- | --- |
-| A machine | Any always-on Linux or macOS box: a Raspberry Pi 4 or 5 with a 64-bit OS and 4 GB or more of RAM, a spare laptop, a mini-PC. |
+| A machine | Any always-on Linux or macOS box: a Raspberry Pi 4 or 5 with a 64-bit OS and 4 GB or more of RAM, a spare laptop, a mini-PC. It [must not sleep](run-a-station.md#the-station-must-not-sleep). |
 | A network | A Wi-Fi network all members' phones can join. Give the station a fixed address on it if you can. |
 | The software | Built from source, once. Ten to thirty minutes. |
 | Two safe places | For the passphrase and backups. A fireproof folder at home plus a sealed envelope with a trusted member. |
+| A second place for backups | A USB stick or another machine, for the [nightly copies](backups-and-key-recovery.md#name-a-second-place). |
 
 ## The pages
 

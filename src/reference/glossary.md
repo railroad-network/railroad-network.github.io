@@ -114,7 +114,7 @@ the station and the payer has the credit.
 **Proposal.** A signed motion to the electorate: an ordinary statute, a
 Charter amendment, or an emergency measure. Co-signed, then voted on, then
 tallied from the log. [Not every kind can be started
-today](../organizers/how-decisions-get-made.md#who-can-start-a-proposal-today).
+today](../organizers/how-decisions-get-made.md#who-can-start-a-proposal).
 
 **Receipt.** The station's signed answer to a delivered record, saying whether
 it was admitted, was already known, or was refused and why. It shows no names

@@ -23,8 +23,10 @@ Railroad Network is built in phases, each meant to be useful on its own.
 - Payments with settlement windows and a debt floor. Tiers 1 and 2.
 - Vouching, computed standing, established members, bootstrap grace.
 - A marketplace: listings, needs, inquiries, recurring contracts.
-- Charter founding ceremony, co-signing, voting, statutes. Starting a proposal
-  is [limited](#what-does-not-work-yet).
+- Charter founding ceremony, which can be begun again until the Charter is
+  adopted. Members who can vote [start a
+  rule](../organizers/how-decisions-get-made.md#who-can-start-a-proposal) in the
+  app, co-sign, and vote.
 - Jury disputes by sortition, escalation, appeal, equivocation cases. A
   dispute is shown only to the people in it. Members rule, appeal and vote from
   the app or the command-line wallet.
@@ -40,6 +42,10 @@ Railroad Network is built in phases, each meant to be useful on its own.
   not sign a second payment that could pay the same person twice after a
   refusal, within the limits on
   [Using a computer](../members/using-a-computer.md#when-a-payment-is-refused).
+- On Linux, a [nightly
+  backup](../operators/backups-and-key-recovery.md#the-nightly-backup-on-linux)
+  with a second place you name, and `rrn status` says how old it is. A restored
+  station holds members out until the operator has checked who can act.
 - Encrypted station backups, station key recovery held by members, member key
   recovery from a recovery circle on a new phone or laptop, and an optional
   encrypted at-rest profile unlocked by a member quorum.
@@ -59,10 +65,9 @@ Railroad Network is built in phases, each meant to be useful on its own.
   install, and only the command-line wallet works. What these guides say about
   the app describes it as it is built from its source code.
 - **Not every screen of the app has been tried on a real phone.**
-- **Members cannot start a proposal, and no tool changes a Charter.** Only the
-  station can start a proposal, and only in some communities. See [Who can start
-  a proposal
-  today](../organizers/how-decisions-get-made.md#who-can-start-a-proposal-today).
+- **No tool changes a Charter.** No tool writes an amendment, and the app lets
+  nobody co-sign or vote on one. The command-line wallet cannot start a proposal
+  of any kind.
 - **Emergency powers are out of reach for most communities.** Members cannot
   declare or co-sign one, and the app shows neither a declaration nor that an
   emergency is in force. See
@@ -76,15 +81,14 @@ Railroad Network is built in phases, each meant to be useful on its own.
   [command-line wallet](../members/using-a-computer.md); the phone screens are
   not written. The app also cannot make a payment voucher or confirm from one,
   and cannot read a payment note.
-- **The app leaves some things out.** For a Charter amendment it shows the
-  proposal's text, not what would change. It does not tell a member about a new
+- **The app leaves some things out.** It does not tell a member about a new
   proposal to vote on or a new marketplace message. It cannot post a marketplace need, offer a
   regular service, set a listing's expiry, or attach a fingerprint of evidence
   to a dispute. The balance it shows leaves out pending payments.
-- **The app does not check everything it signs.** Raising or answering a
-  dispute, opening an appeal or escalation, asking for a new jury on a case
-  whose proof you are not shown, and marketplace steps sign what the station
-  describes. Confirming, ruling, ballots, votes, and co-signs are checked. See
+- **The app does not check everything it signs.** Asking for a new jury on a
+  case whose proof you are not shown, and marketplace steps, sign what the
+  station describes. Confirming, disputing, answering, appealing, ruling,
+  ballots, votes, and co-signs are checked. See
   [Security and audits](security.md#the-threat-model).
 - **No federation.** Communities cannot see or trade with each other.
 - **No Tier 3 or higher.** Payments of 50 Commons and up are refused.

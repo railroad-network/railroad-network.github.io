@@ -8,7 +8,7 @@ operator runbook in the `station` repo, which has more detail on every step.
 On Debian, Ubuntu or Raspberry Pi OS, first install the tools the build needs:
 
 ```sh
-sudo apt-get update && sudo apt-get install -y build-essential curl git
+sudo apt-get update && sudo apt-get install -y build-essential curl git rsync
 ```
 
 Install the Rust toolchain from [rustup.rs](https://rustup.rs), then:
@@ -37,8 +37,9 @@ sudo deploy/linux/install.sh
 
 [`deploy/linux/install.sh`](https://github.com/railroad-network/station/blob/main/deploy/linux/install.sh) copies both programs to
 `/usr/local/bin`, creates the account `railroad` that the station runs as, and
-installs the service that [Surviving reboots](#surviving-reboots) starts. It
-starts nothing by itself.
+installs the service and the [nightly
+backup](backups-and-key-recovery.md#the-nightly-backup-on-linux) timer that
+[Surviving reboots](#surviving-reboots) starts. It starts nothing by itself.
 
 **On Linux, type every `station` and `rrn` command on these pages in a shell of
 that account:**
@@ -72,8 +73,8 @@ sudo install -m 755 target/release/station target/release/rrn /usr/local/bin/
 ### Update the station
 
 The phone app checks a record's signed copy from the station before a member
-confirms a payment, rules on a dispute, votes, or co-signs. Station code from
-before 15 October 2026 cannot send that copy. With an older station, members
+confirms a payment, raises, answers, or rules on a dispute, appeals, votes, or
+co-signs. Station code from before 15 October 2026 cannot send that copy. With an older station, members
 see "This couldn’t be checked" and cannot do those things from the phone.
 
 **Check the certificates before you update older code.** Station code from
@@ -149,12 +150,31 @@ skips the retirement and treats the key as enrolled.
 `[network] listen` or `[mobile] listen` address. An older station started anyway
 when the phone port was taken.
 
+**See which version runs.** `station --version` and `rrn --version` name the
+release and the commit of the program on disk. `rrn status` names the version of
+the station that is running, and says when `rrn` is a different build:
+
+```text
+station version: 0.1.0 (5e05b3585fb3)
+```
+
+An older build prints no commit, and `rrn status` says `not reported` for the
+version of an older station that is running.
+
+**Do not go back to an older build.** A build that meets a database written by a
+newer one stops with `this database was written by a newer build`. It does not
+catch every change, and older builds check nothing.
+
+**An old `rrn wallet` stops working.** One built before mid-October 2026 is
+refused as `unsupported envelope version`. Its member rebuilds it.
+
 **A Linux station set up another way keeps working as it is.** If it runs under
 another account, or with a service file you wrote in `/etc/systemd/system`,
 keep all of that: your file takes the place of the one the script installs.
 Wherever these pages say `railroad` or `/var/lib/railroad`, use your own
 account and its home. Moving such a station to the new layout is not covered
-here.
+here. Do not enable the nightly backup timer on one: it backs up the `railroad`
+account only. [Back up by hand](backups-and-key-recovery.md#without-the-nightly-backup).
 
 To update the station:
 
@@ -173,6 +193,11 @@ To update the station:
    sudo deploy/linux/install.sh
    systemctl status rrn-station    # should say "active (running)"
    ```
+
+   If you set the station up before the nightly backup existed, install `rsync`,
+   run `sudo systemctl enable --now rrn-backup.timer`, and [name a second
+   place](backups-and-key-recovery.md#name-a-second-place). The layout above
+   only.
 
    If you run the station by hand, stop it first and start it again after. On
    macOS, stop it, copy the programs as in [the build
@@ -301,6 +326,30 @@ suits them. See the
 [configuration reference](../reference/configuration.md); the runbook covers
 the rest.
 
+### Longer settlement windows
+
+A payment waits 24 hours in Tier 1 and 48 in Tier 2 before it settles. A
+community with unreliable power, or members who are rarely in range, can agree to
+give everyone longer. **The community decides first:** by a statute where one can
+be voted, and otherwise by the founders together before members start trading.
+Tell members the new times. Only then change them, in seconds, and restart the
+station:
+
+```toml
+[settlement]
+tier1_window_seconds = 259200   # 3 days instead of 24 hours
+tier2_window_seconds = 432000   # 5 days instead of 48 hours
+```
+
+`config.toml` already has a `[settlement]` section. Change the two numbers in it.
+A second section stops the station from starting.
+
+- Never set a window shorter than the default.
+- Keep the Tier 1 window no longer than the Tier 2 window.
+- The station checks neither rule.
+- A change also reaches payments that are already waiting. That helps whoever may
+  contest, and makes whoever is paid wait longer.
+
 ## 4. Run
 
 ```sh
@@ -329,6 +378,23 @@ files that the station cannot open, so give the directory back to the user the
 station runs as: `sudo chown -R <user> <data-dir>` (on Linux, `railroad`). The
 directory must be on a disk that supports file locks.
 
+### The station must not sleep
+
+While the machine sleeps, members cannot reach it, the nightly backup does not
+run, and the time to contest a payment still runs on. A laptop sleeps when its
+lid is shut unless you tell it not to. On Linux with systemd:
+
+```sh
+sudo systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target
+sudo mkdir -p /etc/systemd/logind.conf.d
+printf '[Login]\nHandleLidSwitch=ignore\nHandleLidSwitchExternalPower=ignore\n' |
+  sudo tee /etc/systemd/logind.conf.d/lid.conf
+sudo reboot
+```
+
+On macOS, run `sudo pmset -a sleep 0` and leave the lid open: a MacBook with its
+lid shut sleeps all the same.
+
 ### Surviving reboots
 
 `station run` also reads the passphrase from a file named by
@@ -345,9 +411,12 @@ station shell (`exit`), then store the passphrase and start the service:
 ```sh
 sudo sh -c 'umask 077; systemd-ask-password "Station passphrase:" > /etc/railroad/passphrase'
 sudo chown railroad /etc/railroad/passphrase
-sudo systemctl enable --now rrn-station
+sudo systemctl enable --now rrn-station rrn-backup.timer
 systemctl status rrn-station      # should say "active (running)"
 ```
+
+The timer backs the station up every night. [Name a second place for its
+copies](backups-and-key-recovery.md#name-a-second-place) now.
 
 If it does not, `sudo journalctl -u rrn-station -n 20` says why. After you fix
 it:
@@ -391,7 +460,7 @@ later if they go on confirming or voting, because those count too. A receipt
 carried back by radio gives no time. Until then they can still confirm,
 dispute, answer, judge, appeal, vote, co-sign, end a contract, take back a yes,
 return a certificate and send a certificate-backed payment. A new payment, a
-listing, a vouch and a question about a listing wait. The [members'
+listing, a vouch, a new proposal and a question about a listing wait. The [members'
 list](../members/index.md#a-daily-limit-on-what-you-send) says more.
 
 1. Ask what the phone or wallet has been doing. The usual cause is a fault that

@@ -35,7 +35,7 @@ laptop](../members/using-a-computer.md#disputes-from-a-laptop).
 
 If the station is restored from a backup made before the dispute, the dispute
 is lost and the payment can settle, so tell members to [check after a
-restore](../operators/backups-and-key-recovery.md#backups).
+restore](../operators/backups-and-key-recovery.md#restore).
 
 ## Who sees a dispute
 

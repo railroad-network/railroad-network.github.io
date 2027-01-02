@@ -227,8 +227,9 @@ payment back with the other person if it settles.
 The command-line wallet keeps what has no receipt yet, and delivers it when the
 station comes back. A station restored from a backup has lost what it received
 after that backup, disputes included, and a record you already have a receipt
-for is not sent again. Check your payments after a restore, and raise a lost
+for is not sent again. A restored station takes nothing from members until its
+operator has checked who can act. Check your payments after a restore, and raise a lost
 dispute again while its window is open (see
-[Backups](../operators/backups-and-key-recovery.md#backups)). How a community
+[Backups](../operators/backups-and-key-recovery.md#restore)). How a community
 rehearses all this is
 [Running an outage drill](../organizers/outage-drill.md).

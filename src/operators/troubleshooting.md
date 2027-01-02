@@ -6,7 +6,7 @@ station's console:
 
 ```sh
 rrn whoami      # the station is up and this is its address
-rrn status      # connectivity: role, peers, the phone listener, pending queues, the sidecar
+rrn status      # version, role, peers, the phone listener, queues, the sidecar, the last backup
 rrn history     # the log; the last entries tell you what actually landed
 ```
 
@@ -15,7 +15,9 @@ the phone port listens on (`0.0.0.0` means every interface), how many delivery
 receipts are waiting for a courier, and
 the radio sidecar's state: `disabled`, `running` with its version, `degraded`
 with a reason, or `restarting`. When a radio adapter is configured, it also
-shows a `radio adapter` line.
+shows a `radio adapter` line. It also names the [version that
+runs](run-a-station.md#update-the-station) and the [last nightly
+backup](backups-and-key-recovery.md#look-every-week).
 
 ## If the station broke in the night
 
@@ -56,6 +58,10 @@ rrn history --limit 5
 `Connection refused` means that no station is running for that user and data
 directory.
 
+`station status` says `restore review:  PENDING` when the station was restored
+and holds members out. Finish [the
+review](backups-and-key-recovery.md#after-a-restore).
+
 **4. Check the disk and the clock**, with `df -h ~/.railroad/station` and
 `date`. `rrn status` shows nothing wrong when the disk is full or the clock is
 out.
@@ -88,6 +94,7 @@ directory, so the copy would not be encrypted.
 | `bind unix socket`, then `No space left on device` | The disk is full. | [A full disk](#a-full-disk). |
 | `the log does not verify` | The history on disk is damaged or was changed. | [A damaged ledger](#a-damaged-ledger). |
 | `database disk image is malformed` or `file is not a database` | The database file is damaged. | [A damaged ledger](#a-damaged-ledger). |
+| `this database was written by a newer build (schema version …)` | You started an older build than the one that last ran. | Run the build that wrote it, or a later one. |
 
 ### A damaged ledger
 
@@ -112,16 +119,42 @@ There is no repair command. Ignore `or a replica` in that message: use a backup.
    ```
 
    On Linux, put the archive where `railroad` can read it first, as [the
-   restore steps](backups-and-key-recovery.md#backups) show. With the encrypted
+   restore steps](backups-and-key-recovery.md#restore) show. With the encrypted
    profile, do not restore over the data directory: follow
    [its own steps](encrypted-at-rest.md#backups-under-this-profile).
-4. **Do not start the station yet.** Follow [After a
-   restore](backups-and-key-recovery.md#after-a-restore), which starts it with
-   members shut out.
+4. Start the station and follow [After a
+   restore](backups-and-key-recovery.md#after-a-restore). It holds members out
+   until you confirm who can act.
 
 The check at start does not notice records missing from the **end** of the
 history. The station starts as usual. If members say that recent payments are
 gone, compare with their receipts before you restore anything.
+
+### Members are refused after a restore
+
+Laptop members see `station returned HTTP 503: station unavailable`, phones say
+the station is busy, and `rrn paper ingest` says the station `was restored from a
+backup`. This is on purpose. [Review who can
+act](backups-and-key-recovery.md#after-a-restore), then confirm.
+
+### The nightly backup is overdue
+
+`rrn status` marks the last backup `OVERDUE`, or says `none recorded`. Read why,
+from your own shell:
+
+```sh
+sudo journalctl -u rrn-backup -n 20
+```
+
+| The log says | What to do |
+| --- | --- |
+| `is not a folder on another drive, so nothing was copied` | Mount the drive, or [name a second place](backups-and-key-recovery.md#name-a-second-place) on another one. |
+| An error from `ssh` or `rsync` | Check that the other machine is on, has `rsync`, and still accepts the key. |
+| `set RRN_BACKUP_COPY_TO` | The backup worked and stayed on this machine. Name a second place. |
+| `open wallet (wrong passphrase, …)` or `passphrase file` | [Store the passphrase](run-a-station.md#surviving-reboots) again. |
+
+Then run it now with `sudo systemctl restart rrn-backup`. With the encrypted
+profile it fails while the volume is locked.
 
 ### A full disk
 
@@ -213,14 +246,14 @@ See [Pair phones and wallets](pair-phones-and-wallets.md).
 
 ## Signing on the phone
 
-Before a member confirms a payment, rules as a juror, casts a ballot on an
-appeal or escalation, votes, or co-signs, the app fetches the record's signed
-copy from the station and checks it on the phone. It signs nothing it could
+Before a member confirms a payment, raises or answers a dispute, opens an appeal
+or escalation, rules as a juror, casts a ballot, votes, or co-signs, the app
+fetches the record's signed copy from the station and checks it on the phone. It signs nothing it could
 not check.
 
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
-| The phone shows "This couldn’t be checked" and no button to confirm, rule, vote, or co-sign | The station is too old to send signed copies. Station code from before 15 October 2026 cannot. | [Update the station](run-a-station.md#update-the-station). The member reopens the screen afterwards. |
+| The phone shows "This couldn’t be checked" and no button to confirm, dispute, rule, vote, or co-sign | The station is too old to send signed copies. Station code from before 15 October 2026 cannot. | [Update the station](run-a-station.md#update-the-station). The member reopens the screen afterwards. |
 | | The phone lost the station while checking. | Reconnect, then reopen the screen. |
 | | It persists on an updated station that the phone reaches. The station did not send a signed copy that matches the record it listed. | Report it privately under the [security policy](../project/security.md#reporting-a-vulnerability). |
 
@@ -245,7 +278,7 @@ link, ask the member for the code and text under it.
 | A record is refused as too long | A field or the whole record is over its size limit. | Shorten it. The limits are in [Configuration](../reference/configuration.md#fixed-size-limits). |
 | A payment is refused with a debt-floor message | It would take the payer below the floor, counting what they have already signed. | Wait for something to settle, or the payer sells something. The floor is a community setting, not a personal one. |
 | A payment of 50 Commons or more is refused | Tier 3 is not served. Refused, never shrunk. | Split it into smaller payments over time. |
-| A confirmed payment sits as pending for a day or two | The settlement window. Normal. | Nothing. Tier 1 settles after 24 hours, Tier 2 after 48. |
+| A confirmed payment sits as pending for a day or two | The settlement window. Normal. | Nothing. Tier 1 settles after 24 hours, Tier 2 after 48, or after the [longer times](run-a-station.md#longer-settlement-windows) your community set. |
 | A payment never settles | Someone contested it. | `rrn dispute list`. Every path resolves or lapses on its own, within 21 days. |
 | A vouch has not made anyone established | Their own standing is not 2.0 yet, the vouch is waiting for its giver, or it was given before both had joined. | `station enroll --list` shows who is established. In the app the giver sees each vouch's state under **Vouches I've made**; `rrn wallet vouch` says it only as the vouch is given. See [Vouch early](../members/vouching-and-standing.md#vouch-early). |
 | A buyer cannot set up a contract for a regular service | The seller's yes is more than seven days old, or was taken back. | The buyer asks again. |

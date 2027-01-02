@@ -194,7 +194,8 @@ ended if you enroll the person again, or if a jury later overturns the case.
 
 **Write down each key you unpair or end, with the date, somewhere off the
 station.** [A restore brings them
-back](backups-and-key-recovery.md#after-a-restore).
+back](backups-and-key-recovery.md#after-a-restore), and on a new machine the
+station cannot tell you which they were.
 
 **After ending an enrollment, tell people.** Members should stop paying the old
 address, and the other side of each of its contracts can [leave at

@@ -674,9 +674,9 @@ explains the case itself.
   vote, dispute, vouch, and the equivocation-case commands. Listings, inquiries,
   contracts and co-signing a proposal are in the app, or in the operator's
   console commands for the station's own wallet. It cannot sign a founding
-  Charter either, and members [cannot start a
-  proposal](../organizers/how-decisions-get-made.md#who-can-start-a-proposal-today)
-  from any tool.
+  Charter either, or [start a
+  proposal](../organizers/how-decisions-get-made.md#who-can-start-a-proposal).
+  The app can do both.
 - **One device per key** is the safe way to use it, as above.
 
 The wallet is specified by

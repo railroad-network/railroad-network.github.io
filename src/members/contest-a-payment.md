@@ -14,7 +14,9 @@ it. This page is the member's side. The full rules are under
 ## When you can
 
 Only while the payment is **confirmed but not yet settled**: inside the
-24-hour window for a Tier 1 payment or the 48-hour window for Tier 2. After
+24-hour window for a Tier 1 payment or the 48-hour window for Tier 2, or inside
+the [longer times](../organizers/how-decisions-get-made.md#longer-settlement-windows)
+your community agreed on. After
 settlement the payment is final, and the only remedy is a new payment the
 other way, agreed between you.
 
@@ -33,7 +35,13 @@ while you are offline, and your 24 or 48 hours run all the same.
 In the app, open the payment from your transaction history and tap **Something
 wrong? Raise a dispute**. Write a short reason, then tap **Raise dispute**. A
 reason or a response holds at most 2,048 bytes, and the app says when yours is
-too long. From the command-line wallet it is
+too long.
+
+The app offers this only once it has checked the payment's signed copy, and shows
+you what that copy says before you send. If it cannot check it, there is no
+button. Your station may be unreachable or too old: ask your operator.
+
+From the command-line wallet it is
 `rrn wallet dispute raise <tx-id> "<what went wrong>"`, then
 `rrn wallet submit`: until you submit, the payment is not contested. Only the
 command line lets you attach the fingerprint of evidence held somewhere else,

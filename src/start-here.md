@@ -36,13 +36,12 @@ makes you an **established member**: someone who can vote and sit on a jury.
 [More](members/vouching-and-standing.md).
 
 **Settlement windows.** A payment does not move balances the moment it is
-confirmed. It waits a day or two, during which either side can contest it.
+confirmed. It waits a day or two, or longer if the community agreed
+on that, during which either side can contest it.
 Then it settles. [More](members/pay-and-get-paid.md).
 
 **The Charter and the log.** The founders sign a charter. Every rule since is
-a proposal, co-signed and voted on, recorded in the same history as payments
-(today [only the station can start
-one](organizers/how-decisions-get-made.md#who-can-start-a-proposal-today)).
+a proposal, co-signed and voted on, recorded in the same history as payments.
 Disputes go to a jury of three drawn by lot. [More](organizers/how-decisions-get-made.md).
 
 **Offline is normal mode, running late.** The station is the only thing that

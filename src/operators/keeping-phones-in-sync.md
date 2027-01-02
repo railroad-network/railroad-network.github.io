@@ -172,6 +172,10 @@ background problem at all: check pairing and Wi-Fi in
 
 ## After you restore the station
 
+A restored station refuses phones until the operator has [reviewed who can
+act](backups-and-key-recovery.md#after-a-restore). Meanwhile a phone sees a busy
+station, keeps its pairing, and tries again.
+
 A station restored from an older backup has a shorter log than some phones have
 already read. The app notices this and reads from the end of the restored
 log. It can take one extra wake. Anything the

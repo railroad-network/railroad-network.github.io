@@ -96,8 +96,8 @@ for `losetup` there. In the station shell (`sudo -iu railroad`), run
 
 Every holder needs the app on a phone: the command-line wallet cannot hold a
 piece. No version of the app is published yet, so until one is, you cannot turn
-this on. When you can, stop the Linux service first (`sudo systemctl stop
-rrn-station`). You need each key holder's `rrn1…` address. Holders read it from
+this on. When you can, stop the Linux service and the nightly backup first
+(`sudo systemctl stop rrn-station rrn-backup.timer rrn-backup.service`). You need each key holder's `rrn1…` address. Holders read it from
 their own app under Settings → Your address. Three of five is the usual shape, for the
 same reasons as station key recovery: no single holder or pair can act alone,
 and losing one or two does not sink you. Every holder must be present, with
@@ -116,6 +116,12 @@ Put the backup on a [mounted USB stick](run-a-station.md#1-build-the-software):
 a copy on this disk would open with the passphrase stored beside it.
 `encrypt-in-place` asks for a **new** passphrase, different from the old one.
 Write it down. Backups made before the switch still open only with the old one.
+A restore of one brings the old passphrase back. Once your first backup after the
+switch has restored in a rehearsal, destroy the old ones: this one,
+`/var/lib/railroad/backups`, and the nightly copies at the second place.
+
+`encrypt-in-place` is refused while a [restore waits to be
+reviewed](backups-and-key-recovery.md#after-a-restore).
 
 The command provisions the container, moves the wallet and ledger inside,
 splits the volume key three-of-five, prints **one QR code per holder** and the
@@ -221,6 +227,16 @@ stay on this disk. The runbook's [encrypted
 profile](https://github.com/railroad-network/station/blob/main/docs/community-setup.md#44-seizure-resistance--the-encrypted-profile-optional-linux)
 section says how to move it inside the volume, or to type it after each unlock.
 
+The [nightly backup](backups-and-key-recovery.md#the-nightly-backup-on-linux)
+needs the same change, with `sudo systemctl edit rrn-backup`. Its local copies
+cannot go on the root filesystem, and should not share the volume with the
+ledger: add a line `RRN_BACKUP_DIR=/mnt/stick/backups` to
+`/etc/railroad/backup.conf`, naming a separate drive. `RRN_BACKUP_COPY_TO` must
+then name a different drive or another machine, or be removed. Then run
+`sudo systemctl start rrn-backup.timer`. The backup fails while the volume is
+locked. The SSH key for a second machine stays outside the volume, so whoever
+takes the station can read or delete the copies in that account.
+
 ## Rotating holders
 
 When a relationship changes, re-split the key to a new set. The volume must be
@@ -240,9 +256,13 @@ To lock former holders out completely, rotate onto a **new** container. The
 migration command refuses to run on a station that is already encrypted, so a
 rotation is a fresh migration:
 
+Stop the station first, with `sudo systemctl stop rrn-station rrn-backup.timer`
+from your own shell, so that nothing arrives after the backup. Then:
+
 ```sh
 station unlock && station backup --out /mnt/stick/rotate.rrnbak     # while still unlocked
 station restore /mnt/stick/rotate.rrnbak --data-dir /path/to/fresh  # a fresh, plaintext dir
+station --data-dir /path/to/fresh restore-review --confirm          # nothing changed since the backup
 station --data-dir /path/to/fresh encrypt-in-place \
     --holder … --holder … --threshold 3                  # new holders, new key
 cp <old-boot-dir>/config.toml /path/to/fresh/            # backups omit the boot config
@@ -268,9 +288,13 @@ filesystem, but it does not detect another partition of the same card or disk
 has a device number of its own.
 
 Recovering an encrypted station onto new hardware is a manual sequence:
-`station restore <archive>` to get the ledger and wallet back, then
-`station encrypt-in-place` to provision a new container and re-arm the volume
-key to your holders, then the unlock ceremony.
+
+1. `station restore <archive>` to get the ledger and wallet back.
+2. [Review who can act](backups-and-key-recovery.md#after-a-restore), with the
+   station started, and confirm. Then stop the station.
+3. `station encrypt-in-place` to provision a new container and split its key to
+   your holders.
+4. The unlock ceremony.
 
 ## The drills
 

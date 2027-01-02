@@ -25,8 +25,8 @@ are established, and the founders you choose now govern again then. See
 [Bootstrap grace](how-decisions-get-made.md#bootstrap-grace).
 
 **Choose five.** Give each one their own phone with the app. Only the app can
-sign the Charter for a member, and only the app can co-sign a proposal: the
-[command-line wallet](../members/using-a-computer.md) does neither.
+sign the Charter for a member, and only the app can start or co-sign a proposal:
+the [command-line wallet](../members/using-a-computer.md) does none of these.
 
 **A founder's key that nobody can rebuild keeps its seat.** A phone can be lost
 and the key still [recovered](../members/keep-your-keys-safe.md). If it cannot,
@@ -47,10 +47,10 @@ of it, so ask founders to open the app every few days.
 
 The table is for a young community, where only the founders can vote yet. A
 proposal needs three co-signers, or two where only three can vote, and its
-author cannot be one of them. Someone also has to be able to start it. If you
-[name the station as a founder](#name-the-station-or-not) for that, it is one
-more name in this table: five people and the station still work with two keys
-lost.
+author cannot be one of them. A station you [name as a
+founder](#name-the-station-or-not) is one more name in this table: five people
+and the station still work with two keys lost, if the operator co-signs at the
+station.
 
 **Choose founders who will be paid most weeks, not only pay.** A founder's
 vouch counts only once their own standing reaches 2.0. Until a founder gets
@@ -97,9 +97,8 @@ The Charter has three kinds of content:
 
 Keep it short. A Charter is hard to change on purpose: amendments chain to the
 version they replace, need a higher bar than ordinary rules, and are frozen
-entirely during an emergency. And today [no tool can propose
-one](how-decisions-get-made.md#who-can-start-a-proposal-today), so found with a
-Charter you can live with. Put durable values here and leave details to
+entirely during an emergency. And today no tool writes an amendment, and the app
+lets nobody co-sign or vote on one, so found with a Charter you can live with. Put durable values here and leave details to
 statutes.
 
 ## Run the signing ceremony
@@ -129,50 +128,56 @@ different charter while a founder is reading, the app says "The charter
 changed while you were reading it" and keeps the sign button off until the
 founder taps **Read the new version**.
 
-### A founding cannot be started twice
+### Begin again before it is adopted
 
-Once `charter-begin` has run, the station refuses a second one, even if nobody
-has signed. A typo or a wrong founder address stays, and if too few founders
-sign, this founding cannot finish. So:
+The Charter is adopted when it publishes. Until then you can drop it and begin
+again, for a typo, a wrong founder address, or a founder who declines.
 
 1. Agree the id, the principles and the rights beforehand, and check every
    founder's address with its owner, character by character.
-2. Pair the founders' phones.
-3. **Just before `charter-begin`, take a backup** at the station:
+2. Begin the ceremony. Read the Charter aloud before anyone signs. **If anyone
+   finds a mistake, everyone stops signing:** it publishes once three quarters
+   have signed, and then it cannot be replaced.
+3. To begin again, the operator runs the whole `charter-begin` command with the
+   corrected values and `--replace`:
 
    ```sh
-   station backup --out before-charter.rrnbak
+   rrn governance charter-begin --replace \
+     --community-id maple-street-commons \
+     --principle "Mutual aid before profit" \
+     --right "Any member may contest a transaction" \
+     --founder <rrn1-address> --founder <rrn1-address>   # and the rest
    ```
 
-4. Begin the ceremony. Read the Charter aloud before anyone signs. It must say
-   exactly what was agreed. **If anyone finds a mistake, everyone stops
-   signing.** One founder refusing is not enough: the Charter publishes once
-   three quarters have signed.
-5. If something is wrong, have the operator stop the station, put the backup
-   back, start the station and begin again. On Linux, stop it with `sudo
-   systemctl stop rrn-station`, and after the restore start it with `sudo
-   systemctl start rrn-station` instead of `station run`:
+   It drops the pending Charter, says who had signed it, and begins a new one.
+4. No signature carries over, except that a station named as a founder signs the
+   new one at once. Tell every other founder to close the app's Charter screen,
+   open it again, read the text, and sign. If the app says "The charter changed
+   while you were reading it", they tap **Read the new version**. The app does
+   not show when a text was written, so a founder whose words did not change sees
+   the same page and is asked to sign again.
 
-   ```sh
-   station restore before-charter.rrnbak --force
-   station run
-   ```
-
-   Everything recorded after the backup is gone, so do this before the
-   community starts trading.
+`rrn governance charter-status` shows who has signed. Once the Charter is
+adopted, `--replace` is refused: a Charter changes only by amendment.
 
 ### Name the station or not
 
-Today only the station can [start a
-proposal](how-decisions-get-made.md#who-can-start-a-proposal-today), and only if
-the Charter names it as a founder. To allow that, add the station's own address
-(`rrn whoami`) as one more `--founder` when you begin the ceremony.
+Members [start proposals](how-decisions-get-made.md#who-can-start-a-proposal) in
+the app, so the station does not need to be a founder for that. To name it
+anyway, add its own address (`rrn whoami`) as one more `--founder`.
 
-Know what you give away. While the community is in bootstrap grace the station,
-which is to say whoever runs it, holds a founder's seat: it writes the
-proposals, it counts toward the quorum, it votes, and it can be called to judge
-a dispute. Once three members are established it has none of this, and then
-nobody can start a proposal.
+What it gives, while the community is in bootstrap grace:
+
+- The station signs the Charter at once.
+- It is one more founder, so one more key that can be lost before proposals
+  stall. The station's key has backups and [key
+  recovery](../operators/backups-and-key-recovery.md#key-recovery).
+- The operator can start, co-sign, and vote on proposals at the station.
+
+What it costs: whoever runs the station holds a founder's seat. The seat counts
+toward the quorum whether or not they vote, and they can be called to judge a
+dispute. Its vouches never count. Once three members are established it has none
+of this, and it gets it back whenever grace comes back.
 
 The exact commands are in the operator's runbook under
 [Found the community](https://github.com/railroad-network/station/blob/main/docs/community-setup.md#part-3--found-the-community).
@@ -186,9 +191,8 @@ The exact commands are in the operator's runbook under
   be a real, separate person: a key the operator later [ends as a
   fake](how-decisions-get-made.md#ending-a-key-as-a-fake) costs everyone who
   vouched for it. Vouches plus trade are what lift people to
-  established, which is what ends bootstrap grace. The end of grace also ends
-  the station's ability to [start a
-  proposal](how-decisions-get-made.md#who-can-start-a-proposal-today).
+  established, which is what ends bootstrap grace. From then on the established
+  members are the voters, and any of them can start a proposal.
 - **Expect nobody to be established for at least seven weeks.** Then several
   can become established at once, when a member who vouched for them reaches
   2.0. The station's list of who is established shows them only from then.

@@ -22,9 +22,9 @@ Here is what the app lets you do today, in the order you will meet it:
 8. **Contest a payment** that went wrong, respond when someone contests yours,
    and judge or vote when you are asked. [Contest a
    payment](contest-a-payment.md).
-9. **Take part in governance**: read the Charter, co-sign and vote on
-   proposals. Members [cannot start a proposal
-   today](../organizers/how-decisions-get-made.md#who-can-start-a-proposal-today).
+9. **Take part in governance**: read the Charter and, once you can vote,
+   [start a proposal](../organizers/how-decisions-get-made.md#who-can-start-a-proposal),
+   co-sign, and vote.
    See the organizers' section for how it works: [How decisions get
    made](../organizers/how-decisions-get-made.md).
 10. **Use a laptop instead of a phone** if you have no Android phone, with the
@@ -47,7 +47,8 @@ and works it back. There is a floor (20 Commons in debt by default) below which
 the software will not let you sign, so nobody can dig a hole the community
 cannot absorb.
 
-**Payments take a day or two to become final.** Confirming a payment starts a
+**Payments take a day or two to become final,** or longer if your community
+agreed on that. Confirming a payment starts a
 clock. While it runs, either side can contest. When it stops, balances move.
 This is on purpose: it is how the community catches mistakes and fraud without
 a central authority. Do not expect instant finality, and do not worry when a
@@ -66,6 +67,7 @@ When your share is used up, these **wait** until some of it has come back:
 - asking for a certificate
 - a vouch
 - publishing, changing or closing a listing
+- starting a proposal
 - asking about a listing, and messages about it
 
 These are **still taken**:

@@ -45,7 +45,9 @@ what surprised it.
 
 If you shorten the settlement window for the drill so settlements land the
 same afternoon, do it in the station's configuration beforehand and put it
-back afterwards; see [Configuration](../reference/configuration.md).
+back afterwards; see [Configuration](../reference/configuration.md). A shorter
+window also reaches payments that are already waiting and cuts their time to
+contest, so do this only while no real payment is waiting.
 
 ## Roles
 
