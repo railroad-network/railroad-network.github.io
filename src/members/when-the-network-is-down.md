@@ -244,24 +244,31 @@ confirms, or later if your community agreed longer times.
 
 Then do this:
 
-1. **On a laptop, sync before you sign anything.** Run `rrn wallet submit` if
+1. **If you joined or paired after the backup, pair again first.** Nothing below
+   works until you have.
+2. **On a laptop, sync before you sign anything.** Run `rrn wallet submit` if
    anything still waits, then `rrn wallet sync`. Without the sync the station
    refuses your next payment (`nonce-gap`), and your wallet then may not let you
-   pay that person again until the refused payment expires, usually a day. A
-   payment that was already waiting can be refused the same way. If it is, sync
-   again and do what the wallet says.
-2. **Check your History.** What you did after the backup has to be done again.
-   If you joined or paired after it, pair again. Before you pay again, agree with
-   the other person. The wallet does not send again what it already has a receipt
-   for.
-3. **Do not spend or accept a certificate issued after the backup.** The station
+   pay that person again until the refused payment expires: usually a day, or two
+   weeks if you signed it with `--carrier slow`. A payment that was already
+   waiting can be refused the same way. If it is, sync again and do what the
+   wallet says.
+3. **Check your History.** What you did after the backup may have to be done
+   again. Before you pay anyone again, agree with them. The wallet does not send
+   again what it already has a receipt for.
+4. **If you paid with a voucher, do not pay again yet.** The person you paid can
+   still deliver that payment: they run `rrn wallet confirm --from` with the
+   voucher, then `rrn wallet submit`. Pay again only if the station refuses it,
+   or if they have only a phone, which cannot do this. Otherwise you can pay
+   twice.
+5. **Do not spend or accept a certificate issued after the backup.** The station
    no longer knows it and refuses the payment (`cert-unknown`), although the
-   certificate still looks genuine and your wallet still lists it. Ask for a new
-   one. If you hold a voucher from such a certificate, agree another payment with
-   the buyer.
-4. **If you contested a payment after the backup, contest it again** while the
+   certificate still looks genuine and your wallet still lists it. The wallet
+   does not show when a certificate was issued, so if you are not sure, ask for a
+   new one.
+6. **If you contested a payment after the backup, contest it again** while the
    new time runs. The dispute is gone, and the payment it froze is waiting.
-5. **If you ended a regular service after the backup, it is running again.** End
+7. **If you ended a regular service after the backup, it is running again.** End
    it again, best within that day, before anything is taken. You are still
    charged for every period up to the new ending, the ones after your first
    ending included. Ask the provider to pay those back with an ordinary payment.
