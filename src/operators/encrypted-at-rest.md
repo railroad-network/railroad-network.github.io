@@ -165,9 +165,8 @@ unlocked, with `station vmk status`.
 **Then destroy the old media.** The migration securely erases the plaintext
 files it moved, but secure erase is unreliable on SD cards and other flash: old
 blocks can survive wear levelling. For a real threat model, physically destroy
-the card the station ran on before the migration and start the encrypted
-station on a fresh one. Copy the data directory to the new card only while the
-volume is locked, as it is after `sudo reboot`, and to the same path.
+the card the station ran on before the migration, but only after you have
+[moved the station to a new card](#move-to-a-new-card).
 
 ## Every boot from now on: the unlock ceremony
 
@@ -262,7 +261,7 @@ Stop the station first, with `sudo systemctl stop rrn-station rrn-backup.timer`
 from your own shell, so that nothing arrives after the backup. Then:
 
 ```sh
-station status      # if LOCKED, run station unlock. If a restore review is PENDING, finish it first
+station status      # if LOCKED, run station unlock, then this again. If a restore review is PENDING, finish it first
 station backup --out /mnt/stick/rotate.rrnbak
 station restore /mnt/stick/rotate.rrnbak --data-dir /path/to/fresh  # a fresh, plaintext dir
 station --data-dir /path/to/fresh restore-review --confirm          # nothing changed since the backup
@@ -285,8 +284,11 @@ mv /path/to/fresh <old-boot-dir>
 
 Run [the unlock ceremony](#every-boot-from-now-on-the-unlock-ceremony) with the
 **new** holders, but do not start the service yet. Finish as [after any new
-container](#after-a-new-container). Then physically destroy the old media: the
-restore step wrote the plaintext ledger onto it.
+container](#after-a-new-container).
+
+The restore step wrote the plaintext ledger onto this disk. **Do not destroy the
+disk while the station is on it.** [Move the station to a new
+card](#move-to-a-new-card) first.
 
 ## After a new container
 
@@ -300,6 +302,22 @@ A rotation or a recovery leaves three things to set up again:
    Then run `sudo systemctl enable --now rrn-backup.timer`.
 3. Run `station recovery setup` again. A backup does not hold the station's
    key-recovery package.
+
+## Move to a new card
+
+Do this to be rid of a disk that once held the ledger unencrypted.
+
+1. Install the software on the new card, and do everything under [Before you turn
+   it on](#before-you-turn-it-on) except the backup.
+2. On the old card, lock the volume with `sudo reboot`.
+3. Copy the data directory to the same path on the new card with `sudo cp -a`.
+   Copy it only while the volume is locked.
+4. On the new card, give the copy to the station's account: `sudo chown -R
+   railroad <data-dir>`.
+5. Run [the unlock ceremony](#every-boot-from-now-on-the-unlock-ceremony) there.
+   Then do steps 1 and 2 of [After a new container](#after-a-new-container), and
+   check that the station starts.
+6. Only then physically destroy the old disk.
 
 ## Backups under this profile
 
