@@ -136,6 +136,11 @@ finds or photographs it can read who paid whom, how much and the memo.
   time runs even while you are offline. When it runs out, the payment settles.
 - **If you lose your wallet, ask the seller before you pay again.** A new or
   restored wallet may not know about the voucher, so you could pay twice.
+- **The seller can say no instead,** with the command-line wallet. Their no
+  reaches the station only after your payment does, and that part of your
+  certificate stays used. Deliver your payment too, and do not pay another way
+  until `rrn wallet sync` says that they said no. See [Say no to a
+  payment](using-a-computer.md#say-no-to-a-payment).
 
 If you are the seller, confirm from the voucher right away. Your confirmation
 has to reach the station, directly or by courier, within 21 days of the day the
@@ -148,8 +153,8 @@ the station says so.
 the laptop can spend a certificate, and [two copies of one
 wallet](using-a-computer.md#use-one-copy-of-your-wallet) can pay one bill twice.
 
-The phone app can do none of this. It cannot make a voucher or confirm from
-one. A seller who has only a phone is paid only when the buyer delivers the
+The phone app can do none of this. It cannot make a voucher, confirm from one,
+or say no to one. A seller who has only a phone is paid only when the buyer delivers the
 payment.
 
 ## When the station refuses a payment

@@ -491,7 +491,7 @@ A member who sends over the network is told when to send again. The time moves
 later if they go on confirming or voting, because those count too. A receipt
 carried back by radio gives no time. Until then they can still confirm,
 dispute, answer, judge, appeal, vote, co-sign, end a contract, take back a yes,
-return a certificate and send a certificate-backed payment. A new payment, a
+say no to a payment, take back a request, return a certificate and send a certificate-backed payment. A new payment, a
 listing, a vouch, a new proposal and a question about a listing wait. The [members'
 list](../members/index.md#a-daily-limit-on-what-you-send) says more.
 

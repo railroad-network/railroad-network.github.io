@@ -82,6 +82,7 @@ These are **still taken**:
 - saying yes or no to a buyer, taking a yes back, signing up to a regular
   service and ending a contract
 - co-signing and voting on proposals, and returning a certificate
+- saying no to a payment or a request, and taking a request back
 - signing an emergency, and asking or signing to end one
 
 **The app does not keep what was refused.** It says that you have sent your

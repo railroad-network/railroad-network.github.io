@@ -45,7 +45,8 @@ marked **Name saved on this phone**.
 
 A payment request reads as a request. The screen says "This is a request for
 you to pay", the confirm button reads **Pay** followed by the amount, and the
-other button reads **Decline**.
+other button reads **Decline**. That button sends nothing: [the app cannot say
+no yet](#saying-no).
 
 If the app cannot check the proposal, it shows "This couldn’t be checked" and
 no button to confirm. The warning asks you to have your operator update the
@@ -92,24 +93,46 @@ daily limit on what you send](index.md#a-daily-limit-on-what-you-send).
 Neither the app nor `rrn wallet` can cancel or withdraw a payment you have
 signed and sent.
 
-**Before the receiver confirms,** no money has moved. The payment runs out if
-nobody confirms it in time: **24 hours** after you signed it. Until then it
+**Before the receiver confirms,** no money has moved. The receiver can [say
+no](#saying-no) from a laptop. Otherwise the payment runs out if nobody
+confirms it in time: **24 hours** after you signed it. Until then it
 counts against your debt floor. Some payments from `rrn wallet` wait longer:
 one sent with `--carrier slow` waits 14 days, `--expires-in` sets its own time,
 and one backed by a [certificate](when-the-network-is-down.md) can be confirmed
-for up to 21 days from the day the certificate was issued, by default. `rrn
-wallet transactions` may go on listing a payment that ran out as `pending`.
+for up to 21 days from the day the certificate was issued, by default. A few
+minutes after it runs out, `rrn wallet transactions` shows it as `expired`.
 
 **Reject does not cancel it.** When the receiver taps **Reject**, or
 **Decline** on a payment request, nothing is sent. Their phone marks the
 payment **Cancelled**, but it is not, and you are not told. The station still
 holds it, and it can still be confirmed until it runs out. If the app is closed
 and opened again, it asks them about it again. If you paid by mistake, ask them
-not to confirm it.
+not to confirm it. The app cannot say no yet.
 
 **After the receiver confirms,** you can only [contest
 it](contest-a-payment.md), inside the settlement window. After that, only a new
 payment the other way puts it right.
+
+## Saying no
+
+When a payment or a request waits for you, you can say no instead of
+confirming it, **with the command-line wallet only**. The phone app cannot say
+no yet.
+
+```sh
+rrn wallet decline <tx-id>    # shows who pays whom, and asks
+rrn wallet submit             # nothing changes until your station has it
+```
+
+- Nothing is paid. With `rrn wallet`, the other side is told that you said no.
+  In the app they see only **Cancelled**.
+- It is final. They would have to send it again.
+- If they paid against a certificate, that part of their certificate stays used.
+
+A request for money that **you** made can be taken back before it is confirmed,
+with `rrn wallet take-back <tx-id>`. A payment cannot be taken back by the
+member who made it. [Using a computer](using-a-computer.md#say-no-to-a-payment)
+has the steps and the cases to watch.
 
 ## The settlement window
 
@@ -138,8 +161,7 @@ time to contest starts then. See
 Larger (Tier 2) payments ask more of the person confirming: they need enough
 standing to stake on it. If a dispute cancels a payment, of either tier, the
 person who confirmed it loses some standing, unless they raised the dispute.
-This is what makes confirming a real-world trade you did not actually receive a
-bad idea.
+This is what makes confirming a trade you do not go through with a bad idea.
 
 Payments at or above 50 Commons would need evidence the software cannot yet
 weigh, so for now they are refused outright. Split a large trade into smaller
@@ -164,8 +186,11 @@ paper. See [When the network is down](when-the-network-is-down.md).
 
 ## Good habits
 
-- **Confirm only what you actually received.** Confirming is the moment you
-  put your standing behind the claim that the trade happened.
+- **Being paid? Confirm before you hand anything over.** The payment is yours
+  only once your station has your confirmation: with `rrn wallet`, run `submit`
+  first. The app's “I received this” is about the payment.
+- **Confirm only a trade you mean to go through with.** Confirming is the moment
+  you put your standing behind it.
 - **Contest inside the window.** After settlement the payment is final; the
   only remedy is a new payment the other way.
 - **Link marketplace payments to the listing.** Paying for an agreed inquiry

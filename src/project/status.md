@@ -21,6 +21,8 @@ Railroad Network is built in phases, each meant to be useful on its own.
 - One community: one writer station and the phones and laptops that pair with
   it, plus an optional read-only replica for audit.
 - Payments with settlement windows and a debt floor. Tiers 1 and 2.
+- A receiver can say no to a payment, and a member can take back their own
+  request for money, from the command-line wallet.
 - Vouching, computed standing, established members, bootstrap grace.
 - A marketplace: listings, needs, inquiries, recurring contracts.
 - Charter founding ceremony, which can be begun again until the Charter is
@@ -83,10 +85,10 @@ Railroad Network is built in phases, each meant to be useful on its own.
   Voters have to read each one. See
   [Measures under an
   emergency](../organizers/emergencies.md#measures-under-an-emergency).
-- **A payment cannot be taken back.** Before the receiver confirms it, it can
-  only run out, and **Reject** only marks it on their phone. See
-  [You cannot take a payment
-  back](../members/pay-and-get-paid.md#you-cannot-take-a-payment-back).
+- **A payment cannot be taken back** by the member who made it. The receiver
+  can say no to it [with the command-line wallet
+  only](../members/pay-and-get-paid.md#saying-no). The app cannot say no yet:
+  **Reject** only marks it on their phone.
 - **The phone app cannot sign while the station is out of reach.** Sending,
   confirming, voting, and contesting from the app need the station reachable;
   the app says so and you retry later. The offline outbox, headroom

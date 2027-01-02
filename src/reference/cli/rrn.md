@@ -3035,6 +3035,8 @@ Commands:
   note          Write the payment note of a pending ordinary payment, for its receiver to confirm without the station
   voucher       Write again the voucher of a pending certificate payment, as `pay --voucher-out` does. Local only: no passphrase, no station
   confirm       Confirm a proposed payment addressed to you
+  decline       Say no to a payment or a payment request made to you (ADR-0057)
+  take-back     Take back a request for money you made, before it is confirmed (ADR-0057)
   vote          Cast a governance ballot
   dispute       Disputes: contest a payment, give your side, rule as a juror, appeal and vote (ADR-0014)
   vouch         Vouch for another member (online only — needs the station reachable)
@@ -3338,7 +3340,7 @@ Options:
           Path to the station's Unix socket
 
       --cert <CERT>
-          Spend against a held headroom certificate (id hex or prefix)
+          Spend against a held headroom certificate (id hex or prefix). If the receiver says no, that part of the certificate stays used
 
       --format <FORMAT>
           Output format
@@ -3495,6 +3497,87 @@ Options:
 
       --accept-debit
           Sign even though the proposal debits you (a payment request)
+
+      --color <COLOR>
+          Colorize text output. Off unless asked for
+
+          Possible values:
+          - never:  No escape codes, ever
+          - always: Colorize, whatever stdout is attached to
+          
+          [default: never]
+
+  -h, --help
+          Print help (see a summary with '-h')
+```
+
+#### `rrn wallet decline`
+
+```text
+Say no to a payment or a payment request made to you (ADR-0057).
+
+The wallet checks the proposal as `confirm` does, shows who pays whom, and asks before it signs. The other side is told that you said no and nothing is paid. It is final. The no is queued: send it with `submit`, or `export` and a courier.
+
+Usage: rrn wallet decline [OPTIONS] [TX_ID]
+
+Arguments:
+  [TX_ID]
+          The hex transaction id. Optional with `--from` when the file carries one payment; if given, it must match
+
+Options:
+      --from <FROM>
+          Read the proposal from a carried voucher or payment note instead of the station
+
+      --socket <SOCKET>
+          Path to the station's Unix socket
+
+      --format <FORMAT>
+          Output format
+
+          Possible values:
+          - text: Terse, human/grep-friendly lines
+          - json: One-line JSON for piping
+          
+          [default: text]
+
+      --color <COLOR>
+          Colorize text output. Off unless asked for
+
+          Possible values:
+          - never:  No escape codes, ever
+          - always: Colorize, whatever stdout is attached to
+          
+          [default: never]
+
+  -h, --help
+          Print help (see a summary with '-h')
+```
+
+#### `rrn wallet take-back`
+
+```text
+Take back a request for money you made, before it is confirmed (ADR-0057).
+
+Online only: the request is read from the station. A payment cannot be taken back; its receiver can say no to it, or it expires.
+
+Usage: rrn wallet take-back [OPTIONS] <TX_ID>
+
+Arguments:
+  <TX_ID>
+          The hex transaction id of your request
+
+Options:
+      --socket <SOCKET>
+          Path to the station's Unix socket
+
+      --format <FORMAT>
+          Output format
+
+          Possible values:
+          - text: Terse, human/grep-friendly lines
+          - json: One-line JSON for piping
+          
+          [default: text]
 
       --color <COLOR>
           Colorize text output. Off unless asked for
