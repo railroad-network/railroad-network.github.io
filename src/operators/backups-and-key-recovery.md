@@ -217,10 +217,9 @@ every key you unpair, retire or revoke, with the date.
 
 With the encrypted profile on new hardware, follow [its own
 steps](encrypted-at-rest.md#recover-onto-new-hardware) instead of steps 1 and 2.
-Steps 3 and 4 below still apply: shut the keys out before you confirm. Have
-your key holders with you before you confirm, because the waiting payments' time
-runs from then, while you are still setting the station up. Then tell every
-member, as below.
+Steps 3 and 4 below still apply: shut the keys out before you confirm. There you
+confirm last, so members' time to contest a payment starts once the station is
+set up. Then tell every member, as below.
 
 1. [Restore](#restore). Then read `config.toml`, which the restore puts back from
    the archive. If an address or a [settlement

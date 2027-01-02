@@ -30,6 +30,7 @@ means that it saw none, not that all is well.
 | `station clock … is behind the newest record` | See [A wrong clock](#a-wrong-clock). |
 | `only … MiB free on the volume holding …` | Less than 256 MiB is left. [Make room](#a-full-disk) now. |
 | `a write failed for lack of disk space at …` | Make room, then restart the station. The line stays until you do. |
+| `the Tier-… settlement window …` is `shorter than the default`, or `longer than the Tier-2 window` | [Set the windows](run-a-station.md#longer-settlement-windows) no shorter than the defaults, with Tier 1 no longer than Tier 2. |
 | `the writer at … is a newer build` | A replica only. It has stopped copying the writer. Update the replica. |
 | `the nightly backup is overdue or wrongly dated` | See [The nightly backup is overdue](#the-nightly-backup-is-overdue). A station with no backup recorded at all gets no warning, so read the last line too. |
 
@@ -99,8 +100,8 @@ directory, so the copy would not be encrypted.
 | The log ends with | Cause | What to do |
 | --- | --- | --- |
 | ``open wallet (wrong passphrase, or run `station init` first)`` | The passphrase, typed or in the file, is wrong. It is the one from `station init`, not the machine's login. | Try again. Lost it? [Key recovery](backups-and-key-recovery.md), today. |
-| `open the passphrase file …`, then `No such file or directory` or `Permission denied` | The service cannot read `/etc/railroad/passphrase`. | [Store the passphrase](run-a-station.md#surviving-reboots) again, and `chown` it to `railroad`. |
-| `passphrase file must be mode 0600` | Others can read the file. | `sudo chmod 600 /etc/railroad/passphrase` |
+| `open the passphrase file …`, then `No such file or directory` or `Permission denied` | The service cannot read `/etc/railroad/passphrase`. | [Store the passphrase](run-a-station.md#surviving-reboots) again, and `chown` it to `railroad`. With the encrypted profile, do not store it there: [unlock](encrypted-at-rest.md#every-boot-from-now-on-the-unlock-ceremony), and if the file is still missing, store it [inside the volume](encrypted-at-rest.md#running-under-systemd). |
+| `passphrase file must be mode 0600` | Others can read the file. | `sudo chmod 600 /etc/railroad/passphrase`. With the encrypted profile, use the file [inside the volume](encrypted-at-rest.md#running-under-systemd). |
 | ``no wallet at …: run `station init` first`` | It is looking in the wrong data directory. | **Do not run `init`** if you already have a station. Check `--data-dir`, and that you are in the station shell. If the station was set up under another account, [use that account](run-a-station.md#update-the-station). |
 | `another station process is using …; stop it first` | A station is already running there. | Use that one, or stop it first. Never delete `station.lock`. |
 | `bind mobile listener` or `bind peer listener`, then `Address already in use` | Another program holds the port. | Stop it, or change the port in `config.toml`. |
@@ -171,7 +172,7 @@ sudo journalctl -u rrn-backup -n 20
 | `is not a folder on another drive, so nothing was copied` | Mount the drive, or [name a second place](backups-and-key-recovery.md#name-a-second-place) on another one. |
 | An error from `ssh` or `rsync` | Check that the other machine is on, has `rsync`, and still accepts the key. |
 | `set RRN_BACKUP_COPY_TO` | The backup worked and stayed on this machine. Name a second place. |
-| `open wallet (wrong passphrase, …)` or `passphrase file` | [Store the passphrase](run-a-station.md#surviving-reboots) again. |
+| `open wallet (wrong passphrase, …)` or `passphrase file` | [Store the passphrase](run-a-station.md#surviving-reboots) again. With the encrypted profile, store it [inside the volume](encrypted-at-rest.md#running-under-systemd) instead. |
 
 Then run it now with `sudo systemctl restart rrn-backup`. With the encrypted
 profile it fails while the volume is locked.

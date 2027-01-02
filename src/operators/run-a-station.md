@@ -349,7 +349,7 @@ A second section stops the station from starting.
 - Never set a window shorter than the default.
 - Keep the Tier 1 window no longer than the Tier 2 window.
 - If a window breaks either rule, the station still runs, and warns in its log
-  each time it starts.
+  each time it starts and at the top of `rrn status`.
 - A change also reaches payments that are already waiting. That helps whoever may
   contest, and makes whoever is paid wait longer.
 
@@ -421,7 +421,8 @@ mistake.
 
 `rrn status` opens with a `WARNING:` line for each thing it can see is wrong: a
 restore that still waits, a clock behind the newest record, little room on the
-disk, a write that failed for lack of room, and an overdue backup. A replica
+disk, a write that failed for lack of room, an overdue backup, and a settlement
+window that is shorter than the default or out of order. A replica
 also warns when its writer is a newer build and it has stopped copying. Nothing sends
 them to you, so look. [Troubleshooting](troubleshooting.md#what-rrn-status-warns-about)
 says what to do about each.
