@@ -29,6 +29,23 @@ that is slow, visible, and reversible.
 6. **Practise the outage.** Once a season, run the community with the network
    off. [Running an outage drill](outage-drill.md).
 
+## Before a pilot
+
+Have somebody go through the app on real phones, with the [first test on real
+phones](https://github.com/railroad-network/mobile/blob/main/docs/first-phone-test.md).
+**Nobody has done it yet.** It takes about three hours and needs:
+
+- three Android phones (arm64, about 2017 or newer), one of them a Samsung or a
+  Motorola with a screen lock and a fingerprint set up (two phones will do,
+  with some steps skipped);
+- a Linux or macOS computer that holds no other station;
+- one Wi-Fi network for the computer and the phones;
+- a signed build of the app from the project owner, because none is published;
+- a fourth phone, only for restoring from a recovery circle.
+
+It uses play money and a station you delete afterwards. Its part on emergencies
+is not written yet.
+
 ## Organizer and operator
 
 Often the same person in a small pilot, but they are different jobs. The

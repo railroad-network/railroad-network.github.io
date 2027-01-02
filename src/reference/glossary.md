@@ -57,8 +57,8 @@ community vote decides it, or it lapses. Only the people in it can see it.
 
 **Emergency.** A supermajority-declared state that compresses the voting
 window for emergency-kind proposals to 24 hours, freezes the Charter, pins the
-electorate, and changes nothing else. Self-expiring. Members [cannot declare
-one today](../organizers/emergencies.md#what-works-today).
+electorate, and changes nothing else. Self-expiring. Members ask for one, sign
+it and end it [in the app](../organizers/emergencies.md).
 
 **Equivocation.** Records signed by one member that break a promise others
 relied on: a headroom certificate spent past its limit offline, or past what its

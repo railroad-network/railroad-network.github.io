@@ -64,9 +64,10 @@ closes it as **agreed**, at a price, or **declined**. A message holds at most
 4,096 bytes; the app says when yours is too long and does not send it.
 
 The inquiry is the place to sort out details: when, where, how many. Nothing
-moves until it is agreed. **The app does not tell you about a new message.**
-Look under **Community → Inquiries**: a conversation closes after seven quiet
-days.
+moves until it is agreed. A conversation closes after seven quiet days. With
+notifications and **Sync while the app is closed** on, the app can tell you
+about a new message, and that a conversation closes within a day. Phones often
+stop that, so also look under **Community → Inquiries**.
 
 ### What a change does not undo
 

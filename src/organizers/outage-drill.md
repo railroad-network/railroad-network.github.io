@@ -68,13 +68,16 @@ Assign before the day:
 
 ## Timeline
 
-The drill has no emergency step: members [cannot declare or co-sign
-one](emergencies.md#what-works-today) today.
+The emergency step is optional and happens before the cut, because phones can
+sign only while they reach the station. It is a **real emergency**: read [what a
+rehearsal costs](emergencies.md#the-limits-and-what-a-rehearsal-costs) and agree
+to it before the day.
 
 | Time | Phase | What happens |
 | --- | --- | --- |
 | Day before | Prepare | Laptop members reserve a headroom certificate (`rrn wallet cert request`) while online. The steward prints credential cards for anyone who wants one and a certificate card for the station's own wallet. The facilitator briefs the adversary. |
 | 0:00 | Normal | Fifteen minutes of ordinary trade on Wi-Fi, phones included. The steward notes a few balances and the length of the log. |
+| 0:05 | Emergency (optional) | One member [asks for a one-day emergency](emergencies.md#ask-for-one) in the app, beginning the words with "Drill". Two thirds of the voters sign on their own phones, and everyone opens the app to see the warning. Then one member asks to end it and two thirds sign again. Propose no measure: its vote lasts a day. |
 | 0:15 | **Cut** | Turn off the Wi-Fi access point. Announce it. Phones now show offline; their members note what they *would* have done and stop. |
 | 0:15 to 2:15 | Outage | Laptop members trade offline: a certificate-backed payment to the merchant, a plain payment or two, a confirmation. They export to QR sheets and write their name on each **From:** line. Couriers carry sheets to the steward, who ingests them and hands back receipt sheets. The slow courier holds one sheet back deliberately. One laptop "dies" (close the lid) after signing. If you have radios, push at least one delivery over LoRa. |
 | 2:15 | Power loss (encrypted profile only) | Pull the station's power. Convene the holders and run the unlock ceremony; read the fingerprint aloud. Time it. See [Encrypted at rest](../operators/encrypted-at-rest.md). |
@@ -150,6 +153,8 @@ Sit down together while it is fresh:
 
 - Count up the refusals. Keep each member's own outcomes private unless they
   offer them.
+- If you ran the emergency step, read the [emergency
+  report](emergencies.md#afterwards) aloud.
 - For every refusal, ask whether the person understood why at the time.
 - For every delay, ask who was waiting and what they did in the meantime.
 - Decide one thing to change: a second courier, a printed "how to reserve"

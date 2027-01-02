@@ -27,6 +27,8 @@ Railroad Network is built in phases, each meant to be useful on its own.
   adopted. Members who can vote [start a
   rule](../organizers/how-decisions-get-made.md#who-can-start-a-proposal) in the
   app, co-sign, and vote.
+- Members who can vote ask for, sign and end an
+  [emergency](../organizers/emergencies.md) in the app.
 - Jury disputes by sortition, escalation, appeal, equivocation cases. A
   dispute is shown only to the people in it. Members rule, appeal and vote from
   the app or the command-line wallet.
@@ -72,10 +74,11 @@ Railroad Network is built in phases, each meant to be useful on its own.
 - **No tool changes a Charter.** No tool writes an amendment, and the app lets
   nobody co-sign or vote on one. The command-line wallet cannot start a proposal
   of any kind.
-- **Emergency powers are out of reach for most communities.** Members cannot
-  declare or co-sign one, and the app shows neither a declaration nor that an
-  emergency is in force. See
-  [Emergencies](../organizers/emergencies.md#what-works-today).
+- **An emergency decides little today.** The app cannot propose a measure under
+  one. Once three members are established, nothing that ships can, so an
+  emergency freezes the Charter and warns members. See
+  [Measures under an
+  emergency](../organizers/emergencies.md#measures-under-an-emergency).
 - **The phone app cannot sign while the station is out of reach.** Sending,
   confirming, voting, and contesting from the app need the station reachable;
   the app says so and you retry later. The offline outbox, headroom
@@ -86,7 +89,7 @@ Railroad Network is built in phases, each meant to be useful on its own.
   not written. The app also cannot make a payment voucher or confirm from one,
   and cannot read a payment note.
 - **The app leaves some things out.** It does not tell a member about a new
-  proposal to vote on or a new marketplace message. It cannot post a marketplace need, offer a
+  proposal to vote on or an emergency. It cannot post a marketplace need, offer a
   regular service, set a listing's expiry, or attach a fingerprint of evidence
   to a dispute.
 - **The app does not check everything it signs.** Asking for a new jury on a
@@ -118,3 +121,8 @@ What remains of Phase 1 is running the real thing: a 90-day pilot with a
 community of around twenty people, play stakes, one station. The guides on
 this site were written for it. If you run one, the project wants to hear
 about it: see [Contributing](contributing.md).
+
+Before a pilot, somebody should go through the app on real phones. The [first
+test on real
+phones](https://github.com/railroad-network/mobile/blob/main/docs/first-phone-test.md)
+lists the steps. **Nobody has done it yet.**

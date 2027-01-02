@@ -44,6 +44,14 @@ pages are drawn from live in the `station` repo and go into more detail:
 [Keeping phones in sync when the app is closed](https://github.com/railroad-network/station/blob/main/docs/background-reliability.md),
 and [Bringing up a LoRa radio link](https://github.com/railroad-network/station/blob/main/docs/lora-radio-bringup.md).
 
+## Before a pilot
+
+Go through the app on real phones with the [first test on real
+phones](https://github.com/railroad-network/mobile/blob/main/docs/first-phone-test.md).
+**Nobody has done it yet.** [What it
+needs](../organizers/index.md#before-a-pilot) is on the organizers'
+page.
+
 ## Honest warnings
 
 - **Research-stage software.** No independent audit. Play stakes only.

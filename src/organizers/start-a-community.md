@@ -106,9 +106,7 @@ statutes.
 There are two ways to found. Use the second.
 
 **Solo bootstrap.** One command at the station makes the station's own wallet
-the sole founder. Quick, and fine for a technical trial. It is also the only
-setup in which an [emergency](emergencies.md#what-works-today) can take force.
-But the station's wallet can never anchor anyone, so the community never leaves
+the sole founder. Quick, and fine for a technical trial. But the station's wallet can never anchor anyone, so the community never leaves
 [bootstrap grace](how-decisions-get-made.md#bootstrap-grace): nobody in it
 becomes established, and the operator stays the only voter and juror. Do not
 use it for a real community.
