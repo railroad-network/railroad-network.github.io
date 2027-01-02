@@ -120,8 +120,9 @@ use it for a real community.
 **The founding ceremony.** Founders keep their keys on their own phones and
 sign there. The operator opens the ceremony from the station, declaring the
 community's name, principles, rights, and each founder's `rrn1…` address. Each
-founder then opens the app, **Community → Charter & proposals**, sees "Sign the founding
-charter", reads it, and taps **Sign the founding charter**. The Charter
+founder then opens the app, where the Home screen lists **Sign the founding
+charter** under **Needs you** (it is also under **Community → Charter &
+proposals**), reads it, and taps **Sign the founding charter**. The Charter
 publishes by itself once **three quarters of the declared founders** (rounded
 up) have signed.
 
@@ -169,9 +170,9 @@ adopted, `--replace` is refused: a Charter changes only by amendment, and [no
 tool writes one](how-decisions-get-made.md#changing-the-charter).
 
 From then on `rrn status` shows the name as `community:`, and the app shows it
-too. Before the Charter is adopted the app shows the placeholder `rrn-phase0`,
-except on the screen where founders sign, which shows the name. Vouches and
-listings signed before then keep the placeholder.
+too. Before the Charter is adopted the app shows no community name, except on
+the screen where founders sign it. Vouches and listings signed before then
+carry a placeholder instead of the name.
 
 ### Name the station or not
 

@@ -445,8 +445,9 @@ pairing too, so do all the steps in one visit.
    Do not add `--force`. It puts this wallet in place of the one in that
    folder.
 2. Run `rrn wallet --home <old-folder> pair --url <host:port>` and read the code
-   to your operator. The wallet prints a command for them that lacks
-   `--money-only`. They must add it.
+   to your operator. The wallet prints the command for them without
+   `--money-only`, and a line saying to add it for a retired key. They must add
+   it.
 3. Run `rrn wallet --home <old-folder> sync`. If it says the station has no
    record of your key's outbox, as it can for a key only ever used on a phone,
    run it again with `--start-new-chain`.
@@ -455,12 +456,11 @@ pairing too, so do all the steps in one visit.
    ```sh
    rrn wallet --home <old-folder> pay <new-address> <amount>
    rrn wallet --home <old-folder> submit
-   rrn wallet --home <old-folder> show
    ```
 
-   `submit` prints the same line whether the station took the payment or not.
-   The payment's line under `show` must say `admitted`, or `known` if you sent
-   it twice.
+   `submit` says what became of the payment. Its line must say `the station took
+   it`, or `the station already had it`. Anything else means that it has not
+   gone through.
 5. Confirm the payment with your new key. It settles as any payment does.
 6. Ask your operator to unpair the old key.
 

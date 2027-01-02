@@ -143,7 +143,8 @@ request ended with nothing paid, when it was not you who ended it.
 wallet. The message gives both times, and says which clock looks wrong or that
 it cannot tell. Unless it says the station's looks wrong, check your computer's
 date, time and time zone first. If they are right, tell your operator. While you
-pair, it says only `requested_at outside allowed clock skew`: check both clocks.
+pair, it cannot say which clock is wrong: it says that the two are more than 300
+seconds apart, and what time your computer has.
 
 ## Everyday use
 
@@ -192,7 +193,8 @@ rrn wallet submit
 ```
 
 which sends everything pending over the channel and applies the station's
-receipts in one go. `transactions` and `sync` read live, so they
+receipts in one go. It then prints a [line for each
+record](#what-submit-tells-you). `transactions` and `sync` read live, so they
 need the station reachable. Vouching and equivocation rulings are **online
 only**. You cannot queue them up offline.
 
@@ -200,12 +202,34 @@ Amounts are written in Commons (`3`, `3.5`, `3.50`). The debt floor, settlement
 windows, and tiers work exactly as they do for a phone; see
 [Pay and get paid](pay-and-get-paid.md).
 
+### What `submit` tells you
+
+Each record gets a line that names it and says what became of it:
+
+| The line says | What it means |
+| --- | --- |
+| `the station took it` | Done. |
+| `the station already had it` | Done, by an earlier delivery. |
+| `waiting: your station has no room for more from you for now` | It stays queued, and a later `submit` sends it. Do not pay it again. |
+| `refused for now (…)`, then `It stays in your outbox` | `submit` sends it again. The exception is a payment you deliver for someone else, refused as `outbox-fork`: run `rrn wallet sync`. |
+| `refused (…)` | `submit` does not send it again. A payment may still not be dead: see [When a payment is refused](#when-a-payment-is-refused). |
+| `the station did not answer for it` | It stays in your outbox. |
+
+**For a script:** `submit` fails when a record was refused and will not be sent
+again. It also fails when there is nothing to send, or the station cannot be
+reached. **Success does not mean that everything was taken:** a record that
+waits, is refused for now, or gets no answer ends in success. One run sends at
+most 512 records. With `--format json`, each record
+has an `outcome`: `taken`, `already_had`, `waiting`, `refused_for_now`,
+`refused` or `unanswered`.
+
 ### Say no to a payment
 
 `rrn wallet transactions` lists, under **waiting for your answer**, each payment
 and request that waits for you, with the whole id that `confirm` and `decline`
-need. **Confirm and `submit` before you hand anything over:** a payment is yours
-only once your station has your yes. Offline, a seller relies on a
+need. **Confirm and `submit` before you hand anything over,** and see that the
+line says `the station took it`: a payment is yours only once your station has
+your yes. Offline, a seller relies on a
 [voucher](when-the-network-is-down.md#handing-over-a-voucher-is-paying) instead.
 
 ```sh
@@ -300,9 +324,8 @@ listed until its records are finished. A receipt is proof; the absence of one is
 anything, so keep re-sending until it comes back. A refusal is not always the
 end: see [When a payment is refused](#when-a-payment-is-refused).
 
-For a dispute, an answer, a vote or a confirmation of your own,
-the wallet often says why it was refused and what to do, and `rrn wallet show`
-keeps the words. Where it says the record stays pending, it is sent again at the
+The wallet says why a record was refused, and often what to do, and `rrn wallet
+show` keeps the words. Where it says the record stays pending, it is sent again at the
 next `submit` or `export`. If it can never succeed, for example because the time
 to vote has passed, stop sending it with `rrn wallet abandon <record>`. Rebuild
 `rrn` when your station is updated: an older `rrn` rejects a whole receipt

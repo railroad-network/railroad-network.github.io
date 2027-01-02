@@ -98,8 +98,9 @@ Railroad Network is built in phases, each meant to be useful on its own.
   [command-line wallet](../members/using-a-computer.md); the phone screens are
   not written. The app also cannot make a payment voucher or confirm from one,
   and cannot read a payment note.
-- **The app leaves some things out.** It does not tell a member about a new
-  proposal to vote on or an emergency. It cannot post a marketplace need, offer a
+- **The app leaves some things out.** It sends no notification of a new
+  proposal to vote on or an emergency: a member sees them on opening the app. It
+  cannot post a marketplace need, offer a
   regular service, set a listing's expiry, or attach a fingerprint of evidence
   to a dispute.
 - **The app does not check everything it signs.** Asking for a new jury on a

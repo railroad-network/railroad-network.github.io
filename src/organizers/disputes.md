@@ -5,7 +5,7 @@ page explains what happens next, so organizers can explain it to members and
 then stay out of the way.
 
 > **A case needs jurors who look.** A decision takes two rulings. The app lists
-> the case under **Waiting for you** and can notify a juror who has turned on
+> the case under **Needs you** and can notify a juror who has turned on
 > **Sync while the app is closed**, but phones often stop that. That switch also
 > keeps a [second copy of the member's
 > key](../operators/keeping-phones-in-sync.md#the-per-phone-setup) on the phone.
@@ -187,7 +187,7 @@ have seen the proof.
 A juror rules, and a member re-seats a lapsed case, in the app under
 **Community → Equivocation cases**, or from their own wallet on a computer with
 `rrn wallet equivocation`. Each signs with their own key. A called juror sees
-the case under **Waiting for you** in the app, and the command-line wallet tells
+the case under **Needs you** in the app, and the command-line wallet tells
 them at `sync`. The operator's `rrn dispute
 equivocation` casts only the station wallet's ballot, and only if that wallet was called. It can be called only
 while there are fewer than three established members and the Charter names it a

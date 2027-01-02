@@ -757,7 +757,7 @@ Options:
           New description
 
       --capacity <CAPACITY>
-          New units available (`goods` only)
+          Units left now (`goods` only). Sales from here on come off it
 
       --next-slot <NEXT_SLOT>
           New next open slot, as a date or unix seconds (`services` only)

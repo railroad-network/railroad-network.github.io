@@ -51,7 +51,8 @@ up another way, [back up by hand](#without-the-nightly-backup).
 #### Name a second place
 
 **Nothing leaves the station machine until you name a second place.** Use one
-of these, from your own shell.
+of these, from your own shell. Each adds a line to `/etc/railroad/backup.conf`,
+and of two lines with the same name the last one counts.
 
 **A drive mounted on this machine,** such as a USB stick formatted FAT or exFAT.
 These lines mount it for `railroad`, now and after every reboot:
@@ -61,7 +62,7 @@ lsblk -f                        # find the stick's UUID
 sudo umount /dev/<partition>    # if the desktop opened it; "not mounted" is fine
 echo 'UUID=<uuid> /mnt/stick auto uid=railroad,nofail 0 0' | sudo tee -a /etc/fstab
 sudo mkdir -p /mnt/stick && sudo systemctl daemon-reload && sudo mount -a
-echo 'RRN_BACKUP_COPY_TO=/mnt/stick' | sudo tee /etc/railroad/backup.conf
+echo 'RRN_BACKUP_COPY_TO=/mnt/stick' | sudo tee -a /etc/railroad/backup.conf
 ```
 
 A folder on the station's own filesystem is refused, and nothing is copied.
@@ -75,7 +76,7 @@ cannot type anything, so the key it logs in with has no passphrase:
 sudo -u railroad -H ssh-keygen -t ed25519 -N ''        # press Enter at the file name
 sudo -u railroad -H ssh-copy-id <user>@<host>          # check the fingerprint; asks for that account's password
 sudo -u railroad -H ssh <user>@<host> mkdir -p rrn-backups
-echo 'RRN_BACKUP_COPY_TO=<user>@<host>:rrn-backups' | sudo tee /etc/railroad/backup.conf
+echo 'RRN_BACKUP_COPY_TO=<user>@<host>:rrn-backups' | sudo tee -a /etc/railroad/backup.conf
 ```
 
 Then run it once and look:
@@ -210,7 +211,9 @@ replaced station files that it could still read (`--force` over the old data
 directory), it marks the keys those files had shut out and prints the commands.
 It also marks a key you had paired [for its money
 only](pair-phones-and-wallets.md#commons-left-on-a-retired-key) that the restore
-would bring back with a full pairing.
+would bring back with a full pairing. Where the only mark is that you had
+unpaired a key, it also says since when the key is paired here: if you let it
+back in yourself after you last shut it out, leave it.
 
 **A new machine marks nothing.** So keep a note, **away from the station**, of
 every key you unpair, retire or revoke, with the date.

@@ -101,8 +101,9 @@ As organizers:
 Every step is a signed record. Anyone with the history can recompute the
 result, and a station cannot fake a tally it did not derive.
 
-**Tell members when a proposal is open.** Nothing on their phones does. They
-find it under **Community → Charter & proposals**.
+**Tell members when a proposal is open.** No notification does. A member who
+can vote sees it under **Needs you** on the Home screen when they open the app,
+and every member finds it under **Community → Charter & proposals**.
 
 In the app, a member co-signs or votes only after the phone has checked the
 proposal's signed copy. The title, body, and kind on the screen come from that

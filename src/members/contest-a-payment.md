@@ -82,7 +82,7 @@ See
 
 ## If someone contests yours
 
-The app lists the case on your Home screen under **Waiting for you**, with the
+The app lists the case on your Home screen under **Needs you**, with the
 date to answer by. With notifications and **Sync while the app is closed** on,
 it can also notify you, but phones often stop that, so open the app to check.
 That switch keeps a second copy of your key on the phone, which opens without
@@ -175,15 +175,15 @@ day 14.
 **The cost:** until two members can vote, neither of you can end the dispute
 early, and the payment stays frozen until day 14.
 
-Members who can vote find the case under **Waiting for you** in the app, or
+Members who can vote find the case under **Needs you** in the app, or
 with `rrn wallet sync`.
 
 ## If you are called as a juror
 
 You may be called for a dispute you have nothing to do with.
 
-- **In the app,** the case appears on your Home screen under **Waiting for
-  you**, with the date to rule by. Open it, read what each side wrote, choose
+- **In the app,** the case appears on your Home screen under **Needs you**,
+  with the date to rule by. Open it, read what each side wrote, choose
   **Cancel the payment** or **Let the payment stand**, and confirm your choice.
   A ruling is final. A vote on an appeal works the same way.
 - **With the command-line wallet,** `rrn wallet sync` and `rrn wallet dispute
