@@ -24,7 +24,8 @@ signature is then the only one it can collect.
 
 So an emergency takes force in one setup only: the station is the sole founder
 ([solo bootstrap](start-a-community.md#run-the-signing-ceremony)) and no member
-is established. Anywhere else the declaration stays pending until it expires.
+is established. Anywhere else the station refuses the declaration, or it stays
+pending until it expires.
 Do not count on emergency powers in your community. The rest of this page
 describes how they are designed to work.
 
@@ -76,8 +77,8 @@ make it a habit.
 
 ## What organizers should do
 
-- **Rehearse once, in a drill.** The first time you declare an emergency
-  should not be during one.
+- **Rehearse once, if you can declare one at all.** See [What works
+  today](#what-works-today).
 - **Name the reason honestly** in the declaration. It is permanent.
 - **Watch the renewals.** Two renewals back to back is a pattern, not a
   crisis.

@@ -31,7 +31,9 @@ journalctl -u rrn-station -n 50
 
 A station that started well says `Listening for mobiles`. One that did not ends
 with `Error:` and, mostly below `Caused by:`, the reason. With the unit, it
-keeps restarting and repeating them.
+tries a few times and may then stop. After you have fixed the cause, run
+`sudo systemctl reset-failed rrn-station` and
+`sudo systemctl start rrn-station`.
 
 **2. Become the user the station runs as.** The commands and paths from here on
 are that user's. With the unit above:
@@ -47,28 +49,33 @@ rrn status
 rrn history --limit 5
 ```
 
-`connect to station socket … No such file or directory` means that no station
-is running for that user and data directory.
+`connect to station socket …` followed by `No such file or directory` or
+`Connection refused` means that no station is running for that user and data
+directory.
 
 **4. Check the disk and the clock**, with `df -h ~/.railroad/station` and
 `date`. `rrn status` shows nothing wrong when the disk is full or the clock is
 out.
 
-**5. Before you repair anything, copy the data directory**, with the station
-stopped. With the unit, run `sudo systemctl stop rrn-station` from your own
-account first.
+**5. Before you repair anything, copy the data directory** to another disk, with
+the station stopped. With the unit, run `sudo systemctl stop rrn-station` from
+your own account first.
 
 ```sh
-cp -a ~/.railroad/station ~/station-before-repair
+cp -a ~/.railroad/station <another-disk>/station-before-repair
 ```
+
+Skip this step if the disk is full. **Skip it too with the [encrypted
+profile](encrypted-at-rest.md):** the unlocked volume sits inside the data
+directory, so the copy would not be encrypted.
 
 ### The station will not start
 
 | The log ends with | Cause | What to do |
 | --- | --- | --- |
-| `open wallet (wrong passphrase, or run `station init` first)` | The passphrase is wrong. It is the one from `station init`, not the machine's login. | Try again. Lost it? [Key recovery](backups-and-key-recovery.md), today. |
+| ``open wallet (wrong passphrase, or run `station init` first)`` | The passphrase is wrong. It is the one from `station init`, not the machine's login. | Try again. Lost it? [Key recovery](backups-and-key-recovery.md), today. |
 | `read passphrase` | A service started the station without `RRN_PASSPHRASE`, and there is no terminal to ask. | Check the file that `EnvironmentFile=` names. |
-| `no wallet at …: run `station init` first` | It is looking in the wrong data directory. | **Do not run `init`** if you already have a station. Check `--data-dir` and the user the service runs as. |
+| ``no wallet at …: run `station init` first`` | It is looking in the wrong data directory. | **Do not run `init`** if you already have a station. Check `--data-dir` and the user the service runs as. |
 | `another station process is using …; stop it first` | A station is already running there. | Use that one, or stop it first. Never delete `station.lock`. |
 | `bind mobile listener` or `bind peer listener`, then `Address already in use` | Another program holds the port. | Stop it, or change the port in `config.toml`. |
 | `load config`, then `malformed config at …` | A mistake in `config.toml`. The message gives the line. | Correct that line. |
@@ -87,21 +94,22 @@ Caused by:
     log chain broken at seq 5: content_hash does not match payload
 ```
 
-There is no repair command.
+There is no repair command. Ignore `or a replica` in that message: use a backup.
 
 1. Stop the station and copy the data directory, as above. Keep the copy.
 2. Find out why. A power cut during a write or a failing SD card can damage a
    file. If the card or disk is suspect, replace it.
-3. Restore your newest backup, then start the station:
+3. Restore your newest backup. Everything after that backup is gone.
 
    ```sh
    station restore <archive> --force
    ```
 
-   Everything after that backup is gone.
-4. Do [the steps after a
-   restore](backups-and-key-recovery.md#after-a-restore) before members
-   connect.
+   With the encrypted profile, do not restore over the data directory: follow
+   [its own steps](encrypted-at-rest.md#backups-under-this-profile).
+4. **Do not start the station yet.** Follow [After a
+   restore](backups-and-key-recovery.md#after-a-restore), which starts it with
+   members shut out.
 
 The check at start does not notice records missing from the **end** of the
 history. The station starts as usual. If members say that recent payments are
@@ -141,19 +149,25 @@ set the station's:
 sudo date -s "2027-03-14 08:30"   # Linux: the real date and time, now
 ```
 
-**The station was running with a date in the future.** This is worse. Payments
-can settle before their time to contest is up. After you put the clock right,
-payments confirmed from then on do not settle until real time has caught up
-with that date.
+**The station was running with a date in the future.** Payments can settle
+before their time to contest is up. After you put the clock right, the station
+stamps new records no earlier than the latest one it wrote while ahead. So
+payments confirmed from then on settle late: only once real time has caught up
+with that date, and their usual window has passed.
 
 1. Stop the station.
 2. Set the clock.
-3. Start it [so that no member can reach
-   it](backups-and-key-recovery.md#after-a-restore), and run
-   `rrn history --format json --limit 20`. Each record has a `created_at`, in
-   seconds. Compare it with `date +%s`.
-4. If any record is later than now, restore the newest backup made before the
-   clock went wrong. Everything since then is lost.
+3. Start the station. **If the clock was a few hours or days ahead, wait it
+   out.** Members can pay and confirm as usual. Tell them that payments will
+   settle late. One that settled too early can only be put right by a payment
+   back.
+
+Restore a backup only if the date was so far ahead that the community cannot
+wait. `rrn history --format json --limit 1` shows the latest record's
+`created_at` in seconds; `date +%s` shows now. A restore loses everything since
+the backup you choose, which must be from before the clock went wrong. Weigh
+that first, and follow [After a
+restore](backups-and-key-recovery.md#after-a-restore).
 
 ## Pairing and discovery
 
@@ -233,7 +247,7 @@ link, ask the member for the code and text under it.
 | `rrn wallet` stops with `UNIQUE constraint failed` | An older `rrn`, with a copy that fell behind twice. | Update `rrn`, then `rrn wallet sync`. |
 | A carried payment is refused `nonce-gap` | An earlier payment from that member has not arrived, or another copy of their wallet used this payment number. | Wait for the earlier one, or have the member re-send it, then re-ingest. If another copy used the number, the member runs `rrn wallet sync`, which says when the payment can no longer be admitted. They check with the seller before paying again. |
 | Refused `bad-signature` | The record does not match its own signature. A scan error shows as a damaged sheet instead. | Have the member update `rrn` and export again. If it repeats, report it. |
-| Refused `outbox-fork` for a member's record | The station has not been updated. | [Update the station](run-a-station.md#update-the-station). A case it already opened stays until a jury overturns it. |
+| Refused `outbox-fork` for a member's record | The station has not been updated. | [Update the station](run-a-station.md#update-the-station). The update also drops a case it opened that way, and its penalty. |
 | `pair-mobile` or `station enroll` says the key was retired or revoked, and asks | You, or an earlier operator, ended that key. | Say no unless you know why it ended and that nobody else holds it. |
 | A member's standing dropped and no dispute went against them | You ended as a fake a key they had vouched for. | Expected. If you were wrong about the key, enroll it again. |
 | `rrn wallet pair` says the station identifies as a different address | The wallet is pinned to an address that is wrong or old. | Read the right address to them in person. They run `rrn wallet station rrn1…`, then pair and sync. See [If the station address is wrong or changes](../members/using-a-computer.md#if-the-station-address-is-wrong-or-changes). |

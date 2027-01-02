@@ -122,8 +122,8 @@ rrn governance propose "Quiet hours" "No power tools after 9pm."
 
 That needs two things: the Charter [names the station as a
 founder](start-a-community.md#name-the-station-or-not), and the community is in
-bootstrap grace. Members then co-sign in the app, and vote in the app or with
-the command-line wallet.
+bootstrap grace. Founders and established members then co-sign in the app, and
+vote in the app or with the command-line wallet.
 
 So a community whose Charter does not name the station cannot start a proposal
 at all. A community that does can, until three members are established, and

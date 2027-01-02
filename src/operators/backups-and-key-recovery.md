@@ -40,8 +40,11 @@ machine, then
 
 ```sh
 station restore <archive>
-station run
 ```
+
+**Do not start it yet.** A restore brings back keys that you have ended. Go to
+[After a restore](#after-a-restore), which starts the station with members shut
+out.
 
 Stop the station before you restore. Restore is refused while a station process
 is using the data directory. It checks that the archive was signed by this
@@ -82,8 +85,10 @@ revoke, with the date. The restored station does not remember them.
 End them again before members connect. These commands need the station running,
 so start it where members cannot reach it:
 
-1. In `config.toml`, set `[mobile] listen = "127.0.0.1:7500"`. Leave any radio
-   unplugged, and take in no sheets yet.
+1. Run `station restore` first. It can put back the `config.toml` from the
+   backup, so edit the file **after** it: set
+   `[mobile] listen = "127.0.0.1:7500"`, and `[sidecar] enabled = false` if you
+   use a radio. Take in no sheets yet.
 2. `station run`.
 3. For each key in your note, unpair it, then end it the same way as before:
 
@@ -92,8 +97,13 @@ so start it where members cannot reach it:
    station enroll <rrn1-addr> --retire-key     # or --revoke-fake
    ```
 
-4. Put `listen` back, restart the station, and pair again anyone who joined
-   after the backup.
+4. Put `listen` and the radio setting back, restart the station, and pair again
+   anyone who joined after the backup.
+
+**Regular services come back too.** A contract ended after the backup is running
+again, and the station charges the periods since. Tell members to check theirs
+and end them again. A charge cannot be contested, so a wrong one is put right
+only by a payment back.
 
 ## Key recovery
 
