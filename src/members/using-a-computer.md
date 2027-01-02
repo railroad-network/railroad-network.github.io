@@ -211,7 +211,7 @@ Each record gets a line that names it and says what became of it:
 | `the station took it` | Done. |
 | `the station already had it` | Done, by an earlier delivery. |
 | `waiting: your station has no room for more from you for now` | It stays queued, and a later `submit` sends it. Do not pay it again. |
-| `refused for now (…)`, then `It stays in your outbox` | `submit` sends it again, except after `outbox-fork`, where another copy of your key signed in its place: follow what the line says. |
+| `refused for now (…)`, then `It stays in your outbox` | `submit` sends it again. The exception is a payment you deliver for someone else, refused as `outbox-fork`: run `rrn wallet sync`. |
 | `refused (…)` | `submit` does not send it again. A payment may still not be dead: see [When a payment is refused](#when-a-payment-is-refused). |
 | `the station did not answer for it` | It stays in your outbox. |
 
