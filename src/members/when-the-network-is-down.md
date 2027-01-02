@@ -138,7 +138,8 @@ finds or photographs it can read who paid whom, how much and the memo.
   restored wallet may not know about the voucher, so you could pay twice.
 - **The seller can say no instead,** with the command-line wallet. Their no
   reaches the station only after your payment does, and that part of your
-  certificate stays used. See [Say no to a
+  certificate stays used. Deliver your payment too, and do not pay another way
+  until `rrn wallet sync` says that they said no. See [Say no to a
   payment](using-a-computer.md#say-no-to-a-payment).
 
 If you are the seller, confirm from the voucher right away. Your confirmation

@@ -124,7 +124,8 @@ rrn wallet decline <tx-id>    # shows who pays whom, and asks
 rrn wallet submit             # nothing changes until your station has it
 ```
 
-- The other side is told that you said no, and nothing is paid.
+- Nothing is paid. With `rrn wallet`, the other side is told that you said no.
+  In the app they see only **Cancelled**.
 - It is final. They would have to send it again.
 - If they paid against a certificate, that part of their certificate stays used.
 
@@ -160,8 +161,7 @@ time to contest starts then. See
 Larger (Tier 2) payments ask more of the person confirming: they need enough
 standing to stake on it. If a dispute cancels a payment, of either tier, the
 person who confirmed it loses some standing, unless they raised the dispute.
-This is what makes confirming a real-world trade you did not actually receive a
-bad idea.
+This is what makes confirming a trade you do not go through with a bad idea.
 
 Payments at or above 50 Commons would need evidence the software cannot yet
 weigh, so for now they are refused outright. Split a large trade into smaller
@@ -187,7 +187,8 @@ paper. See [When the network is down](when-the-network-is-down.md).
 ## Good habits
 
 - **Being paid? Confirm before you hand anything over.** The payment is yours
-  only once you have confirmed it.
+  only once your station has your confirmation: with `rrn wallet`, run `submit`
+  first. The app's “I received this” is about the payment.
 - **Confirm only a trade you mean to go through with.** Confirming is the moment
   you put your standing behind it.
 - **Contest inside the window.** After settlement the payment is final; the

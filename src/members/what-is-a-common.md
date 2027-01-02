@@ -35,7 +35,8 @@ The floor counts what has settled *and* what you have already signed but which
 has not settled yet, so you cannot get around it by sending several payments
 at once. It applies when you propose a payment and when you confirm a payment
 request someone sent you. A payment nobody confirms stops counting when it [runs
-out](pay-and-get-paid.md#you-cannot-take-a-payment-back).
+out](pay-and-get-paid.md#you-cannot-take-a-payment-back), or when the receiver
+[says no](pay-and-get-paid.md#saying-no).
 
 A community can set its own floor in the station's configuration. The point is
 not to punish debt; it is to bound how much any one person can take out

@@ -204,8 +204,9 @@ windows, and tiers work exactly as they do for a phone; see
 
 `rrn wallet transactions` lists, under **waiting for your answer**, each payment
 and request that waits for you, with the whole id that `confirm` and `decline`
-need. **Accept before you hand anything over:** a payment is yours only once you
-confirm it.
+need. **Confirm and `submit` before you hand anything over:** a payment is yours
+only once your station has your yes. Offline, a seller relies on a
+[voucher](when-the-network-is-down.md#handing-over-a-voucher-is-paying) instead.
 
 ```sh
 rrn wallet decline <tx-id>
@@ -216,8 +217,9 @@ rrn wallet submit
 request that you pay. Your no is queued. Nothing changes until the station has
 it, by `submit` or by courier.
 
-- **What they see:** their next `sync` says once that you said no, and
-  `transactions` shows `said no`.
+- **What they see:** with `rrn wallet`, their next `sync` says once that you
+  said no, and `transactions` shows `said no`. In the app they see only
+  **Cancelled**.
 - **It is final.** They would have to send it again.
 - **A certificate payment:** that part of their certificate stays used.
 - **Yes and no:** the first to reach the station stands. While one is queued,
@@ -229,8 +231,9 @@ it, by `submit` or by courier.
   says the station has not received that payment, and keeps your no. Run
   `submit` again later. If nobody delivers the payment, nothing is paid.
 - **After the station is restored** from a backup taken before your no, the
-  payment can wait again. The wallet then answers `already said no` and sends
-  nothing. Do not confirm it on any device, and it runs out.
+  payment can wait again. Run `decline` and `submit` again. If the wallet
+  answers `already said no`, it sends nothing: do not confirm the payment on any
+  device, and it runs out.
 
 **Taking back a request.** `rrn wallet take-back <tx-id>` takes back a request
 for money that you made and nobody has confirmed. It needs the station in
@@ -344,8 +347,8 @@ then runs `submit` again, or carries it again, after the payer has delivered.
 - **Agree how you will pay before you sign.** A signed payment stays signed even
   if the receiver turns the note down. Ask them to [say
   no](#say-no-to-a-payment) from the note, and still deliver your payment: their
-  no takes effect once the station has both. Until then, if you pay another way,
-  you can pay twice.
+  no takes effect once the station has both. Until `rrn wallet sync` says that
+  they said no, paying another way can pay twice.
 - **Whoever holds the note can deliver the payment.** It is not sealed, so
   they can also read who pays whom, the amount, and the memo.
 - **If you lose your wallet, ask the receiver before you pay again.**
@@ -398,7 +401,9 @@ rrn wallet submit
 
 With no station in reach, export it for a courier instead of the last command.
 A receiver who does not want the payment can [say
-no](#say-no-to-a-payment) with `rrn wallet decline --from voucher.txt`.
+no](#say-no-to-a-payment) with `rrn wallet decline --from voucher.txt`. The
+payer still delivers their payment, and does not pay another way until `rrn
+wallet sync` says that the receiver said no.
 
 Both `show` and `confirm` tell the receiver the certificate's limit, and that
 you may have spent from it already. A receiver who accepts no more than the

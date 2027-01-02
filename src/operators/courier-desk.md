@@ -149,7 +149,7 @@ The commonest reasons, and what to tell the courier to tell the member:
 | `not-enrolled` | The signer is not enrolled here, so they can spend only what they hold. | Have them pair, or, for a member who never pairs, run `station enroll <address>` after the same in-person check. The same record can then be carried again. |
 | `expired` | The record arrived after its expiry. | The member signs a new one. |
 | `not-proposed` | A confirmation or a no for a payment the station has not received yet. | Nothing is lost. Carry it again after the payment has arrived. |
-| `tx-closed` | The payment or request is no longer waiting: someone said no to it, took it back, or it was cancelled. | Nothing more to send. |
+| `tx-closed` | The payment or request is no longer waiting: it has settled, is disputed, or ended unpaid (a no, a take-back or a cancellation). | Nothing more to send. `rrn wallet transactions` shows which. Do not pay again before looking. |
 | `not-confirmed` | A dispute of a payment the station has nothing to dispute: it is not confirmed yet, is already disputed, or has settled or been cancelled. | If it is not confirmed yet, carry the dispute again after it is. Otherwise the member stops sending it with `rrn wallet abandon`. |
 | `not-disputed` | An answer to a dispute that is not open at the station. | If the dispute is still on its way, carry the answer again after it. If the dispute is over, the member abandons the answer. |
 | `dispute-closed`, `voting-closed`, `cosign-closed` | The time to dispute, vote or co-sign has passed. | Nothing is left to send, and the member abandons it. If the time should not have passed, check the station's clock. |
